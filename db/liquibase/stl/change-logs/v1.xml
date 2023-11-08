@@ -1,0 +1,1266 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+	xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+	xmlns:pro="http://www.liquibase.org/xml/ns/pro"
+	xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd
+						http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd
+						http://www.liquibase.org/xml/ns/pro http://www.liquibase.org/xml/ns/pro/liquibase-pro-latest.xsd">
+
+	<changeSet id="1697093550-1" author="sanmitha">
+		<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="create_user_account_sequence"
+			startValue="1" />
+	</changeSet>
+
+	<changeSet id="1697093550-2" author="sanmitha">
+		<createTable tableName="account">
+			<column name="id" type="BIGINT"
+				defaultValueSequenceNext="create_user_account_sequence">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_user_account_id" />
+			</column>
+			<column name="account_type" type="VARCHAR2(50)" />
+			<column name="parent_id" type="BIGINT" />
+		</createTable>
+	</changeSet>
+
+	<changeSet id="1697093550-3" author="sanmitha">
+		<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="create_user_sequence"
+			startValue="1" />
+	</changeSet>
+
+	<changeSet id="1697093550-4" author="sanmitha">
+		<createTable tableName="users">
+			<column name="id" type="BIGINT"
+				defaultValueSequenceNext="create_user_sequence">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_user_id" />
+			</column>
+			<column name="account_id" type="BIGINT">
+				<constraints nullable="true" />
+			</column>
+			<column name="name" type="VARCHAR2(50)" />
+			<column name="phone_code" type="VARCHAR2(10)" />
+			<column name="phone" type="VARCHAR2(20)" />
+			<column name="is_email_verified" type="BOOLEAN" />
+			<column name="email" type="VARCHAR2(50)" />
+			<column name="password" type="VARCHAR2(156)" />
+			<column name="dob" type="TIMESTAMP" />
+			<column name="gender" type="VARCHAR2(50)" />
+			<column name="profile_pic" type="VARCHAR2(256)" />
+			<column name="height" type="DOUBLE" />
+			<column name="weight" type="DOUBLE" />
+			<column name="is_beta_user" type="BOOLEAN" />
+		</createTable>
+	</changeSet>
+
+	<changeSet id="1697093550-5" author="sanmitha">
+		<addForeignKeyConstraint baseTableName="users"
+			baseColumnNames="account_id"
+			constraintName="fk_account_user_id"
+			referencedTableName="account" referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+
+	<changeSet id="1697093550-6" author="achri">
+		<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="user_preference_sequence"
+			startValue="1" />
+	</changeSet>
+
+	<changeSet id="1697093550-7" author="achri">
+		<createTable tableName="user_preference">
+			<column name="id" type="BIGINT"
+				defaultValueSequenceNext="user_preference_sequence">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_user_preference_id" />
+			</column>
+			<column name="account_id" type="BIGINT">
+				<constraints nullable="true" />
+			</column>
+			<column name="weight_unit" type="VARCHAR2(32)" />
+			<column name="height_unit" type="VARCHAR2(32)" />
+		</createTable>
+	</changeSet>
+
+	<changeSet id="1697093550-8" author="achri">
+		<addForeignKeyConstraint baseTableName="user_preference"
+			baseColumnNames="account_id"
+			constraintName="fk_user_preference_account_user_id"
+			referencedTableName="users" referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+
+	<changeSet id="1697093550-9" author="achri">
+		<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="language_enum_sequence"
+			startValue="1" />
+	</changeSet>
+
+	<changeSet id="1697093550-10" author="achri">
+		<createTable tableName="language_enum">
+			<column name="id" type="BIGINT"
+				defaultValueSequenceNext="language_enum_sequence">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_language_enum_id" />
+			</column>
+			<column name="value" type="VARCHAR2(64)" />
+			<column name="display_name" type="VARCHAR2(64)" />
+			<column name="description" type="TEXT" />
+			<column name="index" type="INTEGER" />
+		</createTable>
+
+		<addAutoIncrement columnDataType="INTEGER"
+			columnName="index"
+			generationType="ALWAYS"
+			incrementBy="1"
+			startWith="1"
+			tableName="language_enum" />
+	</changeSet>
+
+	<changeSet id="1697696419-1" author="achri">
+		<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="communication_template_sequence"
+			startValue="1" />
+	</changeSet>
+
+	<changeSet id="1697696419-2" author="achri">
+		<createTable tableName="communication_template">
+			<column name="id" type="BIGINT"
+				defaultValueSequenceNext="communication_template_sequence">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_communication_template_id" />
+			</column>
+			<column name="message_template" type="TEXT" />
+			<column name="communication_type" type="VARCHAR2(16)" />
+			<column name="description" type="TEXT" />
+			<column name="status" type="VARCHAR2(16)" />
+			<column name="language" type="VARCHAR2(16)" />
+		</createTable>
+	</changeSet>
+
+	<changeSet id="1697695430-1" author="achri">
+		<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="otp_history_sequence"
+			startValue="1" />
+	</changeSet>
+
+	<changeSet id="1697695430-2" author="achri">
+		<createTable tableName="otp_history">
+			<column name="id" type="BIGINT"
+				defaultValueSequenceNext="otp_history_sequence">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_otp_history_id" />
+			</column>
+			<column name="user_id" type="BIGINT">
+				<constraints nullable="true" />
+			</column>
+			<column name="otp" type="VARCHAR2(64)" />
+			<column name="expiry_time" type="TIMESTAMP" />
+			<column name="generated_on" type="TIMESTAMP" />
+			<column name="otp_type" type="VARCHAR2(64)" />
+			<column name="status" type="VARCHAR2(32)" />
+			<column name="phone" type="VARCHAR2(32)" />
+			<column name="email" type="VARCHAR2(64)" />
+			<column name="resend_limit" type="INTEGER" />
+		</createTable>
+	</changeSet>
+
+	<changeSet id="1697695430-3" author="achri">
+		<addForeignKeyConstraint baseTableName="otp_history"
+			baseColumnNames="user_id"
+			constraintName="fk_otp_history_user_id"
+			referencedTableName="users" referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+
+	<changeSet id="1697695461-1" author="achri">
+		<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="otp_info_sequence"
+			startValue="1" />
+	</changeSet>
+
+	<changeSet id="1697695461-2" author="achri">
+		<createTable tableName="otp_info">
+			<column name="id" type="BIGINT"
+				defaultValueSequenceNext="otp_info_sequence">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_otp_info_id" />
+			</column>
+			<column name="status" type="VARCHAR2(32)" />
+			<column name="template_id" type="BIGINT">
+				<constraints nullable="true" />
+			</column>
+			<column name="otp_type" type="VARCHAR2(32)" />
+			<column name="language" type="VARCHAR2(16)" />
+			<column name="communication_type" type="VARCHAR2(16)" />
+		</createTable>
+	</changeSet>
+
+	<changeSet id="1697695461-3" author="achri">
+		<addForeignKeyConstraint baseTableName="otp_info"
+			baseColumnNames="template_id"
+			constraintName="fk_otp_info_template_id"
+			referencedTableName="communication_template"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+
+	<changeSet id="1697697095-1" author="achri">
+		<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="otp_type_enum_sequence"
+			startValue="1" />
+	</changeSet>
+
+	<changeSet id="1697697095-2" author="achri">
+		<createTable tableName="otp_type_enum">
+			<column name="id" type="BIGINT"
+				defaultValueSequenceNext="otp_type_enum_sequence">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_otp_type_enum_id" />
+			</column>
+			<column name="value" type="VARCHAR2(64)" />
+			<column name="display_name" type="VARCHAR2(64)" />
+			<column name="description" type="TEXT" />
+			<column name="index" type="INTEGER" />
+		</createTable>
+
+		<addAutoIncrement columnDataType="INTEGER"
+			columnName="index"
+			generationType="ALWAYS"
+			incrementBy="1"
+			startWith="1"
+			tableName="otp_type_enum" />
+	</changeSet>
+
+	<changeSet id="1698386316-1" author="sanmitha">
+		<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="create_customer_sequence"
+			startValue="1" />
+	</changeSet>
+
+	<changeSet id="1698386316-2" author="sanmitha">
+		<createTable tableName="customer">
+			<column name="id" type="BIGINT"
+				defaultValueSequenceNext="create_customer_sequence">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_customer_preference_id" />
+			</column>
+			<column name="news_letter" type="BOOLEAN" />
+			<column name="leaderboard_total" type="DOUBLE" />
+		</createTable>
+	</changeSet>
+
+	<changeSet id="1698386316-3" author="sanmitha">
+		<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="create_cmsuser_sequence"
+			startValue="1" />
+	</changeSet>
+
+	<changeSet id="1698386316-4" author="sanmitha">
+		<createTable tableName="cms_user">
+			<column name="id" type="BIGINT"
+				defaultValueSequenceNext="create_cmsuser_sequence">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_cmsuser_preference_id" />
+			</column>
+		</createTable>
+	</changeSet>
+
+	<changeSet id="1698386316-5" author="sanmitha">
+		<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="create_userpersona_sequence"
+			startValue="1" />
+	</changeSet>
+
+	<changeSet id="1698386316-6" author="sanmitha">
+		<createTable tableName="user_persona">
+			<column name="id" type="BIGINT"
+				defaultValueSequenceNext="create_cmsuser_sequence">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_user_persona_preference_id" />
+			</column>
+			<column name="user_detail" type="BIGINT">
+				<constraints nullable="true" />
+			</column>
+			<column name="customer" type="BIGINT">
+				<constraints nullable="true" />
+			</column>
+			<column name="cms_user" type="BIGINT">
+				<constraints nullable="true" />
+			</column>
+		</createTable>
+		<addForeignKeyConstraint baseTableName="user_persona"
+			baseColumnNames="user_detail"
+			constraintName="fk_user_userpersona_id"
+			referencedTableName="users" referencedColumnNames="id"
+			onDelete="CASCADE" />
+		<addForeignKeyConstraint baseTableName="user_persona"
+			baseColumnNames="customer"
+			constraintName="fk_customer_userpersona_id"
+			referencedTableName="customer" referencedColumnNames="id"
+			onDelete="CASCADE" />
+		<addForeignKeyConstraint baseTableName="user_persona"
+			baseColumnNames="cms_user"
+			constraintName="fk_cms_user_userpersona_id"
+			referencedTableName="cms_user" referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+
+	<changeSet author="sanmitha" id="1698386316-7">
+		<addUniqueConstraint
+			columnNames="value"
+			constraintName="unique_language_value"
+			tableName="language_enum" />
+	</changeSet>
+
+	<changeSet id="1698386316-8" author="sanmitha">
+		<addColumn tableName="user_preference">
+			<column name="language" type="VARCHAR2(50)">
+			</column>
+		</addColumn>
+		<addForeignKeyConstraint baseTableName="user_preference"
+			baseColumnNames="language"
+			constraintName="fk_language_userpreference_id"
+			referencedTableName="language_enum" referencedColumnNames="value"
+			onDelete="CASCADE" />
+	</changeSet>
+
+
+	<!-- Renaming tables: otp_type and language -->
+	<changeSet author="achri" id="1698387633-1">
+		<renameTable
+			newTableName="otp_type"
+			oldTableName="otp_type_enum"
+			schemaName="public" />
+	</changeSet>
+
+	<changeSet author="achri" id="1698387633-2">
+		<renameTable
+			newTableName="language"
+			oldTableName="language_enum"
+			schemaName="public" />
+	</changeSet>
+
+	<!-- modifying datatype of column index to BIGINT for tables: otp_type and
+	language -->
+	<changeSet author="achri" id="1698387633-3">
+		<modifyDataType
+			columnName="index"
+			newDataType="BIGINT"
+			schemaName="public"
+			tableName="otp_type" />
+	</changeSet>
+
+	<changeSet author="achri" id="1698387633-4">
+		<modifyDataType
+			columnName="index"
+			newDataType="BIGINT"
+			schemaName="public"
+			tableName="language" />
+	</changeSet>
+
+	<!-- Adding unique constraints for columns value and index for table:
+	otp_type -->
+	<changeSet author="achri" id="1698387633-5">
+		<addUniqueConstraint
+			columnNames="value"
+			constraintName="unique_constraint_for_otp_type_value"
+			schemaName="public"
+			tableName="otp_type"
+			validate="true" />
+	</changeSet>
+
+	<!-- Adding foreign key for tables: otp_history -->
+	<changeSet author="achri" id="1698387633-6">
+		<addForeignKeyConstraint baseTableName="otp_history"
+			baseColumnNames="otp_type"
+			constraintName="fk_otp_history_otp_type"
+			referencedTableName="otp_type"
+			referencedColumnNames="value"
+			onDelete="CASCADE" />
+	</changeSet>
+
+	<!-- Create sequence for otp_type and language tables -->
+	<changeSet author="achri" id="1698387633-7">
+		<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="otp_type_index_value_sequence"
+			startValue="1" />
+
+		<sql>ALTER TABLE otp_type DROP COLUMN index;</sql>
+
+		<addColumn schemaName="public" tableName="otp_type">
+			<column name="index" type="BIGINT"
+				defaultValueSequenceNext="otp_type_index_value_sequence">
+				<constraints nullable="true" />
+			</column>
+		</addColumn>
+	</changeSet>
+
+	<changeSet author="achri" id="1698387633-8">
+		<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="language_index_value_sequence"
+			startValue="1" />
+
+		<sql>ALTER TABLE language DROP COLUMN index;</sql>
+
+		<addColumn schemaName="public" tableName="language">
+			<column name="index" type="BIGINT"
+				defaultValueSequenceNext="language_index_value_sequence">
+				<constraints nullable="false" />
+			</column>
+		</addColumn>
+	</changeSet>
+
+	<changeSet id="1698613563-1" author="sanmitha">
+		<addColumn tableName="otp_history">
+			<column name="attempt_limit" type="INTEGER" defaultValueNumeric="0">
+			</column>
+		</addColumn>
+	</changeSet>
+
+	<changeSet author="achri" id="1698657215-1">
+		<addColumn tableName="language">
+			<column name="created_by" type="VARCHAR2(128)" />
+			<column name="created_date" type="TIMESTAMP" />
+			<column name="last_modified_by" type="VARCHAR2(128)" />
+			<column name="last_modified_date" type="TIMESTAMP" />
+			<column name="version" type="INTEGER" />
+		</addColumn>
+	</changeSet>
+
+	<changeSet author="achri" id="1698657215-2">
+		<addColumn tableName="communication_template">
+			<column name="created_by" type="VARCHAR2(128)" />
+			<column name="created_date" type="TIMESTAMP" />
+			<column name="last_modified_by" type="VARCHAR2(128)" />
+			<column name="last_modified_date" type="TIMESTAMP" />
+			<column name="version" type="INTEGER" />
+		</addColumn>
+	</changeSet>
+
+	<changeSet author="achri" id="1698657215-3">
+		<addColumn tableName="otp_history">
+			<column name="created_by" type="VARCHAR2(128)" />
+			<column name="created_date" type="TIMESTAMP" />
+			<column name="last_modified_by" type="VARCHAR2(128)" />
+			<column name="last_modified_date" type="TIMESTAMP" />
+			<column name="version" type="INTEGER" />
+		</addColumn>
+	</changeSet>
+
+	<changeSet author="achri" id="1698657215-4">
+		<addColumn tableName="otp_info">
+			<column name="created_by" type="VARCHAR2(128)" />
+			<column name="created_date" type="TIMESTAMP" />
+			<column name="last_modified_by" type="VARCHAR2(128)" />
+			<column name="last_modified_date" type="TIMESTAMP" />
+			<column name="version" type="INTEGER" />
+		</addColumn>
+	</changeSet>
+
+	<changeSet author="achri" id="1698657215-5">
+		<addColumn tableName="otp_type">
+			<column name="created_by" type="VARCHAR2(128)" />
+			<column name="created_date" type="TIMESTAMP" />
+			<column name="last_modified_by" type="VARCHAR2(128)" />
+			<column name="last_modified_date" type="TIMESTAMP" />
+			<column name="version" type="INTEGER" />
+		</addColumn>
+	</changeSet>
+
+	<changeSet author="achri" id="1698657215-6">
+		<addColumn tableName="account">
+			<column name="created_by" type="VARCHAR2(128)" />
+			<column name="created_date" type="TIMESTAMP" />
+			<column name="last_modified_by" type="VARCHAR2(128)" />
+			<column name="last_modified_date" type="TIMESTAMP" />
+			<column name="version" type="INTEGER" />
+		</addColumn>
+	</changeSet>
+
+	<changeSet author="achri" id="1698657215-7">
+		<addColumn tableName="cms_user">
+			<column name="created_by" type="VARCHAR2(128)" />
+			<column name="created_date" type="TIMESTAMP" />
+			<column name="last_modified_by" type="VARCHAR2(128)" />
+			<column name="last_modified_date" type="TIMESTAMP" />
+			<column name="version" type="INTEGER" />
+		</addColumn>
+	</changeSet>
+
+	<changeSet author="achri" id="1698657215-8">
+		<addColumn tableName="customer">
+			<column name="created_by" type="VARCHAR2(128)" />
+			<column name="created_date" type="TIMESTAMP" />
+			<column name="last_modified_by" type="VARCHAR2(128)" />
+			<column name="last_modified_date" type="TIMESTAMP" />
+			<column name="version" type="INTEGER" />
+		</addColumn>
+	</changeSet>
+
+	<changeSet author="achri" id="1698657215-9">
+		<addColumn tableName="users">
+			<column name="created_by" type="VARCHAR2(128)" />
+			<column name="created_date" type="TIMESTAMP" />
+			<column name="last_modified_by" type="VARCHAR2(128)" />
+			<column name="last_modified_date" type="TIMESTAMP" />
+			<column name="version" type="INTEGER" />
+		</addColumn>
+	</changeSet>
+
+	<changeSet author="achri" id="1698657215-10">
+		<addColumn tableName="user_persona">
+			<column name="created_by" type="VARCHAR2(128)" />
+			<column name="created_date" type="TIMESTAMP" />
+			<column name="last_modified_by" type="VARCHAR2(128)" />
+			<column name="last_modified_date" type="TIMESTAMP" />
+			<column name="version" type="INTEGER" />
+		</addColumn>
+	</changeSet>
+
+	<changeSet author="achri" id="1698657215-11">
+		<addColumn tableName="user_preference">
+			<column name="created_by" type="VARCHAR2(128)" />
+			<column name="created_date" type="TIMESTAMP" />
+			<column name="last_modified_by" type="VARCHAR2(128)" />
+			<column name="last_modified_date" type="TIMESTAMP" />
+			<column name="version" type="INTEGER" />
+		</addColumn>
+	</changeSet>
+
+	<changeSet id="1698690614-1" author="sanmitha">
+		<sqlFile
+			path="../sql/admin.sql"
+			relativeToChangelogFile="true" />
+	</changeSet>  
+
+	<changeSet id="1698754548-1" author="achri">
+		<addColumn tableName="otp_info">
+			<column name="variable_count" type="INTEGER">
+			</column>
+		</addColumn>
+	</changeSet>
+
+	<changeSet id="1698745210-1" author="sanmitha">
+		<addColumn tableName="users">
+			<column name="device_token" type="VARCHAR2(256)" />
+		</addColumn>
+	</changeSet>
+
+	<changeSet id="1698887657-1" author="achri">
+		<createSequence dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="system_messages_sequence"
+			startValue="1" />
+	</changeSet>
+
+	<changeSet id="1698887657-2" author="achri">
+		<createTable tableName="system_messages">
+			<column name="id" type="BIGINT"
+				defaultValueSequenceNext="system_messages_sequence">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_system_messages_id" />
+			</column>
+			<column name="code" type="VARCHAR2(128)" />
+			<column name="scope" type="VARCHAR2(64)" />
+			<column name="body" type="TEXT" />
+			<column name="variable_count" type="INTEGER" />
+			<column name="variables" type="VARCHAR2(32) []" />
+			<column name="language" type="VARCHAR2(64)" />
+		</createTable>
+	</changeSet>
+
+	<changeSet id="1698887657-3" author="achri">
+		<addForeignKeyConstraint baseTableName="system_messages"
+			baseColumnNames="language"
+			constraintName="fk_system_messages_language"
+			referencedTableName="language"
+			referencedColumnNames="value"
+			onDelete="CASCADE" />
+	</changeSet>
+
+	<changeSet author="achri" id="1698915387-1">
+		<addUniqueConstraint
+			columnNames="email"
+			constraintName="unique_constraint_email_user"
+			schemaName="public"
+			tableName="users"
+			validate="true" />
+	</changeSet>
+
+	<changeSet id="1698915387-2" author="achri">
+		<sql>
+			INSERT INTO language (value,display_name,description,index)
+			VALUES
+			('en','English','English', 0),
+			('de','Deutsch','German', 1);
+		</sql>
+	</changeSet>
+
+	<changeSet id="1698915387-3" author="achri">
+		<sql>
+			INSERT INTO otp_type (value,display_name,description,index)
+			VALUES
+			('REGISTRATION','Registration','OTP type enum for registration
+			purpose', 0),
+			('LOGIN','Login','OTP type enum for login purpose', 1),
+			('FORGOT_PASSWORD','Forgot Password','OTP type enum for resetting
+			password', 2),
+			('VERIFICATION','Verification','OTP type enum for mobile
+			verification for old customers without mobile number', 3);
+		</sql>
+	</changeSet>
+
+	<changeSet author="asutosh" id="1698919957-1">
+		<sql>
+			INSERT INTO system_messages (code,scope,body,language)
+			VALUES
+			('LOGGED_IN','auth','User logged in','en'),
+			('LOGGED_IN','auth','Erfolgreich eingeloggt','de'),
+			('PASSWORD_CHANGED','auth','Password changed','en'),
+			('PASSWORD_CHANGED','auth','Passwort geändert','de'),
+			('LOGGED_OUT','auth','Logged out','en'),
+			('LOGGED_OUT','auth','Abgemeldet','de'),
+			('OLD_PASSWORD_INCORRECT','auth','Old password is incorrect','en'),
+			('OLD_PASSWORD_INCORRECT','auth','Altes Passwort ist falsch','de'),
+			('USER_ALREADY_EXISTS','auth','User already exists','en'),
+			('USER_ALREADY_EXISTS','auth','Benutzer existiert bereits','de'),
+			('MOBILE_NUMBER_INCORRECT','auth','Mobile number is invalid','en'),
+			('MOBILE_NUMBER_INCORRECT','auth','Handynummer ist ungültig','de'),
+			('EMAIL_INCORRECT','auth','Email is invalid','en'),
+			('EMAIL_INCORRECT','auth','E-Mail ist ungültig','de'),
+			('INCORRECT_PASSWORD','auth','Incorrect password','en'),
+			('INCORRECT_PASSWORD','auth','Falsches Passwort','de'),
+			('USER_DEACTIVATED','auth','Account is deactivated','en'),
+			('USER_DEACTIVATED','auth','Konto ist deaktiviert','de'),
+			('USER_REGISTERED','user','User registered successfully','en'),
+			('USER_REGISTERED','user','Benutzer erfolgreich registriert','de'),
+			('USER_NOT_FOUND','user','User not found','en'),
+			('USER_NOT_FOUND','user','Benutzer nicht gefunden','de'),
+			('USER_DETAILS','user','User details fetched','en'),
+			('USER_DETAILS','user','Abgerufene Benutzerdetails','de'),
+			('USER_UPDATED','user','User updated','en'),
+			('USER_UPDATED','user','Benutzer aktualisiert','de'),
+			('USER_BLOCKED','user','User blocked','en'),
+			('USER_BLOCKED','user','Benutzer gesperrt','de'),
+			('USER_UNBLOCKED','user','User unblocked','en'),
+			('USER_UNBLOCKED','user','Benutzer entsperrt','de'),
+			('USER_DELETED','user','User deleted','en'),
+			('USER_DELETED','user','Benutzer entsperrt','de'),
+			('OTP_SENT','verification','OTP sent','en'),
+			('OTP_SENT','verification','OTP gesendet','de'),
+			('INVALID_OTP','verification','Invalid OTP','en'),
+			('INVALID_OTP','verification','Ungültiges OTP','de'),
+			('VERIFIED','verification','Verified','en'),
+			('VERIFIED','verification','Geprüft','de'),
+			('NOT_ABLE_TO_VERIFY','verification','Not able to verify','en'),
+			('NOT_ABLE_TO_VERIFY','verification','Kann nicht überprüft
+			werden','de'),
+
+			('LIMIT_EXCEEDED','verification','OTP limit exceeded','en'),
+			('LIMIT_EXCEEDED','verification','Otp-Grenze überschritten','de'),
+			('SOMETHING_WENT_WRONG','global','Something went wrong','en'),
+			('SOMETHING_WENT_WRONG','global','Etwas ist schief gelaufen','de'),
+			('SUCCESS','global','Successful','en'),
+			('SUCCESS','global','Erfolgreich','de'),
+			('FAILURE','global','Failure','en'),
+			('FAILURE','global','Versagen','de');
+		</sql>
+	</changeSet>
+
+	<changeSet id="1698929125-1" author="sanmitha">
+		<addColumn tableName="users">
+			<column name="mongo_objectid" type="VARCHAR2(120)">
+			</column>
+		</addColumn>
+	</changeSet>
+
+	<changeSet id="1698997329-1" author="achri">
+		<sql>
+			INSERT INTO system_messages (code,scope,body,language)
+			VALUES
+			('OTP_EXPIRED','verification','Your OTP has expired.','en'),
+			('OTP_EXPIRED','verification','Ihr OTP ist abgelaufen.','de');
+		</sql>
+	</changeSet>
+
+	<changeSet id="1698997329-2" author="achri">
+		<sql>
+			ALTER TABLE language
+			DROP COLUMN created_by,
+			DROP COLUMN created_date,
+			DROP COLUMN last_modified_by,
+			DROP COLUMN last_modified_date,
+			DROP COLUMN version;
+		</sql>
+		<sql>
+			ALTER TABLE otp_type
+			DROP COLUMN created_by,
+			DROP COLUMN created_date,
+			DROP COLUMN last_modified_by,
+			DROP COLUMN last_modified_date,
+			DROP COLUMN version;
+		</sql>
+	</changeSet>
+
+	<changeSet id="1698997329-3" author="achri">
+		<sql>
+			WITH ct AS
+			(INSERT INTO communication_template (message_template,
+			communication_type, description, status, language)
+			VALUES ('Hey %s,' ||E'\n\n'||'Welcome back! Please enter the
+			verification code below to access your account.'||E'\n\n'||'Your
+			code is %s.'||E'\n'||'Code expires in 10 Minutes.'||E'\n\n'||'If you
+			did not request this code, please disregard this email. Should you
+			have any concerns or questions, our customer service team is here to
+			help.'||E'\n\n'||'We look forward to seeing you!'||E'\n'||'Your
+			SPORTSTECH Live Team', 'EMAIL', 'EMAIL template for login OTP',
+			'VERIFIED', 'en')
+			RETURNING communication_template.id)
+			INSERT INTO otp_info (status, template_id, otp_type, language,
+			communication_type, variable_count)
+			VALUES
+			('ACTIVE',
+			(SELECT * FROM ct),
+			'LOGIN',
+			'en',
+			'EMAIL',
+			2);
+
+			WITH ct AS
+			(INSERT INTO communication_template (message_template,
+			communication_type, description, status, language)
+			VALUES ('Hey %s,' ||E'\n\n'||'Need to reset your password?
+			We'||E'\''||'ve got you covered!'||E'\n\n'||'Please
+			enter the verification code below to reset your password. After
+			verifying the code, you can set a new
+			password to ensure exclusive access to your
+			account.'||E'\n\n'||'Your code is %s.'||E'\n'||'Code expires
+			in 5 Minutes.'||E'\n\n'||'If you didn'||E'\''||'t request a password
+			reset, feel free to disregard this email.
+			Should you have any concerns or questions, our customer service team
+			is here to help.'||E'\n\n'||'We look forward
+			to seeing you!'||E'\n\n'||'Your SPORTSTECH Live Team', 'EMAIL',
+			'EMAIL template for forget password OTP', 'VERIFIED', 'en')
+			RETURNING communication_template.id)
+			INSERT INTO otp_info (status, template_id, otp_type, language,
+			communication_type, variable_count)
+			VALUES
+			('ACTIVE',
+			(SELECT * FROM ct),
+			'FORGOT_PASSWORD',
+			'en',
+			'EMAIL',
+			2);
+
+			WITH ct AS
+			(INSERT INTO communication_template (message_template,
+			communication_type, description, status, language)
+			VALUES ('Hey %s,' ||E'\n\n'||'To confirm your email address, please
+			enter the verification code provided below.'||E'\n\n'||
+			'Your code is %s.'||E'\n'||'Code expires in 10
+			Minutes.'||E'\n\n'||'If you didn'||E'\''||'t request this code,
+			please disregard
+			this email. Should you have any concerns or questions, our customer
+			service team is here to help.'||E'\n\n'||'We look forward to
+			seeing you!'||E'\n\n'||'Your SPORTSTECH Live Team', 'EMAIL', 'EMAIL
+			template for verification OTP', 'VERIFIED', 'en')
+			RETURNING communication_template.id)
+			INSERT INTO otp_info (status, template_id, otp_type, language,
+			communication_type, variable_count)
+			VALUES
+			('ACTIVE',
+			(SELECT * FROM ct),
+			'VERIFICATION',
+			'en',
+			'EMAIL',
+			2);
+
+			WITH ct AS
+			(INSERT INTO communication_template (message_template,
+			communication_type, description, status, language)
+			VALUES ('Hey %s,'||E'\n\n'||'willkommen zurück! Gib den
+			nachfolgenden Verifizierungscode ein, um auf dein Konto zuzugreifen.
+			'||E'\n\n'||'Dein Code ist %s.'||E'\n'||'Der Code läuft in 10
+			Minuten ab.'||E'\n\n'||'Wenn du diesen Code nicht angefordert
+			hast, kannst du diese Nachricht einfach ignorieren oder dich bei
+			Fragen direkt an unseren Kundenservice wenden.'||E'\n\n'||
+			'Wir freuen uns auf dich!\nDein SPORTSTECH Live Team', 'EMAIL',
+			'EMAIL template for login OTP', 'VERIFIED', 'de')
+			RETURNING communication_template.id)
+			INSERT INTO otp_info (status, template_id, otp_type, language,
+			communication_type, variable_count)
+			VALUES
+			('ACTIVE',
+			(SELECT * FROM ct),
+			'LOGIN',
+			'de',
+			'EMAIL',
+			2);
+
+			WITH ct AS
+			(INSERT INTO communication_template (message_template,
+			communication_type, description, status, language)
+			VALUES ('Hey %s,'||E'\n\n'||'du willst dein Passwort zurücksetzen?
+			Kein Problem!'||E'\n\n'||'Nutze den nachfolgenden
+			Verifizierungscode,
+			um den Vorgang zu starten. Nach erfolgreicher Eingabe steht es dir
+			frei, ein neues Passwort zu wählen. Damit garantieren wir, dass
+			ausschließlich du Zugriff auf dein Konto hast.'||E'\n\n'||'Dein Code
+			ist %s.'||E'\n'||'Der Code läuft in 5 Minuten ab.'||E'\n\n'||
+			'Du willst dein Passwort nicht zurücksetzen? Dann kannst du diese
+			Nachricht einfach ignorieren oder dich bei Fragen direkt an
+			unseren Kundenservice wenden.'||E'\n\n'||'Wir freuen uns auf
+			dich!'||E'\n'||'Dein SPORTSTECH Live Team', 'EMAIL', 'EMAIL template
+			for receiving OTP while resetting password, Deutsch', 'VERIFIED',
+			'de')
+			RETURNING communication_template.id)
+			INSERT INTO otp_info (status, template_id, otp_type, language,
+			communication_type, variable_count)
+			VALUES
+			('ACTIVE',
+			(SELECT * FROM ct),
+			'FORGOT_PASSWORD',
+			'de',
+			'EMAIL',
+			2);
+
+			WITH ct AS
+			(INSERT INTO communication_template (message_template,
+			communication_type, description, status, language)
+			VALUES ('Hey %s,'||E'\n\n'||'gib den nachfolgenden
+			Verifizierungscode ein, um deine E-Mail-Adresse zu
+			bestätigen.'||E'\n\n'||'Dein Code
+			ist %s.'||E'\n'||'Der Code läuft in 10 Minuten ab.'||E'\n\n'||'Wenn
+			du diesen Code nicht angefordert hast, kannst du diese
+			Nachricht einfach ignorieren oder dich bei Fragen direkt an unseren
+			Kundenservice wenden.'||E'\n\n'||'Wir freuen uns auf dich!'
+			||E'\n'||'Dein SPORTSTECH Live Team', 'EMAIL', 'EMAIL template for
+			verification OTP, Deutsch', 'VERIFIED', 'de')
+			RETURNING communication_template.id)
+			INSERT INTO otp_info (status, template_id, otp_type, language,
+			communication_type, variable_count)
+			VALUES
+			('ACTIVE',
+			(SELECT * FROM ct),
+			'VERIFICATION',
+			'de',
+			'EMAIL',
+			2);
+
+			WITH ct AS
+			(INSERT INTO communication_template (message_template,
+			communication_type, description, status, language)
+			VALUES ('Welcome to SPORTSTECH Live! Enter code %s &amp; register on our mobile app. Your fitness journey starts now.', 'SMS', 'SMS template for sending OTP during registration, English', 'VERIFIED', 'en')
+			RETURNING communication_template.id)
+			INSERT INTO otp_info (status, template_id, otp_type, language,
+			communication_type, variable_count)
+			VALUES
+			('ACTIVE',
+			(SELECT * FROM ct),
+			'REGISTRATION',
+			'en',
+			'SMS',
+			1);
+
+			WITH ct AS
+			(INSERT INTO communication_template (message_template,
+			communication_type, description, status, language)
+			VALUES ('Welcome back, %s! Use code %s to log in. Time to break a sweat!', 'SMS', 'SMS template for sending OTP during user login, English', 'VERIFIED', 'en')
+			RETURNING communication_template.id)
+			INSERT INTO otp_info (status, template_id, otp_type, language,
+			communication_type, variable_count)
+			VALUES
+			('ACTIVE',
+			(SELECT * FROM ct),
+			'LOGIN',
+			'en',
+			'SMS',
+			2);
+
+			WITH ct AS
+			(INSERT INTO communication_template (message_template,
+			communication_type, description, status, language)
+			VALUES ('Hey %s, use the code %s to verify your mobile number.', 'SMS', 'SMS template for OTP verification, English', 'VERIFIED', 'en')
+			RETURNING communication_template.id)
+			INSERT INTO otp_info (status, template_id, otp_type, language,
+			communication_type, variable_count)
+			VALUES
+			('ACTIVE',
+			(SELECT * FROM ct),
+			'VERIFICATION',
+			'en',
+			'SMS',
+			2);
+
+			WITH ct AS
+			(INSERT INTO communication_template (message_template,
+			communication_type, description, status, language)
+			VALUES ('Willkommen bei SPORTSTECH Live! Gib den Code %s ein &amp; registriere dich in unserer App. Deine Fitness-Journey beginnt jetzt.', 'SMS', 'SMS template for sending OTP during registration, German', 'VERIFIED', 'de')
+			RETURNING communication_template.id)
+			INSERT INTO otp_info (status, template_id, otp_type, language,
+			communication_type, variable_count)
+			VALUES
+			('ACTIVE',
+			(SELECT * FROM ct),
+			'REGISTRATION',
+			'de',
+			'SMS',
+			1);
+
+			WITH ct AS
+			(INSERT INTO communication_template (message_template,
+			communication_type, description, status, language)
+			VALUES ('Willkommen zurück, %s! Gib den Code %s ein, um dich anzumelden. Lass uns ins Schwitzen kommen!', 'SMS', 'SMS template for sending OTP during user login, German', 'VERIFIED', 'de')
+			RETURNING communication_template.id)
+			INSERT INTO otp_info (status, template_id, otp_type, language,
+			communication_type, variable_count)
+			VALUES
+			('ACTIVE',
+			(SELECT * FROM ct),
+			'LOGIN',
+			'de',
+			'SMS',
+			2);
+
+			WITH ct AS
+			(INSERT INTO communication_template (message_template,
+			communication_type, description, status, language)
+			VALUES ('Hey %s, gib den Code %s ein, um deine Handynummer zu verifizieren.', 'SMS', 'SMS template for OTP verification, German', 'VERIFIED', 'de')
+			RETURNING communication_template.id)
+			INSERT INTO otp_info (status, template_id, otp_type, language,
+			communication_type, variable_count)
+			VALUES
+			('ACTIVE',
+			(SELECT * FROM ct),
+			'VERIFICATION',
+			'de',
+			'SMS',
+			2);
+		</sql>
+	</changeSet>
+
+	<changeSet id="1698997329-4" author="achri">
+		<sql>
+			DROP SEQUENCE otp_type_index_value_sequence CASCADE;
+			DROP SEQUENCE language_index_value_sequence CASCADE;
+		</sql>
+	</changeSet>
+
+	<changeSet id="1699101293-1" author="sanmitha">
+		<addColumn tableName="users">
+			<column name="is_phone_verified" type="BOOLEAN" />
+		</addColumn>
+	</changeSet>
+
+	<changeSet id="1699167817-1" author="achri">
+		<addColumn tableName="communication_template">
+			<column name="subject" type="VARCHAR2(128)" />
+		</addColumn>
+	</changeSet>
+
+	<changeSet id="1699167817-2" author="achri">
+		<sql>
+			DELETE FROM communication_template WHERE communication_type =
+			'EMAIL';
+			DELETE FROM otp_info WHERE communication_type = 'EMAIL';
+		</sql>
+	</changeSet>
+
+	<changeSet id="1699167817-3" author="achri">
+		<sql>
+			WITH ct AS
+			(INSERT INTO communication_template (message_template,
+			communication_type, description, status, language, subject)
+			VALUES ('Hey %s,' ||E'\n\n'||'Welcome back! Please enter the verification code below to access your account.'||E'\n\n'||'Your code is %s.'||E'\n'||'Code expires in 10 Minutes.'||E'\n\n'||'If you did not request this code, please disregard this email. Should you have any concerns or questions, our customer service team is here to help.'||E'\n\n'||'We look forward to seeing you! '||E'\n'||'Your SPORTSTECH Live Team',
+			'EMAIL', 'EMAIL template for login OTP', 'VERIFIED', 'en', 'Your Sportstech Verification Code')
+			RETURNING communication_template.id)
+			INSERT INTO otp_info (status, template_id, otp_type, language,
+			communication_type, variable_count)
+			VALUES
+			('ACTIVE',
+			(SELECT * FROM ct),
+			'LOGIN',
+			'en',
+			'EMAIL',
+			2);
+
+			WITH ct AS
+			(INSERT INTO communication_template (message_template,
+			communication_type, description, status, language, subject)
+			VALUES ('Hey %s,' ||E'\n\n'||'Need to reset your password? We'||E'\''||'ve got you covered!'||E'\n\n'||'Please enter the verification code below to reset your password. After verifying the code, you can set a new password to ensure exclusive access to your account.'||E'\n\n'||'Your code is %s.'||E'\n'||'Code expires in 5 Minutes.'||E'\n\n'||'If you didn'||E'\''||'t request a password reset, feel free to disregard this email. Should you have any concerns or questions, our customer service team is here to help.'||E'\n\n'||'We look forward to seeing you!'||E'\n\n'||'Your SPORTSTECH Live Team',
+			'EMAIL', 'EMAIL template for forget password OTP', 'VERIFIED', 'en', 'Reset Your Password')
+			RETURNING communication_template.id)
+			INSERT INTO otp_info (status, template_id, otp_type, language,
+			communication_type, variable_count)
+			VALUES
+			('ACTIVE',
+			(SELECT * FROM ct),
+			'FORGOT_PASSWORD',
+			'en',
+			'EMAIL',
+			2);
+
+			WITH ct AS
+			(INSERT INTO communication_template (message_template,
+			communication_type, description, status, language, subject)
+			VALUES ('Hey %s,' ||E'\n\n'||'To confirm your email address, please enter the verification code provided below.'||E'\n\n'||'Your code is %s.'||E'\n'||'Code expires in 10 Minutes.'||E'\n\n'||'If you didn'||E'\''||'t request this code, please disregard this email. Should you have any concerns or questions, our customer service team is here to help.'||E'\n\n'||'We look forward to seeing you!'||E'\n\n'||'Your SPORTSTECH Live Team',
+			'EMAIL', 'EMAIL template for verification OTP', 'VERIFIED', 'en', 'Confirm Your Email Address')
+			RETURNING communication_template.id)
+			INSERT INTO otp_info (status, template_id, otp_type, language,
+			communication_type, variable_count)
+			VALUES
+			('ACTIVE',
+			(SELECT * FROM ct),
+			'VERIFICATION',
+			'en',
+			'EMAIL',
+			2);
+
+			WITH ct AS
+			(INSERT INTO communication_template (message_template,
+			communication_type, description, status, language, subject)
+			VALUES ('Hey %s,'||E'\n\n'||'willkommen zurück! Gib den nachfolgenden Verifizierungscode ein, um auf dein Konto zuzugreifen.'||E'\n\n'||'Dein Code ist %s.'||E'\n'||'Der Code läuft in 10 Minuten ab.'||E'\n\n'||'Wenn du diesen Code nicht angefordert hast, kannst du diese Nachricht einfach ignorieren oder dich bei Fragen direkt an unseren Kundenservice wenden.'||E'\n\n'||'Wir freuen uns auf dich!\nDein SPORTSTECH Live Team',
+			'EMAIL', 'EMAIL template for login OTP', 'VERIFIED', 'de', 'Dein Sportstech-Verifizierungscode')
+			RETURNING communication_template.id)
+			INSERT INTO otp_info (status, template_id, otp_type, language,
+			communication_type, variable_count)
+			VALUES
+			('ACTIVE',
+			(SELECT * FROM ct),
+			'LOGIN',
+			'de',
+			'EMAIL',
+			2);
+
+			WITH ct AS
+			(INSERT INTO communication_template (message_template,
+			communication_type, description, status, language, subject)
+			VALUES ('Hey %s,'||E'\n\n'||'du willst dein Passwort zurücksetzen? Kein Problem!'||E'\n\n'||'Nutze den nachfolgenden Verifizierungscode, um den Vorgang zu starten. Nach erfolgreicher Eingabe steht es dir frei, ein neues Passwort zu wählen. Damit garantieren wir, dass ausschließlich du Zugriff auf dein Konto hast.'||E'\n\n'||'Dein Code ist %s.'||E'\n'||'Der Code läuft in 5 Minuten ab.'||E'\n\n'||'Du willst dein Passwort nicht zurücksetzen? Dann kannst du diese Nachricht einfach ignorieren oder dich bei Fragen direkt an unseren Kundenservice wenden.'||E'\n\n'||'Wir freuen uns auf dich!'||E'\n'||'Dein SPORTSTECH Live Team',
+			'EMAIL', 'EMAIL template for receiving OTP while resetting password, Deutsch', 'VERIFIED', 'de', 'Setze Dein Passwort zurück')
+			RETURNING communication_template.id)
+			INSERT INTO otp_info (status, template_id, otp_type, language,
+			communication_type, variable_count)
+			VALUES
+			('ACTIVE',
+			(SELECT * FROM ct),
+			'FORGOT_PASSWORD',
+			'de',
+			'EMAIL',
+			2);
+
+			WITH ct AS
+			(INSERT INTO communication_template (message_template,
+			communication_type, description, status, language, subject)
+			VALUES ('Hey %s,'||E'\n\n'||'gib den nachfolgenden Verifizierungscode ein, um deine E-Mail-Adresse zu bestätigen.'||E'\n\n'||'Dein Code ist %s.'||E'\n'||'Der Code läuft in 10 Minuten ab.'||E'\n\n'||'Wenn du diesen Code nicht angefordert hast, kannst du diese Nachricht einfach ignorieren oder dich bei Fragen direkt an unseren Kundenservice wenden.'||E'\n\n'||'Wir freuen uns auf dich!'||E'\n'||'Dein SPORTSTECH Live Team',
+			'EMAIL', 'EMAIL template for verification OTP, Deutsch', 'VERIFIED', 'de', 'Bitte bestätige Deine E-Mail-Adresse')
+			RETURNING communication_template.id)
+			INSERT INTO otp_info (status, template_id, otp_type, language,
+			communication_type, variable_count)
+			VALUES
+			('ACTIVE',
+			(SELECT * FROM ct),
+			'VERIFICATION',
+			'de',
+			'EMAIL',
+			2);
+		</sql>
+	</changeSet>
+
+	<changeSet id="1699167817-4" author="achri">
+		<sql>
+			INSERT INTO system_messages (code,scope,body,language)
+			VALUES
+			('COULD_NOT_SEND_OTP','verification','OTP could not be sent.','en'),
+			('COULD_NOT_SEND_OTP','verification','OTP konnte nicht gesendet
+			werden.','de'),
+
+			('RESEND_NOT_ALLOWED','verification','Resending OTP is not
+			allowed.','en'),
+			('RESEND_NOT_ALLOWED','verification','Das erneute Senden eines OTP
+			ist nicht erlaubt.','de'),
+
+			('INVALID_TOKEN','auth','Could not find valid token.','en'),
+			('INVALID_TOKEN','auth','Es konnte kein gültiges Token gefunden
+			werden.','de');
+		</sql>
+	</changeSet>
+
+	<changeSet id="1699216716-1" author="sanmitha">
+		<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="create_event_log_sequence"
+			startValue="1" />
+	</changeSet>
+
+	<changeSet id="1699216716-2" author="sanmitha">
+		<createTable tableName="event_log">
+			<column name="id" type="BIGINT"
+				defaultValueSequenceNext="create_event_log_sequence">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_event_log_id" />
+			</column>
+			<column name="email" type="VARCHAR2(128)" />
+			<column name="phone" type="VARCHAR2(20)" />
+			<column name="event_name" type="VARCHAR2(128)" />
+			<column name="event_type" type="VARCHAR2(128)" />
+			<column name="data" type="TEXT" />
+		</createTable>
+	</changeSet>
+	
+	<changeSet id="1699281411-1" author="achri">
+		<sql>
+			INSERT INTO system_messages (code,scope,body,language)
+			VALUES
+			('PASSWORD_COMPARISON','verification','Old Password and New Password cannot be same','en'),
+			('PASSWORD_COMPARISON','verification','Altes Passwort und neues Passwort können nicht identisch sein','de'),
+			
+			('USER_PERSONA_DOES_NOT_EXIST','user','User persona does not exist.','en'),
+			('USER_PERSONA_DOES_NOT_EXIST','user','Die Benutzer-Persona existiert nicht','de');
+		</sql>
+	</changeSet>
+	
+	<changeSet id="1699281411-2" author="achri">
+		<addUniqueConstraint
+			columnNames="code, scope, language"
+			constraintName="unique_index_code_scope_language_system_messages"
+			tableName="system_messages" />
+	</changeSet>
+	
+	<changeSet id="1699281411-3" author="achri">
+		<sql>
+			INSERT INTO system_messages (code,scope,body,language)
+			VALUES
+			('PASSWORD_MIN_LENGTH','verification','Password should at least have 6 chracters','en'),
+			('PASSWORD_MIN_LENGTH','verification','Das Passwort sollte mindestens 6 Chraktere haben.','de');
+		</sql>
+	</changeSet>
+	
+	<changeSet id="1699281411-4" author="achri">
+		<sql>
+			UPDATE system_messages SET body = 'User logged in' WHERE code = 'LOGGED_IN' AND scope = 'auth' AND language = 'en';
+			UPDATE system_messages SET body = 'Erfolgreich eingeloggt' WHERE code = 'LOGGED_IN' AND scope = 'auth' AND language = 'de';
+			UPDATE system_messages SET body = 'Password changed' WHERE code = 'PASSWORD_CHANGED' AND scope = 'auth' AND language = 'en';
+			UPDATE system_messages SET body = 'Passwort geÃ¤ndert' WHERE code = 'PASSWORD_CHANGED' AND scope = 'auth' AND language = 'de';
+			UPDATE system_messages SET body = 'Logged out' WHERE code = 'LOGGED_OUT' AND scope = 'auth' AND language = 'en';
+			UPDATE system_messages SET body = 'Abgemeldet' WHERE code = 'LOGGED_OUT' AND scope = 'auth' AND language = 'de';
+			UPDATE system_messages SET body = 'Old password is incorrect' WHERE code = 'OLD_PASSWORD_INCORRECT' AND scope = 'auth' AND language = 'en';
+			UPDATE system_messages SET body = 'Altes Passwort ist falsch' WHERE code = 'OLD_PASSWORD_INCORRECT' AND scope = 'auth' AND language = 'de';
+			UPDATE system_messages SET body = 'User already exists' WHERE code = 'USER_ALREADY_EXISTS' AND scope = 'auth' AND language = 'en';
+			UPDATE system_messages SET body = 'Benutzer existiert bereits' WHERE code = 'USER_ALREADY_EXISTS' AND scope = 'auth' AND language = 'de';
+			UPDATE system_messages SET body = 'Mobile number is invalid' WHERE code = 'MOBILE_NUMBER_INCORRECT' AND scope = 'auth' AND language = 'en';
+			UPDATE system_messages SET body = 'Handynummer ist ungÃ¼ltig' WHERE code = 'MOBILE_NUMBER_INCORRECT' AND scope = 'auth' AND language = 'de';
+			UPDATE system_messages SET body = 'Email is invalid' WHERE code = 'EMAIL_INCORRECT' AND scope = 'auth' AND language = 'en';
+			UPDATE system_messages SET body = 'E-Mail ist ungÃ¼ltig' WHERE code = 'EMAIL_INCORRECT' AND scope = 'auth' AND language = 'de';
+			UPDATE system_messages SET body = 'Incorrect password' WHERE code = 'INCORRECT_PASSWORD' AND scope = 'auth' AND language = 'en';
+			UPDATE system_messages SET body = 'Falsches Passwort' WHERE code = 'INCORRECT_PASSWORD' AND scope = 'auth' AND language = 'de';
+			UPDATE system_messages SET body = 'Account is deactivated' WHERE code = 'USER_DEACTIVATED' AND scope = 'auth' AND language = 'en';
+			UPDATE system_messages SET body = 'Konto ist deaktiviert' WHERE code = 'USER_DEACTIVATED' AND scope = 'auth' AND language = 'de';
+			UPDATE system_messages SET body = 'User registered successfully' WHERE code = 'USER_REGISTERED' AND scope = 'user' AND language = 'en';
+			UPDATE system_messages SET body = 'Benutzer erfolgreich registriert' WHERE code = 'USER_REGISTERED' AND scope = 'user' AND language = 'de';
+			UPDATE system_messages SET body = 'User not found' WHERE code = 'USER_NOT_FOUND' AND scope = 'user' AND language = 'en';
+			UPDATE system_messages SET body = 'Benutzer nicht gefunden' WHERE code = 'USER_NOT_FOUND' AND scope = 'user' AND language = 'de';
+			UPDATE system_messages SET body = 'User details fetched' WHERE code = 'USER_DETAILS' AND scope = 'user' AND language = 'en';
+			UPDATE system_messages SET body = 'Abgerufene Benutzerdetails' WHERE code = 'USER_DETAILS' AND scope = 'user' AND language = 'de';
+			UPDATE system_messages SET body = 'User updated' WHERE code = 'USER_UPDATED' AND scope = 'user' AND language = 'en';
+			UPDATE system_messages SET body = 'Benutzer aktualisiert' WHERE code = 'USER_UPDATED' AND scope = 'user' AND language = 'de';
+			UPDATE system_messages SET body = 'User blocked' WHERE code = 'USER_BLOCKED' AND scope = 'user' AND language = 'en';
+			UPDATE system_messages SET body = 'Benutzer gesperrt' WHERE code = 'USER_BLOCKED' AND scope = 'user' AND language = 'de';
+			UPDATE system_messages SET body = 'User unblocked' WHERE code = 'USER_UNBLOCKED' AND scope = 'user' AND language = 'en';
+			UPDATE system_messages SET body = 'Benutzer entsperrt' WHERE code = 'USER_UNBLOCKED' AND scope = 'user' AND language = 'de';
+			UPDATE system_messages SET body = 'User deleted' WHERE code = 'USER_DELETED' AND scope = 'user' AND language = 'en';
+			UPDATE system_messages SET body = 'Benutzer entsperrt' WHERE code = 'USER_DELETED' AND scope = 'user' AND language = 'de';
+			UPDATE system_messages SET body = 'OTP sent' WHERE code = 'OTP_SENT' AND scope = 'verification' AND language = 'en';
+			UPDATE system_messages SET body = 'OTP gesendet' WHERE code = 'OTP_SENT' AND scope = 'verification' AND language = 'de';
+			UPDATE system_messages SET body = 'Invalid OTP' WHERE code = 'INVALID_OTP' AND scope = 'verification' AND language = 'en';
+			UPDATE system_messages SET body = 'UngÃ¼ltiges OTP' WHERE code = 'INVALID_OTP' AND scope = 'verification' AND language = 'de';
+			UPDATE system_messages SET body = 'Verified' WHERE code = 'VERIFIED' AND scope = 'verification' AND language = 'en';
+			UPDATE system_messages SET body = 'GeprÃ¼ft' WHERE code = 'VERIFIED' AND scope = 'verification' AND language = 'de';
+			UPDATE system_messages SET body = 'Not able to verify' WHERE code = 'NOT_ABLE_TO_VERIFY' AND scope = 'verification' AND language = 'en';
+			UPDATE system_messages SET body = 'Kann nicht Ã¼berprÃ¼ft werden' WHERE code = 'NOT_ABLE_TO_VERIFY' AND scope = 'verification' AND language = 'de';
+			UPDATE system_messages SET body = 'OTP limit exceeded' WHERE code = 'LIMIT_EXCEEDED' AND scope = 'verification' AND language = 'en';
+			UPDATE system_messages SET body = 'Otp-Grenze Ã¼berschritten' WHERE code = 'LIMIT_EXCEEDED' AND scope = 'verification' AND language = 'de';
+			UPDATE system_messages SET body = 'Something went wrong' WHERE code = 'SOMETHING_WENT_WRONG' AND scope = 'global' AND language = 'en';
+			UPDATE system_messages SET body = 'Etwas ist schief gelaufen' WHERE code = 'SOMETHING_WENT_WRONG' AND scope = 'global' AND language = 'de';
+			UPDATE system_messages SET body = 'Successful' WHERE code = 'SUCCESS' AND scope = 'global' AND language = 'en';
+			UPDATE system_messages SET body = 'Erfolgreich' WHERE code = 'SUCCESS' AND scope = 'global' AND language = 'de';
+			UPDATE system_messages SET body = 'Failure' WHERE code = 'FAILURE' AND scope = 'global' AND language = 'en';
+			UPDATE system_messages SET body = 'Versagen' WHERE code = 'FAILURE' AND scope = 'global' AND language = 'de';
+			UPDATE system_messages SET body = 'Your OTP has expired.' WHERE code = 'OTP_EXPIRED' AND scope = 'verification' AND language = 'en';
+			UPDATE system_messages SET body = 'Ihr OTP ist abgelaufen.' WHERE code = 'OTP_EXPIRED' AND scope = 'verification' AND language = 'de';
+			UPDATE system_messages SET body = 'OTP could not be sent.' WHERE code = 'COULD_NOT_SEND_OTP' AND scope = 'verification' AND language = 'en';
+			UPDATE system_messages SET body = 'Resending OTP is not allowed.' WHERE code = 'RESEND_NOT_ALLOWED' AND scope = 'verification' AND language = 'en';
+			UPDATE system_messages SET body = 'Das erneute Senden eines OTP ist nicht erlaubt.' WHERE code = 'RESEND_NOT_ALLOWED' AND scope = 'verification' AND language = 'de';
+			UPDATE system_messages SET body = 'Could not find valid token.' WHERE code = 'INVALID_TOKEN' AND scope = 'auth' AND language = 'en';
+			UPDATE system_messages SET body = 'Es konnte kein gÃ¼ltiges Token gefunden werden.' WHERE code = 'INVALID_TOKEN' AND scope = 'auth' AND language = 'de';
+			UPDATE system_messages SET body = 'OTP konnte nicht gesendet werden.' WHERE code = 'COULD_NOT_SEND_OTP' AND scope = 'verification' AND language = 'de';
+			UPDATE system_messages SET body = 'Old Password and New Password cannot be same' WHERE code = 'PASSWORD_COMPARISON' AND scope = 'verification' AND language = 'en';
+			UPDATE system_messages SET body = 'Altes Passwort und neues Passwort kÃ¶nnen nicht identisch sein' WHERE code = 'PASSWORD_COMPARISON' AND scope = 'verification' AND language = 'de';
+			UPDATE system_messages SET body = 'User persona does not exist.' WHERE code = 'USER_PERSONA_DOES_NOT_EXIST' AND scope = 'user' AND language = 'en';
+			UPDATE system_messages SET body = 'Die Benutzer-Persona existiert nicht' WHERE code = 'USER_PERSONA_DOES_NOT_EXIST' AND scope = 'user' AND language = 'de';
+			UPDATE system_messages SET body = 'Password should at least have 6 chracters' WHERE code = 'PASSWORD_MIN_LENGTH' AND scope = 'verification' AND language = 'en';
+			UPDATE system_messages SET body = 'Das Passwort sollte mindestens 6 Chraktere haben.' WHERE code = 'PASSWORD_MIN_LENGTH' AND scope = 'verification' AND language = 'de';
+		</sql>
+	</changeSet>
+</databaseChangeLog>
