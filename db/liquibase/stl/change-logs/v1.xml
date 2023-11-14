@@ -1846,4 +1846,31 @@
 		</addColumn>
 	</changeSet>
 	
+	<changeSet id="1699601776-27" author="banchan">
+		<modifyDataType
+            columnName="bpm"
+            newDataType="NUMERIC(12,2)"
+            tableName="workout_history_data"/>
+		<modifyDataType
+            columnName="calories"
+            newDataType="NUMERIC(12,2)"
+            tableName="workout_history_data"/> 
+		<modifyDataType
+            columnName="distance"
+            newDataType="NUMERIC(12,2)"
+            tableName="workout_history_data"/> 
+		<modifyDataType
+            columnName="frequency"
+            newDataType="NUMERIC(12,2)"
+            tableName="workout_history_data"/> 
+		<modifyDataType
+            columnName="pace"
+            newDataType="NUMERIC(12,2)"
+            tableName="workout_history_data"/> 
+		<modifyDataType
+            columnName="power_consumption"
+            newDataType="NUMERIC(12,2)"
+            tableName="workout_history_data"/> 
+	</changeSet>
+	
 </databaseChangeLog>
