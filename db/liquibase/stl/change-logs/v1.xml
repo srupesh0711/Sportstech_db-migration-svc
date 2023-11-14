@@ -4,9 +4,12 @@
 	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
 	xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
 	xmlns:pro="http://www.liquibase.org/xml/ns/pro"
-	xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd
-						http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd
-						http://www.liquibase.org/xml/ns/pro http://www.liquibase.org/xml/ns/pro/liquibase-pro-latest.xsd">
+	xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog 
+	http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd
+	http://www.liquibase.org/xml/ns/dbchangelog-ext 
+	http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd
+	http://www.liquibase.org/xml/ns/pro 
+	http://www.liquibase.org/xml/ns/pro/liquibase-pro-latest.xsd">
 
 	<changeSet id="1697093550-1" author="sanmitha">
 		<createSequence
@@ -602,7 +605,7 @@
 			<column name="device_token" type="VARCHAR2(256)" />
 		</addColumn>
 	</changeSet>
-
+	
 	<changeSet id="1698887657-1" author="achri">
 		<createSequence dataType="BIGINT"
 			incrementBy="1"
@@ -611,7 +614,7 @@
 			sequenceName="system_messages_sequence"
 			startValue="1" />
 	</changeSet>
-
+	
 	<changeSet id="1698887657-2" author="achri">
 		<createTable tableName="system_messages">
 			<column name="id" type="BIGINT"
@@ -627,7 +630,7 @@
 			<column name="language" type="VARCHAR2(64)" />
 		</createTable>
 	</changeSet>
-
+	
 	<changeSet id="1698887657-3" author="achri">
 		<addForeignKeyConstraint baseTableName="system_messages"
 			baseColumnNames="language"
@@ -636,7 +639,7 @@
 			referencedColumnNames="value"
 			onDelete="CASCADE" />
 	</changeSet>
-
+	
 	<changeSet author="achri" id="1698915387-1">
 		<addUniqueConstraint
 			columnNames="email"
@@ -645,7 +648,7 @@
 			tableName="users"
 			validate="true" />
 	</changeSet>
-
+	
 	<changeSet id="1698915387-2" author="achri">
 		<sql>
 			INSERT INTO language (value,display_name,description,index)
@@ -732,7 +735,7 @@
 			</column>
 		</addColumn>
 	</changeSet>
-
+	
 	<changeSet id="1698997329-1" author="achri">
 		<sql>
 			INSERT INTO system_messages (code,scope,body,language)
@@ -1263,4 +1266,584 @@
 			UPDATE system_messages SET body = 'Das Passwort sollte mindestens 6 Chraktere haben.' WHERE code = 'PASSWORD_MIN_LENGTH' AND scope = 'verification' AND language = 'de';
 		</sql>
 	</changeSet>
+	
+	<changeSet id="1699601776-1" author="banchan">
+		<createSequence dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="translation_id_seq"
+			startValue="1" />
+	</changeSet>
+	
+	<changeSet id="1699601776-2" author="banchan">
+		<createTable tableName="translation">
+			<!-- Primary Key -->
+			<column name="id" type="BIGINT"
+				defaultValueSequenceNext="translation_id_seq">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_translation_id" />
+			</column>
+			<!-- Entity Audit -->
+			<column name="created_by" type="VARCHAR2(128)" />
+			<column name="created_date" type="TIMESTAMP" />
+			<column name="last_modified_by" type="VARCHAR2(128)"/>
+			<column name="last_modified_date" type="TIMESTAMP" />
+			<column name="version" type="INTEGER" />
+			<!-- Entity Properties -->
+			<column name="language" type="VARCHAR2(10)" />
+			<column name="text" type="TEXT" />
+		</createTable>
+	</changeSet>
+	
+	<changeSet id="1699601776-3" author="banchan">
+		<addForeignKeyConstraint baseTableName="translation"
+			baseColumnNames="language"
+			constraintName="fk_translation_language"
+			referencedTableName="language"
+			referencedColumnNames="value"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1699601776-4" author="banchan">
+		<createSequence dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="stl_challenge_id_seq"
+			startValue="1" />
+	</changeSet>
+	
+	<changeSet id="1699601776-5" author="banchan">
+		<createTable tableName="stl_challenge">
+			<!-- Primary Key -->
+			<column name="id" type="BIGINT"
+				defaultValueSequenceNext="stl_challenge_id_seq">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_stl_challenge_id" />
+			</column>
+			<!-- Entity Audit -->
+			<column name="created_by" type="VARCHAR2(128)" />
+			<column name="created_date" type="TIMESTAMP" />
+			<column name="last_modified_by" type="VARCHAR2(128)"/>
+			<column name="last_modified_date" type="TIMESTAMP" />
+			<column name="version" type="INTEGER" />
+			<!-- Entity Properties -->
+			<column name="start_date" type="TIMESTAMP" />
+			<column name="end_date" type="TIMESTAMP" />
+			<column name="published" type="BOOLEAN" />
+		</createTable>
+	</changeSet>
+	
+	<changeSet id="1699601776-6" author="banchan">
+		<!-- Create Mapping Table-->
+		<createTable tableName="stl_challenge_name_translation">
+			<column name="stl_challenge_id" type="BIGINT" />
+			<column name="translation_id" type="BIGINT" />
+		</createTable>
+		<!-- Foreign Key to Table 1-->
+		<addForeignKeyConstraint baseTableName="stl_challenge_name_translation"
+			baseColumnNames="stl_challenge_id"
+			constraintName="fk_stl_challenge_name_translation_stl_challenge"
+			referencedTableName="stl_challenge"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+		<!-- Foreign Key to Table 2-->
+		<addForeignKeyConstraint baseTableName="stl_challenge_name_translation"
+			baseColumnNames="translation_id"
+			constraintName="fk_stl_challenge_name_translation_translation"
+			referencedTableName="translation"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1699601776-7" author="banchan">
+		<!-- Create Mapping Table-->
+		<createTable tableName="stl_challenge_description_translation">
+			<column name="stl_challenge_id" type="BIGINT" />
+			<column name="translation_id" type="BIGINT" />
+		</createTable>
+		<!-- Foreign Key to Table 1-->
+		<addForeignKeyConstraint baseTableName="stl_challenge_description_translation"
+			baseColumnNames="stl_challenge_id"
+			constraintName="fk_stl_challenge_description_translation_stl_challenge"
+			referencedTableName="stl_challenge"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+		<!-- Foreign Key to Table 2-->
+		<addForeignKeyConstraint baseTableName="stl_challenge_description_translation"
+			baseColumnNames="translation_id"
+			constraintName="fk_stl_challenge_description_translation_translation"
+			referencedTableName="translation"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1699601776-8" author="banchan">
+		<!-- Create Sequence-->
+		<createSequence dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="file_id_seq"
+			startValue="1" />
+			
+		<!-- Create Table-->
+		<createTable tableName="file">
+			<!-- Primary Key -->
+			<column name="id" type="BIGINT"
+				defaultValueSequenceNext="file_id_seq">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_file_id" />
+			</column>
+			<!-- Entity Audit -->
+			<column name="created_by" type="VARCHAR2(128)" />
+			<column name="created_date" type="TIMESTAMP" />
+			<column name="last_modified_by" type="VARCHAR2(128)"/>
+			<column name="last_modified_date" type="TIMESTAMP" />
+			<column name="version" type="INTEGER" />
+			<!-- Entity Properties -->
+			<column name="name" type="VARCHAR2(256)" />
+			<column name="description" type="TEXT" />
+			<column name="format" type="VARCHAR2(10)" />
+			<column name="url" type="VARCHAR2(2048)" />
+			<column name="secured" type="BOOLEAN" />
+		</createTable>
+	</changeSet>
+	
+	<changeSet id="1699601776-9" author="banchan">
+		<!-- Create Sequence-->
+		<createSequence dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="stl_challenge_image_id_seq"
+			startValue="1" />
+			
+		<!-- Create Table-->
+		<createTable tableName="stl_challenge_image">
+			<column name="id" type="BIGINT" defaultValueSequenceNext="stl_challenge_image_id_seq">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_stl_challenge_image_id" />
+			</column>
+			<column name="type" type="VARCHAR2(40)" />
+			<column name="stl_challenge_id" type="BIGINT" />
+			<column name="file_id" type="BIGINT"/>
+		</createTable>
+		<!-- Foreign Key to Table 1-->
+		<addForeignKeyConstraint baseTableName="stl_challenge_image"
+			baseColumnNames="stl_challenge_id"
+			constraintName="fk-stl_challenge_image-stl_challenge"
+			referencedTableName="stl_challenge"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+		<!-- Foreign Key to Table 2-->
+		<addForeignKeyConstraint baseTableName="stl_challenge_image"
+			baseColumnNames="file_id"
+			constraintName="fk-stl_challenge_image-file"
+			referencedTableName="file"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1699601776-10" author="banchan">
+		<sql>
+			UPDATE users SET version = 1 WHERE email = 'tech@sportstech.de';
+		</sql>
+	</changeSet>
+	
+	<changeSet id="1699601776-11" author="banchan">
+		<addNotNullConstraint
+           columnName="variable_count"  
+           constraintName="system_messages-variable_count-not_null"  
+           defaultNullValue="0"  
+           schemaName="public" 
+           tableName="system_messages"  
+           validate="true"/> 
+	</changeSet>
+	
+	<changeSet id="1699601776-11b" author="banchan">
+	    <addDefaultValue
+	            columnDataType="INTEGER"  
+	            columnName="variable_count"
+	            defaultValueNumeric="0" 
+	            tableName="system_messages"/>  
+	</changeSet>
+	
+	<changeSet id="1699601776-12" author="banchan">
+		<sql>
+			INSERT INTO system_messages (code, scope, body, language)
+			VALUES
+			('INPUT_VALIDATION_FAILED', 'validation', 'Input validation failed.', 'en'),
+			('INPUT_VALIDATION_FAILED', 'validation', 'Die Eingabevalidierung ist fehlgeschlagen.', 'de');
+			
+			INSERT INTO system_messages (code, scope, body, variable_count, variables, language)
+			VALUES
+			('INPUT_UPDATE_NOT_ALLOWED', 'validation', 'Update not allowed for field: %s', 1, '{"fieldName"}', 'en'),
+			('INPUT_UPDATE_NOT_ALLOWED', 'validation', 'Aktualisierung für Feld nicht zulässig: %s', 1, '{"fieldName"}', 'de');
+		</sql>
+	</changeSet>
+	
+	<changeSet id="1699601776-13" author="banchan">
+		<!-- Create Sequence-->
+		<createSequence dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="stl_challenge_category_id_seq"
+			startValue="1" />
+			
+		<!-- Create Table-->
+		<createTable tableName="stl_challenge_category">
+			<column name="id" type="BIGINT" defaultValueSequenceNext="stl_challenge_category_id_seq">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_stl_challenge_category_id" />
+			</column>
+			<column name="value" type="VARCHAR2(64)" />
+			<column name="display_name" type="VARCHAR2(64)" />
+			<column name="description" type="TEXT" />
+			<column name="index" type="BIGINT" />
+		</createTable>
+			
+		<!-- Add Unique Constraint-->
+		<addUniqueConstraint
+			columnNames="value"
+			constraintName="unique-stl_challenge_category-value"
+			tableName="stl_challenge_category" />
+	</changeSet>
+	
+	<changeSet id="1699601776-14" author="banchan">
+		<!-- Create Sequence-->
+		<createSequence dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="stl_challenge_goal_type_id_seq"
+			startValue="1" />
+			
+		<!-- Create Table-->
+		<createTable tableName="stl_challenge_goal_type">
+			<column name="id" type="BIGINT" defaultValueSequenceNext="stl_challenge_goal_type_id_seq">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_stl_challenge_goal_type_id" />
+			</column>
+			<column name="value" type="VARCHAR2(64)" />
+			<column name="display_name" type="VARCHAR2(64)" />
+			<column name="description" type="TEXT" />
+			<column name="index" type="BIGINT" />
+			<column name="challenge_category" type="VARCHAR2(64)" />
+		</createTable>
+			
+		<!-- Add Unique Constraint-->
+		<addUniqueConstraint
+			columnNames="value, challenge_category"
+			constraintName="unique-stl_challenge_goal_type-value-challenge_category"
+			tableName="stl_challenge_goal_type" />
+		
+		<!-- Foreign Key to Table stl_challenge_category-->
+		<addForeignKeyConstraint baseTableName="stl_challenge_goal_type"
+			baseColumnNames="challenge_category"
+			constraintName="fk-stl_challenge_goal_type-stl_challenge_category"
+			referencedTableName="stl_challenge_category"
+			referencedColumnNames="value"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1699601776-15" author="banchan">
+		<!-- Create Sequence-->
+		<createSequence dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="stl_challenge_goal_id_seq"
+			startValue="1" />
+			
+		<!-- Create Table-->
+		<createTable tableName="stl_challenge_goal">
+			<column name="id" type="BIGINT" defaultValueSequenceNext="stl_challenge_goal_id_seq">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_stl_challenge_goal_id" />
+			</column>
+			<column name="goal_type" type="VARCHAR2(64)" />
+			<column name="challenge_category" type="VARCHAR2(64)" />
+			<column name="goal" type="BIGINT" />
+			<column name="stl_challenge_id" type="BIGINT" />
+		</createTable>
+		
+		<!-- Foreign Key to Table stl_challenge_goal_type-->
+		<addForeignKeyConstraint baseTableName="stl_challenge_goal"
+			baseColumnNames="goal_type, challenge_category"
+			constraintName="fk-stl_challenge_goal-stl_challenge_goal_type"
+			referencedTableName="stl_challenge_goal_type"
+			referencedColumnNames="value, challenge_category"
+			onDelete="CASCADE" />
+			
+		<!-- Foreign Key to Table stl_challenge-->
+		<addForeignKeyConstraint baseTableName="stl_challenge_goal"
+			baseColumnNames="stl_challenge_id"
+			constraintName="fk-stl_challenge_goal-stl_challenge"
+			referencedTableName="stl_challenge"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1699601776-16" author="banchan">
+		<sql>
+			INSERT INTO stl_challenge_category (value, display_name, description, index)
+			VALUES
+			('WORKOUT', 'Workout', 'Workout Challenge', 0);
+			
+			INSERT INTO stl_challenge_goal_type (value, display_name, description, index, challenge_category)
+			VALUES
+			('DURATION', 'Duration', 'Duration', 0, 'WORKOUT'),
+			('NO_OF_WORKOUT', 'Number of Workouts', 'Number of Workouts', 0, 'WORKOUT');
+		</sql>
+	</changeSet>
+	
+	<changeSet id="1699601776-17" author="banchan">
+		<!-- Create Sequence-->
+		<createSequence dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="user_stl_challenge_data_id_seq"
+			startValue="1" />
+			
+		<!-- Create Table-->
+		<createTable tableName="user_stl_challenge_data">
+			<column name="id" type="BIGINT" defaultValueSequenceNext="user_stl_challenge_data_id_seq">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_user_stl_challenge_data_id" />
+			</column>
+			<!-- Entity Audit -->
+			<column name="created_by" type="VARCHAR2(128)" />
+			<column name="created_date" type="TIMESTAMP" />
+			<column name="last_modified_by" type="VARCHAR2(128)"/>
+			<column name="last_modified_date" type="TIMESTAMP" />
+			<column name="version" type="INTEGER" />
+			<!-- Entity Properties -->
+			<column name="user_id" type="BIGINT" />
+			<column name="stl_challenge_id" type="BIGINT" />
+			<column name="completed" type="BOOLEAN" />
+		</createTable>
+		
+		<!-- Foreign Key to Table users-->
+		<addForeignKeyConstraint baseTableName="user_stl_challenge_data"
+			baseColumnNames="user_id"
+			constraintName="fk-user_stl_challenge_data-users"
+			referencedTableName="users"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+			
+		<!-- Foreign Key to Table stl_challenge-->
+		<addForeignKeyConstraint baseTableName="user_stl_challenge_data"
+			baseColumnNames="stl_challenge_id"
+			constraintName="fk-user_stl_challenge_data-stl_challenge"
+			referencedTableName="stl_challenge"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1699601776-18" author="banchan">
+		<addColumn tableName="stl_challenge_goal">
+			<column name="created_by" type="VARCHAR2(128)" />
+			<column name="created_date" type="TIMESTAMP" />
+			<column name="last_modified_by" type="VARCHAR2(128)" />
+			<column name="last_modified_date" type="TIMESTAMP" />
+			<column name="version" type="INTEGER" />
+		</addColumn>
+	</changeSet>
+	
+	<changeSet id="1699601776-19" author="banchan">
+		<!-- Create Sequence-->
+		<createSequence dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="user_stl_challenge_goal_data_id_seq"
+			startValue="1" />
+			
+		<!-- Create Table-->
+		<createTable tableName="user_stl_challenge_goal_data">
+			<column name="id" type="BIGINT" defaultValueSequenceNext="user_stl_challenge_goal_data_id_seq">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_user_stl_challenge_goal_data_id" />
+			</column>
+			<!-- Entity Audit -->
+			<column name="created_by" type="VARCHAR2(128)" />
+			<column name="created_date" type="TIMESTAMP" />
+			<column name="last_modified_by" type="VARCHAR2(128)"/>
+			<column name="last_modified_date" type="TIMESTAMP" />
+			<column name="version" type="INTEGER" />
+			<!-- Entity Properties -->
+			<column name="user_challenge_data_id" type="BIGINT" />
+			<column name="stl_challenge_goal_id" type="BIGINT" />
+			<column name="current_goal_progress" type="BIGINT" />
+			<column name="completed" type="BOOLEAN" />
+		</createTable>
+		
+		<!-- Foreign Key to Table user_stl_challenge_data-->
+		<addForeignKeyConstraint baseTableName="user_stl_challenge_goal_data"
+			baseColumnNames="user_challenge_data_id"
+			constraintName="fk-user_stl_challenge_goal_data-users"
+			referencedTableName="user_stl_challenge_data"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+			
+		<!-- Foreign Key to Table stl_challenge_goal-->
+		<addForeignKeyConstraint baseTableName="user_stl_challenge_goal_data"
+			baseColumnNames="stl_challenge_goal_id"
+			constraintName="fk-user_stl_challenge_goal_data-stl_challenge_goal"
+			referencedTableName="stl_challenge_goal"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1699601776-20" author="banchan">
+		<addUniqueConstraint
+			columnNames="user_id, stl_challenge_id"
+			constraintName="unique_index-user_stl_challenge_data-user_id_stl_challenge_id"
+			tableName="user_stl_challenge_data" />
+			
+		<addUniqueConstraint
+			columnNames="user_challenge_data_id, stl_challenge_goal_id"
+			constraintName="unique_index-user_stl_challenge_goal_data-user_challenge_data_id_stl_challenge_goal_id"
+			tableName="user_stl_challenge_goal_data" />
+	</changeSet>
+	
+	<changeSet id="1699601776-21" author="banchan">
+		<!-- Create Sequence-->
+		<createSequence dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="workout_id_seq"
+			startValue="1" />
+			
+		<!-- Create Table-->
+		<createTable tableName="workout">
+			<column name="id" type="BIGINT" defaultValueSequenceNext="workout_id_seq">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_workout_id" />
+			</column>
+			<!-- Entity Audit -->
+			<column name="created_by" type="VARCHAR2(128)" />
+			<column name="created_date" type="TIMESTAMP" />
+			<column name="last_modified_by" type="VARCHAR2(128)"/>
+			<column name="last_modified_date" type="TIMESTAMP" />
+			<column name="version" type="INTEGER" />
+			<!-- Entity Properties -->
+			<column name="duration" type="BIGINT" />
+			<column name="title" type="VARCHAR2(512)"/>
+			<column name="mongo_id" type="VARCHAR2(512)"/>
+		</createTable>
+	</changeSet>
+	
+	<changeSet id="1699601776-22" author="banchan">
+		<!-- Create Sequence-->
+		<createSequence dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="workout_history_id_seq"
+			startValue="1" />
+			
+		<!-- Create Table-->
+		<createTable tableName="workout_history">
+			<column name="id" type="BIGINT" defaultValueSequenceNext="workout_history_id_seq">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_workout_history_id" />
+			</column>
+			<!-- Entity Audit -->
+			<column name="created_by" type="VARCHAR2(128)" />
+			<column name="created_date" type="TIMESTAMP" />
+			<column name="last_modified_by" type="VARCHAR2(128)"/>
+			<column name="last_modified_date" type="TIMESTAMP" />
+			<column name="version" type="INTEGER" />
+			<!-- Entity Properties -->
+			<column name="user_id" type="BIGINT" />
+			<column name="workout_id" type="BIGINT" />
+			<column name="mongo_id" type="VARCHAR2(512)"/>
+			<column name="start_time" type="TIMESTAMP" />
+			<column name="end_time" type="TIMESTAMP" />
+			<column name="completed" type="BOOLEAN" />
+		</createTable>
+		
+		<!-- Foreign Key to Table workout-->
+		<addForeignKeyConstraint baseTableName="workout_history"
+			baseColumnNames="workout_id"
+			constraintName="fk-workout_history-workout"
+			referencedTableName="workout"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1699601776-23" author="banchan">
+		<!-- Create Sequence-->
+		<createSequence dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="workout_history_data_id_seq"
+			startValue="1" />
+			
+		<!-- Create Table-->
+		<createTable tableName="workout_history_data">
+			<column name="id" type="BIGINT" defaultValueSequenceNext="workout_history_data_id_seq">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_workout_history_data_id" />
+			</column>
+			<!-- Entity Audit -->
+			<column name="created_by" type="VARCHAR2(128)" />
+			<column name="created_date" type="TIMESTAMP" />
+			<column name="last_modified_by" type="VARCHAR2(128)"/>
+			<column name="last_modified_date" type="TIMESTAMP" />
+			<column name="version" type="INTEGER" />
+			<!-- Entity Properties -->
+			<column name="workout_hostory_id" type="BIGINT" />
+			<column name="bpm" type="BIGINT" />
+			<column name="calories" type="BIGINT" />
+			<column name="distance" type="BIGINT" />
+			<column name="elapsed_time" type="BIGINT" />
+			<column name="frequency" type="BIGINT" />
+			<column name="incline" type="BIGINT" />
+			<column name="pace" type="BIGINT" />
+			<column name="power_consumption" type="BIGINT" />
+			<column name="resistance" type="BIGINT" />
+			<column name="speed" type="BIGINT" />
+		</createTable>
+		
+		<!-- Foreign Key to Table workout_history-->
+		<addForeignKeyConstraint baseTableName="workout_history_data"
+			baseColumnNames="workout_hostory_id"
+			constraintName="fk-workout_history-workout_history"
+			referencedTableName="workout_history"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1699601776-24" author="banchan">
+		<addColumn tableName="workout_history">
+			<column name="session_id" type="VARCHAR2(64)" />
+		</addColumn>
+	</changeSet>
+	
+	<changeSet id="1699601776-25" author="banchan">
+		<addUniqueConstraint
+			columnNames="mongo_id"
+			constraintName="unique_index-workout-mongo_id"
+			tableName="workout" />
+			
+		<addUniqueConstraint
+			columnNames="session_id"
+			constraintName="unique_index-workout_history-session_id"
+			tableName="workout_history" />
+	</changeSet>
+	
+	<changeSet id="1699601776-26" author="banchan">
+		<addColumn tableName="workout">
+			<column name="type" type="VARCHAR2(64)" />
+		</addColumn>
+	</changeSet>
+	
 </databaseChangeLog>
