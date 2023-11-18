@@ -1873,4 +1873,209 @@
             tableName="workout_history_data"/> 
 	</changeSet>
 	
+	<changeSet id="1699601776-28" author="banchan">
+		<sql>
+			CREATE EXTENSION IF NOT EXISTS "uuid-ossp";
+		</sql>
+		<addColumn tableName="communication_template">
+			<column name="template_key" type="uuid" defaultValueComputed="uuid_generate_v4()">
+    			<constraints nullable="false" unique="true" />
+			</column>
+		</addColumn>
+	</changeSet>
+	
+	<changeSet id="1699601776-29" author="banchan">
+		<sql>
+			UPDATE communication_template SET template_key = '1ad3ec58-8418-4e04-8c4f-37f86aab3819' WHERE description = 'SMS template for sending OTP during registration, English' AND language = 'en';
+			UPDATE communication_template SET template_key = 'f211254b-8dc4-4b35-b92b-ff49be939bd9' WHERE description = 'SMS template for sending OTP during user login, English' AND language = 'en';
+			UPDATE communication_template SET template_key = '219cde28-fb63-4150-b1be-98426c2c46a0' WHERE description = 'SMS template for OTP verification, English' AND language = 'en';
+			UPDATE communication_template SET template_key = '0d92a77a-f188-47e8-baed-49172dc99af1' WHERE description = 'SMS template for sending OTP during registration, German' AND language = 'de';
+			UPDATE communication_template SET template_key = '1679112d-c25f-4b60-8323-6b15a3afff17' WHERE description = 'SMS template for sending OTP during user login, German' AND language = 'de';
+			UPDATE communication_template SET template_key = '69161982-edfb-450e-9ead-35a26eeae7f9' WHERE description = 'SMS template for OTP verification, German' AND language = 'de';
+			UPDATE communication_template SET template_key = 'b6e8913b-758e-448f-9db5-2367931f2290' WHERE description = 'EMAIL template for login OTP' AND language = 'en';
+			UPDATE communication_template SET template_key = '8cd436eb-87d0-48d8-aeed-d6bca15da9eb' WHERE description = 'EMAIL template for forget password OTP' AND language = 'en';
+			UPDATE communication_template SET template_key = '8adee42b-7502-488b-80e4-48e801a89ced' WHERE description = 'EMAIL template for verification OTP' AND language = 'en';
+			UPDATE communication_template SET template_key = 'cfa9635a-9c98-46e9-ad23-75c82e88aa9e' WHERE description = 'EMAIL template for login OTP' AND language = 'de';
+			UPDATE communication_template SET template_key = 'ea215747-4b50-44a3-b351-e54d0618614f' WHERE description = 'EMAIL template for receiving OTP while resetting password, Deutsch' AND language = 'de';
+			UPDATE communication_template SET template_key = '06502006-df7f-4bee-850b-430c2ba63988' WHERE description = 'EMAIL template for verification OTP, Deutsch' AND language = 'de';
+		</sql>
+	</changeSet>
+	
+	<changeSet id="1699601776-30" author="banchan">
+		<sql>
+			UPDATE communication_template SET message_template = 'Welcome to SPORTSTECH Live! Enter code ${otp} &amp; register on our mobile app. Your fitness journey starts now.' WHERE template_key = '1ad3ec58-8418-4e04-8c4f-37f86aab3819';
+			UPDATE communication_template SET message_template = 'Welcome back, ${username}! Use code ${otp} to log in. Time to break a sweat!' WHERE template_key = 'f211254b-8dc4-4b35-b92b-ff49be939bd9';
+			UPDATE communication_template SET message_template = 'Hey ${username}, use the code ${otp} to verify your mobile number.' WHERE template_key = '219cde28-fb63-4150-b1be-98426c2c46a0';
+			UPDATE communication_template SET message_template = 'Willkommen bei SPORTSTECH Live! Gib den Code ${otp} ein &amp; registriere dich in unserer App. Deine Fitness-Journey beginnt jetzt.' WHERE template_key = '0d92a77a-f188-47e8-baed-49172dc99af1';
+			UPDATE communication_template SET message_template = 'Willkommen zurück, ${username}! Gib den Code ${otp} ein, um dich anzumelden. Lass uns ins Schwitzen kommen!' WHERE template_key = '1679112d-c25f-4b60-8323-6b15a3afff17';
+			UPDATE communication_template SET message_template = 'Hey ${username}, gib den Code ${otp} ein, um deine Handynummer zu verifizieren.' WHERE template_key = '69161982-edfb-450e-9ead-35a26eeae7f9';
+			UPDATE communication_template SET message_template = 'Hey ${username},
+
+Welcome back! Please enter the verification code below to access your account.
+
+Your code is ${otp}.
+Code expires in 10 Minutes.
+
+If you did not request this code, please disregard this email. Should you have any concerns or questions, our customer service team is here to help.
+
+We look forward to seeing you! 
+Your SPORTSTECH Live Team' WHERE template_key = 'b6e8913b-758e-448f-9db5-2367931f2290';
+
+			UPDATE communication_template SET message_template = 'Hey ${username},
+
+Need to reset your password? We''ve got you covered!
+
+Please enter the verification code below to reset your password. After verifying the code, you can set a new password to ensure exclusive access to your account.
+
+Your code is ${otp}.
+Code expires in 5 Minutes.
+
+If you didn''t request a password reset, feel free to disregard this email. Should you have any concerns or questions, our customer service team is here to help.
+
+We look forward to seeing you!
+
+Your SPORTSTECH Live Team' WHERE template_key = '8cd436eb-87d0-48d8-aeed-d6bca15da9eb';
+
+			UPDATE communication_template SET message_template = 'Hey ${username},
+
+To confirm your email address, please enter the verification code provided below.
+
+Your code is ${otp}.
+Code expires in 10 Minutes.
+
+If you didn''t request this code, please disregard this email. Should you have any concerns or questions, our customer service team is here to help.
+
+We look forward to seeing you!
+
+Your SPORTSTECH Live Team' WHERE template_key = '8adee42b-7502-488b-80e4-48e801a89ced';
+
+			UPDATE communication_template SET message_template = 'Hey ${username},
+
+willkommen zurück! Gib den nachfolgenden Verifizierungscode ein, um auf dein Konto zuzugreifen.
+
+Dein Code ist ${otp}.
+Der Code läuft in 10 Minuten ab.
+
+Wenn du diesen Code nicht angefordert hast, kannst du diese Nachricht einfach ignorieren oder dich bei Fragen direkt an unseren Kundenservice wenden.
+
+Wir freuen uns auf dich!\nDein SPORTSTECH Live Team' WHERE template_key = 'cfa9635a-9c98-46e9-ad23-75c82e88aa9e';
+
+			UPDATE communication_template SET message_template = 'Hey ${username},
+
+du willst dein Passwort zurücksetzen? Kein Problem!
+
+Nutze den nachfolgenden Verifizierungscode, um den Vorgang zu starten. Nach erfolgreicher Eingabe steht es dir frei, ein neues Passwort zu wählen. Damit garantieren wir, dass ausschließlich du Zugriff auf dein Konto hast.
+
+Dein Code ist ${otp}.
+Der Code läuft in 5 Minuten ab.
+
+Du willst dein Passwort nicht zurücksetzen? Dann kannst du diese Nachricht einfach ignorieren oder dich bei Fragen direkt an unseren Kundenservice wenden.
+
+Wir freuen uns auf dich!
+Dein SPORTSTECH Live Team' WHERE template_key = 'ea215747-4b50-44a3-b351-e54d0618614f';
+
+			UPDATE communication_template SET message_template = 'Hey ${username},
+
+gib den nachfolgenden Verifizierungscode ein, um deine E-Mail-Adresse zu bestätigen.
+
+Dein Code ist ${otp}.
+Der Code läuft in 10 Minuten ab.
+
+Wenn du diesen Code nicht angefordert hast, kannst du diese Nachricht einfach ignorieren oder dich bei Fragen direkt an unseren Kundenservice wenden.
+
+Wir freuen uns auf dich!
+Dein SPORTSTECH Live Team' WHERE template_key = '06502006-df7f-4bee-850b-430c2ba63988';
+		</sql>
+	</changeSet>
+	
+	<changeSet id="1699601776-31" author="banchan">
+		<addColumn tableName="communication_template">
+			<column name="html" type="BOOLEAN" defaultValueBoolean="false"/>
+		</addColumn>
+	</changeSet>
+
+	<changeSet id="1699601776-32" author="banchan">
+		<!-- Create Sequence-->
+		<createSequence dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="black_friday_challenge_coupon_code_id_seq"
+			startValue="1" />
+			
+		<!-- Create Table-->
+		<createTable tableName="black_friday_challenge_coupon_code">
+			<column name="id" type="BIGINT" defaultValueSequenceNext="black_friday_challenge_coupon_code_id_seq">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_black_friday_challenge_coupon_code_id" />
+			</column>
+			<!-- Entity Properties -->
+			<column name="coupon" type="VARCHAR2(50)" />
+			<column name="email" type="VARCHAR2(256)" />
+			<column name="austrian" type="BOOLEAN" />
+			<column name="successful" type="BOOLEAN" defaultValueBoolean="false" />
+		</createTable>
+		
+		<!-- Insert Data-->
+		<sqlFile
+			path="../sql/blackFridayEmails.sql"
+			relativeToChangelogFile="true" />
+	</changeSet>  
+	
+	<changeSet id="1699601776-33" author="banchan">
+		<!-- Create Sequence-->
+		<createSequence dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="address_id_seq"
+			startValue="1" />
+			
+		<!-- Create Table-->
+		<createTable tableName="address">
+			<column name="id" type="BIGINT" defaultValueSequenceNext="address_id_seq">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_address_id" />
+			</column>
+			<!-- Entity Audit -->
+			<column name="created_by" type="VARCHAR2(128)" />
+			<column name="created_date" type="TIMESTAMP" />
+			<column name="last_modified_by" type="VARCHAR2(128)"/>
+			<column name="last_modified_date" type="TIMESTAMP" />
+			<column name="version" type="INTEGER" />
+			<!-- Entity Properties -->
+			<column name="address_line_1" type="VARCHAR2(512)" />
+			<column name="address_line_2" type="VARCHAR2(512)" />
+			<column name="address_line_3" type="VARCHAR2(512)" />
+			<column name="city" type="VARCHAR2(100)" />
+			<column name="state" type="VARCHAR2(100)" />
+			<column name="country" type="VARCHAR2(100)" />
+			<column name="postal_code" type="VARCHAR2(15)" />
+		</createTable>
+	</changeSet>
+	
+	<changeSet id="1699601776-34" author="banchan">
+		<!-- Create Mapping Table-->
+		<createTable tableName="user_address">
+			<column name="user_id" type="BIGINT" />
+			<column name="address_id" type="BIGINT" />
+		</createTable>
+		
+		<!-- Foreign Key to Table 1-->
+		<addForeignKeyConstraint baseTableName="user_address"
+			baseColumnNames="user_id"
+			constraintName="fk-user_address-users"
+			referencedTableName="users"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+		
+		<!-- Foreign Key to Table 2-->
+		<addForeignKeyConstraint baseTableName="user_address"
+			baseColumnNames="address_id"
+			constraintName="fk-user_address-address"
+			referencedTableName="address"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	 
 </databaseChangeLog>
