@@ -2185,4 +2185,10 @@ Dein SPORTSTECH Live Team' WHERE template_key = '06502006-df7f-4bee-850b-430c2ba
 			('FEEDBACK_CREATED_SUCCESSFULLY','feedback','Feedback erfolgreich erstellt','de');
 		</sql>
 	</changeSet>
+	
+	<changeSet id="1700652480-10" author="Asutosh">
+			<addColumn tableName="feedback">
+			 <column name="type" type="VARCHAR2(20)" />
+		</addColumn>
+	</changeSet>
 </databaseChangeLog>
