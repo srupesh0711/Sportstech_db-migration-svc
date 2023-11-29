@@ -84,6 +84,20 @@
         </build>
     </profile>
     <profile>
+        <id>stl-staging</id>
+        <build>
+            <filters>
+                <filter>db/liquibase/stl/filters/db-staging.properties</filter>
+            </filters>
+            <resources>
+                <resource>
+                    <directory>db</directory>
+                    <filtering>true</filtering>
+                </resource>
+            </resources>
+        </build>
+    </profile>
+    <profile>
         <id>stl-prod</id>
         <build>
             <filters>
