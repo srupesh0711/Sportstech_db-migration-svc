@@ -1872,7 +1872,7 @@
             newDataType="NUMERIC(12,2)"
             tableName="workout_history_data"/> 
 	</changeSet>
-	
+
 	<changeSet id="1699601776-28" author="banchan">
 		<sql>
 			CREATE EXTENSION IF NOT EXISTS "uuid-ossp";
@@ -2077,5 +2077,112 @@ Dein SPORTSTECH Live Team' WHERE template_key = '06502006-df7f-4bee-850b-430c2ba
 			referencedColumnNames="id"
 			onDelete="CASCADE" />
 	</changeSet>
-	 
+	
+	<changeSet id="1700652480-1" author="Asutosh">
+		<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="create_feedback_sequence"
+			startValue="1" />
+	</changeSet>
+
+	<changeSet id="1700652480-2" author="Asutosh">
+		<createTable tableName="feedback">
+			<column name="id" type="BIGINT"
+				defaultValueSequenceNext="create_feedback_sequence">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_feedback_id" />
+			</column>
+			<column name="email" type="VARCHAR2(50)" />
+			<column name="name" type="VARCHAR2(50)" />
+			<column name="feedback" type="TEXT" />
+			<column name="ip" type="VARCHAR2(10)" />
+			<column name="user_agent" type="VARCHAR2(50)" />
+			<column name="acknowledge" type="VARCHAR2(50)" />
+			<column name="version_code" type="VARCHAR2(50)" />
+			<column name="app_version" type="VARCHAR2(50)" />
+			<column name="device_type" type="VARCHAR2(50)" />
+			<column name="device_model" type="VARCHAR2(50)" />
+			<column name="ticket_url" type="VARCHAR2(200)" defaultValue="" />
+			<column name="resolved" type="VARCHAR2(50)" />
+			<column name="priority" type="VARCHAR2(50)" />
+			<column name="status" type="VARCHAR2(50)" />
+			<column name="tags" type="VARCHAR2(50)" />
+			<column name="os" type="VARCHAR2(50)" />
+			<column name="issue_type" type="VARCHAR2(50)" />
+			<column name="application" type="VARCHAR2(50)" />
+		</createTable>
+	</changeSet>
+	
+	<changeSet id="1700652480-3" author="Asutosh">
+		<addColumn tableName="feedback">
+			<column name="created_by" type="VARCHAR2(128)" />
+			<column name="created_date" type="TIMESTAMP" />
+			<column name="last_modified_by" type="VARCHAR2(128)"/>
+			<column name="last_modified_date" type="TIMESTAMP" />
+			<column name="version" type="INTEGER" />
+		</addColumn>
+	</changeSet>
+	
+	<changeSet id="1700652480-4" author="Asutosh">
+		<addColumn tableName="feedback">
+			<column name="user_id" type="BIGINT">
+				<constraints nullable="true" />
+			</column>
+		</addColumn>
+		<addForeignKeyConstraint baseTableName="feedback"
+			baseColumnNames="user_id"
+			constraintName="fk-feedback_user_id"
+			referencedTableName="users"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+    <changeSet id="1700652480-6" author="Asutosh">
+			<sql>
+				ALTER TABLE feedback DROP COLUMN ip,
+				DROP COLUMN feedback,
+			    DROP COLUMN user_agent,
+	     		DROP COLUMN acknowledge,
+		    	DROP COLUMN device_model;
+			</sql>
+			<addColumn tableName="feedback">
+			 <column name="comment" type="TEXT" />
+			 <column name="device_category" type="VARCHAR2(50)" />
+		</addColumn>
+	</changeSet>
+	
+	<changeSet id="1700652480-7" author="Asutosh">
+			<sql>
+				ALTER TABLE feedback DROP COLUMN name,
+				DROP COLUMN os;
+			</sql>
+	</changeSet>
+	
+	<changeSet id="1700652480-8" author="Asutosh">
+			<sql>
+				ALTER TABLE feedback DROP COLUMN tags;
+			</sql>
+			
+		<!-- Create Table-->
+			<createTable tableName="feedback_tags">
+			<column name="feedback_id" type="BIGINT">
+				<constraints nullable="true" />
+			</column>
+			<column name="tags" type="VARCHAR2(10)" />
+		</createTable>
+	</changeSet>
+	
+	<changeSet author="asutosh" id="1698919957-9">
+		<sql>
+			INSERT INTO system_messages (code,scope,body,language)
+			VALUES
+			('FEEDBACK_NOT_FOUND','feedback','Feedback Not Found','en'),
+			('FEEDBACK_NOT_FOUND','feedback','Feedback nicht gefunden','de'),
+			('FEEDBACK_CREATED_SUCCESSFULLY','feedback','Feedback Created Successfully','en'),
+			('FEEDBACK_CREATED_SUCCESSFULLY','feedback','Feedback erfolgreich erstellt','de');
+		</sql>
+	</changeSet>
 </databaseChangeLog>
