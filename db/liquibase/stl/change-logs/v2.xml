@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+	xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+	xmlns:pro="http://www.liquibase.org/xml/ns/pro"
+	xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd
+						http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd
+						http://www.liquibase.org/xml/ns/pro http://www.liquibase.org/xml/ns/pro/liquibase-pro-latest.xsd">
+
+
+	<changeSet id="1705406308-1" author="sanmitha">
+		<addColumn tableName="training_programme">
+			<column name="started_count" type="BIGINT" defaultValueNumeric="0">
+				<constraints nullable="false" />
+			</column>
+			<column name="cancelled_count" type="BIGINT" defaultValueNumeric="0">
+				<constraints nullable="false" />
+			</column>
+			<column name="completed_count" type="BIGINT" defaultValueNumeric="0">
+				<constraints nullable="false" />
+			</column>
+		</addColumn>
+	</changeSet>
+
+	<changeSet id="1705406308-2" author="sanmitha">
+		<sql>
+			UPDATE
+			training_programme
+			SET
+			started_count = started_count_sum, cancelled_count =
+			cancelled_count_sum, completed_count = completed_count_sum
+			FROM
+			(
+			SELECT
+			programme_id,
+			count(*) filter (where status in ('ACTIVE','CANCELLED','COMPLETED'))
+			as started_count_sum,
+			count(*) filter (where status = 'CANCELLED') as cancelled_count_sum,
+			count(*) filter (where status = 'COMPLETED') as completed_count_sum
+			FROM
+			user_training_programme_data
+			GROUP BY
+			programme_id
+			) AS subquery
+			WHERE
+			training_programme.id = subquery.programme_id;
+		</sql>
+	</changeSet>
+
+</databaseChangeLog>
