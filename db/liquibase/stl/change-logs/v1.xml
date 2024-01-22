@@ -2077,7 +2077,7 @@ Dein SPORTSTECH Live Team' WHERE template_key = '06502006-df7f-4bee-850b-430c2ba
 			referencedColumnNames="id"
 			onDelete="CASCADE" />
 	</changeSet>
-	
+		 
 	<changeSet id="1700652480-1" author="Asutosh">
 		<createSequence
 			dataType="BIGINT"
@@ -2189,6 +2189,3036 @@ Dein SPORTSTECH Live Team' WHERE template_key = '06502006-df7f-4bee-850b-430c2ba
 	<changeSet id="1700652480-10" author="Asutosh">
 			<addColumn tableName="feedback">
 			 <column name="type" type="VARCHAR2(20)" />
+		</addColumn>
+	</changeSet>
+	
+	<changeSet id="1701069683-1" author="banchan">
+		<addColumn tableName="users">
+			<column name="user_persona_id" type="BIGINT" />
+		</addColumn>
+		
+		<!-- Foreign Key to user_persona-->
+		<addForeignKeyConstraint baseTableName="users"
+			baseColumnNames="user_persona_id"
+			constraintName="fk-users-user_persona"
+			referencedTableName="user_persona"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1701069683-2" author="banchan">
+		<!-- Create Sequence-->
+		<createSequence dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="trainer_id_seq"
+			startValue="1" />
+			
+		<!-- Create Table-->
+		<createTable tableName="trainer">
+			<column name="id" type="BIGINT" defaultValueSequenceNext="trainer_id_seq">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_trainer_id" />
+			</column>
+			<!-- Entity Audit -->
+			<column name="created_by" type="VARCHAR2(128)" />
+			<column name="created_date" type="TIMESTAMP" />
+			<column name="last_modified_by" type="VARCHAR2(128)"/>
+			<column name="last_modified_date" type="TIMESTAMP" />
+			<column name="version" type="INTEGER" />
+			<!-- Entity Properties -->
+			<column name="name" type="VARCHAR2(50)" />
+		</createTable>
+	</changeSet>
+	
+	<changeSet id="1701069683-3" author="banchan">
+		<addColumn tableName="user_persona">
+			<column name="trainer_id" type="BIGINT" />
+		</addColumn>
+		
+		<!-- Foreign Key from user_persona to trainer-->
+		<addForeignKeyConstraint baseTableName="user_persona"
+			baseColumnNames="trainer_id"
+			constraintName="fk-user_persona-trainer"
+			referencedTableName="trainer"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1701069683-4" author="banchan">
+		<!-- Create Sequence-->
+		<createSequence dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="trainer_image_id_seq"
+			startValue="1" />
+			
+		<!-- Create Table-->
+		<createTable tableName="trainer_image">
+			<column name="id" type="BIGINT" defaultValueSequenceNext="trainer_image_id_seq">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_trainer_image_id" />
+			</column>
+			<column name="type" type="VARCHAR2(40)" />
+			<column name="trainer_id" type="BIGINT" />
+			<column name="file_id" type="BIGINT"/>
+		</createTable>
+		
+		<!-- Foreign Key to Table trainer-->
+		<addForeignKeyConstraint baseTableName="trainer_image"
+			baseColumnNames="trainer_id"
+			constraintName="fk-trainer_image-trainer"
+			referencedTableName="trainer"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+			
+		<!-- Foreign Key to Table file-->
+		<addForeignKeyConstraint baseTableName="trainer_image"
+			baseColumnNames="file_id"
+			constraintName="fk-trainer_image-file"
+			referencedTableName="file"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1701069683-5" author="banchan">
+		<sql>
+			UPDATE users SET user_persona_id = (SELECT id FROM user_persona WHERE user_detail = users.id);
+		</sql>
+	</changeSet>
+	
+	<changeSet id="1701069683-6" author="banchan">
+		<dropColumn tableName="trainer">
+			<column name="version"></column>
+		</dropColumn>
+		
+		<addColumn tableName="trainer">
+			<column name="version" type="INTEGER" defaultValue="0">
+				<constraints nullable="false"/>
+			</column>
+		</addColumn>
+	</changeSet>
+	
+	<changeSet id="1701069683-7" author="banchan">
+	    <addNotNullConstraint
+			columnName="version"
+			constraintName="notnull-users-version"  
+			defaultNullValue="0"
+			tableName="users"
+			validate="true"/>
+			
+	    <addNotNullConstraint
+			columnName="version"
+			constraintName="notnull-user_persona-version"  
+			defaultNullValue="0"
+			tableName="user_persona"
+			validate="true"/>
+			
+	    <addNotNullConstraint
+			columnName="version"
+			constraintName="notnull-file-version"  
+			defaultNullValue="0"
+			tableName="file"
+			validate="true"/>
+	</changeSet>
+	
+	<changeSet id="1701069683-8" author="banchan">
+		<!-- Create Sequence-->
+		<createSequence dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="trainer_image_type_id_seq"
+			startValue="1" />
+			
+		<!-- Create Table-->
+		<createTable tableName="trainer_image_type">
+			<column name="id" type="BIGINT" defaultValueSequenceNext="trainer_image_type_id_seq">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_trainer_image_type_id" />
+			</column>
+			<column name="value" type="VARCHAR2(64)" />
+			<column name="display_name" type="VARCHAR2(64)" />
+			<column name="description" type="TEXT" />
+			<column name="index" type="BIGINT" />
+		</createTable>
+			
+		<!-- Add Unique Constraint-->
+		<addUniqueConstraint
+			columnNames="value"
+			constraintName="unique-trainer_image_type-value"
+			tableName="trainer_image_type" />
+	
+		<sql>
+			INSERT INTO trainer_image_type (value, display_name, description, index)
+			VALUES
+			('PROFILE_PICTURE', 'Profile Picture', 'Trainer Profile Picture', 0);
+		</sql>
+			
+		<!-- Foreign Key to Table trainer-->
+		<addForeignKeyConstraint baseTableName="trainer_image"
+			baseColumnNames="type"
+			constraintName="fk-trainer_image-trainer_image_type"
+			referencedTableName="trainer_image_type"
+			referencedColumnNames="value"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1701069683-9" author="banchan">
+		<!-- Add Unique Constraint-->
+		<addUniqueConstraint
+			columnNames="type,trainer_id"
+			constraintName="unique-trainer_image-value-trainer_id"
+			tableName="trainer_image" />
+	</changeSet>
+	
+	<changeSet id="1701248770-1" author="sanmitha">
+				<!-- Create Sequence-->
+		<createSequence dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="equipment_category_id_seq"
+			startValue="1" />
+			
+		<!-- Create Table-->
+		<createTable tableName="equipment_category">
+			<column name="id" type="BIGINT" defaultValueSequenceNext="equipment_category_id_seq">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_equipment_category_id" />
+			</column>
+			<!-- Entity Audit -->
+			<column name="created_by" type="VARCHAR2(128)" />
+			<column name="created_date" type="TIMESTAMP" />
+			<column name="last_modified_by" type="VARCHAR2(128)"/>
+			<column name="last_modified_date" type="TIMESTAMP" />
+			<column name="version" type="INTEGER" />
+			<!-- Entity Properties -->
+			<column name="published" type="BOOLEAN" />
+			<column name="type" type="VARCHAR2(128)" />
+		</createTable>
+		
+		<!-- Create Sequence-->
+		<createSequence dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="equipment_type_id_seq"
+			startValue="1" />
+			
+		<!-- Create Table-->
+		<createTable tableName="equipment_type">
+			<column name="id" type="BIGINT" defaultValueSequenceNext="equipment_type_id_seq">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_equipment_type_id" />
+			</column>
+			<column name="value" type="VARCHAR2(64)" />
+			<column name="display_name" type="VARCHAR2(64)" />
+			<column name="description" type="TEXT" />
+			<column name="index" type="BIGINT" />
+		</createTable>
+		
+		<sql>
+			INSERT INTO equipment_type (value, display_name, description, index)
+			VALUES
+			('BODYSPORTS', 'BodySports', 'BodySports', 0);
+		</sql>
+		
+		<!-- Add Unique Constraint-->
+		<addUniqueConstraint
+			columnNames="value"
+			constraintName="unique-equipment_type-value"
+			tableName="equipment_type" />
+			
+		<!-- Foreign Key to Table workout-->
+		<addForeignKeyConstraint baseTableName="equipment_category"
+			baseColumnNames="type"
+			constraintName="fk-equipment_category-equipment_type"
+			referencedTableName="equipment_type"
+			referencedColumnNames="value"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1701248770-2" author="sanmitha">
+		<!-- Create Sequence-->
+		<createSequence dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="equipment_category_image_id_seq"
+			startValue="1" />
+			
+		<!-- Create Table-->
+		<createTable tableName="equipment_category_image">
+			<column name="id" type="BIGINT" defaultValueSequenceNext="equipment_category_image_id_seq">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_equipment_category_image_id" />
+			</column>
+			<column name="type" type="VARCHAR2(40)" />
+			<column name="equipment_category_id" type="BIGINT" />
+			<column name="file_id" type="BIGINT"/>
+		</createTable>
+		
+		<!-- Foreign Key to Table equipment category-->
+		<addForeignKeyConstraint baseTableName="equipment_category_image"
+			baseColumnNames="equipment_category_id"
+			constraintName="fk-equipment_category_image-equipment_category"
+			referencedTableName="equipment_category"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+			
+		<!-- Foreign Key to Table file-->
+		<addForeignKeyConstraint baseTableName="equipment_category_image"
+			baseColumnNames="file_id"
+			constraintName="fk-equipment_category_image-file"
+			referencedTableName="file"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+			
+		<!-- Create Mapping Table-->
+		<createTable tableName="equipment_category_name_translation">
+			<column name="equipment_category_id" type="BIGINT" />
+			<column name="translation_id" type="BIGINT" />
+		</createTable>
+		<!-- Foreign Key to Table 1-->
+		<addForeignKeyConstraint baseTableName="equipment_category_name_translation"
+			baseColumnNames="equipment_category_id"
+			constraintName="fk_equipment_category_name_translation_equipment_category"
+			referencedTableName="equipment_category"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+		<!-- Foreign Key to Table 2-->
+		<addForeignKeyConstraint baseTableName="equipment_category_name_translation"
+			baseColumnNames="translation_id"
+			constraintName="fk_equipment_category_name_translation_translation"
+			referencedTableName="translation"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+
+	<changeSet id="1701248770-3" author="sanmitha">
+		<!-- Create Sequence-->
+		<createSequence dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="equipment_category_image_type_id_seq"
+			startValue="1" />
+			
+		<!-- Create Table-->
+		<createTable tableName="equipment_category_image_type">
+			<column name="id" type="BIGINT" defaultValueSequenceNext="equipment_category_image_type_id_seq">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_equipment_category_image_type_id" />
+			</column>
+			<column name="value" type="VARCHAR2(64)" />
+			<column name="display_name" type="VARCHAR2(64)" />
+			<column name="description" type="TEXT" />
+			<column name="index" type="BIGINT" />
+		</createTable>
+			
+		<!-- Add Unique Constraint-->
+		<addUniqueConstraint
+			columnNames="value"
+			constraintName="unique-equipment_category_image_type-value"
+			tableName="equipment_category_image_type" />
+	
+		<sql>
+			INSERT INTO equipment_category_image_type (value, display_name, description, index)
+			VALUES
+			('DARK_MODE_ICON', 'Dark Mode Icon', 'Dark Mode Icon Image', 0),
+			('LIGHT_MODE_ICON', 'Light Mode Icon', 'Light Mode Icon Image', 1),
+			('ICON', 'Icon', 'Icon Image', 2);
+		</sql>
+			
+		<!-- Foreign Key to Table trainer-->
+		<addForeignKeyConstraint baseTableName="equipment_category_image"
+			baseColumnNames="type"
+			constraintName="fk-equipment_category_image-equipment_category_image_type"
+			referencedTableName="equipment_category_image_type"
+			referencedColumnNames="value"
+			onDelete="CASCADE" />
+	
+		<!-- Add Unique Constraint-->
+		<addUniqueConstraint
+			columnNames="type,equipment_category_id"
+			constraintName="unique-equipment_category_image-value-equipment_category_id"
+			tableName="equipment_category_image" />
+	</changeSet>
+	
+	<changeSet id="1701248770-4" author="sanmitha">
+				<!-- Create Sequence-->
+		<createSequence dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="equipment_subcategory_id_seq"
+			startValue="1" />
+			
+		<!-- Create Table-->
+		<createTable tableName="equipment_subcategory">
+			<column name="id" type="BIGINT" defaultValueSequenceNext="equipment_subcategory_id_seq">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_equipment_subcategory_id" />
+			</column>
+			<!-- Entity Audit -->
+			<column name="created_by" type="VARCHAR2(128)" />
+			<column name="created_date" type="TIMESTAMP" />
+			<column name="last_modified_by" type="VARCHAR2(128)"/>
+			<column name="last_modified_date" type="TIMESTAMP" />
+			<column name="version" type="INTEGER" />
+			<!-- Entity Properties -->
+			<column name="model" type="VARCHAR2(120)" />
+			<column name="published" type="BOOLEAN" />
+			<column name="bluetooth_connectivity" type="BOOLEAN" />
+			<column name="equipment_category_id" type="BIGINT" />
+		</createTable>
+		
+		<!-- Foreign Key to Table category-->
+		<addForeignKeyConstraint baseTableName="equipment_subcategory"
+			baseColumnNames="equipment_category_id"
+			constraintName="fk-equipment_subcategory-equipment_category"
+			referencedTableName="equipment_category"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1701248770-5" author="sanmitha">
+		<!-- Create Sequence-->
+		<createSequence dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="equipment_subcategory_image_id_seq"
+			startValue="1" />
+			
+		<!-- Create Table-->
+		<createTable tableName="equipment_subcategory_image">
+			<column name="id" type="BIGINT" defaultValueSequenceNext="equipment_subcategory_image_id_seq">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_equipment_subcategory_image_id" />
+			</column>
+			<column name="type" type="VARCHAR2(40)" />
+			<column name="equipment_subcategory_id" type="BIGINT" />
+			<column name="file_id" type="BIGINT"/>
+		</createTable>
+		
+		<!-- Foreign Key to Table equipment category-->
+		<addForeignKeyConstraint baseTableName="equipment_subcategory_image"
+			baseColumnNames="equipment_subcategory_id"
+			constraintName="fk-equipment_subcategory_image-equipment_subcategory"
+			referencedTableName="equipment_subcategory"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+			
+		<!-- Foreign Key to Table file-->
+		<addForeignKeyConstraint baseTableName="equipment_subcategory_image"
+			baseColumnNames="file_id"
+			constraintName="fk-equipment_subcategory_image-file"
+			referencedTableName="file"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+			
+		<!-- Create Mapping Table-->
+		<createTable tableName="equipment_subcategory_name_translation">
+			<column name="equipment_subcategory_id" type="BIGINT" />
+			<column name="translation_id" type="BIGINT" />
+		</createTable>
+		<!-- Foreign Key to Table 1-->
+		<addForeignKeyConstraint baseTableName="equipment_subcategory_name_translation"
+			baseColumnNames="equipment_subcategory_id"
+			constraintName="fk_equipment_subcategory_name_translation_equipment_subcategory"
+			referencedTableName="equipment_subcategory"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+		<!-- Foreign Key to Table 2-->
+		<addForeignKeyConstraint baseTableName="equipment_subcategory_name_translation"
+			baseColumnNames="translation_id"
+			constraintName="fk_equipment_subcategory_name_translation_translation"
+			referencedTableName="translation"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	
+		<!-- Create Sequence-->
+		<createSequence dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="equipment_subcategory_image_type_id_seq"
+			startValue="1" />
+			
+		<!-- Create Table-->
+		<createTable tableName="equipment_subcategory_image_type">
+			<column name="id" type="BIGINT" defaultValueSequenceNext="equipment_subcategory_image_type_id_seq">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_equipment_subcategory_image_type_id" />
+			</column>
+			<column name="value" type="VARCHAR2(64)" />
+			<column name="display_name" type="VARCHAR2(64)" />
+			<column name="description" type="TEXT" />
+			<column name="index" type="BIGINT" />
+		</createTable>
+			
+		<!-- Add Unique Constraint-->
+		<addUniqueConstraint
+			columnNames="value"
+			constraintName="unique-equipment_subcategory_image_type-value"
+			tableName="equipment_subcategory_image_type" />
+	
+		<sql>
+			INSERT INTO equipment_subcategory_image_type (value, display_name, description, index)
+			VALUES
+			('DARK_MODE_ICON', 'Dark Mode Icon', 'Dark Mode Icon Image', 0),
+			('LIGHT_MODE_ICON', 'Light Mode Icon', 'Light Mode Icon Image', 1),
+			('ICON', 'Icon', 'Icon Image', 2);
+		</sql>
+			
+		<!-- Foreign Key to Table trainer-->
+		<addForeignKeyConstraint baseTableName="equipment_subcategory_image"
+			baseColumnNames="type"
+			constraintName="fk-equipment_subcategory_image-equipment_subcategory_image_type"
+			referencedTableName="equipment_subcategory_image_type"
+			referencedColumnNames="value"
+			onDelete="CASCADE" />
+	
+		<!-- Add Unique Constraint-->
+		<addUniqueConstraint
+			columnNames="type,equipment_subcategory_id"
+			constraintName="unique-equipment_subcategory_image-value-equipment_subcategory_id"
+			tableName="equipment_subcategory_image" />
+	</changeSet>
+	
+	<changeSet id="1701248770-6" author="sanmitha">
+	    <addNotNullConstraint
+			columnName="version"
+			constraintName="notnull-equipment_subcategory-version"  
+			defaultNullValue="0"
+			tableName="equipment_subcategory"
+			validate="true"/>
+			
+	    <addNotNullConstraint
+			columnName="version"
+			constraintName="notnull-equipment_category-version"  
+			defaultNullValue="0"
+			tableName="equipment_category"
+			validate="true"/>
+			
+		<!-- Create Sequence-->
+		<createSequence dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="workout_type_id_seq"
+			startValue="1" />
+			
+		<!-- Create Table-->
+		<createTable tableName="workout_type">
+			<column name="id" type="BIGINT" defaultValueSequenceNext="workout_type_id_seq">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_workout_type_id" />
+			</column>
+			<column name="value" type="VARCHAR2(64)" />
+			<column name="display_name" type="VARCHAR2(64)" />
+			<column name="description" type="TEXT" />
+			<column name="index" type="BIGINT" />
+		</createTable>
+		
+		<sql>
+			INSERT INTO workout_type (value, display_name, description, index)
+			VALUES
+			('QUICKSTART', 'Quickstart', 'Quickstart', 0),
+			('LANDSCAPE', 'Landscape', 'Landscape', 1),
+			('ONDEMAND', 'Ondemand', 'Ondemand', 2);
+		</sql>
+		
+		<!-- Add Unique Constraint-->
+		<addUniqueConstraint
+			columnNames="value"
+			constraintName="unique-workout_type-value"
+			tableName="workout_type" />
+			
+		<addColumn tableName="workout">
+			<column name="video_url" type="VARCHAR2(2048)" />
+			<column name="difficulty" type="VARCHAR2(50)" />
+			<column name="equipment_type" type="VARCHAR2(120)" />
+			<column name="published" type="BOOLEAN" />
+		</addColumn>
+		
+		<!-- Foreign Key to Table workout-->
+		<addForeignKeyConstraint baseTableName="workout"
+			baseColumnNames="type"
+			constraintName="fk-workout-workout_type"
+			referencedTableName="workout_type"
+			referencedColumnNames="value"
+			onDelete="CASCADE" />
+			
+		<!-- Create Sequence-->
+		<createSequence dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="workout_image_id_seq"
+			startValue="1" />
+			
+		<!-- Create Table-->
+		<createTable tableName="workout_image">
+			<column name="id" type="BIGINT" defaultValueSequenceNext="workout_image_id_seq">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_workout_image_id" />
+			</column>
+			<column name="type" type="VARCHAR2(40)" />
+			<column name="workout_id" type="BIGINT" />
+			<column name="file_id" type="BIGINT"/>
+		</createTable>
+			
+		<!-- Foreign Key to Table workout-->
+		<addForeignKeyConstraint baseTableName="workout_image"
+			baseColumnNames="workout_id"
+			constraintName="fk-workout_image-workout"
+			referencedTableName="workout"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+			
+		<!-- Foreign Key to Table file-->
+		<addForeignKeyConstraint baseTableName="workout_image"
+			baseColumnNames="file_id"
+			constraintName="fk-workout_image-file"
+			referencedTableName="file"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+			
+		<!-- Create Sequence-->
+		<createSequence dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="workout_image_type_id_seq"
+			startValue="1" />
+			
+		<!-- Create Table-->
+		<createTable tableName="workout_image_type">
+			<column name="id" type="BIGINT" defaultValueSequenceNext="workout_image_type_id_seq">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_workout_image_type_id" />
+			</column>
+			<column name="value" type="VARCHAR2(64)" />
+			<column name="display_name" type="VARCHAR2(64)" />
+			<column name="description" type="TEXT" />
+			<column name="index" type="BIGINT" />
+		</createTable>
+			
+		<!-- Add Unique Constraint-->
+		<addUniqueConstraint
+			columnNames="value"
+			constraintName="unique-workout_image_type-value"
+			tableName="workout_image_type" />
+	
+		<sql>
+			INSERT INTO workout_image_type (value, display_name, description, index)
+			VALUES
+			('WORKOUT_IMAGE', 'Workout Image', 'Workout Image', 0);
+		</sql>
+			
+		<!-- Foreign Key to Table trainer-->
+		<addForeignKeyConstraint baseTableName="workout_image"
+			baseColumnNames="type"
+			constraintName="fk-workout_image-workout_image_type"
+			referencedTableName="workout_image_type"
+			referencedColumnNames="value"
+			onDelete="CASCADE" />
+	
+		<!-- Add Unique Constraint-->
+		<addUniqueConstraint
+			columnNames="type,workout_id"
+			constraintName="unique-workout_image-type-workout_id"
+			tableName="workout_image" />
+			
+		<!-- Create Mapping Table-->
+		<createTable tableName="supported_workout_equipment_subcategory">
+			<column name="workout_id" type="BIGINT" />
+			<column name="equipment_subcategory_id" type="BIGINT" />
+		</createTable>
+		<!-- Foreign Key to Table 1-->
+		<addForeignKeyConstraint baseTableName="supported_workout_equipment_subcategory"
+			baseColumnNames="workout_id"
+			constraintName="fk_supported_workout_equipment_subcategory_workout"
+			referencedTableName="workout"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+		<!-- Foreign Key to Table 2-->
+		<addForeignKeyConstraint baseTableName="supported_workout_equipment_subcategory"
+			baseColumnNames="equipment_subcategory_id"
+			constraintName="fk_supported_workout_equipment_subcategory_equipment_subcategory"
+			referencedTableName="equipment_subcategory"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+			
+		<!-- Create Mapping Table-->
+		<createTable tableName="workout_trainer">
+			<column name="workout_id" type="BIGINT" />
+			<column name="trainer_id" type="BIGINT" />
+		</createTable>
+		<!-- Foreign Key to Table 1-->
+		<addForeignKeyConstraint baseTableName="workout_trainer"
+			baseColumnNames="workout_id"
+			constraintName="fk_workout_trainer_workout"
+			referencedTableName="workout"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+		<!-- Foreign Key to Table 2-->
+		<addForeignKeyConstraint baseTableName="workout_trainer"
+			baseColumnNames="trainer_id"
+			constraintName="fk_workout_trainer_trainer"
+			referencedTableName="trainer"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+			
+		<dropColumn tableName="workout">
+			<column name="title"></column>
+		</dropColumn>
+		
+		<!-- Create Mapping Table-->
+		<createTable tableName="workout_description_translation">
+			<column name="workout_id" type="BIGINT" />
+			<column name="translation_id" type="BIGINT" />
+		</createTable>
+		<!-- Foreign Key to Table 1-->
+		<addForeignKeyConstraint baseTableName="workout_description_translation"
+			baseColumnNames="workout_id"
+			constraintName="fk_workout_description_translation_workout"
+			referencedTableName="workout"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+		<!-- Foreign Key to Table 2-->
+		<addForeignKeyConstraint baseTableName="workout_description_translation"
+			baseColumnNames="translation_id"
+			constraintName="fk_workout_description_translation_translation"
+			referencedTableName="translation"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+			
+		<!-- Create Mapping Table-->
+		<createTable tableName="workout_title_translation">
+			<column name="workout_id" type="BIGINT" />
+			<column name="translation_id" type="BIGINT" />
+		</createTable>
+		<!-- Foreign Key to Table 1-->
+		<addForeignKeyConstraint baseTableName="workout_title_translation"
+			baseColumnNames="workout_id"
+			constraintName="fk_workout_title_translation_workout"
+			referencedTableName="workout"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+		<!-- Foreign Key to Table 2-->
+		<addForeignKeyConstraint baseTableName="workout_title_translation"
+			baseColumnNames="translation_id"
+			constraintName="fk_workout_title_translation_translation"
+			referencedTableName="translation"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1701248770-7" author="sanmitha">
+		<!-- Create Sequence-->
+		<createSequence dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="workout_difficulty_id_seq"
+			startValue="1" />
+			
+		<!-- Create Table-->
+		<createTable tableName="workout_difficulty">
+			<column name="id" type="BIGINT" defaultValueSequenceNext="workout_difficulty_id_seq">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_workout_difficulty_id" />
+			</column>
+			<column name="value" type="VARCHAR2(64)" />
+			<column name="display_name" type="VARCHAR2(64)" />
+			<column name="description" type="TEXT" />
+			<column name="index" type="BIGINT" />
+		</createTable>
+		
+		<sql>
+			INSERT INTO workout_difficulty (value, display_name, description, index)
+			VALUES
+			('BEGINNER', 'Beginner', 'Beginner', 0),
+			('INTERMEDIATE', 'Intermediate', 'Intermediate', 1),
+			('ADVANCED', 'Advanced', 'Advanced', 2);
+		</sql>
+		
+		<!-- Add Unique Constraint-->
+		<addUniqueConstraint
+			columnNames="value"
+			constraintName="unique-workout_difficulty-value"
+			tableName="workout_difficulty" />
+			
+		<!-- Foreign Key to Table workout-->
+		<addForeignKeyConstraint baseTableName="workout"
+			baseColumnNames="difficulty"
+			constraintName="fk-workout-workout_difficulty"
+			referencedTableName="workout_difficulty"
+			referencedColumnNames="value"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1701248770-8" author="sanmitha">
+		<addColumn tableName="workout_history">
+			<column name="equipment_subcategory_id" type="BIGINT" />
+		</addColumn>
+		
+		<!-- Foreign Key to Table workout-->
+		<addForeignKeyConstraint baseTableName="workout_history"
+			baseColumnNames="equipment_subcategory_id"
+			constraintName="fk-workout_history-equipment_subcategory"
+			referencedTableName="equipment_subcategory"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1701248770-9" author="sanmitha">
+		<createSequence dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="workout_rating_id_seq"
+			startValue="1" />
+			
+		<!-- Create Table-->
+		<createTable tableName="workout_rating">
+			<column name="id" type="BIGINT" defaultValueSequenceNext="workout_rating_id_seq">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_workout_rating_id" />
+			</column>
+			<!-- Entity Audit -->
+			<column name="created_by" type="VARCHAR2(128)" />
+			<column name="created_date" type="TIMESTAMP" />
+			<column name="last_modified_by" type="VARCHAR2(128)"/>
+			<column name="last_modified_date" type="TIMESTAMP" />
+			<column name="version" type="INTEGER" />
+			<!-- Entity Properties -->
+			<column name="total" type="BIGINT" />
+			<column name="trainer" type="BIGINT" />
+			<column name="music" type="BIGINT" />
+			<column name="stream_quality" type="BIGINT" />
+			<column name="difficulty" type="BIGINT" />
+			<column name="workout_id" type="BIGINT" />
+			<column name="workout_history_id" type="BIGINT" />
+		</createTable>
+		
+		<!-- Foreign Key to Table workout-->
+		<addForeignKeyConstraint baseTableName="workout_rating"
+			baseColumnNames="workout_id"
+			constraintName="fk-workout_rating-workout"
+			referencedTableName="workout"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+			
+		<!-- Foreign Key to Table workout history-->
+		<addForeignKeyConstraint baseTableName="workout_rating"
+			baseColumnNames="workout_history_id"
+			constraintName="fk-workout_rating-workout_history"
+			referencedTableName="workout_history"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	<changeSet id="1701248770-10" author="sanmitha">
+		<sql>
+			INSERT INTO equipment_type (value, display_name, description, index)
+			VALUES
+			('DEVICE', 'Gerate', 'Device', 1);
+		</sql>
+	</changeSet>
+	
+	<!-- training_programme_activity_type -->
+	<changeSet id="1701860785-1" author="achri">
+		<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="training_programme_activity_type_sequence"
+			startValue="1" />
+	</changeSet>
+
+	<changeSet id="1701860785-2" author="achri">
+		<createTable tableName="training_programme_activity_type">
+			<column name="id" type="BIGINT"
+				defaultValueSequenceNext="training_programme_activity_type_sequence">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_training_programme_activity_type_id" />
+			</column>
+			<column name="value" type="VARCHAR2(64)" />
+			<column name="display_name" type="VARCHAR2(64)" />
+			<column name="description" type="TEXT" />
+			<column name="index" type="INTEGER" />
+		</createTable>
+	</changeSet>
+	
+	<changeSet id="1701860785-3" author="achri" >
+		<addUniqueConstraint
+			columnNames="value"
+			constraintName="training_programme_activity_type_value_unq_const"
+			tableName="training_programme_activity_type" />
+	</changeSet>
+	
+	<!-- training_programme_schedule_status -->
+	<changeSet id="1701860785-4" author="achri">
+		<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="training_programme_schedule_status_sequence"
+			startValue="1" />
+	</changeSet>
+	
+	<changeSet id="1701860785-5" author="achri">
+		<createTable tableName="training_programme_schedule_status">
+			<column name="id" type="BIGINT"
+				defaultValueSequenceNext="training_programme_schedule_status_sequence">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_training_programme_schedule_status_id" />
+			</column>
+			<column name="value" type="VARCHAR2(64)" />
+			<column name="display_name" type="VARCHAR2(64)" />
+			<column name="description" type="TEXT" />
+			<column name="index" type="INTEGER" />
+		</createTable>
+	</changeSet>
+	
+	<changeSet id="1701860785-6" author="achri" >
+		<addUniqueConstraint
+			columnNames="value"
+			constraintName="training_programme_schedule_status_value_unq_const"
+			tableName="training_programme_schedule_status" />
+	</changeSet>
+	
+	<!-- user_training_programme_data_status -->
+	<changeSet id="1701860785-7" author="achri">
+		<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="user_training_programme_data_status_sequence"
+			startValue="1" />
+	</changeSet>
+
+	<changeSet id="1701860785-8" author="achri">
+		<createTable tableName="user_training_programme_data_status">
+			<column name="id" type="BIGINT"
+				defaultValueSequenceNext="user_training_programme_data_status_sequence">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_user_training_programme_data_status_id" />
+			</column>
+			<column name="value" type="VARCHAR2(64)" />
+			<column name="display_name" type="VARCHAR2(64)" />
+			<column name="description" type="TEXT" />
+			<column name="index" type="INTEGER" />
+		</createTable>
+	</changeSet>
+	
+	<changeSet id="1701860785-9" author="achri" >
+		<addUniqueConstraint
+			columnNames="value"
+			constraintName="user_training_programme_data_status_value_unq_const"
+			tableName="user_training_programme_data_status" />
+	</changeSet>
+	
+	<!-- training programme -->
+	<changeSet id="1701860785-10" author="achri">
+		<createSequence dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="training_program_id_seq"
+			startValue="1" />
+	</changeSet>
+	
+	<changeSet id="1701860785-11" author="achri">
+		<createTable tableName="training_programme">
+			<column name="id" type="BIGINT" defaultValueSequenceNext="training_program_id_seq">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_training_programme_id" />
+			</column>
+			<column name="published" type="BOOLEAN" />
+			<column name="level" type="VARCHAR2(32)" />
+			<column name="total_programme_time_in_weeks" type="BIGINT" />
+			<column name="language" type="VARCHAR2(32)" />
+			<column name="created_by" type="VARCHAR2(128)" />
+			<column name="created_date" type="TIMESTAMP" />
+			<column name="last_modified_by" type="VARCHAR2(128)"/>
+			<column name="last_modified_date" type="TIMESTAMP" />
+			<column name="version" type="INTEGER" />
+		</createTable>
+	</changeSet>
+	
+	<changeSet id="1701860785-12" author="achri">
+		<createSequence dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="training_programme_image_id_seq"
+			startValue="1" />
+	</changeSet>
+	
+	<!-- training_programme_description_translation -->
+	<changeSet id="1701860785-13" author="achri">
+		<createTable tableName="training_programme_description_translation">
+			<column name="training_programme_id" type="BIGINT" />
+			<column name="translation_id" type="BIGINT" />
+		</createTable>
+	</changeSet>
+	
+	<changeSet id="1701860785-14" author="achri">
+		<addForeignKeyConstraint baseTableName="training_programme_description_translation"
+			baseColumnNames="training_programme_id"
+			constraintName="fk_training_programme_desc_translation_training_programme_id"
+			referencedTableName="training_programme"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+
+		<addForeignKeyConstraint baseTableName="training_programme_description_translation"
+			baseColumnNames="translation_id"
+			constraintName="fk_training_programme_desc_translation_translation_id"
+			referencedTableName="translation"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<!-- training_programme_title_translation -->
+	<changeSet id="1701860785-15" author="achri">
+		<createTable tableName="training_programme_title_translation">
+			<column name="training_programme_id" type="BIGINT" />
+			<column name="translation_id" type="BIGINT" />
+		</createTable>
+	</changeSet>
+	
+	<changeSet id="1701860785-16" author="achri">
+		<addForeignKeyConstraint baseTableName="training_programme_title_translation"
+			baseColumnNames="training_programme_id"
+			constraintName="fk_training_programme_title_translation_training_programme_id"
+			referencedTableName="training_programme"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+
+		<addForeignKeyConstraint baseTableName="training_programme_description_translation"
+			baseColumnNames="translation_id"
+			constraintName="fk_training_programme_title_translation_translation_id"
+			referencedTableName="translation"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<!-- training programme images -->
+	<changeSet id="1701860785-17" author="achri">
+		<createTable tableName="training_programme_image">
+			<column name="id" type="BIGINT" defaultValueSequenceNext="training_programme_image_id_seq">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_training_programme_image_id" />
+			</column>
+			<column name="type" type="VARCHAR2(64)" />
+			<column name="training_programme_id" type="BIGINT" />
+			<column name="file_id" type="BIGINT"/>
+		</createTable>
+	</changeSet>
+	
+	<changeSet id="1701860785-18" author="achri">
+		<addForeignKeyConstraint baseTableName="training_programme_image"
+			baseColumnNames="training_programme_id"
+			constraintName="fk_training_programme_image_training_programme"
+			referencedTableName="training_programme"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<!-- training_programme_schedule_week -->
+	<changeSet id="1701860785-19" author="achri">
+		<createSequence dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="training_programme_schedule_week_id_seq"
+			startValue="1" />
+	</changeSet>
+	
+	<changeSet id="1701860785-20" author="achri">
+		<createTable tableName="training_programme_schedule_week">
+			<column name="id" type="BIGINT" defaultValueSequenceNext="training_programme_schedule_week_id_seq">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_training_programme_schedule_week_id" />
+			</column>
+			<column name="programme_id" type="BIGINT" />
+			<column name="day" type="BIGINT"/>
+		</createTable>
+	</changeSet>
+	
+		<changeSet id="1701860785-21" author="achri">
+		<addForeignKeyConstraint baseTableName="training_programme_schedule_week"
+			baseColumnNames="programme_id"
+			constraintName="fk_programme_id_training_programme_schedule_week"
+			referencedTableName="training_programme"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<!-- training_programme_schedule_day -->
+		<changeSet id="1701860785-22" author="achri">
+		<createSequence dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="training_programme_schedule_day_id_seq"
+			startValue="1" />
+	</changeSet>
+	
+	<changeSet id="1701860785-23" author="achri">
+		<createTable tableName="training_programme_schedule_day">
+			<column name="id" type="BIGINT" defaultValueSequenceNext="training_programme_schedule_day_id_seq">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_training_programme_schedule_day_id" />
+			</column>
+			<column name="week_id" type="BIGINT" />
+			<column name="day" type="BIGINT"/>
+		</createTable>
+	</changeSet>
+	
+	<changeSet id="1701860785-24" author="achri">
+		<addForeignKeyConstraint baseTableName="training_programme_schedule_day"
+			baseColumnNames="week_id"
+			constraintName="fk_week_id_training_programme_schedule_day"
+			referencedTableName="training_programme_schedule_week"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<!-- training_programme_schedule_time_slot -->
+	<changeSet id="1701860785-25" author="achri">
+		<createSequence dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="training_programme_schedule_time_slot_id_seq"
+			startValue="1" />
+	</changeSet>
+	
+	<changeSet id="1701860785-26" author="achri">
+		<createTable tableName="training_programme_schedule_time_slot">
+			<column name="id" type="BIGINT" defaultValueSequenceNext="training_programme_schedule_time_slot_id_seq">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_training_programme_schedule_time_slot_id" />
+			</column>
+			<column name="day_id" type="BIGINT" />
+			<column name="activity_type" type="VARCHAR2(64)"/>
+			<column name="workout_id" type="BIGINT" />
+		</createTable>
+	</changeSet>
+	
+	<changeSet id="1701860785-27" author="achri">
+		<addForeignKeyConstraint baseTableName="training_programme_schedule_time_slot"
+			baseColumnNames="day_id"
+			constraintName="fk_day_id_training_programme_schedule_time_slot"
+			referencedTableName="training_programme_schedule_day"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1701860785-28" author="achri">
+		<addForeignKeyConstraint baseTableName="training_programme_schedule_time_slot"
+			baseColumnNames="activity_type"
+			constraintName="fk_training_prog_val_training_programme_schedule_time_slot"
+			referencedTableName="training_programme_activity_type"
+			referencedColumnNames="value"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1701860785-29" author="achri">
+		<addForeignKeyConstraint baseTableName="training_programme_schedule_time_slot"
+			baseColumnNames="workout_id"
+			constraintName="fk_workout_id_training_programme_schedule_time_slot"
+			referencedTableName="workout"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<!-- user_training_programme_data -->
+	<changeSet id="1701860785-30" author="achri">
+		<createSequence dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="user_training_programme_data_id_seq"
+			startValue="1" />
+	</changeSet>
+	
+	<changeSet id="1701860785-31" author="achri">
+		<createTable tableName="user_training_programme_data">
+			<column name="id" type="BIGINT" defaultValueSequenceNext="user_training_programme_data_id_seq">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_user_training_programme_data_id" />
+			</column>
+			<column name="programme_id" type="BIGINT" />
+			<column name="user_id" type="BIGINT"/>
+			<column name="status" type="VARCHAR2(64)" />
+			<column name="cancellation_reason" type="TEXT"/>
+			<column name="cancellation_feedback" type="TEXT"/>
+			<column name="feedback_experience" type="TEXT"/>
+			<column name="feedback_intensity" type="TEXT"/>
+			<column name="feedback_motivation" type="TEXT"/>
+		</createTable>
+	</changeSet>
+	
+	<changeSet id="1701860785-32" author="achri">
+		<addForeignKeyConstraint baseTableName="user_training_programme_data"
+			baseColumnNames="programme_id"
+			constraintName="fk_programme_id_user_training_programme_data"
+			referencedTableName="training_programme"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1701860785-33" author="achri">
+		<addForeignKeyConstraint baseTableName="user_training_programme_data"
+			baseColumnNames="user_id"
+			constraintName="fk_user_id_user_training_programme_data"
+			referencedTableName="users"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1701860785-34" author="achri">
+		<addForeignKeyConstraint baseTableName="user_training_programme_data"
+			baseColumnNames="status"
+			constraintName="fk_user_training_prog_data_stat_value_user_training_programme_data"
+			referencedTableName="user_training_programme_data_status"
+			referencedColumnNames="value"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<!-- user_training_programme_schedule_day_data -->
+	<changeSet id="1701860785-35" author="achri">
+		<createSequence dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="user_training_programme_schedule_day_data_id_seq"
+			startValue="1" />
+	</changeSet>
+	
+	<changeSet id="1701860785-36" author="achri">
+		<createTable tableName="user_training_programme_schedule_day_data">
+			<column name="id" type="BIGINT" defaultValueSequenceNext="user_training_programme_schedule_day_data_id_seq">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_user_training_programme_schedule_day_data_id" />
+			</column>
+			<column name="day_id" type="BIGINT" />
+			<column name="user_programme_data_id" type="BIGINT"/>
+			<column name="status" type="VARCHAR2(64)" />
+		</createTable>
+	</changeSet>
+	
+	<changeSet id="1701860785-37" author="achri">
+		<addForeignKeyConstraint baseTableName="user_training_programme_schedule_day_data"
+			baseColumnNames="day_id"
+			constraintName="fk_day_id_user_training_programme_schedule_day_data"
+			referencedTableName="training_programme_schedule_day"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1701860785-39" author="achri">
+		<addForeignKeyConstraint baseTableName="user_training_programme_schedule_day_data"
+			baseColumnNames="status"
+			constraintName="fk_training_prog_sched_stat_value_user_training_programme_schedule_day_data"
+			referencedTableName="training_programme_schedule_status"
+			referencedColumnNames="value"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<!-- user_training_programme_schedule_time_slot_data -->
+	<changeSet id="1701860785-40" author="achri">
+		<createSequence dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="user_training_programme_schedule_time_slot_data_id_seq"
+			startValue="1" />
+	</changeSet>
+	
+	<changeSet id="1701860785-41" author="achri">
+		<createTable tableName="user_training_programme_schedule_time_slot_data">
+			<column name="id" type="BIGINT" defaultValueSequenceNext="user_training_programme_schedule_time_slot_data_id_seq">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_user_training_programme_schedule_time_slot_data_id" />
+			</column>
+			<column name="time_slot_id" type="BIGINT" />
+			<column name="user_programme_data_id" type="BIGINT"/>
+			<column name="workout_history_id" type="BIGINT" />
+			<column name="status" type="VARCHAR2(64)" />
+		</createTable>
+	</changeSet>
+	
+	<changeSet id="1701860785-42" author="achri">
+		<addForeignKeyConstraint baseTableName="user_training_programme_schedule_time_slot_data"
+			baseColumnNames="time_slot_id"
+			constraintName="fk_time_slot_id_user_training_programme_schedule_time_slot_data"
+			referencedTableName="training_programme_schedule_time_slot"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1701860785-44" author="achri">
+		<addForeignKeyConstraint baseTableName="user_training_programme_schedule_time_slot_data"
+			baseColumnNames="user_programme_data_id"
+			constraintName="fk_user_workout_history_id_user_training_programme_schedule_day_data"
+			referencedTableName="workout_history"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1701860785-45" author="achri">
+		<addForeignKeyConstraint baseTableName="user_training_programme_schedule_time_slot_data"
+			baseColumnNames="status"
+			constraintName="fk_training_prog_sched_stat_value_user_training_programme_schedule_time_slot_data"
+			referencedTableName="training_programme_schedule_status"
+			referencedColumnNames="value"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<!-- user_training_programme_schedule_week_data -->
+		<changeSet id="1701860785-46" author="achri">
+		<createSequence dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="user_training_programme_schedule_week_data_id_seq"
+			startValue="1" />
+	</changeSet>
+	
+	<changeSet id="1701860785-47" author="achri">
+		<createTable tableName="user_training_programme_schedule_week_data">
+			<column name="id" type="BIGINT" defaultValueSequenceNext="user_training_programme_schedule_week_data_id_seq">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_user_training_programme_schedule_week_data_id" />
+			</column>
+			<column name="week_id" type="BIGINT" />
+			<column name="user_programme_data_id" type="BIGINT"/>
+			<column name="status" type="VARCHAR2(64)" />
+			<column name="feedback" type="TEXT" />
+		</createTable>
+	</changeSet>
+	
+	<changeSet id="1701860785-48" author="achri">
+		<addForeignKeyConstraint baseTableName="user_training_programme_schedule_week_data"
+			baseColumnNames="week_id"
+			constraintName="fk_week_id_user_training_programme_schedule_week_data"
+			referencedTableName="training_programme_schedule_week"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1701860785-50" author="achri">
+		<addForeignKeyConstraint baseTableName="user_training_programme_schedule_week_data"
+			baseColumnNames="status"
+			constraintName="fk_training_prog_sched_stat_value_user_training_programme_schedule_week_data"
+			referencedTableName="training_programme_schedule_status"
+			referencedColumnNames="value"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<!-- supported_equipment_subcategory_training_programme -->
+	<changeSet id="1701860785-53" author="achri">
+		<createTable tableName="supported_equipment_subcategory_training_programme">
+			<column name="equipment_subcategory_id" type="BIGINT" />
+			<column name="training_programme_id" type="BIGINT" />
+		</createTable>
+	</changeSet>
+	
+	<changeSet id="1701860785-54" author="achri">
+		<addForeignKeyConstraint baseTableName="supported_equipment_subcategory_training_programme"
+			baseColumnNames="equipment_subcategory_id"
+			constraintName="fk_equipment_category_id_supported_equipment_subcategory_training_programme"
+			referencedTableName="equipment_subcategory"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1701860785-55" author="achri">
+		<addForeignKeyConstraint baseTableName="supported_equipment_subcategory_training_programme"
+			baseColumnNames="training_programme_id"
+			constraintName="fk_training_programme_id_supported_training_programme_equipment_category"
+			referencedTableName="training_programme"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1701248770-11" author="sanmitha">
+		<modifyDataType
+			columnName="session_id"
+			newDataType="UUID"
+			schemaName="public"
+			tableName="workout_history" />
+	</changeSet>
+	
+	<changeSet id="1701248770-12" author="sanmitha">
+		<addColumn tableName="equipment_category">
+			<column name="equipment_category_key" type="uuid" defaultValueComputed="uuid_generate_v4()">
+    			<constraints nullable="false" unique="true" />
+			</column>
+		</addColumn>
+		
+		<addColumn tableName="equipment_subcategory">
+			<column name="equipment_subcategory_key" type="uuid" defaultValueComputed="uuid_generate_v4()">
+    			<constraints nullable="false" unique="true" />
+			</column>
+		</addColumn>
+		
+		<sql>
+			INSERT INTO equipment_category (version,published,type,equipment_category_key) VALUES (0,true,'DEVICE','43bc724a-1714-4516-be32-c1b0f1ef2f4d');
+			
+			WITH ec_en_name_transalation AS
+			(INSERT INTO translation (version,language,text) VALUES(0,'en','Speedbike') RETURNING id)
+			INSERT INTO equipment_category_name_translation (equipment_category_id,translation_id)
+						VALUES((select id from equipment_category where equipment_category_key='43bc724a-1714-4516-be32-c1b0f1ef2f4d'),(select id from ec_en_name_transalation));
+			
+			WITH ec_de_name_transalation AS
+			(INSERT INTO translation (version,language,text) VALUES(0,'de','Speedbike') RETURNING id)
+			INSERT INTO equipment_category_name_translation (equipment_category_id,translation_id)
+						VALUES((select id from equipment_category where equipment_category_key='43bc724a-1714-4516-be32-c1b0f1ef2f4d'),(select id from ec_de_name_transalation));
+			
+			
+			INSERT INTO equipment_subcategory
+						(version,published,bluetooth_connectivity,equipment_category_id,equipment_subcategory_key)
+						VALUES (0,true,false,(select id from equipment_category where equipment_category_key='43bc724a-1714-4516-be32-c1b0f1ef2f4d'),'39bd95be-06bf-4fe0-8f6f-c42f9b01af6a');
+			
+			WITH esc_en_name_transalation AS
+			(INSERT INTO translation (version,language,text) VALUES(0,'en','sBike') RETURNING id)
+			INSERT INTO equipment_subcategory_name_translation (equipment_subcategory_id,translation_id)
+						VALUES((select id from equipment_subcategory where equipment_subcategory_key='39bd95be-06bf-4fe0-8f6f-c42f9b01af6a'),(select id from esc_en_name_transalation));
+			
+			WITH esc_de_name_transalation AS
+			(INSERT INTO translation (version,language,text) VALUES(0,'de','sBike') RETURNING id)
+			INSERT INTO equipment_subcategory_name_translation (equipment_subcategory_id,translation_id)
+						VALUES((select id from equipment_subcategory where equipment_subcategory_key='39bd95be-06bf-4fe0-8f6f-c42f9b01af6a'),(select id from esc_de_name_transalation));
+		</sql>
+		
+	</changeSet>
+	
+	<changeSet id="1701248770-13" author="sanmitha">
+		<renameColumn  
+            columnDataType="BIGINT"  
+            newColumnName="user_id"  
+            oldColumnName="account_id"   
+            schemaName="public"  
+            tableName="user_preference"/>  
+	</changeSet>
+	
+	<changeSet id="1701248770-14" author="sanmitha">
+		<!-- Create Mapping Table-->
+		<createTable tableName="user_preference_equipment_subcategory">
+			<column name="user_preference_id" type="BIGINT" />
+			<column name="equipment_subcategory_id" type="BIGINT" />
+		</createTable>
+		<!-- Foreign Key to Table 1-->
+		<addForeignKeyConstraint baseTableName="user_preference_equipment_subcategory"
+			baseColumnNames="user_preference_id"
+			constraintName="fk_user_preference_equipment_subcategory_user_preference"
+			referencedTableName="user_preference"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+		<!-- Foreign Key to Table 2-->
+		<addForeignKeyConstraint baseTableName="user_preference_equipment_subcategory"
+			baseColumnNames="equipment_subcategory_id"
+			constraintName="fk_user_preference_equipment_subcategory_equipment_subcategory"
+			referencedTableName="equipment_subcategory"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1701248770-15" author="sanmitha">
+		<!-- Create Sequence-->
+		<createSequence dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="workout_stage_id_seq"
+			startValue="1" />
+			
+		<!-- Create Table-->
+		<createTable tableName="workout_stage">
+			<column name="id" type="BIGINT" defaultValueSequenceNext="workout_stage_id_seq">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_workout_stage_id" />
+			</column>
+			<column name="name" type="VARCHAR2(50)" />
+			<column name="description" type="TEXT" />
+			<column name="duration" type="BIGINT"/>
+			<column name="workout_id" type="BIGINT" />
+		</createTable>
+			
+		<!-- Foreign Key to Table workout-->
+		<addForeignKeyConstraint baseTableName="workout_stage"
+			baseColumnNames="workout_id"
+			constraintName="fk-workout_stage-workout"
+			referencedTableName="workout"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+			
+	</changeSet>
+	
+	<changeSet id="1701248770-16" author="sanmitha">
+		<addColumn tableName="users">
+			<column name="user_preference_id" type="BIGINT" />
+		</addColumn>
+		<dropColumn tableName="user_preference">
+			<column name="user_id"></column>
+		</dropColumn>
+	</changeSet>
+	
+	<changeSet id="1701248770-17" author="sanmitha">
+		<dropColumn tableName="workout_stage">
+			<column name="name"></column>
+		</dropColumn>
+
+		<createTable tableName="workout_stage_name_translation">
+			<column name="workout_stage_id" type="BIGINT" />
+			<column name="translation_id" type="BIGINT" />
+		</createTable>
+		<!-- Foreign Key to Table 1-->
+		<addForeignKeyConstraint baseTableName="workout_stage_name_translation"
+			baseColumnNames="workout_stage_id"
+			constraintName="fk_workout_stage_name_translation_workout_stage"
+			referencedTableName="workout_stage"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+		<!-- Foreign Key to Table 2-->
+		<addForeignKeyConstraint baseTableName="workout_stage_name_translation"
+			baseColumnNames="translation_id"
+			constraintName="fk_workout_stage_name_translation_translation"
+			referencedTableName="translation"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1701248770-18" author="sanmitha">
+		<dropColumn tableName="workout_history">
+			<column name="session_id"></column>
+		</dropColumn>
+		<addColumn tableName="workout_history">
+			<column name="session_id" type="uuid" defaultValueComputed="uuid_generate_v4()">
+    			<constraints nullable="false" unique="true" />
+    			</column>
+		</addColumn>
+	</changeSet>
+	
+	<changeSet id="1701248770-19" author="sanmitha">
+		<addColumn tableName="workout_history_data">
+			<column name="time" type="TIMESTAMP">
+    		</column>
+		</addColumn>
+	</changeSet>
+
+	<changeSet  author="achri"  id="1701860785-62">  
+	    <createView 
+	            schemaName="public"  
+	            viewName="trainers_view">
+					SELECT 
+						t.id AS trainer_id, 
+						up.user_detail AS user_id,
+						u.mongo_objectid AS mongo_id,
+						u.name AS name,
+						u.email AS email,
+						t.created_by AS created_by,
+						t.created_date AS created_date,
+						t.last_modified_by AS last_modified_by,
+						t.last_modified_date AS last_modified_date
+						FROM user_persona up 
+						LEFT JOIN trainer t ON t.id=up.trainer_id
+						LEFT JOIN users u ON u.id = up.user_detail
+						WHERE up.trainer_id IS NOT NUll
+		</createView>  
+	</changeSet>
+	
+	<changeSet id="1701860785-63" author="achri">
+		<renameColumn  
+            columnDataType="BIGINT"  
+            newColumnName="week"  
+            oldColumnName="day"   
+            schemaName="public"  
+            tableName="training_programme_schedule_week"/>  
+	</changeSet>
+	
+	<changeSet id="1701860785-64" author="achri">
+		<sql>
+			INSERT INTO training_programme_activity_type (value,display_name,description,index)
+			VALUES
+			('WORKOUT','Workout','Workout activity type', 0),
+			('NUTRITION','Nutrition','Nutrition activity type', 1);
+		</sql>
+	</changeSet>
+	
+	<changeSet id="1701860785-65" author="achri">
+		<addForeignKeyConstraint baseTableName="training_programme"
+			baseColumnNames="level"
+			constraintName="fk_workout_difficulty_training_programme"
+			referencedTableName="workout_difficulty"
+			referencedColumnNames="value"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1701860785-66" author="achri">
+		<sql>
+			ALTER TABLE training_programme DROP COLUMN language CASCADE;
+			ALTER TABLE training_programme DROP COLUMN total_programme_time_in_weeks CASCADE;
+		</sql>
+	</changeSet>
+	
+	<changeSet id="1701860785-67" author="achri">
+		<addColumn tableName="training_programme_schedule_day">
+			<column name="rest_day" type="BOOLEAN" />
+		</addColumn>
+	</changeSet>
+	
+	<changeSet id="1701248770-20" author="sanmitha" >  
+	    <createView 
+	            schemaName="public"  
+	            viewName="workout_view">
+					SELECT w.*,COALESCE(x.count, 0) as count from workout w LEFT OUTER JOIN (SELECT count(*), workout_id from workout_history group by workout_id ) x ON w.id = x.workout_id;
+		</createView>  
+	</changeSet>
+	
+	<!-- supported_training_programme_language -->
+	<changeSet id="1701860785-21" author="sanmitha">
+		<createTable tableName="workout_supported_language">
+			<column name="workout_id" type="BIGINT" />
+			<column name="language" type="VARCHAR2(64)" />
+		</createTable>
+
+		<addForeignKeyConstraint baseTableName="workout_supported_language"
+			baseColumnNames="workout_id"
+			constraintName="fk_workout_id_workout_supported_language"
+			referencedTableName="workout"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+
+		<addForeignKeyConstraint baseTableName="workout_supported_language"
+			baseColumnNames="language"
+			constraintName="fk_language_value_workout_supported_language"
+			referencedTableName="language"
+			referencedColumnNames="value"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1701248770-22" author="sanmitha">
+		<!-- Create Sequence-->
+		<createSequence dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="workout_summary_id_seq"
+			startValue="1" />
+			
+		<!-- Create Table-->
+		<createTable tableName="workout_summary">
+			<column name="id" type="BIGINT" defaultValueSequenceNext="workout_summary_id_seq">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_workout_summary_id" />
+			</column>
+			<!-- Entity Audit -->
+			<column name="created_by" type="VARCHAR2(128)" />
+			<column name="created_date" type="TIMESTAMP" />
+			<column name="last_modified_by" type="VARCHAR2(128)"/>
+			<column name="last_modified_date" type="TIMESTAMP" />
+			<column name="version" type="INTEGER" />
+			<!-- Entity Properties -->
+			<column name="avg_bpm" type="NUMERIC(12,2)" />
+			<column name="total_calories" type="NUMERIC(12,2)" />
+			<column name="total_distance" type="NUMERIC(12,2)" />
+			<column name="total_elapsed_time" type="NUMERIC(12,2)" />
+			<column name="avg_frequency" type="NUMERIC(12,2)" />
+			<column name="avg_incline" type="NUMERIC(12,2)" />
+			<column name="avg_pace" type="NUMERIC(12,2)" />
+			<column name="total_power_consumption" type="NUMERIC(12,2)" />
+			<column name="avg_resistance" type="NUMERIC(12,2)" />
+			<column name="avg_speed" type="NUMERIC(12,2)" />
+		</createTable>
+		
+		<addColumn tableName="workout_history">
+			<column name="workout_summary_id" type="BIGINT" />
+		</addColumn>
+		
+		<!-- Foreign Key to Table workout_summary-->
+		<addForeignKeyConstraint baseTableName="workout_history"
+			baseColumnNames="workout_summary_id"
+			constraintName="fk-workout_history-workout_summary"
+			referencedTableName="workout_summary"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+
+	<changeSet id="1701860785-68" author="achri">
+		<sql>
+			INSERT INTO training_programme_activity_type (value,display_name,description,index)
+			VALUES
+			('RESTDAY','Rest Day','Day off from training programme routine', 2);
+		</sql>
+	</changeSet>
+	
+	<changeSet id="1701860785-69" author="achri">
+		<sql>
+			INSERT INTO training_programme_schedule_status (value,display_name,description,index)
+			VALUES
+			('LOCKED','Locked','Locked time slots that user has not accomplished yet.', 0),
+			('ACTIVE','Active','Currently active time slot/schedule.', 1),
+			('COMPLETED','Completed','Completed training slots', 2);
+		</sql>
+	</changeSet>
+	
+	<changeSet id="1701860785-70" author="achri">
+		<sql>
+			INSERT INTO user_training_programme_data_status (value,display_name,description,index)
+			VALUES
+			('ACTIVE','Active','Currently active training programme session.', 0),
+			('COMPLETED','Completed','Completed training programme.', 1),
+			('CANCELLED','Cancelled','Cancelled training slot.', 2);
+		</sql>
+	</changeSet>
+	
+	<changeSet id="1701860785-71" author="achri">
+		<renameColumn  
+            columnDataType="BIGINT"  
+            newColumnName="user_training_programme_data_id"  
+            oldColumnName="user_programme_data_id"   
+            schemaName="public"  
+            tableName="user_training_programme_schedule_week_data"/>  
+	</changeSet>
+	
+	<changeSet id="1701860785-72" author="achri">
+		<addColumn tableName="user_training_programme_schedule_day_data">
+			<column name="user_training_prog_week_id" type="BIGINT">
+			</column>
+		</addColumn>
+	
+		<addForeignKeyConstraint baseTableName="user_training_programme_schedule_day_data"
+			baseColumnNames="user_training_prog_week_id"
+			constraintName="fk_user_training_prog_week_id_user_training_programme_schedule_day_data"
+			referencedTableName="user_training_programme_schedule_week_data"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1701860785-73" author="achri">
+		<addColumn tableName="user_training_programme_schedule_time_slot_data">
+			<column name="user_training_prog_day_id" type="BIGINT">
+			</column>
+		</addColumn>
+	
+		<addForeignKeyConstraint baseTableName="user_training_programme_schedule_time_slot_data"
+			baseColumnNames="user_training_prog_day_id"
+			constraintName="fk_user_training_prog_day_id_user_training_programme_schedule_time_slot_data"
+			referencedTableName="user_training_programme_schedule_day_data"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet author="achri" id="1701860785-74">
+		<addColumn tableName="user_training_programme_data">
+			<column name="created_by" type="VARCHAR2(128)" />
+			<column name="created_date" type="TIMESTAMP" />
+			<column name="last_modified_by" type="VARCHAR2(128)" />
+			<column name="last_modified_date" type="TIMESTAMP" />
+			<column name="version" type="INTEGER" />
+		</addColumn>
+	</changeSet>
+	
+	<changeSet id="1701860785-75" author="achri">
+		<dropColumn tableName="user_training_programme_schedule_day_data">
+			<column name="user_programme_data_id"></column>
+		</dropColumn>
+		
+		<dropColumn tableName="user_training_programme_schedule_time_slot_data">
+			<column name="user_programme_data_id"></column>
+		</dropColumn>
+	</changeSet>
+	
+	<changeSet id="1701860785-76" author="achri">
+		<addForeignKeyConstraint baseTableName="user_training_programme_schedule_week_data"
+			baseColumnNames="user_training_programme_data_id"
+			constraintName="fk_user_prog_data_id_user_training_programme_schedule_week_data"
+			referencedTableName="user_training_programme_data"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1701860785-78" author="achri">
+		<addColumn tableName="training_programme_schedule_day">
+			<column name="created_by" type="VARCHAR2(128)" />
+			<column name="created_date" type="TIMESTAMP" />
+			<column name="last_modified_by" type="VARCHAR2(128)" />
+			<column name="last_modified_date" type="TIMESTAMP" />
+			<column name="version" type="INTEGER" defaultValue="0">
+				<constraints nullable="false"/>
+			</column>
+		</addColumn>
+
+		<addColumn tableName="training_programme_schedule_week">
+			<column name="created_by" type="VARCHAR2(128)" />
+			<column name="created_date" type="TIMESTAMP" />
+			<column name="last_modified_by" type="VARCHAR2(128)" />
+			<column name="last_modified_date" type="TIMESTAMP" />
+			<column name="version" type="INTEGER" defaultValue="0">
+				<constraints nullable="false"/>
+			</column>
+		</addColumn>
+		
+		<addColumn tableName="training_programme_schedule_time_slot">
+			<column name="activity_order" type="BIGINT"/>
+			<column name="created_by" type="VARCHAR2(128)" />
+			<column name="created_date" type="TIMESTAMP" />
+			<column name="last_modified_by" type="VARCHAR2(128)" />
+			<column name="last_modified_date" type="TIMESTAMP" />
+			<column name="version" type="INTEGER" defaultValue="0">
+				<constraints nullable="false"/>
+			</column>
+		</addColumn>
+		
+		<addColumn tableName="user_training_programme_schedule_day_data">
+			<column name="created_by" type="VARCHAR2(128)" />
+			<column name="created_date" type="TIMESTAMP" />
+			<column name="last_modified_by" type="VARCHAR2(128)" />
+			<column name="last_modified_date" type="TIMESTAMP" />
+			<column name="version" type="INTEGER" defaultValue="0">
+				<constraints nullable="false"/>
+			</column>
+		</addColumn>
+		
+		<addColumn tableName="user_training_programme_schedule_time_slot_data">
+			<column name="created_by" type="VARCHAR2(128)" />
+			<column name="created_date" type="TIMESTAMP" />
+			<column name="last_modified_by" type="VARCHAR2(128)" />
+			<column name="last_modified_date" type="TIMESTAMP" />
+			<column name="version" type="INTEGER" defaultValue="0">
+				<constraints nullable="false"/>
+			</column>
+		</addColumn>
+		
+		<addColumn tableName="user_training_programme_schedule_week_data">
+			<column name="created_by" type="VARCHAR2(128)" />
+			<column name="created_date" type="TIMESTAMP" />
+			<column name="last_modified_by" type="VARCHAR2(128)" />
+			<column name="last_modified_date" type="TIMESTAMP" />
+			<column name="version" type="INTEGER" defaultValue="0">
+				<constraints nullable="false"/>
+			</column>
+		</addColumn>
+	</changeSet>
+
+	<changeSet id="1701248770-23" author="sanmitha">
+		<dropColumn tableName="workout_rating">
+			<column name="workout_id"></column>
+		</dropColumn>
+		<dropColumn tableName="workout_rating">
+			<column name="workout_history_id"></column>
+		</dropColumn>
+		<addColumn tableName="workout_rating">
+			<column name="workout_id" type="BIGINT" >
+				<constraints nullable="false" />
+			</column>
+		</addColumn>
+		<addColumn tableName="workout_history">
+			<column name="workout_rating_id" type="BIGINT" >
+			</column>
+		</addColumn>
+		<!-- Foreign Key to Table workout_rating-->
+		<addForeignKeyConstraint baseTableName="workout_history"
+			baseColumnNames="workout_rating_id"
+			constraintName="fk-workout_history-workout_rating"
+			referencedTableName="workout_rating"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet  id="1701248770-24" author="sanmitha">  
+	    <createView 
+	            schemaName="public"  
+	            viewName="training_programme_view">
+					SELECT tpd.id,
+					    tp.published,
+					    tp.level,
+					    tp.created_by,
+					    tp.created_date,
+					    tp.last_modified_by,
+					    tp.last_modified_date,
+					    tp.version,
+					    tpd.status,
+					    tpd.user_id,
+					    tp.id AS programme_id
+						FROM user_training_programme_data tpd 
+						JOIN training_programme tp ON tpd.programme_id = tp.id;
+		</createView>  
+		
+		<createView 
+	            schemaName="public"  
+	            viewName="training_programme_week_view">
+					SELECT tpwd.id,
+					    tpw.programme_id,
+					    tpw.week,
+					    tpw.created_by,
+					    tpw.created_date,
+					    tpw.last_modified_by,
+					    tpw.last_modified_date,
+					    tpw.version,
+					    tpwd.status,
+					    tpwd.user_training_programme_data_id,
+					    tpwd.week_id
+						FROM user_training_programme_schedule_week_data tpwd
+						JOIN training_programme_schedule_week tpw ON tpwd.week_id = tpw.id;
+		</createView> 
+		
+		<createView 
+	            schemaName="public"  
+	            viewName="training_programme_day_view">
+						SELECT tpdd.id,
+						    tpd.week_id,
+						    tpd.day,
+						    tpd.rest_day,
+						    tpd.created_by,
+						    tpd.created_date,
+						    tpd.last_modified_by,
+						    tpd.last_modified_date,
+						    tpd.version,
+						    tpdd.status,
+						    tpdd.user_training_prog_week_id,
+						    tpdd.day_id
+							FROM user_training_programme_schedule_day_data tpdd
+							JOIN training_programme_schedule_day tpd ON tpdd.day_id = tpd.id;
+		</createView>   
+		
+		<createView 
+	            schemaName="public"  
+	            viewName="training_programme_time_slot_view">
+						SELECT tptsd.id,
+						    tpts.day_id,
+						    tpts.activity_type,
+						    tpts.workout_id,
+						    tpts.activity_order,
+						    tpts.created_by,
+						    tpts.created_date,
+						    tpts.last_modified_by,
+						    tpts.last_modified_date,
+						    tpts.version,
+						    tptsd.status,
+						    tptsd.user_training_prog_day_id,
+						    tptsd.workout_history_id,
+						    tptsd.time_slot_id
+							FROM user_training_programme_schedule_time_slot_data tptsd
+							JOIN training_programme_schedule_time_slot tpts ON tptsd.time_slot_id = tpts.id;
+		</createView>  
+	</changeSet>
+	
+	<changeSet id="1701248770-25" author="sanmitha">
+
+   		<dropForeignKeyConstraint  baseTableCatalogName="cat"  
+            baseTableName="workout"  
+            baseTableSchemaName="public"  
+            constraintName="fk-workout-workout_type"/>  
+            
+		<sql>
+			update workout_type set value='NORMAL' where index=2;
+			update workout set type='NORMAL' where type='ONDEMAND';
+		</sql>
+		
+		<addForeignKeyConstraint baseTableName="workout"
+			baseColumnNames="type"
+			constraintName="fk-workout-workout_type"
+			referencedTableName="workout_type"
+			referencedColumnNames="value"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1701860785-79" author="achri">
+		<createView 
+				schemaName="public" 
+				viewName="equipment_category_view">
+					SELECT 
+						t.id AS translation_id, 
+						ec.id AS category_id, 
+						t.text AS name, 
+						t.language AS language 
+						FROM equipment_category ec
+						JOIN equipment_category_name_translation n ON n.equipment_category_id = ec.id
+						JOIN translation t ON n.translation_id = t.id;
+		</createView>
+	</changeSet>
+	
+	<changeSet id="1701248770-26" author="sanmitha">
+		<addColumn tableName="equipment_category">
+			<column name="mongo_id" type="VARCHAR2(512)" />
+		</addColumn>
+		<addColumn tableName="equipment_subcategory">
+			<column name="mongo_id" type="VARCHAR2(512)" />
+		</addColumn>
+	</changeSet>
+	
+	<changeSet id="1701248770-27" author="sanmitha">
+		<addColumn tableName="workout">
+			<column name="start_date" type="TIMESTAMP" />
+		</addColumn>
+		<addColumn tableName="workout_history_data">
+			<column name="rpm" type="BIGINT" />
+			<column name="spm" type="BIGINT" />
+		</addColumn>
+		
+		<!-- Create Sequence-->
+		<createSequence dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="workout_video_id_seq"
+			startValue="1" />
+			
+		<!-- Create Table-->
+		<createTable tableName="workout_video">
+			<column name="id" type="BIGINT" defaultValueSequenceNext="workout_video_id_seq">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_workout_video_id" />
+			</column>
+			<column name="type" type="VARCHAR2(40)" />
+			<column name="workout_id" type="BIGINT" />
+			<column name="file_id" type="BIGINT"/>
+		</createTable>
+			
+		<!-- Foreign Key to Table workout-->
+		<addForeignKeyConstraint baseTableName="workout_video"
+			baseColumnNames="workout_id"
+			constraintName="fk-workout_video-workout"
+			referencedTableName="workout"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+			
+		<!-- Foreign Key to Table file-->
+		<addForeignKeyConstraint baseTableName="workout_video"
+			baseColumnNames="file_id"
+			constraintName="fk-workout_video-file"
+			referencedTableName="file"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+			
+		<!-- Create Sequence-->
+		<createSequence dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="workout_video_type_id_seq"
+			startValue="1" />
+			
+		<!-- Create Table-->
+		<createTable tableName="workout_video_type">
+			<column name="id" type="BIGINT" defaultValueSequenceNext="workout_video_type_id_seq">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_workout_video_type_id" />
+			</column>
+			<column name="value" type="VARCHAR2(64)" />
+			<column name="display_name" type="VARCHAR2(64)" />
+			<column name="description" type="TEXT" />
+			<column name="index" type="BIGINT" />
+		</createTable>
+			
+		<!-- Add Unique Constraint-->
+		<addUniqueConstraint
+			columnNames="value"
+			constraintName="unique-workout_video_type-value"
+			tableName="workout_video_type" />
+	
+		<sql>
+			INSERT INTO workout_video_type (value, display_name, description, index)
+			VALUES
+			('WORKOUT_VIDEO', 'Workout Video', 'Workout Video', 0);
+		</sql>
+			
+		<!-- Foreign Key to Table trainer-->
+		<addForeignKeyConstraint baseTableName="workout_video"
+			baseColumnNames="type"
+			constraintName="fk-workout_video-workout_video_type"
+			referencedTableName="workout_video_type"
+			referencedColumnNames="value"
+			onDelete="CASCADE" />
+	
+		<!-- Add Unique Constraint-->
+		<addUniqueConstraint
+			columnNames="type,workout_id"
+			constraintName="unique-workout_video-type-workout_id"
+			tableName="workout_video" />
+	</changeSet>
+
+	<changeSet id="1701248770-28" author="sanmitha">
+		<addColumn tableName="workout">
+			<column name="status" type="VARCHAR2(56)" />
+		</addColumn>
+	</changeSet>
+
+	<changeSet id="1702988382-1" author="Asutosh">
+		<addColumn tableName="trainer">
+			<column name="mongo_objectid" type="VARCHAR2(120)">
+			</column>
+		</addColumn>
+	</changeSet>
+	
+	<changeSet id="1701860785-80" author="achri">
+		<addColumn tableName="training_programme">
+			<column name="language" type="VARCHAR2(64)" />		
+		</addColumn>
+	</changeSet>
+	
+	<changeSet id="1701248770-29" author="sanmitha">
+		<addColumn tableName="workout_summary">
+			<column name="avg_rpm" type="BIGINT" />
+			<column name="avg_spm" type="BIGINT" />
+		</addColumn>
+	</changeSet>
+
+	<changeSet id="1703148707-1" author="banchan">
+		<!-- Insert Data-->
+		<sqlFile
+			path="../sql/TrainingProgrammeEmails.sql"
+			relativeToChangelogFile="true" />
+	</changeSet>
+	
+	<changeSet id="1701248770-30" author="sanmitha" >  
+		<dropView  
+            ifExists="true"
+            schemaName="public"
+            viewName="workout_view"/>
+	    <createView 
+	            schemaName="public"  
+	            viewName="workout_view">
+					SELECT w.*,COALESCE(x.count, 0) as count from workout w LEFT OUTER JOIN (SELECT count(*), workout_id from workout_history group by workout_id ) x ON w.id = x.workout_id;
+		</createView>  
+	</changeSet>
+	
+	<changeSet id="1701682388-1" author="Asutosh">
+		<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="create_news_sequence"
+			startValue="1" />
+			<createTable tableName="news">
+			<column name="id" type="BIGINT"
+				defaultValueSequenceNext="create_news_sequence">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_news_id" />
+			</column>
+			<column name="title" type="VARCHAR2(200)" />
+			<column name="description" type="TEXT" />
+			<column name="type" type="VARCHAR2(10)" />
+			<column name="image" type="VARCHAR2(50)" />
+			<column name="difficulty" type="VARCHAR2(50)" />
+			<column name="user_id" type="VARCHAR2(50)" />
+			<column name="trainer_id" type="VARCHAR2(50)" />
+			<column name="publish" type="VARCHAR2(50)" />
+			<column name="section" type="VARCHAR2(10)" />
+			<column name="created_by" type="VARCHAR2(128)" />
+			<column name="created_date" type="TIMESTAMP" />
+			<column name="last_modified_by" type="VARCHAR2(128)"/>
+			<column name="last_modified_date" type="TIMESTAMP" />
+			<column name="version" type="INTEGER" />
+		</createTable>
+	</changeSet>
+
+	<changeSet id="1701682388-3" author="asutosh">
+		<!-- Create Mapping Table-->
+		<createTable tableName="news_description_translation">
+			<column name="news_id" type="BIGINT" />
+			<column name="translation_id" type="BIGINT" />
+		</createTable>
+		<!-- Foreign Key to Table 1-->
+		<addForeignKeyConstraint baseTableName="news_description_translation"
+			baseColumnNames="news_id"
+			constraintName="fk_news_description_translation"
+			referencedTableName="news"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+		<!-- Foreign Key to Table 2-->
+		<addForeignKeyConstraint baseTableName="news_description_translation"
+			baseColumnNames="translation_id"
+			constraintName="fk_news_description_translation_translation"
+			referencedTableName="translation"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet author="asutosh" id="1701682388-4">
+		<modifyDataType
+			columnName="publish"
+			newDataType="BOOLEAN"
+			schemaName="public"
+			tableName="news" />
+	</changeSet>
+	
+	<changeSet id="1701682388-5" author="asutosh">
+		<!-- Create Mapping Table-->
+		<createTable tableName="news_title_translation">
+			<column name="news_id" type="BIGINT" />
+			<column name="translation_id" type="BIGINT" />
+		</createTable>
+		<!-- Foreign Key to Table 1-->
+		<addForeignKeyConstraint baseTableName="news_title_translation"
+			baseColumnNames="news_id"
+			constraintName="fk_news_title_translation"
+			referencedTableName="news"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+		<!-- Foreign Key to Table 2-->
+		<addForeignKeyConstraint baseTableName="news_title_translation"
+			baseColumnNames="translation_id"
+			constraintName="fk_news_title_translation_translation"
+			referencedTableName="translation"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1701682388-6" author="Asutosh">
+			<sql>
+				ALTER TABLE news DROP COLUMN title,
+				DROP COLUMN description,
+				DROP COLUMN image;
+			</sql>
+			<modifyDataType
+			columnName="user_id"
+			newDataType="BIGINT"
+			schemaName="public"
+			tableName="news" />
+			<modifyDataType
+			columnName="trainer_id"
+			newDataType="BIGINT"
+			schemaName="public"
+			tableName="news" />
+			<modifyDataType
+			columnName="section"
+			newDataType="VARCHAR2(20)"
+			schemaName="public"
+			tableName="news" />
+			<modifyDataType
+			columnName="type"
+			newDataType="VARCHAR2(20)"
+			schemaName="public"
+			tableName="news" />
+			<addForeignKeyConstraint baseTableName="news"
+			baseColumnNames="user_id"
+			constraintName="fk_news_user_id"
+			referencedTableName="users"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1701682388-8" author="Asutosh">
+			<modifyDataType
+			columnName="section"
+			newDataType="VARCHAR2(50)"
+			schemaName="public"
+			tableName="news" />
+			<modifyDataType
+			columnName="type"
+			newDataType="VARCHAR2(50)"
+			schemaName="public"
+			tableName="news" />
+	</changeSet>
+	
+	<changeSet id="1701682388-2" author="asutosh">
+		<!-- Create Sequence-->
+		<createSequence dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="news_image_id_seq"
+			startValue="1" />
+			
+		<!-- Create Table-->
+		<createTable tableName="news_image">
+			<column name="id" type="BIGINT" defaultValueSequenceNext="news_image_id_seq">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_news_image_id" />
+			</column>
+			<column name="type" type="VARCHAR2(40)" />
+			<column name="news_id" type="BIGINT" />
+			<column name="file_id" type="BIGINT"/>
+		</createTable>
+		<!-- Foreign Key to Table 1-->
+		<addForeignKeyConstraint baseTableName="news_image"
+			baseColumnNames="news_id"
+			constraintName="fk_news_image"
+			referencedTableName="news"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+		<!-- Foreign Key to Table 2-->
+		<addForeignKeyConstraint baseTableName="news_image"
+			baseColumnNames="file_id"
+			constraintName="fk_news_image-file"
+			referencedTableName="file"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+
+	
+	<changeSet id="1700652480-12" author="Asutosh">
+			<sql>
+				ALTER TABLE news DROP COLUMN user_id;
+			</sql>
+	</changeSet>
+	
+	<changeSet id="1701682388-13" author="asutosh">
+		<!-- Create Sequence-->
+		<createSequence dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="news_video_id_seq"
+			startValue="1" />
+			
+		<!-- Create Table-->
+		<createTable tableName="news_video">
+			<column name="id" type="BIGINT" defaultValueSequenceNext="news_video_id_seq">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_news_video_id" />
+			</column>
+			<column name="type" type="VARCHAR2(40)" />
+			<column name="news_id" type="BIGINT" />
+			<column name="file_id" type="BIGINT"/>
+		</createTable>
+		<!-- Foreign Key to Table 1-->
+		<addForeignKeyConstraint baseTableName="news_video"
+			baseColumnNames="news_id"
+			constraintName="fk_news_video"
+			referencedTableName="news"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+		<!-- Foreign Key to Table 2-->
+		<addForeignKeyConstraint baseTableName="news_video"
+			baseColumnNames="file_id"
+			constraintName="fk_news-video"
+			referencedTableName="file"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1701934112-1" author="Asutosh">
+		<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="create_faq_sequence"
+			startValue="1" />
+			<createTable tableName="faq">
+			<column name="id" type="BIGINT"
+				defaultValueSequenceNext="create_faq_sequence">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_faq_id" />
+			</column>
+			<column name="type" type="VARCHAR2(50)" />
+			<column name="publish" type="BOOLEAN" />
+			<column name="created_by" type="VARCHAR2(128)" />
+			<column name="created_date" type="TIMESTAMP" />
+			<column name="last_modified_by" type="VARCHAR2(128)"/>
+			<column name="last_modified_date" type="TIMESTAMP" />
+			<column name="version" type="INTEGER" />
+		</createTable>
+	</changeSet>
+	
+	<changeSet id="1701934112-2" author="asutosh">
+		<!-- Create Mapping Table-->
+		<createTable tableName="faq_description_translation">
+			<column name="faq_id" type="BIGINT" />
+			<column name="translation_id" type="BIGINT" />
+		</createTable>
+		<!-- Foreign Key to Table 1-->
+		<addForeignKeyConstraint baseTableName="faq_description_translation"
+			baseColumnNames="faq_id"
+			constraintName="fk_faq_description_translation_translation"
+			referencedTableName="faq"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+		<!-- Foreign Key to Table 2-->
+		<addForeignKeyConstraint baseTableName="faq_description_translation"
+			baseColumnNames="translation_id"
+			constraintName="fk_translation_description_translation_translation"
+			referencedTableName="translation"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1701934112-3" author="asutosh">
+		<!-- Create Mapping Table-->
+		<createTable tableName="faq_title_translation">
+			<column name="faq_id" type="BIGINT" />
+			<column name="translation_id" type="BIGINT" />
+		</createTable>
+		<!-- Foreign Key to Table 1-->
+		<addForeignKeyConstraint baseTableName="faq_title_translation"
+			baseColumnNames="faq_id"
+			constraintName="fk_faq_title_translation_faq"
+			referencedTableName="faq"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+		<!-- Foreign Key to Table 2-->
+		<addForeignKeyConstraint baseTableName="faq_title_translation"
+			baseColumnNames="translation_id"
+			constraintName="fk_faq_title_translation_translation"
+			referencedTableName="translation"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1702377260-1" author="Asutosh">
+		<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="create_faq_enum_sequence"
+			startValue="1" />
+			<createTable tableName="faq_enum">
+			<column name="id" type="BIGINT"
+				defaultValueSequenceNext="create_faq_enum_sequence">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_faq_enum_id" />
+			</column>
+			<column name="value" type="VARCHAR2(64)" />
+			<column name="description" type="TEXT" />
+			<column name="index" type="INTEGER" />
+		</createTable>
+	</changeSet>
+	
+	<changeSet id="1702377260-2" author="asutosh">
+		<!-- Create Mapping Table-->
+		<createTable tableName="faq_enum_display_name_translation">
+			<column name="faq_enum_id" type="BIGINT" />
+			<column name="translation_id" type="BIGINT" />
+		</createTable>
+		<!-- Foreign Key to Table 1-->
+		<addForeignKeyConstraint baseTableName="faq_enum_display_name_translation"
+			baseColumnNames="faq_enum_id"
+			constraintName="fk_faq_enum_display_name_translation"
+			referencedTableName="faq_enum"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+		<!-- Foreign Key to Table 2-->
+		<addForeignKeyConstraint baseTableName="faq_enum_display_name_translation"
+			baseColumnNames="translation_id"
+			constraintName="fk_translation_enum_display_name_translation"
+			referencedTableName="translation"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1702377260-3" author="Asutosh">
+		<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="create_news_category_enum_sequence"
+			startValue="1" />
+			<createTable tableName="news_category_enum">
+			<column name="id" type="BIGINT"
+				defaultValueSequenceNext="create_news_category_enum_sequence">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_news_category_enum_id" />
+			</column>
+			<column name="value" type="VARCHAR2(64)" />
+			<column name="description" type="TEXT" />
+			<column name="index" type="INTEGER" />
+		</createTable>
+	</changeSet>
+	
+	<changeSet id="1702377260-4" author="asutosh">
+		<!-- Create Mapping Table-->
+		<createTable tableName="news_category_enum_display_name_translation">
+			<column name="news_category_enum_id" type="BIGINT" />
+			<column name="translation_id" type="BIGINT" />
+		</createTable>
+		<!-- Foreign Key to Table 1-->
+		<addForeignKeyConstraint baseTableName="news_category_enum_display_name_translation"
+			baseColumnNames="news_category_enum_id"
+			constraintName="fk_news_category_enum_display_name_translation"
+			referencedTableName="news_category_enum"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+		<!-- Foreign Key to Table 2-->
+		<addForeignKeyConstraint baseTableName="news_category_enum_display_name_translation"
+			baseColumnNames="translation_id"
+			constraintName="fk_translation_news_category_display_name_translation"
+			referencedTableName="translation"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1702377260-5" author="Asutosh">
+		<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="create_news_type_enum_sequence"
+			startValue="1" />
+			<createTable tableName="news_type_enum">
+			<column name="id" type="BIGINT"
+				defaultValueSequenceNext="create_news_type_enum_sequence">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_news_type_enum_id" />
+			</column>
+			<column name="value" type="VARCHAR2(64)" />
+			<column name="description" type="TEXT" />
+			<column name="index" type="INTEGER" />
+			<column name="news_category" type="VARCHAR2(64)" />
+		</createTable>
+	</changeSet>
+	
+	<changeSet id="1702377260-6" author="asutosh">
+		<!-- Create Mapping Table-->
+		<createTable tableName="news_type_enum_display_name_translation">
+			<column name="news_type_enum_id" type="BIGINT" />
+			<column name="translation_id" type="BIGINT" />
+		</createTable>
+		<!-- Foreign Key to Table 1-->
+		<addForeignKeyConstraint baseTableName="news_type_enum_display_name_translation"
+			baseColumnNames="news_type_enum_id"
+			constraintName="fk_news_type_enum_display_name_translation"
+			referencedTableName="news_type_enum"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+		<!-- Foreign Key to Table 2-->
+		<addForeignKeyConstraint baseTableName="news_type_enum_display_name_translation"
+			baseColumnNames="translation_id"
+			constraintName="fk_translation_news_type_display_name_translation"
+			referencedTableName="translation"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1702377260-7" author="asutosh">
+		<sqlFile
+			path="../sql/news_faq_enum.sql"
+			relativeToChangelogFile="true" splitStatements="false"/>
+	</changeSet>
+
+    <changeSet id="1702533051-1" author="asutosh">
+		<addForeignKeyConstraint baseTableName="news"
+			baseColumnNames="trainer_id"
+			constraintName="fk_news_trainer_id"
+			referencedTableName="trainer"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	  
+	<changeSet id="1703165106-1" author="achri">
+		<dropView 
+            ifExists="true"
+            schemaName="public"
+            viewName="training_programme_view"/>
+		<createView 
+	            schemaName="public"  
+	            viewName="training_programme_view">
+					SELECT tpd.id,
+					    tp.published,
+					    tp.level,
+					    tp.created_by,
+					    tp.created_date,
+					    tp.last_modified_by,
+					    tp.last_modified_date,
+					    tp.version,
+					    tpd.status,
+					    tpd.user_id,
+					    tp.language,
+					    tp.id AS programme_id
+						FROM user_training_programme_data tpd 
+						JOIN training_programme tp ON tpd.programme_id = tp.id
+		</createView>  
+	</changeSet>
+	
+	<changeSet id="1701248770-31" author="sanmitha">
+		<sql>
+			INSERT INTO language (value,display_name,description,index)
+			VALUES
+			('es','Spanish','Spanish', 2),
+			('it','Italian','Italian', 3),
+			('fr','French','French', 3);
+		</sql>
+	</changeSet>
+	
+	<changeSet id="1703165106-2" author="achri">
+		<addForeignKeyConstraint baseTableName="training_programme"
+			baseColumnNames="language"
+			constraintName="fl_language_training_programme"
+			referencedTableName="language" 
+			referencedColumnNames="value"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1703165106-3" author="achri">
+		<addColumn tableName="users">
+			<column name="onboarded_date" type="TIMESTAMP" />
+		</addColumn>
+	</changeSet>
+	
+	<changeSet id="1701248770-32" author="sanmitha">
+		<addColumn tableName="customer">
+			<column name="workout_perweek" type="VARCHAR2(64)" />
+			<column name="most_timespent" type="VARCHAR2(512)" />
+			<column name="training_target" type="VARCHAR2(512)" />
+		</addColumn>
+		<addColumn tableName="user_preference">
+			<column name="distance_unit" type="VARCHAR2(64)" />
+			<column name="imperial" type="BOOLEAN" />
+		</addColumn>
+	</changeSet>
+	
+		<changeSet id="1703165106-4" author="achri">
+		<dropView viewName="equipment_category_view" />
+		<createView viewName="equipment_subcategory_view">
+			SELECT 
+					t.id AS translation_id, 
+					es.id AS sub_category_id, 
+					t.text AS name, 
+					t.language AS language 
+					FROM equipment_subcategory es
+					JOIN equipment_subcategory_name_translation n ON n.equipment_subcategory_id = es.id
+					JOIN translation t ON n.translation_id = t.id;
+		</createView>
+	</changeSet>
+	
+	
+	<changeSet id="1703165106-5" author="achri">
+		<renameColumn tableName="user_training_programme_schedule_week_data" 
+			oldColumnName="feedback" 
+			newColumnName="feedback_experience" />
+			
+		<addColumn tableName="user_training_programme_schedule_week_data">
+			<column name="feedback_intensity" type="VARCHAR2(128)" />
+			<column name="feedback_motivation" type="VARCHAR2(128)"/>
+		</addColumn>
+	</changeSet>
+	
+	<changeSet id="1703165106-6" author="achri">
+		<addColumn tableName="training_programme">
+			<column name="total_number_of_weeks" type="BIGINT" />
+		</addColumn>
+		
+		<sql>
+			UPDATE training_programme SET total_number_of_weeks = (SELECT COUNT(*) FROM training_programme_schedule_week WHERE programme_id = training_programme.id);
+		</sql>
+	</changeSet>
+	
+	<changeSet id="1703165106-7A" author="achri">
+		<sql>
+			UPDATE training_programme_schedule_time_slot SET activity_type='WORKOUT' WHERE activity_type='RESTDAY';
+		</sql>
+	</changeSet>
+	
+	<changeSet id="1703165106-7" author="achri">
+		<sql>
+			DELETE FROM training_programme_activity_type WHERE value='RESTDAY';
+		</sql>
+	</changeSet>
+
+	<changeSet id="1703592743-1" author="banchan">
+		<!-- Insert Data-->
+		<sqlFile
+			path="../sql/TrainingProgrammeEmailUpdates.sql"
+			relativeToChangelogFile="true" />
+	</changeSet>
+	
+	<changeSet id="1703745081-1" author="achri">
+		<createView viewName="training_programme_stats_view">
+			SELECT tp.id AS programme_id, 
+			COALESCE(ud.count, 0) AS active_users,
+			CASE WHEN COALESCE(ud.count, 0) > 0 THEN false 
+				ELSE true
+				END unpublishable
+			FROM training_programme tp 
+				LEFT OUTER JOIN (SELECT programme_id, COUNT(*) FROM user_training_programme_data 
+				WHERE status = 'ACTIVE' 
+				GROUP BY programme_id) ud ON tp.id = ud.programme_id;
+		</createView>
+	</changeSet>
+	
+	
+	<changeSet id="1701248770-33" author="sanmitha">
+		<addColumn tableName="equipment_category">
+			<column name="priority" type="BIGINT" />
+		</addColumn>
+		<addColumn tableName="workout">
+			<column name="count" type="BIGINT" />
+		</addColumn>
+	</changeSet>
+		
+	<changeSet id="1701248770-35" author="sanmitha">
+		<sql>
+		update workout as ws set count = 
+		     (select COALESCE(x.count, 0::bigint) from workout w
+		     LEFT JOIN (SELECT count(*) AS count,
+	         workout_history.workout_id
+	          FROM workout_history
+	          GROUP BY workout_history.workout_id) x ON w.id = x.workout_id 
+	          WHERE w.id = ws.id);
+        </sql>
+	</changeSet>
+	
+	<changeSet id="1701248770-36" author="sanmitha" >  
+		<dropView  
+            ifExists="true"
+            schemaName="public"
+            viewName="workout_view"/>
+	    <createView 
+	            schemaName="public"  
+	            viewName="workout_view">
+					SELECT 
+						w.*, 
+						string_agg(DISTINCT t.text, ', ') AS titles, 
+						string_agg(distinct sl.language, ', ') AS supported_languages, 
+						string_agg(DISTINCT sc.id::TEXT, ', ') AS supported_subcategories, 
+						string_agg(DISTINCT sc.equipment_category_id::TEXT, ', ') AS supported_categories, 
+						string_agg(DISTINCT trainer.id::TEXT, ', ') AS trainer_ids, 
+						string_agg(DISTINCT trainer.name, ', ') AS trainer_names 
+						FROM workout w
+							JOIN workout_title_translation tt ON tt.workout_id = w.id
+							JOIN translation t ON tt.translation_id = t.id
+							JOIN workout_supported_language sl ON sl.workout_id = w.id
+							JOIN supported_workout_equipment_subcategory ssc ON ssc.workout_id = w.id
+							JOIN equipment_subcategory sc ON ssc.equipment_subcategory_id = sc.id
+							JOIN workout_trainer wt ON wt.workout_id = w.id
+							JOIN trainer ON wt.trainer_id = trainer.id
+						WHERE w.type != 'QUICKSTART' AND w.published = TRUE AND w.status = 'ACTIVE'
+						GROUP BY w.id;
+		</createView>  
+	</changeSet>
+	
+	<changeSet id="1701248770-37" author="sanmitha" >  
+		<dropView  
+            ifExists="true"
+            schemaName="public"
+            viewName="workout_view"/>
+	    <createView 
+	            schemaName="public"  
+	            viewName="workout_view">
+					SELECT 
+					w.*, 
+					string_agg(DISTINCT t.text, ', ') AS titles, 
+					string_agg(DISTINCT CONCAT('{', sl.language, '}'), ', ') AS supported_languages, 
+					string_agg(DISTINCT CONCAT('{', sc.id::TEXT, '}'), ', ') AS supported_subcategories, 
+					string_agg(DISTINCT CONCAT('{', sc.equipment_category_id::TEXT, '}'), ', ') AS supported_categories, 
+					string_agg(DISTINCT CONCAT('{', trainer.id::TEXT, '}'), ', ') AS trainer_ids, 
+					string_agg(DISTINCT trainer.name, ', ') AS trainer_names 
+					FROM workout w
+						JOIN workout_title_translation tt ON tt.workout_id = w.id
+						JOIN translation t ON tt.translation_id = t.id
+						JOIN workout_supported_language sl ON sl.workout_id = w.id
+						JOIN supported_workout_equipment_subcategory ssc ON ssc.workout_id = w.id
+						JOIN equipment_subcategory sc ON ssc.equipment_subcategory_id = sc.id
+						JOIN workout_trainer wt ON wt.workout_id = w.id
+						JOIN trainer ON wt.trainer_id = trainer.id
+					WHERE w.type != 'QUICKSTART' AND w.published = TRUE AND w.status = 'ACTIVE'
+					GROUP BY w.id;
+			</createView>  
+	</changeSet>
+
+	<changeSet id="1700200341-1" author="sanmitha">
+		<createSequence dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="scheduler_job_info_id_seq"
+			startValue="1" />
+			
+		<!-- Create Table-->
+		<createTable tableName="scheduler_job_info">
+			<column name="id" type="BIGINT" defaultValueSequenceNext="scheduler_job_info_id_seq">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_scheduler_job_info_id" />
+			</column>
+			<column name="job_id" type="VARCHAR2(64)" />
+			<column name="job_name" type="VARCHAR2(64)" />
+			<column name="job_group" type="VARCHAR2(64)" />
+			<column name="job_status" type="VARCHAR2(64)" />
+			<column name="job_class" type="VARCHAR2(64)" />
+			<column name="cron_expression" type="VARCHAR2(64)" />
+			<column name="description" type="VARCHAR2(64)" />
+			<column name="interface_name" type="VARCHAR2(64)" />
+			<column name="repeat_time" type="BIGINT" />
+			<column name="cron_job" type="BOOLEAN" />
+			<column name="job_data_map" type="TEXT" />
+		</createTable>
+	</changeSet>
+	
+	
+	<changeSet id="1700200341-2" author="sanmitha">
+		<createSequence dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="scheduler_event_trigger_id_seq"
+			startValue="1" />
+			
+		<!-- Create Table-->
+		<createTable tableName="scheduler_event_trigger">
+			<column name="id" type="BIGINT" defaultValueSequenceNext="scheduler_event_trigger_id_seq">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_scheduler_event_trigger_id" />
+			</column>
+			<column name="status" type="VARCHAR2(64)" />
+			<column name="scheduler_job_info_id" type="BIGINT" />
+			<column name="created_date" type="TIMESTAMP" />
+		</createTable>
+	</changeSet>
+	
+	<changeSet id="1700200341-3" author="sanmitha">
+		<sql>
+			CREATE SCHEMA IF NOT EXISTS "quartz";
+		</sql>
+		<sqlFile
+			path="../sql/quartz_table.sql"
+			relativeToChangelogFile="true" />
+	</changeSet>
+	
+	<changeSet id="1704663585-1" author="banchan">
+		<addColumn tableName="scheduler_job_info">
+			<column name="start_time" type="TIMESTAMP" />
+			<column name="repeat_count" type="INTEGER" />
+		</addColumn>
+	</changeSet>
+	
+	<changeSet id="1704663585-2" author="banchan">
+		<addColumn tableName="scheduler_job_info">
+			<column name="trigger_topic" type="VARCHAR2(512)" />
+		</addColumn>
+	</changeSet>
+	
+	<changeSet id="1704663585-3" author="sanmitha">
+		<addColumn tableName="scheduler_job_info">
+			<column name="end_time" type="TIMESTAMP" />
+		</addColumn>
+	</changeSet>
+	
+	<changeSet id="1704663585-4" author="banchan">
+		<sqlFile
+			path="../sql/trainingProgrammePushNotifications.sql"
+			relativeToChangelogFile="true" />
+	</changeSet>
+		
+	<changeSet id="1704890085-1" author="sanmitha">
+		<addNotNullConstraint
+           columnName="count"  
+           constraintName="workout-count-not_null"  
+           defaultNullValue="0"  
+           schemaName="public" 
+           tableName="workout"  
+           validate="true"/> 
+	</changeSet>
+
+	<changeSet id="1704283421-1" author="asutosh">
+		<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="create_issue_type_enum_sequence"
+			startValue="1" />
+			<createTable tableName="issue_type_enum">
+			<column name="id" type="BIGINT"
+				defaultValueSequenceNext="create_issue_type_enum_sequence">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_issue_type_id" />
+			</column>
+			<column name="value" type="VARCHAR2(64)" />
+			<column name="description" type="TEXT" />
+			<column name="index" type="INTEGER" />
+		</createTable>
+	</changeSet>
+	
+	<changeSet id="1704283421-2" author="asutosh">
+		<!-- Create Mapping Table-->
+		<createTable tableName="issue_type_enum_display_name_translation">
+			<column name="issue_type_enum_id" type="BIGINT" />
+			<column name="translation_id" type="BIGINT" />
+		</createTable>
+		<!-- Foreign Key to Table 1-->
+		<addForeignKeyConstraint baseTableName="issue_type_enum_display_name_translation"
+			baseColumnNames="issue_type_enum_id"
+			constraintName="fk_issue_type_enum_display_name_translation"
+			referencedTableName="issue_type_enum"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+		<!-- Foreign Key to Table 2-->
+		<addForeignKeyConstraint baseTableName="issue_type_enum_display_name_translation"
+			baseColumnNames="translation_id"
+			constraintName="fk_translation_issue_type_display_name_translation"
+			referencedTableName="translation"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1704283421-3" author="Asutosh">
+		<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="create_issue_reason_enum_sequence"
+			startValue="1" />
+			<createTable tableName="issue_reason_enum">
+			<column name="id" type="BIGINT"
+				defaultValueSequenceNext="create_issue_reason_enum_sequence">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_issue_reason_enum_id" />
+			</column>
+			<column name="value" type="VARCHAR2(64)" />
+			<column name="description" type="TEXT" />
+			<column name="index" type="INTEGER" />
+			<column name="issue_type" type="VARCHAR2(64)" />
+		</createTable>
+	</changeSet>
+	
+	<changeSet id="1704283421-4" author="asutosh">
+		<!-- Create Mapping Table-->
+		<createTable tableName="issue_reason_enum_display_name_translation">
+			<column name="issue_reason_enum_id" type="BIGINT" />
+			<column name="translation_id" type="BIGINT" />
+		</createTable>
+		<!-- Foreign Key to Table 1-->
+		<addForeignKeyConstraint baseTableName="issue_reason_enum_display_name_translation"
+			baseColumnNames="issue_reason_enum_id"
+			constraintName="fk_issue_reason_enum_display_name_translation"
+			referencedTableName="issue_reason_enum"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+		<!-- Foreign Key to Table 2-->
+		<addForeignKeyConstraint baseTableName="issue_reason_enum_display_name_translation"
+			baseColumnNames="translation_id"
+			constraintName="fk_translation_issue_reason_display_name_translation"
+			referencedTableName="translation"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+
+    <changeSet id="1704283421-5" author="asutosh">
+		<!-- Insert Data-->
+		<sqlFile
+			path="../sql/feedback_issue_type_reason.sql"
+			relativeToChangelogFile="true" splitStatements="false"/>
+	</changeSet>
+	
+	<changeSet id="1704283421-6" author="asutosh">
+		<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="create_country_sequence"
+			startValue="1" />
+			<createTable tableName="country">
+			<column name="id" type="BIGINT"
+				defaultValueSequenceNext="create_country_sequence">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_country_id" />
+			</column>
+			<column name="name" type="VARCHAR2(70)" />
+			<column name="iso" type="VARCHAR2(10)" />
+		</createTable>
+	</changeSet>
+	
+	<changeSet id="1704283421-7" author="asutosh">
+		<!-- Insert Data-->
+		<sqlFile
+			path="../sql/country.sql"
+			relativeToChangelogFile="true" splitStatements="false"/>
+	</changeSet>
+	
+	<changeSet id="1704283421-8" author="asutosh">
+		<!-- Create Sequence-->
+		<createSequence dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="feedback_image_id_seq"
+			startValue="1" />
+			
+		<!-- Create Table-->
+		<createTable tableName="feedback_image">
+			<column name="id" type="BIGINT" defaultValueSequenceNext="feedback_image_id_seq">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_feedback_image_id" />
+			</column>
+			<column name="type" type="VARCHAR2(40)" />
+			<column name="feedback_id" type="BIGINT" />
+			<column name="file_id" type="BIGINT"/>
+		</createTable>
+		<!-- Foreign Key to Table 1-->
+		<addForeignKeyConstraint baseTableName="feedback_image"
+			baseColumnNames="feedback_id"
+			constraintName="fk_feedback_image"
+			referencedTableName="feedback"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+		<!-- Foreign Key to Table 2-->
+		<addForeignKeyConstraint baseTableName="feedback_image"
+			baseColumnNames="file_id"
+			constraintName="fk_feedback_image-file"
+			referencedTableName="file"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1704283421-9" author="asutosh">
+		<!-- Create Sequence-->
+		<createSequence dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="feedback_video_id_seq"
+			startValue="1" />
+			
+		<!-- Create Table-->
+		<createTable tableName="feedback_video">
+			<column name="id" type="BIGINT" defaultValueSequenceNext="feedback_video_id_seq">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_feedback_video_id" />
+			</column>
+			<column name="type" type="VARCHAR2(40)" />
+			<column name="feedback_id" type="BIGINT" />
+			<column name="file_id" type="BIGINT"/>
+		</createTable>
+		<!-- Foreign Key to Table 1-->
+		<addForeignKeyConstraint baseTableName="feedback_video"
+			baseColumnNames="feedback_id"
+			constraintName="fk_feedback_video"
+			referencedTableName="feedback"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+		<!-- Foreign Key to Table 2-->
+		<addForeignKeyConstraint baseTableName="feedback_video"
+			baseColumnNames="file_id"
+			constraintName="fk_feedback-video"
+			referencedTableName="file"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1704283421-10" author="asutosh">			
+		<addColumn tableName="feedback">
+			<column name="name" type="VARCHAR2(50)" />
+			<column name="issue_reason" type="VARCHAR2(250)" />
+		</addColumn>
+	</changeSet>
+	
+	<changeSet id="1704283421-11" author="asutosh">			
+		<addColumn tableName="feedback">
+			<column name="country" type="VARCHAR2(70)" />
 		</addColumn>
 	</changeSet>
 </databaseChangeLog>
