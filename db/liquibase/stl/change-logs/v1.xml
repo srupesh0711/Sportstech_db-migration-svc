@@ -5221,4 +5221,1306 @@ Dein SPORTSTECH Live Team' WHERE template_key = '06502006-df7f-4bee-850b-430c2ba
 			<column name="country" type="VARCHAR2(70)" />
 		</addColumn>
 	</changeSet>
+	
+	<changeSet id="1704964975-1" author="achri">
+		<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="diet_classification_sequence"
+			startValue="1" />
+	</changeSet>
+
+	<changeSet id="1704964975-2" author="achri">
+		<createTable tableName="diet_classification">
+			<column name="id" type="BIGINT"
+				defaultValueSequenceNext="diet_classification_sequence">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_diet_classification_id" />
+			</column>
+			<column name="value" type="VARCHAR2(64)" />
+			<column name="description" type="TEXT" />
+			<column name="index" type="INTEGER" />
+		</createTable>
+	</changeSet>
+	
+	<changeSet id="1704964975-3" author="achri">
+		<createTable tableName="diet_classification_display_name_translation">
+			<column name="diet_classification_id" type="BIGINT" />
+			<column name="translation_id" type="BIGINT" />
+		</createTable>
+	</changeSet>
+	
+	<changeSet id="1704964975-4" author="achri">
+		<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="meal_classification_sequence"
+			startValue="1" />
+	</changeSet>
+
+	<changeSet id="1704964975-5" author="achri">
+		<createTable tableName="meal_classification">
+			<column name="id" type="BIGINT"
+				defaultValueSequenceNext="meal_classification_sequence">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_meal_classification_id" />
+			</column>
+			<column name="value" type="VARCHAR2(64)" />
+			<column name="description" type="TEXT" />
+			<column name="index" type="INTEGER" />
+		</createTable>
+	</changeSet>
+	
+	<changeSet id="1704964975-6" author="achri">
+		<createTable tableName="meal_classification_display_name_translation">
+			<column name="meal_classification_id" type="BIGINT" />
+			<column name="translation_id" type="BIGINT" />
+		</createTable>
+	</changeSet>
+	
+	<changeSet id="1704964975-7" author="achri">
+		<addForeignKeyConstraint baseTableName="diet_classification_display_name_translation"
+			baseColumnNames="diet_classification_id"
+			constraintName="fk_diet_classification_display_name_translation"
+			referencedTableName="diet_classification"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+			
+		<addForeignKeyConstraint baseTableName="diet_classification_display_name_translation"
+			baseColumnNames="translation_id"
+			constraintName="fk_diet_translation_display_name_translation"
+			referencedTableName="translation"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+			
+		<addForeignKeyConstraint baseTableName="meal_classification_display_name_translation"
+				baseColumnNames="meal_classification_id"
+				constraintName="fk_meal_classification_display_name_translation"
+				referencedTableName="meal_classification"
+				referencedColumnNames="id"
+				onDelete="CASCADE" />
+		
+		<addForeignKeyConstraint baseTableName="meal_classification_display_name_translation"
+				baseColumnNames="translation_id"
+				constraintName="fk_meal_translation_display_name_translation"
+				referencedTableName="translation"
+				referencedColumnNames="id"
+				onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1704964975-8" author="achri">
+		<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="0"
+			sequenceName="diet_classification_index_sequence"
+			startValue="0" />
+		<dropColumn tableName="diet_classification">
+			<column name="index"/>
+		</dropColumn>
+		<addColumn tableName="diet_classification">
+			<column name="index" type="BIGINT" defaultValueSequenceNext="diet_classification_index_sequence" />
+		</addColumn>
+	</changeSet>
+	
+	<changeSet id="1704964975-9" author="achri">
+		<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="0"
+			sequenceName="meal_classification_index_sequence"
+			startValue="0" />
+		<dropColumn tableName="meal_classification">
+			<column name="index"/>
+		</dropColumn>
+		<addColumn tableName="meal_classification">
+			<column name="index" type="BIGINT" defaultValueSequenceNext="meal_classification_index_sequence" />
+		</addColumn>
+	</changeSet>
+	
+	<changeSet id="1704964975-10" author="achri">
+		<addUniqueConstraint
+			columnNames="value"
+			constraintName="diet_classification_value_unq_constr"
+			tableName="diet_classification" />
+			
+		<addUniqueConstraint
+			columnNames="value"
+			constraintName="meal_classification_value_unq_constr"
+			tableName="meal_classification" />
+	</changeSet>
+	
+	<changeSet id="1704891032-1" author="Asutosh">
+		<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="create_friend_request_sequence"
+			startValue="1" />
+			<createTable tableName="friend_request">
+			<column name="id" type="BIGINT"
+				defaultValueSequenceNext="create_friend_request_sequence">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_friend_request_id" />
+			</column>
+			<column name="sender_id" type="BIGINT" />
+			<column name="user_id" type="BIGINT" />
+			<column name="status" type="VARCHAR(50)" />
+			<column name="created_by" type="VARCHAR2(128)" />
+			<column name="created_date" type="TIMESTAMP" />
+			<column name="last_modified_by" type="VARCHAR2(128)"/>
+			<column name="last_modified_date" type="TIMESTAMP" />
+			<column name="version" type="INTEGER" />
+		</createTable>
+		<addForeignKeyConstraint baseTableName="friend_request"
+			baseColumnNames="sender_id"
+			constraintName="fk_friend_request_sender_id"
+			referencedTableName="users"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+		<addForeignKeyConstraint baseTableName="friend_request"
+			baseColumnNames="user_id"
+			constraintName="fk_friend_request_user_id"
+			referencedTableName="users"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1704891032-2" author="asutosh">
+		<addNotNullConstraint
+           columnName="user_id"  
+           constraintName="system_messages-variable_count-not_null"  
+           defaultNullValue="0"  
+           schemaName="public" 
+           tableName="friend_request"  
+           validate="true"/> 
+	</changeSet>
+	
+	<changeSet id="1704891032-3" author="asutosh">
+		<addNotNullConstraint
+           columnName="sender_id"  
+           constraintName="system_messages-variable_count-not_null"  
+           defaultNullValue="0"  
+           schemaName="public" 
+           tableName="friend_request"  
+           validate="true"/> 
+	</changeSet>
+	
+	<changeSet id="1704964975-11" author="achri">
+		<createSequence dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="recipe_nutrition_id_seq"
+			startValue="1" />
+			
+		<createTable tableName="recipe_nutrition">
+			<column name="id" type="BIGINT" defaultValueSequenceNext="recipe_nutrition_id_seq">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_recipe_nutrition_id" />
+			</column>
+			<column name="calorie" type="NUMERIC(12,2)" />
+			<column name="protein" type="NUMERIC(12,2)" />
+			<column name="carbohydrates" type="NUMERIC(12,2)"/>
+			<column name="fat" type="NUMERIC(12,2)"/>
+			<column name="dietary_fibre" type="NUMERIC(12,2)"/>
+		</createTable>
+	</changeSet>
+	
+	<changeSet id="1704964975-12" author="achri">
+		<createTable tableName="nutrition_info_translation">
+			<column name="nutrition_id" type="BIGINT" />
+			<column name="translation_id" type="BIGINT" />
+		</createTable>
+		
+		<addForeignKeyConstraint baseTableName="nutrition_info_translation"
+			baseColumnNames="nutrition_id"
+			constraintName="fk_recipe_nutrition_nutrition"
+			referencedTableName="recipe_nutrition"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+		
+		<addForeignKeyConstraint baseTableName="nutrition_info_translation"
+			baseColumnNames="translation_id"
+			constraintName="fk_recipe_nutrition_translation"
+			referencedTableName="translation"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1704964975-13" author="achri">
+		<createSequence dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="recipe_id_seq"
+			startValue="1" />
+			
+		<createTable tableName="recipe">
+			<column name="id" type="BIGINT" defaultValueSequenceNext="recipe_id_seq">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_recipe_id" />
+			</column>
+			<column name="name" type="VARCHAR2(128)" />
+			<column name="video_url" type="VARCHAR2(128)" />
+			<column name="nutrition_id" type="BIGINT"/>
+			<column name="total_prep_time" type="BIGINT"/>
+			<column name="published" type="BOOLEAN"/>
+			<column name="difficulty" type="VARCHAR2(64)" />
+		</createTable>
+		
+		<addForeignKeyConstraint baseTableName="recipe"
+			baseColumnNames="nutrition_id"
+			constraintName="fk_nutrition_recipe"
+			referencedTableName="recipe_nutrition"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1704964975-14" author="achri">
+		<createTable tableName="recipe_diet_classification">
+			<column name="recipe_id" type="BIGINT" />
+			<column name="diet_classification_id" type="BIGINT" />
+		</createTable>
+		
+		<addForeignKeyConstraint baseTableName="recipe_diet_classification"
+			baseColumnNames="recipe_id"
+			constraintName="fk_recipe_recipe_diet_classification"
+			referencedTableName="recipe"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+		
+		<addForeignKeyConstraint baseTableName="recipe_diet_classification"
+			baseColumnNames="diet_classification_id"
+			constraintName="fk_diet_recipe_diet_classification"
+			referencedTableName="diet_classification"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1704964975-15" author="achri">
+		<createTable tableName="recipe_meal_classification">
+			<column name="recipe_id" type="BIGINT" />
+			<column name="meal_classification_id" type="BIGINT" />
+		</createTable>
+		
+		<addForeignKeyConstraint baseTableName="recipe_meal_classification"
+			baseColumnNames="recipe_id"
+			constraintName="fk_recipe_recipe_meal_classification"
+			referencedTableName="recipe"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+		
+		<addForeignKeyConstraint baseTableName="recipe_meal_classification"
+			baseColumnNames="meal_classification_id"
+			constraintName="fk_meal_recipe_meal_classification"
+			referencedTableName="meal_classification"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1704964975-16" author="achri">
+		<createTable tableName="recipe_name_translation">
+			<column name="recipe_id" type="BIGINT" />
+			<column name="translation_id" type="BIGINT" />
+		</createTable>
+		
+		<addForeignKeyConstraint baseTableName="recipe_name_translation"
+			baseColumnNames="recipe_id"
+			constraintName="fk_recipe_recipe_name_translation"
+			referencedTableName="recipe"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+		
+		<addForeignKeyConstraint baseTableName="recipe_name_translation"
+			baseColumnNames="translation_id"
+			constraintName="fk_translation_recipe_name_translation"
+			referencedTableName="translation"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1704964975-17" author="achri">
+		<createTable tableName="recipe_description_translation">
+			<column name="recipe_id" type="BIGINT" />
+			<column name="translation_id" type="BIGINT" />
+		</createTable>
+		
+		<addForeignKeyConstraint baseTableName="recipe_description_translation"
+			baseColumnNames="recipe_id"
+			constraintName="fk_recipe_recipe_description_translation"
+			referencedTableName="recipe"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+		
+		<addForeignKeyConstraint baseTableName="recipe_description_translation"
+			baseColumnNames="translation_id"
+			constraintName="fk_translation_recipe_description_translation"
+			referencedTableName="translation"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1704964975-18" author="achri">
+		<createSequence dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="unit_of_measurement_id_seq"
+			startValue="1" />
+			
+		<createTable tableName="unit_of_measurement">
+			<column name="id" type="BIGINT"
+				defaultValueSequenceNext="unit_of_measurement_id_seq">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_unit_of_measurement_id" />
+			</column>
+			<column name="value" type="VARCHAR2(64)" />
+			<column name="display_name" type="VARCHAR2(64)" />
+			<column name="description" type="TEXT" />
+			<column name="index" type="INTEGER" />
+		</createTable>
+	</changeSet>
+	
+	<changeSet id="1704964975-19" author="achri">
+		<addUniqueConstraint
+			columnNames="value"
+			constraintName="unique_value_unit_of_measurement"
+			tableName="unit_of_measurement" />
+			
+			<createSequence dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="recipe_ingredient_id_seq"
+			startValue="1" />
+						
+		<createTable tableName="recipe_ingredient">
+			<column name="id" type="BIGINT" defaultValueSequenceNext="recipe_ingredient_id_seq">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_recipe_ingredient_id" />
+			</column>
+			<column name="unit" type="VARCHAR2(64)" />
+			<column name="quantity" type="VARCHAR2(64)" />
+			<column name="image_id" type="BIGINT" />
+		</createTable>
+		
+		<addForeignKeyConstraint baseTableName="recipe_ingredient"
+			baseColumnNames="unit"
+			constraintName="fk_unit_recipe_ingredient"
+			referencedTableName="unit_of_measurement"
+			referencedColumnNames="value"
+			onDelete="CASCADE" />
+		
+		<addForeignKeyConstraint baseTableName="recipe_ingredient"
+			baseColumnNames="image_id"
+			constraintName="fk_image_id_recipe_ingredient"
+			referencedTableName="file"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+			
+	</changeSet>
+	
+	<changeSet id="1704964975-20" author="achri">
+		<createTable tableName="ingredient_name_translation">
+			<column name="ingredient_id" type="BIGINT" />
+			<column name="translation_id" type="BIGINT" />
+		</createTable>
+		
+		<addForeignKeyConstraint baseTableName="ingredient_name_translation"
+			baseColumnNames="ingredient_id"
+			constraintName="fk_ingredient_ingredient_name_translation"
+			referencedTableName="recipe_ingredient"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+		
+		<addForeignKeyConstraint baseTableName="ingredient_name_translation"
+			baseColumnNames="translation_id"
+			constraintName="fk_translation_ingredient_name_translation"
+			referencedTableName="translation"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1704964975-21" author="achri">
+		<createSequence dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="recipe_image_type_id_seq"
+			startValue="1" />
+			
+		<createTable tableName="recipe_image_type">
+			<column name="id" type="BIGINT" defaultValueSequenceNext="recipe_image_type_id_seq">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_recipe_image_type_id" />
+			</column>
+			<column name="value" type="VARCHAR2(64)" />
+			<column name="display_name" type="VARCHAR2(64)" />
+			<column name="description" type="TEXT" />
+			<column name="index" type="BIGINT" />
+		</createTable>
+			
+		<addUniqueConstraint
+			columnNames="value"
+			constraintName="unique_recipe_image_type_value"
+			tableName="recipe_image_type" />
+	
+		<sql>
+			INSERT INTO recipe_image_type (value, display_name, description, index)
+			VALUES
+			('RECIPE_IMAGE', 'Recipe Image', 'Recipe Image', 0);
+		</sql>
+	</changeSet>
+	
+	<changeSet id="1704964975-22" author="achri">
+		<createSequence dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="recipe_image_id_seq"
+			startValue="1" />
+			
+		<createTable tableName="recipe_image">
+			<column name="id" type="BIGINT" defaultValueSequenceNext="recipe_image_id_seq">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_recipe_image_id" />
+			</column>
+			<column name="type" type="VARCHAR2(40)" />
+			<column name="recipe_id" type="BIGINT" />
+			<column name="file_id" type="BIGINT"/>
+		</createTable>
+		
+		<addForeignKeyConstraint baseTableName="recipe_image"
+			baseColumnNames="recipe_id"
+			constraintName="fk_recipe_image_recipe_id"
+			referencedTableName="recipe"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+		
+		<addForeignKeyConstraint baseTableName="recipe_image"
+			baseColumnNames="type"
+			constraintName="fk_recipe_image_recipe_image_type"
+			referencedTableName="recipe_image_type"
+			referencedColumnNames="value"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1704964975-23" author="achri">
+		<createSequence dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="recipe_related_video_id_seq"
+			startValue="1" />
+			
+		<createTable tableName="recipe_related_video">
+			<column name="id" type="BIGINT" defaultValueSequenceNext="recipe_related_video_id_seq">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_recipe_related_video_id" />
+			</column>
+			<column name="video_url" type="VARCHAR2(128)" />
+			<column name="recipe_id" type="BIGINT" />
+		</createTable>
+		
+		<addForeignKeyConstraint baseTableName="recipe_related_video"
+			baseColumnNames="recipe_id"
+			constraintName="fk_recipe_id_recipe_related_video"
+			referencedTableName="recipe"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1704964975-24" author="achri">
+		<createTable tableName="recipe_related_video_translation">
+			<column name="recipe_related_video_id" type="BIGINT" />
+			<column name="translation_id" type="BIGINT" />
+		</createTable>
+		
+		<addForeignKeyConstraint baseTableName="recipe_related_video_translation"
+			baseColumnNames="recipe_related_video_id"
+			constraintName="fk_recipe_video_recipe_related_video_translation"
+			referencedTableName="recipe_related_video"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+			
+		<addForeignKeyConstraint baseTableName="recipe_related_video_translation"
+			baseColumnNames="translation_id"
+			constraintName="fk_translation_recipe_related_video_translation"
+			referencedTableName="translation"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+		<changeSet id="1704964975-25" author="achri">
+		<createSequence dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="recipe_instruction_id_seq"
+			startValue="1" />
+			
+		<createTable tableName="recipe_instruction">
+			<column name="id" type="BIGINT" defaultValueSequenceNext="recipe_instruction_id_seq">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_recipe_instruction_id" />
+			</column>
+			<column name="unit" type="VARCHAR2(64)" />
+			<column name="quantity" type="VARCHAR2(64)" />
+			<column name="image_id" type="BIGINT" />
+			<column name="video_url" type="VARCHAR2(128)" />
+			<column name="order_id" type="BIGINT" />
+			<column name="time_required" type="BIGINT" />
+		</createTable>
+		
+		<addForeignKeyConstraint baseTableName="recipe_instruction"
+			baseColumnNames="unit"
+			constraintName="fk_unit_recipe_instruction"
+			referencedTableName="unit_of_measurement"
+			referencedColumnNames="value"
+			onDelete="CASCADE" />
+			
+		<addForeignKeyConstraint baseTableName="recipe_instruction"
+			baseColumnNames="image_id"
+			constraintName="fk_image_file_recipe_instruction"
+			referencedTableName="file"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+		
+		<!-- fk for file id: recipe image-->
+		<addForeignKeyConstraint baseTableName="recipe_image"
+			baseColumnNames="file_id"
+			constraintName="fk_file_image_recipe_id"
+			referencedTableName="file"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1704964975-26" author="achri">
+		<createTable tableName="recipe_instruction_name_translation">
+			<column name="instruction_id" type="BIGINT" />
+			<column name="translation_id" type="BIGINT" />
+		</createTable>
+		
+		<addForeignKeyConstraint baseTableName="recipe_instruction_name_translation"
+			baseColumnNames="instruction_id"
+			constraintName="fk_instruction_recipe_instruction_name_translation"
+			referencedTableName="recipe_instruction"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+			
+		<addForeignKeyConstraint baseTableName="recipe_instruction_name_translation"
+			baseColumnNames="translation_id"
+			constraintName="fk_translation_recipe_instruction_name_translation"
+			referencedTableName="translation"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1704964975-27" author="achri">
+		<createTable tableName="recipe_instruction_description_translation">
+			<column name="instruction_id" type="BIGINT" />
+			<column name="translation_id" type="BIGINT" />
+		</createTable>
+		
+		<addForeignKeyConstraint baseTableName="recipe_instruction_description_translation"
+			baseColumnNames="instruction_id"
+			constraintName="fk_instruction_recipe_instruction_description_translation"
+			referencedTableName="recipe_instruction"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+			
+		<addForeignKeyConstraint baseTableName="recipe_instruction_description_translation"
+			baseColumnNames="translation_id"
+			constraintName="fk_translation_recipe_instruction_description_translation"
+			referencedTableName="translation"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1704964975-28" author="achri">
+		<modifyDataType
+            columnName="calorie"
+            newDataType="BIGINT"
+            tableName="recipe_nutrition"/>
+		<modifyDataType
+            columnName="protein"
+            newDataType="BIGINT"
+            tableName="recipe_nutrition"/> 
+		<modifyDataType
+            columnName="carbohydrates"
+            newDataType="BIGINT"
+            tableName="recipe_nutrition"/> 
+		<modifyDataType
+            columnName="fat"
+            newDataType="BIGINT"
+            tableName="recipe_nutrition"/> 
+		<modifyDataType
+            columnName="dietary_fibre"
+            newDataType="BIGINT"
+            tableName="recipe_nutrition"/> 
+	</changeSet>
+	
+	<changeSet id="1704964975-29" author="achri">
+		<addColumn tableName="recipe">
+			<column name="created_by" type="VARCHAR2(128)" />
+			<column name="created_date" type="TIMESTAMP" />
+			<column name="last_modified_by" type="VARCHAR2(128)" />
+			<column name="last_modified_date" type="TIMESTAMP" />
+			<column name="version" type="INTEGER" />
+		</addColumn>
+	</changeSet>
+	
+	<changeSet id="1704964975-30" author="achri">
+		<addColumn tableName="recipe_instruction">
+			<column name="recipe_id" type="BIGINT"/>
+		</addColumn>
+		
+		<addForeignKeyConstraint baseTableName="recipe_instruction"
+			baseColumnNames="recipe_id"
+			constraintName="fk_recipe_recipe_instruction"
+			referencedTableName="recipe"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1704964975-31" author="achri">
+		<addColumn tableName="recipe_ingredient">
+			<column name="recipe_id" type="BIGINT"/>
+		</addColumn>
+		
+		<addForeignKeyConstraint baseTableName="recipe_ingredient"
+			baseColumnNames="recipe_id"
+			constraintName="fk_recipe_recipe_ingredient"
+			referencedTableName="recipe"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+		<changeSet id="1704964975-32" author="achri">
+		<sql>
+			INSERT INTO unit_of_measurement (value,display_name,description,index)
+			VALUES
+			('x','x','x', 0),
+			('g','g','g', 1),
+			('ml','ml','ml', 2),
+			('tsp/TL','tsp/TL','tsp/TL', 3),
+			('tsp/EL','tsp/EL','tsp/EL', 4),
+			('Pinch/Prise','Pinch/Prise','Pinch/Prise', 5),
+			('dash/Spritzer','dash/Spritzer','dash/Spritzer', 6);
+		</sql>
+	</changeSet>
+	
+	<changeSet id="1704964975-33" author="achri">
+		<createSequence dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="nutritionist_id_seq"
+			startValue="1" />
+			
+		<createTable tableName="nutritionist">
+			<column name="id" type="BIGINT" defaultValueSequenceNext="nutritionist_id_seq">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_nutritionist_id" />
+			</column>
+			<column name="created_by" type="VARCHAR2(128)" />
+			<column name="created_date" type="TIMESTAMP" />
+			<column name="last_modified_by" type="VARCHAR2(128)"/>
+			<column name="last_modified_date" type="TIMESTAMP" />
+			<column name="version" type="INTEGER" />
+			<column name="name" type="VARCHAR2(50)" />
+		</createTable>
+	</changeSet>
+	
+	<changeSet id="1704964975-34" author="achri">
+		<createSequence dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="nutritionist_image_type_id_seq"
+			startValue="1" />
+			
+		<createTable tableName="nutritionist_image_type">
+			<column name="id" type="BIGINT" defaultValueSequenceNext="nutritionist_image_type_id_seq">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_nutritionist_image_type_id" />
+			</column>
+			<column name="value" type="VARCHAR2(64)" />
+			<column name="display_name" type="VARCHAR2(64)" />
+			<column name="description" type="TEXT" />
+			<column name="index" type="BIGINT" />
+		</createTable>
+			
+		<addUniqueConstraint
+			columnNames="value"
+			constraintName="unique_nutritionist_image_type_value"
+			tableName="nutritionist_image_type" />
+	
+		<sql>
+			INSERT INTO nutritionist_image_type (value, display_name, description, index)
+			VALUES
+			('NUTRITIONIST_PROFILE_IMAGE', 'Nutritionist Profile Picture', 'Nutritionist Profile Picture', 0);
+		</sql>
+	</changeSet>
+	
+	<changeSet id="1704964975-35" author="achri">
+		<createSequence dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="nutritionist_image_id_seq"
+			startValue="1" />
+			
+		<createTable tableName="nutritionist_image">
+			<column name="id" type="BIGINT" defaultValueSequenceNext="nutritionist_image_id_seq">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_nutritionist_image_id" />
+			</column>
+			<column name="type" type="VARCHAR2(40)" />
+			<column name="nutritionist_id" type="BIGINT" />
+			<column name="file_id" type="BIGINT"/>
+		</createTable>
+		
+		<addForeignKeyConstraint baseTableName="nutritionist_image"
+			baseColumnNames="nutritionist_id"
+			constraintName="fk_nutritionist_id_nutritionist_image"
+			referencedTableName="recipe"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+		
+		<addForeignKeyConstraint baseTableName="nutritionist_image"
+			baseColumnNames="type"
+			constraintName="fk_nutritionist_image_type_nutritionist_image"
+			referencedTableName="nutritionist_image_type"
+			referencedColumnNames="value"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1704964975-36" author="achri">
+		<createTable tableName="recipe_nutritionist">
+			<column name="recipe_id" type="BIGINT"/>
+			<column name="nutritionist_id" type="BIGINT"/>
+		</createTable>
+		
+		<addForeignKeyConstraint baseTableName="recipe_nutritionist"
+			baseColumnNames="recipe_id"
+			constraintName="fk_recipe_id_recipe_nutritionist"
+			referencedTableName="recipe"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+			
+		<addForeignKeyConstraint baseTableName="recipe_nutritionist"
+			baseColumnNames="nutritionist_id"
+			constraintName="fk_nutritionist_id_recipe_nutritionist"
+			referencedTableName="nutritionist"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1704964975-37" author="achri">
+		<createSequence dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="recipe_nutrition_nutrition_type_id_seq"
+			startValue="1" />
+			
+		<createTable tableName="recipe_nutrition_type">
+			<column name="id" type="BIGINT" defaultValueSequenceNext="recipe_nutrition_nutrition_type_id_seq">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_recipe_nutrition_type_id" />
+			</column>
+			<column name="value" type="VARCHAR2(64)" />
+			<column name="display_name" type="VARCHAR2(64)" />
+			<column name="description" type="TEXT" />
+			<column name="index" type="BIGINT" />
+		</createTable>
+			
+		<addUniqueConstraint
+			columnNames="value"
+			constraintName="unique_constr_recipe_nutrition_type_value"
+			tableName="recipe_nutrition_type" />
+	
+		<sql>
+			INSERT INTO recipe_nutrition_type (value, display_name, description, index)
+			VALUES
+			('VEGETERIAN', 'Vegitarisch', 'Vegeterian nutrition type', 0),
+			('NON_VEGETERIAN', 'Nicht Vegitarisch', 'Non-vegeterian nutrition type', 1),
+			('VEGAN', 'Vegan', 'Vegan nutrition type', 2);
+		</sql>
+	</changeSet>
+	
+	<changeSet id="1704964975-38" author="achri">
+		<createSequence dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="recipe_nutrition_calorie_id_seq"
+			startValue="1" />
+			
+		<createTable tableName="recipe_calorie_count">
+			<column name="id" type="BIGINT" defaultValueSequenceNext="recipe_nutrition_calorie_id_seq">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_recipe_calorie_count_id" />
+			</column>
+			<column name="value" type="VARCHAR2(64)" />
+			<column name="display_name" type="VARCHAR2(64)" />
+			<column name="description" type="TEXT" />
+			<column name="index" type="BIGINT" />
+		</createTable>
+			
+		<addUniqueConstraint
+			columnNames="value"
+			constraintName="unique_constr_recipe_calorie_count_value"
+			tableName="recipe_calorie_count" />
+	
+		<sql>
+			INSERT INTO recipe_calorie_count (value, display_name, description, index)
+			VALUES
+			('&lt;100', '&lt;100', '&lt;100', 0),
+			('&lt;300', '&lt;300', '&lt;300', 1),
+			('&lt;400', '&lt;400', '&lt;400', 2),
+			('&lt;600', '&lt;600', '&lt;600', 3),
+			('&lt;800', '&lt;800', '&lt;800', 4),
+			('800+ kcal', '800+ kcal', '800+ kcal', 5);
+		</sql>
+	</changeSet>
+	
+	<changeSet id="1704964975-39" author="achri">
+		<sql>
+			INSERT INTO recipe_image_type (value, display_name, description, index)
+			VALUES
+			('MAIN_RECIPE_IMAGE', 'Main Recipe Image', 'Main Recipe Image', 1);
+		</sql>
+		
+		<addColumn tableName="recipe">
+			<column name="calorie_level" type="VARCHAR2(64)"/>
+			<column name="nutrition_type" type="VARCHAR2(64)"/>
+		</addColumn>
+		
+		<addForeignKeyConstraint baseTableName="recipe"
+			baseColumnNames="calorie_level"
+			constraintName="fk_calorie_level_recipe"
+			referencedTableName="recipe_calorie_count"
+			referencedColumnNames="value"
+			onDelete="CASCADE" />
+			
+		<addForeignKeyConstraint baseTableName="recipe"
+			baseColumnNames="nutrition_type"
+			constraintName="fk_nutrition_type_recipe"
+			referencedTableName="recipe_nutrition_type"
+			referencedColumnNames="value"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1704964975-40" author="achri">
+		<sql>UPDATE unit_of_measurement SET value='tbsp/EL', display_name='tbsp/EL', description='tbsp/EL' WHERE value='tsp/EL';</sql>
+	</changeSet>
+	
+	<changeSet id="1704964975-41" author="achri">
+		<addColumn tableName="recipe">
+			<column name="rated_by_user_count" type="BIGINT" />
+			<column name="average_rating" type="NUMERIC(12,2)" />
+			<column name="pinned_by_user_count" type="BIGINT" />
+		</addColumn>
+	</changeSet>
+	
+	<changeSet id="1704964975-42" author="achri">
+		<createSequence dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="recipe_rating_id_seq"
+			startValue="1" />
+			
+		<createTable tableName="recipe_rating">
+			<column name="id" type="BIGINT" defaultValueSequenceNext="recipe_rating_id_seq">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_recipe_rating_id" />
+			</column>
+			<column name="rating" type="BIGINT" />
+			<column name="recipe_id" type="BIGINT" />
+			<column name="user_id" type="BIGINT" />
+		</createTable>
+		
+		<addForeignKeyConstraint baseTableName="recipe_rating"
+			baseColumnNames="recipe_id"
+			constraintName="fk_recipe_id_recipe_rating"
+			referencedTableName="recipe"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+			
+		<addForeignKeyConstraint baseTableName="recipe_rating"
+			baseColumnNames="user_id"
+			constraintName="fk_user_id_recipe_rating"
+			referencedTableName="users"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1704964975-43" author="achri">
+		<createSequence dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="recipe_pinned_id_seq"
+			startValue="1" />
+			
+		<createTable tableName="recipe_pinned">
+			<column name="id" type="BIGINT" defaultValueSequenceNext="recipe_pinned_id_seq">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_recipe_pinned_id" />
+			</column>
+			<column name="pin" type="BOOLEAN" />
+			<column name="recipe_id" type="BIGINT" />
+			<column name="user_id" type="BIGINT" />
+		</createTable>
+		
+		<addForeignKeyConstraint baseTableName="recipe_pinned"
+			baseColumnNames="recipe_id"
+			constraintName="fk_recipe_id_recipe_pinned"
+			referencedTableName="recipe"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+			
+		<addForeignKeyConstraint baseTableName="recipe_pinned"
+			baseColumnNames="user_id"
+			constraintName="fk_user_id_recipe_pinned"
+			referencedTableName="users"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1704964975-44" author="achri">
+		<dropColumn tableName="recipe_pinned">
+			<column name="pin" />
+		</dropColumn>
+	</changeSet>
+	
+	<changeSet id="1704964975-45" author="achri">
+		<addColumn tableName="recipe_pinned">
+			<column name="created_by" type="VARCHAR2(128)" />
+			<column name="created_date" type="TIMESTAMP" />
+			<column name="last_modified_by" type="VARCHAR2(128)"/>
+			<column name="last_modified_date" type="TIMESTAMP" />
+			<column name="version" type="INTEGER" />
+		</addColumn>
+			<addColumn tableName="recipe_rating">
+			<column name="created_by" type="VARCHAR2(128)" />
+			<column name="created_date" type="TIMESTAMP" />
+			<column name="last_modified_by" type="VARCHAR2(128)"/>
+			<column name="last_modified_date" type="TIMESTAMP" />
+			<column name="version" type="INTEGER" />
+		</addColumn>
+	</changeSet>
+	
+	<changeSet id="1704964975-46" author="achri">
+		<createSequence dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="calorie_calculator_id_seq"
+			startValue="1" />
+			
+		<createTable tableName="calorie_calculator">
+			<column name="id" type="BIGINT" defaultValueSequenceNext="calorie_calculator_id_seq">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_calorie_calculator_id" />
+			</column>
+			<column name="date" type="TIMESTAMP" />
+			<column name="user_id" type="BIGINT" />
+			<column name="height" type="NUMERIC(12,2)" />
+			<column name="weight" type="NUMERIC(12,2)" />
+			<column name="age" type="BIGINT" />
+			<column name="activity_level" type="BIGINT" />
+			<column name="bmi" type="NUMERIC(12,2)" />
+			<column name="bmr" type="NUMERIC(12,2)" />
+			<column name="amr" type="NUMERIC(12,2)" />
+		</createTable>
+		
+		<addForeignKeyConstraint baseTableName="calorie_calculator"
+			baseColumnNames="user_id"
+			constraintName="fk_user_id_calorie_calculator"
+			referencedTableName="users"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1705468245-1" author="Asutosh">
+		<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="create_friend_sequence"
+			startValue="1" />
+			<createTable tableName="friend">
+			<column name="id" type="BIGINT"
+				defaultValueSequenceNext="create_friend_sequence">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_friend_id" />
+			</column>
+			<column name="user1_id" type="BIGINT" />
+			<column name="user2_id" type="BIGINT" />
+			<column name="created_by" type="VARCHAR2(128)" />
+			<column name="created_date" type="TIMESTAMP" />
+			<column name="last_modified_by" type="VARCHAR2(128)"/>
+			<column name="last_modified_date" type="TIMESTAMP" />
+			<column name="version" type="INTEGER" />
+		</createTable>
+		<addForeignKeyConstraint baseTableName="friend"
+			baseColumnNames="user1_id"
+			constraintName="fk_friend_user1_id"
+			referencedTableName="users"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+		<addForeignKeyConstraint baseTableName="friend"
+			baseColumnNames="user2_id"
+			constraintName="fk_friend_user2_id"
+			referencedTableName="users"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1705468245-2" author="asutosh">
+		<addNotNullConstraint
+           columnName="user1_id"  
+           constraintName="system_messages-variable_count-not_null"  
+           defaultNullValue="0"  
+           schemaName="public" 
+           tableName="friend"  
+           validate="true"/> 
+	</changeSet>
+	
+	<changeSet id="1705468245-3" author="asutosh">
+		<addNotNullConstraint
+           columnName="user2_id"  
+           constraintName="system_messages-variable_count-not_null"  
+           defaultNullValue="0"  
+           schemaName="public" 
+           tableName="friend"  
+           validate="true"/> 
+	</changeSet>
+		
+	<changeSet id="1704964975-47" author="achri">
+		<addColumn tableName="recipe">
+			<column name="pinned" type="BOOLEAN" />
+		</addColumn>
+	</changeSet>
+	
+	<changeSet id="1704964975-48" author="achri">
+		<createSequence dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="subscription_type_id_seq"
+			startValue="1" />
+			
+		<createTable tableName="subscription_type">
+			<column name="id" type="BIGINT" defaultValueSequenceNext="subscription_type_id_seq">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_subscription_type_id" />
+			</column>
+			<column name="value" type="VARCHAR2(64)" />
+			<column name="display_name" type="VARCHAR2(64)" />
+			<column name="description" type="TEXT" />
+			<column name="index" type="BIGINT" />
+		</createTable>
+			
+		<addUniqueConstraint
+			columnNames="value"
+			constraintName="unique_constr_subscription_type_value"
+			tableName="subscription_type" />
+	
+		<sql>
+			INSERT INTO subscription_type (value, display_name, description, index)
+			VALUES
+			('FREEMIUM', 'Freemium', 'Free features', 0),
+			('STL_PLUS', 'STL Plus', 'Paid features', 1);
+		</sql>
+	</changeSet>
+	
+	<changeSet id="1704964975-49" author="achri">
+		<addColumn tableName="recipe">
+			<column name="content_access_type" type="VARCHAR2(64)" />
+		</addColumn>
+		
+		<addForeignKeyConstraint baseTableName="recipe"
+			baseColumnNames="content_access_type"
+			constraintName="fk_content_access_type_recipe"
+			referencedTableName="subscription_type"
+			referencedColumnNames="value"
+			onDelete="CASCADE" />
+		
+		<addColumn tableName="stl_challenge">
+			<column name="content_access_type" type="VARCHAR2(64)" />
+		</addColumn>
+		
+		<addForeignKeyConstraint baseTableName="stl_challenge"
+			baseColumnNames="content_access_type"
+			constraintName="fk_content_access_type_stl_challenge"
+			referencedTableName="subscription_type"
+			referencedColumnNames="value"
+			onDelete="CASCADE" />
+		
+		<addColumn tableName="training_programme">
+			<column name="content_access_type" type="VARCHAR2(64)" />
+		</addColumn>
+		
+		<addForeignKeyConstraint baseTableName="training_programme"
+			baseColumnNames="content_access_type"
+			constraintName="fk_content_access_type_training_programme"
+			referencedTableName="subscription_type"
+			referencedColumnNames="value"
+			onDelete="CASCADE" />
+		
+		<addColumn tableName="workout">
+			<column name="content_access_type" type="VARCHAR2(64)" />
+		</addColumn>
+		
+		<addForeignKeyConstraint baseTableName="workout"
+			baseColumnNames="content_access_type"
+			constraintName="fk_content_access_type_workout"
+			referencedTableName="subscription_type"
+			referencedColumnNames="value"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1704964975-50" author="achri">
+		<sql>
+			UPDATE recipe SET content_access_type='FREEMIUM';
+			UPDATE stl_challenge SET content_access_type='FREEMIUM';
+			UPDATE training_programme SET content_access_type='FREEMIUM';
+			UPDATE workout SET content_access_type='FREEMIUM';
+		</sql>
+	</changeSet>
+	
+	<changeSet id="1704964975-51" author="achri">
+		<addColumn tableName="user_persona">
+			<column name="nutritionist_id" type="BIGINT" />
+		</addColumn>
+		
+		<addForeignKeyConstraint baseTableName="user_persona"
+			baseColumnNames="nutritionist_id"
+			constraintName="fk_nutritionist_id_user_persona"
+			referencedTableName="nutritionist"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1704964975-52" author="achri">
+		<addColumn tableName="nutritionist">
+			<column name="mongo_objectid" type="VARCHAR2(128)" />
+		</addColumn>
+    </changeSet>
+	
+	<changeSet id="1706098586-1" author="asutosh">
+		<addColumn tableName="customer">
+			<column name="easy_points" type="BIGINT"></column>
+			<column name="medium_points" type="BIGINT"></column>
+			<column name="hard_points" type="BIGINT"></column>
+			<column name="total_points" type="BIGINT"></column>
+		</addColumn>
+	</changeSet>
+		
+	<changeSet id="1706098586-2" author="asutosh">
+		<addColumn tableName="workout_history">
+			<column name="workout_points" type="BIGINT"></column>
+		</addColumn>
+	</changeSet>
+	
+	<changeSet id="1706098586-3" author="asutosh">
+		<addNotNullConstraint
+           columnName="easy_points"  
+           constraintName="customer-easy_points-not_null"  
+           defaultNullValue="0"  
+           schemaName="public" 
+           tableName="customer"  
+           validate="true"/> 
+	</changeSet>
+	
+	<changeSet id="1706098586-4" author="asutosh">
+		<addNotNullConstraint
+           columnName="medium_points"  
+           constraintName="customer-medium_points-not_null"  
+           defaultNullValue="0"  
+           schemaName="public" 
+           tableName="customer"  
+           validate="true"/> 
+	</changeSet>
+	
+	<changeSet id="1706098586-5" author="asutosh">
+		<addNotNullConstraint
+           columnName="hard_points"  
+           constraintName="customer-hard_points-not_null"  
+           defaultNullValue="0"  
+           schemaName="public" 
+           tableName="customer"  
+           validate="true"/> 
+	</changeSet>
+	
+	<changeSet id="1706098586-6" author="asutosh">
+		<addNotNullConstraint
+           columnName="leaderboard_total"  
+           constraintName="customer-leaderboard_total-not_null"  
+           defaultNullValue="0"  
+           schemaName="public" 
+           tableName="customer"  
+           validate="true"/> 
+	</changeSet>
+		
+	<changeSet id="1707137433-1" author="asutosh">
+		<addColumn tableName="customer">
+			<column name="easy_level" type="BIGINT"></column>
+			<column name="medium_level" type="BIGINT"></column>
+			<column name="hard_level" type="BIGINT"></column>
+		</addColumn>
+	</changeSet>
+	
+	<changeSet id="1707137433-2" author="asutosh">
+		<addNotNullConstraint
+           columnName="easy_level"  
+           constraintName="customer-easy_level-not_null"  
+           defaultNullValue="0"  
+           schemaName="public" 
+           tableName="customer"  
+           validate="true"/> 
+	</changeSet>
+	
+	<changeSet id="1707137433-3" author="asutosh">
+		<addNotNullConstraint
+           columnName="medium_level"  
+           constraintName="customer-medium_level-not_null"  
+           defaultNullValue="0"  
+           schemaName="public" 
+           tableName="customer"  
+           validate="true"/> 
+	</changeSet>
+	
+	<changeSet id="1707137433-4" author="asutosh">
+		<addNotNullConstraint
+           columnName="hard_level"  
+           constraintName="customer-hard_level-not_null"  
+           defaultNullValue="0"  
+           schemaName="public" 
+           tableName="customer"  
+           validate="true"/> 
+	</changeSet>
+	
+	<changeSet id="1705468245-4" author="asutosh" >  
+	    <createView
+	       schemaName="public"  
+	       viewName="friend_list_view">
+	       WITH friend_data AS (SELECT f.user2_id AS user_id, p.* FROM friend f JOIN users p ON p.id = f.user1_id UNION SELECT f.user1_id AS friend_id, p.* FROM friend f JOIN users p ON p.id = f.user2_id) 
+	       SELECT fd.user_id, fd.id, fd.name, fd.profile_pic, cp.easy_points, cp.medium_points, cp.hard_points, cp.leaderboard_total, cp.easy_level, cp.medium_level, cp.hard_Level FROM friend_data fd JOIN users u ON u.id = fd.id JOIN user_persona up ON u.user_persona_id = up.id JOIN customer cp ON up.customer = cp.id;  
+        </createView>  
+	</changeSet>
 </databaseChangeLog>

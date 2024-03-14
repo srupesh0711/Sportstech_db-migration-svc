@@ -47,5 +47,1740 @@
 			training_programme.id = subquery.programme_id;
 		</sql>
 	</changeSet>
+	
+	<changeSet id="1706086988-1" author="sanmitha">
+		<addColumn tableName="cms_user">
+			<column name="build_permission" type="BOOLEAN" defaultValueBoolean="false" > 
+				<constraints nullable="false" /> 
+			</column>
+		</addColumn>
+	</changeSet>
+	
+	<changeSet id="1706086988-2" author="sanmitha">
+		<renameColumn  
+            columnDataType="BIGINT"  
+            newColumnName="workout_per_week"  
+            oldColumnName="workout_perweek"   
+            schemaName="public"  
+            tableName="customer"/>  
+	</changeSet>
+	
+	<changeSet id="1706086988-3" author="sanmitha">
+		<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="most_timespent_sequence"
+			startValue="1" />
+	</changeSet>
 
+	<changeSet id="1706086988-4" author="sanmitha">
+		<createTable tableName="most_timespent">
+			<column name="id" type="BIGINT"
+				defaultValueSequenceNext="most_timespent_sequence">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_most_timespent_id" />
+			</column>
+			<column name="value" type="VARCHAR2(64)" />
+			<column name="description" type="TEXT" />
+			<column name="index" type="INTEGER" />
+		</createTable>
+	</changeSet>
+	
+	<changeSet id="1706086988-5" author="sanmitha">
+		<createTable tableName="most_timespent_display_name_translation">
+			<column name="most_timespent_id" type="BIGINT" />
+			<column name="translation_id" type="BIGINT" />
+		</createTable>
+	</changeSet>
+	
+	<changeSet id="1706086988-6" author="sanmitha">
+		<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="workout_per_week_sequence"
+			startValue="1" />
+	</changeSet>
+
+	<changeSet id="1706086988-7" author="sanmitha">
+		<createTable tableName="workout_per_week">
+			<column name="id" type="BIGINT"
+				defaultValueSequenceNext="workout_per_week_sequence">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_workout_per_week_id" />
+			</column>
+			<column name="value" type="VARCHAR2(64)" />
+			<column name="description" type="TEXT" />
+			<column name="index" type="INTEGER" />
+		</createTable>
+	</changeSet>
+	
+	<changeSet id="1706086988-8" author="sanmitha">
+		<createTable tableName="workout_per_week_display_name_translation">
+			<column name="workout_per_week_id" type="BIGINT" />
+			<column name="translation_id" type="BIGINT" />
+		</createTable>
+	</changeSet>
+	
+	<changeSet id="1706086988-9" author="sanmitha">
+		<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="training_target_sequence"
+			startValue="1" />
+	</changeSet>
+
+	<changeSet id="1706086988-10" author="sanmitha">
+		<createTable tableName="training_target">
+			<column name="id" type="BIGINT"
+				defaultValueSequenceNext="training_target_sequence">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_training_target_id" />
+			</column>
+			<column name="value" type="VARCHAR2(64)" />
+			<column name="description" type="TEXT" />
+			<column name="index" type="INTEGER" />
+		</createTable>
+	</changeSet>
+	
+	<changeSet id="1706086988-11" author="sanmitha">
+		<createTable tableName="training_target_display_name_translation">
+			<column name="training_target_id" type="BIGINT" />
+			<column name="translation_id" type="BIGINT" />
+		</createTable>
+	</changeSet>
+	
+	<changeSet id="1706086988-12" author="sanmitha">
+		<addForeignKeyConstraint baseTableName="most_timespent_display_name_translation"
+			baseColumnNames="most_timespent_id"
+			constraintName="fk_most_timespent_display_name_translation_most_timespent"
+			referencedTableName="most_timespent"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+			
+		<addForeignKeyConstraint baseTableName="most_timespent_display_name_translation"
+			baseColumnNames="translation_id"
+			constraintName="fk_most_timespent_display_name_translation_translation"
+			referencedTableName="translation"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+			
+		<addForeignKeyConstraint baseTableName="training_target_display_name_translation"
+				baseColumnNames="training_target_id"
+				constraintName="fk_training_target_display_name_translation_training_target"
+				referencedTableName="training_target"
+				referencedColumnNames="id"
+				onDelete="CASCADE" />
+		
+		<addForeignKeyConstraint baseTableName="training_target_display_name_translation"
+				baseColumnNames="translation_id"
+				constraintName="fk_training_target_display_name_translation_translation"
+				referencedTableName="translation"
+				referencedColumnNames="id"
+				onDelete="CASCADE" />
+				
+		<addForeignKeyConstraint baseTableName="workout_per_week_display_name_translation"
+				baseColumnNames="workout_per_week_id"
+				constraintName="fk_workout_per_week_display_name_translation_workout_per_week"
+				referencedTableName="workout_per_week"
+				referencedColumnNames="id"
+				onDelete="CASCADE" />
+		
+		<addForeignKeyConstraint baseTableName="workout_per_week_display_name_translation"
+				baseColumnNames="translation_id"
+				constraintName="fk_workout_per_week_display_name_translation_tranlation"
+				referencedTableName="translation"
+				referencedColumnNames="id"
+				onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1706086988-13" author="sanmitha">
+		<sql>
+			WITH mt AS(
+			INSERT INTO most_timespent (value,description,index) VALUES ('SEDENTARY','Sedentary',0) RETURNING id),
+			mt_en_name_transalation AS
+			(INSERT INTO translation (version,language,text) VALUES(0,'en','Sedentary') RETURNING id),
+			mt_de_name_transalation AS
+			(INSERT INTO translation (version,language,text) VALUES(0,'de','Sesshaft') RETURNING id),
+			en_display_name_translation AS
+			(INSERT INTO most_timespent_display_name_translation (most_timespent_id,translation_id)
+						VALUES((select id from mt),(select id from mt_en_name_transalation)))
+			INSERT INTO most_timespent_display_name_translation (most_timespent_id,translation_id)
+						VALUES((select id from mt),(select id from mt_de_name_transalation));
+						
+			WITH mt AS(
+			INSERT INTO most_timespent (value,description,index) VALUES ('LIGHTLY ACTIVE','Lightly Active',1) RETURNING id),
+			mt_en_name_transalation AS
+			(INSERT INTO translation (version,language,text) VALUES(0,'en','Lightly active') RETURNING id),
+			mt_de_name_transalation AS
+			(INSERT INTO translation (version,language,text) VALUES(0,'de','Leicht aktiv') RETURNING id),
+			en_display_name_translation AS
+			(INSERT INTO most_timespent_display_name_translation (most_timespent_id,translation_id)
+						VALUES((select id from mt),(select id from mt_en_name_transalation)))
+			INSERT INTO most_timespent_display_name_translation (most_timespent_id,translation_id)
+						VALUES((select id from mt),(select id from mt_de_name_transalation));
+						
+						
+			WITH mt AS(
+			INSERT INTO most_timespent (value,description,index) VALUES ('MODERATELY ACTIVE','Moderately Active',2) RETURNING id),
+			mt_en_name_transalation AS
+			(INSERT INTO translation (version,language,text) VALUES(0,'en','Moderately active') RETURNING id),
+			mt_de_name_transalation AS
+			(INSERT INTO translation (version,language,text) VALUES(0,'de','Mäßig aktiv') RETURNING id),
+			en_display_name_translation AS
+			(INSERT INTO most_timespent_display_name_translation (most_timespent_id,translation_id)
+						VALUES((select id from mt),(select id from mt_en_name_transalation)))
+			INSERT INTO most_timespent_display_name_translation (most_timespent_id,translation_id)
+						VALUES((select id from mt),(select id from mt_de_name_transalation));
+						
+			WITH mt AS(
+			INSERT INTO most_timespent (value,description,index) VALUES ('ACTIVE','Active',3) RETURNING id),
+			mt_en_name_transalation AS
+			(INSERT INTO translation (version,language,text) VALUES(0,'en','Active') RETURNING id),
+			mt_de_name_transalation AS
+			(INSERT INTO translation (version,language,text) VALUES(0,'de','Aktiv') RETURNING id),
+			en_display_name_translation AS
+			(INSERT INTO most_timespent_display_name_translation (most_timespent_id,translation_id)
+						VALUES((select id from mt),(select id from mt_en_name_transalation)))
+			INSERT INTO most_timespent_display_name_translation (most_timespent_id,translation_id)
+						VALUES((select id from mt),(select id from mt_de_name_transalation));
+						
+			WITH mt AS(
+			INSERT INTO most_timespent (value,description,index) VALUES ('VERY ACTIVE','Very Active',4) RETURNING id),
+			mt_en_name_transalation AS
+			(INSERT INTO translation (version,language,text) VALUES(0,'en','Very active') RETURNING id),
+			mt_de_name_transalation AS
+			(INSERT INTO translation (version,language,text) VALUES(0,'de','Sehr aktiv') RETURNING id),
+			en_display_name_translation AS
+			(INSERT INTO most_timespent_display_name_translation (most_timespent_id,translation_id)
+						VALUES((select id from mt),(select id from mt_en_name_transalation)))
+			INSERT INTO most_timespent_display_name_translation (most_timespent_id,translation_id)
+						VALUES((select id from mt),(select id from mt_de_name_transalation));
+		</sql>
+	</changeSet>
+	
+	<changeSet id="1706086988-14" author="sanmitha">
+		<sql>
+			WITH wpw AS(
+			INSERT INTO workout_per_week (value,description,index) VALUES ('1-2 DAYS','1 to 2 Days',0) RETURNING id),
+			wpw_en_name_transalation AS
+			(INSERT INTO translation (version,language,text) VALUES(0,'en','1-2 days') RETURNING id),
+			wpw_de_name_transalation AS
+			(INSERT INTO translation (version,language,text) VALUES(0,'de','1-2 Tage') RETURNING id),
+			en_display_name_translation AS
+			(INSERT INTO workout_per_week_display_name_translation (workout_per_week_id,translation_id)
+						VALUES((select id from wpw),(select id from wpw_en_name_transalation)))
+			INSERT INTO workout_per_week_display_name_translation (workout_per_week_id,translation_id)
+						VALUES((select id from wpw),(select id from wpw_de_name_transalation));
+
+			WITH wpw AS(
+			INSERT INTO workout_per_week (value,description,index) VALUES ('2-4 DAYS','2 to 4 Days',1) RETURNING id),
+			wpw_en_name_transalation AS
+			(INSERT INTO translation (version,language,text) VALUES(0,'en','2-4 days') RETURNING id),
+			wpw_de_name_transalation AS
+			(INSERT INTO translation (version,language,text) VALUES(0,'de','2-4 Tage') RETURNING id),
+			en_display_name_translation AS
+			(INSERT INTO workout_per_week_display_name_translation (workout_per_week_id,translation_id)
+						VALUES((select id from wpw),(select id from wpw_en_name_transalation)))
+			INSERT INTO workout_per_week_display_name_translation (workout_per_week_id,translation_id)
+						VALUES((select id from wpw),(select id from wpw_de_name_transalation));
+
+
+			WITH wpw AS(
+			INSERT INTO workout_per_week (value,description,index) VALUES ('4-7 DAYS','4 to 7 Days',2) RETURNING id),
+			wpw_en_name_transalation AS
+			(INSERT INTO translation (version,language,text) VALUES(0,'en','4-7 days') RETURNING id),
+			wpw_de_name_transalation AS
+			(INSERT INTO translation (version,language,text) VALUES(0,'de','4-7 Tage') RETURNING id),
+			en_display_name_translation AS
+			(INSERT INTO workout_per_week_display_name_translation (workout_per_week_id,translation_id)
+						VALUES((select id from wpw),(select id from wpw_en_name_transalation)))
+			INSERT INTO workout_per_week_display_name_translation (workout_per_week_id,translation_id)
+						VALUES((select id from wpw),(select id from wpw_de_name_transalation));
+		</sql>
+	</changeSet>
+	
+	<changeSet id="1706086988-15" author="sanmitha">
+		<sql>
+			WITH tt AS(
+			INSERT INTO training_target (value,description,index) VALUES ('LOSE WEIHGT','Lose Weight',0) RETURNING id),
+			tt_en_name_transalation AS
+			(INSERT INTO translation (version,language,text) VALUES(0,'en','Lose weight') RETURNING id),
+			tt_de_name_transalation AS
+			(INSERT INTO translation (version,language,text) VALUES(0,'de','Gewicht verlieren') RETURNING id),
+			en_display_name_translation AS
+			(INSERT INTO training_target_display_name_translation (training_target_id,translation_id)
+						VALUES((select id from tt),(select id from tt_en_name_transalation)))
+			INSERT INTO training_target_display_name_translation (training_target_id,translation_id)
+						VALUES((select id from tt),(select id from tt_de_name_transalation));
+
+			WITH tt AS(
+			INSERT INTO training_target (value,description,index) VALUES ('BUILD MUSCLE','Build Muscle',1) RETURNING id),
+			tt_en_name_transalation AS
+			(INSERT INTO translation (version,language,text) VALUES(0,'en','Build muscle') RETURNING id),
+			tt_de_name_transalation AS
+			(INSERT INTO translation (version,language,text) VALUES(0,'de','Muskeln aufbauen') RETURNING id),
+			en_display_name_translation AS
+			(INSERT INTO training_target_display_name_translation (training_target_id,translation_id)
+						VALUES((select id from tt),(select id from tt_en_name_transalation)))
+			INSERT INTO training_target_display_name_translation (training_target_id,translation_id)
+						VALUES((select id from tt),(select id from tt_de_name_transalation));
+
+
+			WITH tt AS(
+			INSERT INTO training_target (value,description,index) VALUES ('KEEP WEIGHT','Keep Weight',2) RETURNING id),
+			tt_en_name_transalation AS
+			(INSERT INTO translation (version,language,text) VALUES(0,'en','Keep weight') RETURNING id),
+			tt_de_name_transalation AS
+			(INSERT INTO translation (version,language,text) VALUES(0,'de','Gewicht halten') RETURNING id),
+			en_display_name_translation AS
+			(INSERT INTO training_target_display_name_translation (training_target_id,translation_id)
+						VALUES((select id from tt),(select id from tt_en_name_transalation)))
+			INSERT INTO training_target_display_name_translation (training_target_id,translation_id)
+						VALUES((select id from tt),(select id from tt_de_name_transalation));
+		</sql>
+	</changeSet>
+
+   	<changeSet id="1706103956-1" author="achri">
+		<addColumn tableName="recipe">
+			<column name="page_link" type="VARCHAR2(128)"/>
+		</addColumn>
+	</changeSet> 
+	
+	<changeSet id="1706103956-2" author="achri" >  
+	    <createView 
+	            schemaName="public"  
+	            viewName="equipment_subcategory_user_count_details_view">
+					SELECT 
+						es.id AS subcategory_id, 
+						t.text AS subcategory_name, 
+						ec.id AS category_id,
+						ec.name AS category_name,
+						up.count AS user_count
+					FROM equipment_subcategory es 
+						JOIN equipment_category_name_translation esnt ON esnt.equipment_category_id = es.id
+						JOIN translation t ON esnt.translation_id = t.id 
+						JOIN (SELECT 
+								ec.id AS id, 
+								t.text AS name  
+								FROM equipment_category ec 
+									JOIN equipment_category_name_translation ecnt ON ecnt.equipment_category_id = ec.id
+									JOIN translation t ON ecnt.translation_id = t.id 
+										WHERE t.language = 'en') 
+								AS ec ON es.equipment_category_id = ec.id
+						JOIN (SELECT 
+								upes.equipment_subcategory_id AS sc_id, 
+								COUNT(*) AS count 
+								FROM user_preference up 
+									JOIN user_preference_equipment_subcategory upes ON upes.user_preference_id = up.id
+									GROUP BY upes.equipment_subcategory_id)
+								AS up ON es.id = up.sc_id
+							WHERE t.language = 'en'
+						ORDER BY category_id
+		</createView>  
+	</changeSet>
+	
+	<changeSet id="1706342531-1" author="banchan">
+		<!-- Create Sequence-->
+		<createSequence dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="user_activity_id_seq"
+			startValue="1" />
+			
+		<!-- Create Table-->
+		<createTable tableName="user_activity">
+			<!-- Primary Key -->
+			<column name="id" type="BIGINT"
+				defaultValueSequenceNext="user_activity_id_seq">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_user_activity_id" />
+			</column>
+			<!-- Entity Audit -->
+			<column name="created_by" type="VARCHAR2(128)" />
+			<column name="created_date" type="TIMESTAMP" />
+			<column name="last_modified_by" type="VARCHAR2(128)"/>
+			<column name="last_modified_date" type="TIMESTAMP" />
+			<column name="version" type="INTEGER" defaultValue="0">
+				<constraints nullable="false"/>
+			</column>
+			<!-- Entity Properties -->
+			<column name="user_id" type="BIGINT" />
+			<column name="client" type="VARCHAR2(64)" />
+			<column name="last_activity_time" type="TIMESTAMP" />
+			<column name="last_hit_api" type="VARCHAR2(2048)" />
+			<column name="last_active_ip_address" type="VARCHAR2(40)" />
+			<column name="last_login_time" type="TIMESTAMP" />
+		</createTable>
+		
+		<addForeignKeyConstraint baseTableName="user_activity"
+			baseColumnNames="user_id"
+			constraintName="fk_user_activity_user_id"
+			referencedTableName="users"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1706342531-2" author="banchan">
+		<!-- Create Sequence-->
+		<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="client_enum_sequence"
+			startValue="1" />
+			
+		<!-- Create Table-->
+		<createTable tableName="client_enum">
+			<column name="id" type="BIGINT"
+				defaultValueSequenceNext="client_enum_sequence">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_client_enum_id" />
+			</column>
+			<column name="value" type="VARCHAR2(64)" />
+			<column name="description" type="TEXT" />
+			<column name="index" type="INTEGER" />
+		</createTable>
+			
+		<!-- Add Unique Constraint-->
+		<addUniqueConstraint
+			columnNames="value"
+			constraintName="unique-client_enum-value"
+			tableName="client_enum" />
+		
+		<!-- Foreign Key to Table client_enum-->
+		<addForeignKeyConstraint baseTableName="user_activity"
+			baseColumnNames="client"
+			constraintName="fk-user_activity-client_enum"
+			referencedTableName="client_enum"
+			referencedColumnNames="value"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1706342531-3" author="banchan">
+		<!-- Create Mapping Table-->
+		<createTable tableName="client_enum_display_name_translation">
+			<column name="client_enum_id" type="BIGINT" />
+			<column name="translation_id" type="BIGINT" />
+		</createTable>
+		<!-- Foreign Key to Table 1-->
+		<addForeignKeyConstraint baseTableName="client_enum_display_name_translation"
+			baseColumnNames="client_enum_id"
+			constraintName="fk_client_enum_display_name_translation"
+			referencedTableName="client_enum"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+		<!-- Foreign Key to Table 2-->
+		<addForeignKeyConstraint baseTableName="client_enum_display_name_translation"
+			baseColumnNames="translation_id"
+			constraintName="fk_translation_client_display_name_translation"
+			referencedTableName="translation"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1706342531-4" author="banchan">
+		<!-- Create Sequence-->
+		<createSequence dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="login_history_id_seq"
+			startValue="1" />
+			
+		<!-- Create Table-->
+		<createTable tableName="login_history">
+			<!-- Primary Key -->
+			<column name="id" type="BIGINT"
+				defaultValueSequenceNext="login_history_id_seq">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_login_history_id" />
+			</column>
+			<!-- Entity Audit -->
+			<column name="created_by" type="VARCHAR2(128)" />
+			<column name="created_date" type="TIMESTAMP" />
+			<column name="last_modified_by" type="VARCHAR2(128)"/>
+			<column name="last_modified_date" type="TIMESTAMP" />
+			<column name="version" type="INTEGER" defaultValue="0">
+				<constraints nullable="false"/>
+			</column>
+			<!-- Entity Properties -->
+			<column name="user_activity_id" type="BIGINT" />
+			<column name="operating_system" type="VARCHAR2(128)" />
+			<column name="operating_system_version" type="VARCHAR2(128)" />
+			<column name="device_model" type="VARCHAR2(256)" />
+			<column name="app_version" type="VARCHAR2(32)" />
+			<column name="ip_address" type="VARCHAR2(40)" />
+		</createTable>
+		
+		<addForeignKeyConstraint baseTableName="login_history"
+			baseColumnNames="user_activity_id"
+			constraintName="fk-login_history-user_activity"
+			referencedTableName="user_activity"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1706342531-5" author="banchan">
+		<!-- Create Sequence-->
+		<createSequence dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="version_history_id_seq"
+			startValue="1" />
+			
+		<!-- Create Table-->
+		<createTable tableName="version_history">
+			<!-- Primary Key -->
+			<column name="id" type="BIGINT"
+				defaultValueSequenceNext="version_history_id_seq">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_version_history_id" />
+			</column>
+			<!-- Entity Audit -->
+			<column name="created_by" type="VARCHAR2(128)" />
+			<column name="created_date" type="TIMESTAMP" />
+			<column name="last_modified_by" type="VARCHAR2(128)"/>
+			<column name="last_modified_date" type="TIMESTAMP" />
+			<column name="version" type="INTEGER" defaultValue="0">
+				<constraints nullable="false"/>
+			</column>
+			<!-- Entity Properties -->
+			<column name="user_activity_id" type="BIGINT" />
+			<column name="app_version" type="VARCHAR2(32)" />
+			<column name="device_model" type="VARCHAR2(256)" />
+			<column name="operating_system" type="VARCHAR2(128)" />
+			<column name="operating_system_version" type="VARCHAR2(128)" />
+		</createTable>
+		
+		<addForeignKeyConstraint baseTableName="version_history"
+			baseColumnNames="user_activity_id"
+			constraintName="fk-version_history-user_activity"
+			referencedTableName="user_activity"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1706342531-6" author="banchan">
+		<!-- Create Sequence-->
+		<createSequence dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="firebase_token_id_seq"
+			startValue="1" />
+			
+		<!-- Create Table-->
+		<createTable tableName="firebase_token">
+			<!-- Primary Key -->
+			<column name="id" type="BIGINT"
+				defaultValueSequenceNext="firebase_token_id_seq">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_firebase_token_id" />
+			</column>
+			<!-- Entity Audit -->
+			<column name="created_by" type="VARCHAR2(128)" />
+			<column name="created_date" type="TIMESTAMP" />
+			<column name="last_modified_by" type="VARCHAR2(128)"/>
+			<column name="last_modified_date" type="TIMESTAMP" />
+			<column name="version" type="INTEGER" defaultValue="0">
+				<constraints nullable="false"/>
+			</column>
+			<!-- Entity Properties -->
+			<column name="user_activity_id" type="BIGINT" />
+			<column name="token" type="VARCHAR2(256)" />
+		</createTable>
+		
+		<addForeignKeyConstraint baseTableName="firebase_token"
+			baseColumnNames="user_activity_id"
+			constraintName="fk-firebase_token-user_activity"
+			referencedTableName="user_activity"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1706342531-7" author="banchan">
+		<!-- Add Unique Constraint-->
+		<addUniqueConstraint
+			columnNames="user_id, client"
+			constraintName="unique-user_activity-user_id-client"
+			tableName="user_activity" />
+	</changeSet>
+	
+	<changeSet id="1706342531-8" author="banchan">
+		<!-- Insert Data-->
+		<sqlFile
+			path="../sql/client_enum.sql"
+			relativeToChangelogFile="true" splitStatements="false"/>
+	</changeSet>
+	
+	<changeSet id="1706103956-3" author="achri" >  
+		<dropView viewName="equipment_subcategory_user_count_details_view" />
+	    <createView 
+	            schemaName="public"  
+	            viewName="equipment_subcategory_user_count_details_view">
+					SELECT 
+						es.id AS subcategory_id, 
+						t.text AS subcategory_name, 
+						ec.id AS category_id,
+						ec.name AS category_name,
+						COALESCE(up.count, 0) AS user_count 
+					FROM equipment_subcategory es 
+						JOIN equipment_subcategory_name_translation esnt ON esnt.equipment_subcategory_id = es.id
+						JOIN translation t ON esnt.translation_id = t.id 
+						JOIN (SELECT 
+								ec.id AS id, 
+								t.text AS name  
+								FROM equipment_category ec 
+									JOIN equipment_category_name_translation ecnt ON ecnt.equipment_category_id = ec.id
+									JOIN translation t ON ecnt.translation_id = t.id 
+										WHERE t.language = 'en') 
+								AS ec ON es.equipment_category_id = ec.id
+						FULL OUTER JOIN (SELECT 
+								upes.equipment_subcategory_id AS sc_id, 
+								COUNT(*) AS count 
+								FROM user_preference up 
+									JOIN user_preference_equipment_subcategory upes ON upes.user_preference_id = up.id
+									GROUP BY upes.equipment_subcategory_id)
+								AS up ON es.id = up.sc_id
+							WHERE t.language = 'en'
+						ORDER BY category_id
+		</createView>  
+	</changeSet>
+	
+	<changeSet id="1706103956-4" author="achri">
+		<dropColumn tableName="recipe">
+			<column name="pinned"/>
+		</dropColumn>
+	
+		<createView viewName="recipe_view">
+			SELECT 
+				r.*,
+				p.pinned_by AS pinned_by,
+				rr.rated_by AS rated_by
+				FROM recipe r
+				FULL OUTER JOIN 
+					(SELECT 
+						rp.recipe_id AS recipe_id, 
+						COALESCE(string_agg(rp.user_id::VARCHAR, ', '), '') AS pinned_by 
+						FROM recipe_pinned rp GROUP BY rp.recipe_id) AS p 
+							ON p.recipe_id = r.id
+				FULL OUTER JOIN 
+					(SELECT 
+						rr.recipe_id AS recipe_id, 
+							COALESCE(string_agg(rr.user_id::VARCHAR, ', '), '') AS rated_by 
+							FROM recipe_rating rr GROUP BY rr.recipe_id) AS rr 
+								ON rr.recipe_id = r.id
+		</createView>
+	</changeSet>
+	
+	<changeSet id="1706603619-1" author="sanmitha">
+		<sql>
+			DELETE from most_timespent CASCADE;
+		</sql>
+		<sql>
+			WITH mt AS(
+			INSERT INTO most_timespent (value,description,index) VALUES ('SITTING','Sitting',0) RETURNING id),
+			mt_en_name_transalation AS
+			(INSERT INTO translation (version,language,text) VALUES(0,'en','Sitting') RETURNING id),
+			mt_de_name_transalation AS
+			(INSERT INTO translation (version,language,text) VALUES(0,'de','Sitzen') RETURNING id),
+			en_display_name_translation AS
+			(INSERT INTO most_timespent_display_name_translation (most_timespent_id,translation_id)
+						VALUES((select id from mt),(select id from mt_en_name_transalation)))
+			INSERT INTO most_timespent_display_name_translation (most_timespent_id,translation_id)
+						VALUES((select id from mt),(select id from mt_de_name_transalation));
+						
+			WITH mt AS(
+			INSERT INTO most_timespent (value,description,index) VALUES ('SITTING, WALKING &amp; STANDING','Sitting, Walking &amp; Standing',1) RETURNING id),
+			mt_en_name_transalation AS
+			(INSERT INTO translation (version,language,text) VALUES(0,'en','Sitting, Walking &amp; Standing') RETURNING id),
+			mt_de_name_transalation AS
+			(INSERT INTO translation (version,language,text) VALUES(0,'de','Sitzen, Gehen &amp; Stehen') RETURNING id),
+			en_display_name_translation AS
+			(INSERT INTO most_timespent_display_name_translation (most_timespent_id,translation_id)
+						VALUES((select id from mt),(select id from mt_en_name_transalation)))
+			INSERT INTO most_timespent_display_name_translation (most_timespent_id,translation_id)
+						VALUES((select id from mt),(select id from mt_de_name_transalation));
+						
+						
+			WITH mt AS(
+			INSERT INTO most_timespent (value,description,index) VALUES ('STANDING &amp; WALKING','Standing &amp; Walking',2) RETURNING id),
+			mt_en_name_transalation AS
+			(INSERT INTO translation (version,language,text) VALUES(0,'en','Standing &amp; Walking') RETURNING id),
+			mt_de_name_transalation AS
+			(INSERT INTO translation (version,language,text) VALUES(0,'de','Stehen &amp; Gehen') RETURNING id),
+			en_display_name_translation AS
+			(INSERT INTO most_timespent_display_name_translation (most_timespent_id,translation_id)
+						VALUES((select id from mt),(select id from mt_en_name_transalation)))
+			INSERT INTO most_timespent_display_name_translation (most_timespent_id,translation_id)
+						VALUES((select id from mt),(select id from mt_de_name_transalation));
+						
+			WITH mt AS(
+			INSERT INTO most_timespent (value,description,index) VALUES ('PHYSICALLY DEMANDING WORK','Physically demanding work',3) RETURNING id),
+			mt_en_name_transalation AS
+			(INSERT INTO translation (version,language,text) VALUES(0,'en','Physically demanding work') RETURNING id),
+			mt_de_name_transalation AS
+			(INSERT INTO translation (version,language,text) VALUES(0,'de','Körperlich anstrengende Arbeit') RETURNING id),
+			en_display_name_translation AS
+			(INSERT INTO most_timespent_display_name_translation (most_timespent_id,translation_id)
+						VALUES((select id from mt),(select id from mt_en_name_transalation)))
+			INSERT INTO most_timespent_display_name_translation (most_timespent_id,translation_id)
+						VALUES((select id from mt),(select id from mt_de_name_transalation));
+						
+		</sql>
+	</changeSet>
+	
+	
+	<changeSet id="1706603619-2" author="sanmitha">
+		<sql>
+			UPDATE users SET gender='MALE' WHERE gender='0';
+			UPDATE users SET gender='FEMALE' WHERE gender='1';
+			UPDATE users SET gender='OTHERS' WHERE gender='2';
+			UPDATE users SET gender='PREFER_NOT_TO_SAY' WHERE gender='3';
+		</sql>
+	</changeSet>
+	
+	<changeSet id="1706603619-3" author="sanmitha">
+		<sql>
+			DROP INDEX IF EXISTS workout_history_start_time_idx, workout_history_data_hisid_idx;
+			CREATE INDEX workout_history_start_time_idx ON workout_history (start_time);
+			CREATE INDEX workout_history_data_hisid_idx ON workout_history_data (workout_hostory_id);
+		</sql>
+	</changeSet>
+	
+	<changeSet id="1706103956-5" author="achri">
+		<addColumn tableName="calorie_calculator">
+			<column name="gender" type="VARCHAR2(64)"/>
+		</addColumn>
+	</changeSet>
+	
+	<changeSet id="1706103956-6" author="achri">
+	    <addDefaultValue 
+	            columnDataType="BIGINT"
+	            columnName="easy_points"
+	            defaultValue="0"
+	            schemaName="public"
+	            tableName="customer"/>
+	            
+	     <addDefaultValue 
+	            columnDataType="BIGINT"
+	            columnName="medium_points"
+	            defaultValue="0"
+	            schemaName="public"
+	            tableName="customer"/>
+	     
+	   	<addDefaultValue 
+	            columnDataType="BIGINT"
+	            columnName="hard_points"
+	            defaultValue="0"
+	            schemaName="public"
+	            tableName="customer"/>
+	            
+	    <addDefaultValue 
+	            columnDataType="BIGINT"
+	            columnName="leaderboard_total"
+	            defaultValue="0"
+	            schemaName="public"
+	            tableName="customer"/>
+	</changeSet>
+	
+	<!-- <changeSet author="achri" id="1698387633-7">
+		<dropView viewName="friend_list_view" />
+		
+		<modifyDataType
+			columnName="leaderboard_total"
+			newDataType="NUMERIC(12,2)"
+			schemaName="public"
+			tableName="customer" />
+		<addDefaultValue tableName="customer" columnName="leaderboard_total" defaultValue="0.0" />
+	
+		<createView
+	       schemaName="public"  
+	       viewName="friend_list_view">
+	       WITH friend_data AS (SELECT f.user2_id AS user_id, p.* FROM friend f JOIN users p ON p.id = f.user1_id UNION SELECT f.user1_id AS friend_id, p.* FROM friend f JOIN users p ON p.id = f.user2_id) 
+	       SELECT fd.user_id, fd.id, fd.name, fd.profile_pic, cp.easy_points, cp.medium_points, cp.hard_points, cp.leaderboard_total FROM friend_data fd JOIN user_persona up ON fd.id = up.user_detail JOIN customer cp ON up.customer = cp.id;        
+        </createView>  
+	</changeSet>-->
+	
+	<changeSet author="achri" id="1698387633-8">
+		<addDefaultValue 
+	            columnDataType="BIGINT"
+	            columnName="started_count"
+	            defaultValue="0"
+	            schemaName="public"
+	            tableName="training_programme"/>
+	</changeSet>
+	
+	<changeSet author="achri" id="1698387633-9">
+		<addDefaultValue 
+	            columnDataType="BIGINT"
+	            columnName="started_count"
+	            defaultValueNumeric="0"
+	            schemaName="public"
+	            tableName="training_programme"/>
+	</changeSet>
+	
+	<changeSet author="achri" id="1698387633-10" >  
+		<dropView  
+            ifExists="true"
+            schemaName="public"
+            viewName="workout_view"/>
+	    <createView 
+	            schemaName="public"  
+	            viewName="workout_view">
+					SELECT 
+						w.*, 
+						string_agg(DISTINCT t.text, ', ') AS titles, 
+						string_agg(distinct sl.language, ', ') AS supported_languages, 
+						string_agg(DISTINCT sc.id::TEXT, ', ') AS supported_subcategories, 
+						string_agg(DISTINCT sc.equipment_category_id::TEXT, ', ') AS supported_categories, 
+						string_agg(DISTINCT trainer.id::TEXT, ', ') AS trainer_ids, 
+						string_agg(DISTINCT trainer.name, ', ') AS trainer_names 
+						FROM workout w
+							JOIN workout_title_translation tt ON tt.workout_id = w.id
+							JOIN translation t ON tt.translation_id = t.id
+							JOIN workout_supported_language sl ON sl.workout_id = w.id
+							JOIN supported_workout_equipment_subcategory ssc ON ssc.workout_id = w.id
+							JOIN equipment_subcategory sc ON ssc.equipment_subcategory_id = sc.id
+							JOIN workout_trainer wt ON wt.workout_id = w.id
+							JOIN trainer ON wt.trainer_id = trainer.id
+						WHERE w.type != 'QUICKSTART' AND w.published = TRUE AND w.status = 'ACTIVE'
+						GROUP BY w.id;
+		</createView>  
+	</changeSet>
+	
+	<changeSet author="achri" id="1698387633-11" >  
+		<dropView  
+            ifExists="true"
+            schemaName="public"
+            viewName="workout_view"/>
+	    <createView 
+	            schemaName="public"  
+	            viewName="workout_view">
+					SELECT 
+					w.*, 
+					string_agg(DISTINCT t.text, ', ') AS titles, 
+					string_agg(DISTINCT CONCAT('{', sl.language, '}'), ', ') AS supported_languages, 
+					string_agg(DISTINCT CONCAT('{', sc.id::TEXT, '}'), ', ') AS supported_subcategories, 
+					string_agg(DISTINCT CONCAT('{', sc.equipment_category_id::TEXT, '}'), ', ') AS supported_categories, 
+					string_agg(DISTINCT CONCAT('{', trainer.id::TEXT, '}'), ', ') AS trainer_ids, 
+					string_agg(DISTINCT trainer.name, ', ') AS trainer_names 
+					FROM workout w
+						JOIN workout_title_translation tt ON tt.workout_id = w.id
+						JOIN translation t ON tt.translation_id = t.id
+						JOIN workout_supported_language sl ON sl.workout_id = w.id
+						JOIN supported_workout_equipment_subcategory ssc ON ssc.workout_id = w.id
+						JOIN equipment_subcategory sc ON ssc.equipment_subcategory_id = sc.id
+						JOIN workout_trainer wt ON wt.workout_id = w.id
+						JOIN trainer ON wt.trainer_id = trainer.id
+					WHERE w.type != 'QUICKSTART' AND w.published = TRUE AND w.status = 'ACTIVE'
+					GROUP BY w.id;
+			</createView>  
+	</changeSet>
+	
+	<changeSet id="1706794488-1" author="sanmitha">
+		<renameTable
+			newTableName="subscription_type_enum"
+			oldTableName="subscription_type"
+			schemaName="public" />
+			
+		<dropColumn tableName="subscription_type_enum">
+			<column name="display_name"></column>
+		</dropColumn>
+			
+		<!-- Create Mapping Table-->
+		<createTable tableName="subscription_type_enum_display_name_translation">
+			<column name="subscription_type_enum_id" type="BIGINT" />
+			<column name="translation_id" type="BIGINT" />
+		</createTable>
+		<!-- Foreign Key to Table 1-->
+		<addForeignKeyConstraint baseTableName="subscription_type_enum_display_name_translation"
+			baseColumnNames="subscription_type_enum_id"
+			constraintName="fk_subscription_type_enum_display_name_translation"
+			referencedTableName="subscription_type_enum"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+		<!-- Foreign Key to Table 2-->
+		<addForeignKeyConstraint baseTableName="subscription_type_enum_display_name_translation"
+			baseColumnNames="translation_id"
+			constraintName="fk_translation_subscription_type_enum_display_name_translation"
+			referencedTableName="translation"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1706794488-2" author="sanmitha">
+		<!-- Create Sequence-->
+		<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="subscription_billing_cycle_enum_sequence"
+			startValue="1" />
+			
+		<!-- Create Table-->
+		<createTable tableName="subscription_billing_cycle_enum">
+			<column name="id" type="BIGINT"
+				defaultValueSequenceNext="subscription_billing_cycle_enum_sequence">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_subscription_billing_cycle_enum_id" />
+			</column>
+			<column name="value" type="VARCHAR2(64)" />
+			<column name="description" type="TEXT" />
+			<column name="index" type="INTEGER" />
+		</createTable>
+			
+		<!-- Add Unique Constraint-->
+		<addUniqueConstraint
+			columnNames="value"
+			constraintName="unique-subscription_billing_cycle_enum-value"
+			tableName="subscription_billing_cycle_enum" />
+	</changeSet>
+	
+	<changeSet id="1706794488-3" author="sanmitha">
+		<!-- Create Mapping Table-->
+		<createTable tableName="subscription_billing_cycle_enum_display_name_translation">
+			<column name="subscription_billing_cycle_enum_id" type="BIGINT" />
+			<column name="translation_id" type="BIGINT" />
+		</createTable>
+		<!-- Foreign Key to Table 1-->
+		<addForeignKeyConstraint baseTableName="subscription_billing_cycle_enum_display_name_translation"
+			baseColumnNames="subscription_billing_cycle_enum_id"
+			constraintName="fk_subscription_billing_cycle_enum_display_name_translation_translation"
+			referencedTableName="subscription_billing_cycle_enum"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+		<!-- Foreign Key to Table 2-->
+		<addForeignKeyConstraint baseTableName="subscription_billing_cycle_enum_display_name_translation"
+			baseColumnNames="translation_id"
+			constraintName="fk_translation_subscription_billing_cycle_enum_display_name_translation"
+			referencedTableName="translation"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1706794488-4" author="sanmitha">
+		<!-- Create Sequence-->
+		<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="subscription_plan_sequence"
+			startValue="1" />
+			
+		<!-- Create Table-->
+		<createTable tableName="subscription_plan">
+			<column name="id" type="BIGINT"
+				defaultValueSequenceNext="subscription_plan_sequence">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_subscription_plan_id" />
+			</column>
+			<column name="type" type="VARCHAR2(128)" />
+		</createTable>
+			
+		<!-- Add Unique Constraint-->
+		<addUniqueConstraint
+			columnNames="type"
+			constraintName="unique-subscription_plan-type"
+			tableName="subscription_plan" />
+	</changeSet>
+	
+	<changeSet id="1706794488-5" author="sanmitha">
+		<!-- Create Mapping Table-->
+		<createTable tableName="subscription_plan_name_translation">
+			<column name="subscription_plan_id" type="BIGINT" />
+			<column name="translation_id" type="BIGINT" />
+		</createTable>
+		<!-- Foreign Key to Table 1-->
+		<addForeignKeyConstraint baseTableName="subscription_plan_name_translation"
+			baseColumnNames="subscription_plan_id"
+			constraintName="fk_subscription_plan_name_translation_translation"
+			referencedTableName="subscription_plan"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+		<!-- Foreign Key to Table 2-->
+		<addForeignKeyConstraint baseTableName="subscription_plan_name_translation"
+			baseColumnNames="translation_id"
+			constraintName="fk_translation_subscription_plan_name_translation"
+			referencedTableName="translation"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+			
+		<!-- Create Mapping Table-->
+		<createTable tableName="subscription_plan_description_translation">
+			<column name="subscription_plan_id" type="BIGINT" />
+			<column name="translation_id" type="BIGINT" />
+		</createTable>
+		<!-- Foreign Key to Table 1-->
+		<addForeignKeyConstraint baseTableName="subscription_plan_description_translation"
+			baseColumnNames="subscription_plan_id"
+			constraintName="fk_subscription_plan_description_translation_translation"
+			referencedTableName="subscription_plan"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+		<!-- Foreign Key to Table 2-->
+		<addForeignKeyConstraint baseTableName="subscription_plan_description_translation"
+			baseColumnNames="translation_id"
+			constraintName="fk_translation_subscription_plan_description_translation"
+			referencedTableName="translation"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1706794488-6" author="sanmitha">
+		<createTable tableName="supported_subscription_billing_cycle">
+			<column name="subscription_plan_id" type="BIGINT" />
+			<column name="billing_cycle" type="VARCHAR2(64)" />
+		</createTable>
+
+		<addForeignKeyConstraint baseTableName="supported_subscription_billing_cycle"
+			baseColumnNames="subscription_plan_id"
+			constraintName="fk_subscription_plan_supported_subscription_billing_cycle"
+			referencedTableName="subscription_plan"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+
+		<addForeignKeyConstraint baseTableName="supported_subscription_billing_cycle"
+			baseColumnNames="billing_cycle"
+			constraintName="fk_subscription_billing_cycle_enum_value_supported_subscription_billing_cycle"
+			referencedTableName="subscription_billing_cycle_enum"
+			referencedColumnNames="value"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1706794488-7" author="sanmitha">
+		<!-- Create Sequence-->
+		<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="subscription_sequence"
+			startValue="1" />
+			
+						
+		<!-- Create Table-->
+		<createTable tableName="subscription">
+			<column name="id" type="BIGINT"
+				defaultValueSequenceNext="subscription_sequence">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_subscription_id" />
+			</column>
+			<column name="user_id" type="BIGINT" />
+			<column name="subscription_plan_id" type="BIGINT" />
+			<column name="subscription_plan_product_id" type="BIGINT" />
+			<column name="expiration_date" type="TIMESTAMP" />
+			<column name="trial_period" type="BOOLEAN" />
+			<column name="status" type="VARCHAR2(64)" />
+			<column name="billing_cycle" type="VARCHAR2(64)" />
+			<column name="manager" type="VARCHAR2(64)" />
+		</createTable>
+	</changeSet>
+	
+	<changeSet id="1706794488-8" author="sanmitha">
+		<!-- Create Sequence-->
+		<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="subscription_payment_sequence"
+			startValue="1" />
+			
+						
+		<!-- Create Table-->
+		<createTable tableName="subscription_payment">
+			<column name="id" type="BIGINT"
+				defaultValueSequenceNext="subscription_payment_sequence">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_subscription_payment_id" />
+			</column>
+			<column name="subscription_id" type="BIGINT" />
+			<column name="amount" type="NUMERIC(12,2)" />
+			<column name="payment_data" type="VARCHAR2(66)" />
+			<column name="currency" type="VARCHAR2(64)" />
+		</createTable>
+	</changeSet>
+
+	<changeSet author="achri" id="1698387633-12" >  
+		<dropView  
+            ifExists="true"
+            schemaName="public"
+            viewName="recipe_view"/>
+	    <createView 
+	            schemaName="public"  
+	            viewName="recipe_view">
+					SELECT 
+						r.*,
+						p.pinned_by AS pinned_by,
+						rr.rated_by AS rated_by,
+						diet.diet_categories AS diet_categories,
+						meal.meal_categories AS meal_categories
+						FROM recipe r
+						FULL OUTER JOIN 
+							(SELECT 
+								rp.recipe_id AS recipe_id, 
+								COALESCE(string_agg(rp.user_id::VARCHAR, ', '), '') AS pinned_by 
+								FROM recipe_pinned rp GROUP BY rp.recipe_id) AS p 
+									ON p.recipe_id = r.id
+						FULL OUTER JOIN 
+							(SELECT 
+								rr.recipe_id AS recipe_id, 
+									COALESCE(string_agg(rr.user_id::VARCHAR, ', '), '') AS rated_by 
+									FROM recipe_rating rr GROUP BY rr.recipe_id) AS rr 
+										ON rr.recipe_id = r.id
+						JOIN 
+							(SELECT 
+								diet.recipe_id, 
+								string_agg(DISTINCT CONCAT('{', diet.diet_classification_id::TEXT, '}'), ', ') AS diet_categories 
+								FROM recipe_diet_classification diet 
+									GROUP BY diet.recipe_id) AS diet ON diet.recipe_id = r.id
+						JOIN 
+							(SELECT 
+								meal.recipe_id, 
+								string_agg(DISTINCT CONCAT('{', meal.meal_classification_id::TEXT, '}'), ', ') AS meal_categories 
+								FROM recipe_meal_classification meal 
+									GROUP BY meal.recipe_id) AS meal ON meal.recipe_id = r.id;
+			</createView>  
+	</changeSet>
+	
+	<changeSet author="achri" id="1698387633-13" >
+		<sql>
+			WITH billing_cycle AS(
+			INSERT INTO subscription_billing_cycle_enum (value,description,index) VALUES ('WEEKLY','Weekly',0) RETURNING id),
+			billing_cycle_name_transalation AS
+			(INSERT INTO translation (version,language,text) VALUES(0,'en','Weekly') RETURNING id)
+			INSERT INTO subscription_billing_cycle_enum_display_name_translation (subscription_billing_cycle_enum_id,translation_id)
+						VALUES((select id from billing_cycle),(select id from billing_cycle_name_transalation));
+						
+			WITH billing_cycle AS(
+			INSERT INTO subscription_billing_cycle_enum (value,description,index) VALUES ('BI_WEEKLY','Bi-weekly',0) RETURNING id),
+			billing_cycle_name_transalation AS
+			(INSERT INTO translation (version,language,text) VALUES(0,'en','Bi-weekly') RETURNING id)
+			INSERT INTO subscription_billing_cycle_enum_display_name_translation (subscription_billing_cycle_enum_id,translation_id)
+						VALUES((select id from billing_cycle),(select id from billing_cycle_name_transalation));
+						
+			WITH billing_cycle AS(
+			INSERT INTO subscription_billing_cycle_enum (value,description,index) VALUES ('MONTHLY','Monthly',0) RETURNING id),
+			billing_cycle_name_transalation AS
+			(INSERT INTO translation (version,language,text) VALUES(0,'en','Monthly') RETURNING id)
+			INSERT INTO subscription_billing_cycle_enum_display_name_translation (subscription_billing_cycle_enum_id,translation_id)
+						VALUES((select id from billing_cycle),(select id from billing_cycle_name_transalation));
+						
+						
+			WITH billing_cycle AS(
+			INSERT INTO subscription_billing_cycle_enum (value,description,index) VALUES ('QUARTERLY','Quarterly',0) RETURNING id),
+			billing_cycle_name_transalation AS
+			(INSERT INTO translation (version,language,text) VALUES(0,'en','Quarterly') RETURNING id)
+			INSERT INTO subscription_billing_cycle_enum_display_name_translation (subscription_billing_cycle_enum_id,translation_id)
+						VALUES((select id from billing_cycle),(select id from billing_cycle_name_transalation));
+						
+			WITH billing_cycle AS(
+			INSERT INTO subscription_billing_cycle_enum (value,description,index) VALUES ('HALF_YEARLY','Half Yearly',0) RETURNING id),
+			billing_cycle_name_transalation AS
+			(INSERT INTO translation (version,language,text) VALUES(0,'en','Half Yearly') RETURNING id)
+			INSERT INTO subscription_billing_cycle_enum_display_name_translation (subscription_billing_cycle_enum_id,translation_id)
+						VALUES((select id from billing_cycle),(select id from billing_cycle_name_transalation));
+						
+			WITH billing_cycle AS(
+			INSERT INTO subscription_billing_cycle_enum (value,description,index) VALUES ('YEARLY','Yearly',0) RETURNING id),
+			billing_cycle_name_transalation AS
+			(INSERT INTO translation (version,language,text) VALUES(0,'en','Yearly') RETURNING id)
+			INSERT INTO subscription_billing_cycle_enum_display_name_translation (subscription_billing_cycle_enum_id,translation_id)
+						VALUES((select id from billing_cycle),(select id from billing_cycle_name_transalation));		
+		</sql>
+	</changeSet>
+	
+	
+	<changeSet id="1706794488-9" author="sanmitha">
+		<addColumn tableName="subscription_plan">
+			<!-- Entity Audit -->
+			<column name="created_by" type="VARCHAR2(128)" />
+			<column name="created_date" type="TIMESTAMP" />
+			<column name="last_modified_by" type="VARCHAR2(128)"/>
+			<column name="last_modified_date" type="TIMESTAMP" />
+			<column name="version" type="INTEGER" defaultValue="0">
+				<constraints nullable="false"/>
+			</column>
+		</addColumn>
+		<addColumn tableName="subscription">
+			<!-- Entity Audit -->
+			<column name="created_by" type="VARCHAR2(128)" />
+			<column name="created_date" type="TIMESTAMP" />
+			<column name="last_modified_by" type="VARCHAR2(128)"/>
+			<column name="last_modified_date" type="TIMESTAMP" />
+			<column name="version" type="INTEGER" defaultValue="0">
+				<constraints nullable="false"/>
+			</column>
+		</addColumn>
+		<addColumn tableName="subscription_payment">
+			<!-- Entity Audit -->
+			<column name="created_by" type="VARCHAR2(128)" />
+			<column name="created_date" type="TIMESTAMP" />
+			<column name="last_modified_by" type="VARCHAR2(128)"/>
+			<column name="last_modified_date" type="TIMESTAMP" />
+			<column name="version" type="INTEGER" defaultValue="0">
+				<constraints nullable="false"/>
+			</column>
+		</addColumn>
+	</changeSet>
+	
+	<changeSet id="1706794488-10" author="sanmitha">
+		<addColumn tableName="subscription">
+			<column name="subscription_payment_id" type="BIGINT" />
+		</addColumn>
+	</changeSet>
+
+	<changeSet author="achri" id="1698387633-14">
+		<modifyDataType tableName="subscription" columnName="subscription_plan_product_id" newDataType="VARCHAR2(128)" />
+	</changeSet>
+	
+	<changeSet id="1707036335-1" author="banchan">
+    	<modifyDataType 
+            columnName="amount"
+            newDataType="BIGINT"
+            schemaName="public"
+            tableName="subscription_payment"/>
+	</changeSet>
+	
+	<changeSet id="1707036335-2" author="banchan">
+		<addColumn tableName="subscription">
+			<column name="original_sub_id" type="BIGINT" />
+		</addColumn>
+	</changeSet>
+	
+	<changeSet id="1707036335-3" author="banchan">
+		<addColumn tableName="subscription">
+			<column name="ext_ref" type="VARCHAR2(128)" />
+			<column name="grace_period" type="BOOLEAN" />
+		</addColumn>
+	</changeSet>
+	
+	<changeSet author="achri" id="1698387633-16">
+		<addColumn tableName="subscription_plan">
+			<column name="features" type="VARCHAR2(128)" />
+			<column name="launched_on" type="TIMESTAMP" />
+		</addColumn>
+	</changeSet>
+	
+	<changeSet author="sanmitha" id="1707227113-1">
+		<modifyDataType
+			columnName="payment_data"
+			newDataType="TEXT"
+			schemaName="public"
+			tableName="subscription_payment" />
+	</changeSet>
+	
+	<changeSet author="sanmitha" id="1707227113-2">
+		<addForeignKeyConstraint baseTableName="subscription_payment"
+			baseColumnNames="subscription_id"
+			constraintName="fk_subscription_payment_subscription_id"
+			referencedTableName="subscription"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet author="sanmitha" id="1707227113-3">
+		<!-- Create Sequence-->
+		<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="subscription_webhook_event_sequence"
+			startValue="1" />
+			
+						
+		<!-- Create Table-->
+		<createTable tableName="subscription_webhook_event">
+			<column name="id" type="BIGINT"
+				defaultValueSequenceNext="subscription_webhook_event_sequence">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_subscription_webhook_event_id" />
+			</column>
+			<column name="user_id" type="BIGINT" />
+			<column name="plan_type" type="VARCHAR2(64)" />
+			<column name="update_type" type="VARCHAR2(64)" />
+			<column name="notification_type" type="VARCHAR2(128)" />
+			<column name="notification_subtype" type="VARCHAR2(128)" />
+			<column name="subscription_details" type="TEXT" />
+			<column name="created_by" type="VARCHAR2(128)" />
+			<column name="created_date" type="TIMESTAMP" />
+			<column name="last_modified_by" type="VARCHAR2(128)"/>
+			<column name="last_modified_date" type="TIMESTAMP" />
+			<column name="version" type="INTEGER" defaultValue="0">
+				<constraints nullable="false"/>
+			</column>
+		</createTable>
+	</changeSet>
+
+	<changeSet author="achri" id="1698387633-18">
+		<dropForeignKeyConstraint  
+            baseTableName="workout"
+            baseTableSchemaName="public"
+            constraintName="fk_content_access_type_workout"/>
+
+		<sql>ALTER TABLE workout DROP COLUMN content_access_type CASCADE;</sql>
+		
+		<createTable tableName="workout_supported_content_access_type">
+			<column name="workout_id" type="BIGINT" />
+			<column name="content_access_type" type="VARCHAR2(64)" />
+		</createTable>
+
+		<addForeignKeyConstraint baseTableName="workout_supported_content_access_type"
+			baseColumnNames="workout_id"
+			constraintName="fk_workout_id_workout_supported_content_access_type"
+			referencedTableName="workout"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+
+		<addForeignKeyConstraint baseTableName="workout_supported_content_access_type"
+			baseColumnNames="content_access_type"
+			constraintName="fk_subsctiption_type_workout_supported_content_access_type"
+			referencedTableName="subscription_type_enum"
+			referencedColumnNames="value"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet author="achri" id="1698387633-19">
+		<dropForeignKeyConstraint  
+            baseTableName="stl_challenge"
+            baseTableSchemaName="public"
+            constraintName="fk_content_access_type_stl_challenge"/>
+
+		<sql>ALTER TABLE stl_challenge DROP COLUMN content_access_type CASCADE;</sql>
+		
+		<createTable tableName="stl_challenge_supported_content_access_type">
+			<column name="stl_challenge_id" type="BIGINT" />
+			<column name="content_access_type" type="VARCHAR2(64)" />
+		</createTable>
+
+		<addForeignKeyConstraint baseTableName="stl_challenge_supported_content_access_type"
+			baseColumnNames="stl_challenge_id"
+			constraintName="fk_stl_challenge_id_content_access_type"
+			referencedTableName="stl_challenge"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+
+		<addForeignKeyConstraint baseTableName="stl_challenge_supported_content_access_type"
+			baseColumnNames="content_access_type"
+			constraintName="fk_subsctiption_type_stl_challenge_supported_content_access_type"
+			referencedTableName="subscription_type_enum"
+			referencedColumnNames="value"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet author="achri" id="1698387633-20">
+		<dropForeignKeyConstraint  
+            baseTableName="training_programme"
+            baseTableSchemaName="public"
+            constraintName="fk_content_access_type_training_programme"/>
+
+		<sql>ALTER TABLE training_programme DROP COLUMN content_access_type CASCADE;</sql>
+		
+		<createTable tableName="training_programme_supported_content_access_type">
+			<column name="training_programme_id" type="BIGINT" />
+			<column name="content_access_type" type="VARCHAR2(64)" />
+		</createTable>
+
+		<addForeignKeyConstraint baseTableName="training_programme_supported_content_access_type"
+			baseColumnNames="training_programme_id"
+			constraintName="fk_training_programme_id_content_access_type"
+			referencedTableName="training_programme"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+
+		<addForeignKeyConstraint baseTableName="training_programme_supported_content_access_type"
+			baseColumnNames="content_access_type"
+			constraintName="fk_subsctiption_type_training_programme_content_access_type"
+			referencedTableName="subscription_type_enum"
+			referencedColumnNames="value"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet author="achri" id="1698387633-21">
+		<dropForeignKeyConstraint  
+            baseTableName="recipe"
+            baseTableSchemaName="public"
+            constraintName="fk_content_access_type_recipe"/>
+
+		<sql>ALTER TABLE recipe DROP COLUMN content_access_type CASCADE;</sql>
+		
+		<createTable tableName="recipe_supported_content_access_type">
+			<column name="recipe_id" type="BIGINT" />
+			<column name="content_access_type" type="VARCHAR2(64)" />
+		</createTable>
+
+		<addForeignKeyConstraint baseTableName="recipe_supported_content_access_type"
+			baseColumnNames="recipe_id"
+			constraintName="fk_recipe_id_content_access_type"
+			referencedTableName="recipe"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+
+		<addForeignKeyConstraint baseTableName="recipe_supported_content_access_type"
+			baseColumnNames="content_access_type"
+			constraintName="fk_subsctiption_type_recipe_content_access_type"
+			referencedTableName="subscription_type_enum"
+			referencedColumnNames="value"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	
+	<changeSet author="achri" id="1698387633-17a">
+		<sql> 
+			WITH ste AS (
+				INSERT INTO subscription_type_enum (value, description, index) VALUES('FREEMIUM', 'free features', 0) ON CONFLICT(value) DO UPDATE SET value = 'FREEMIUM' RETURNING id),
+				tn AS (
+					INSERT INTO translation (version,language,text) VALUES(0,'en','Freemium') RETURNING id
+					)
+					INSERT INTO subscription_type_enum_display_name_translation (subscription_type_enum_id, translation_id) VALUES (
+						(SELECT id FROM ste), 
+						(SELECT id FROM tn)
+					);
+					
+			WITH ste AS (
+				UPDATE subscription_type_enum SET value = 'STLPLUS' WHERE value = 'STL_PLUS' RETURNING id),
+				tn AS (
+					INSERT INTO translation (version,language,text) VALUES(0,'en','STL Plus') RETURNING id
+					)
+					INSERT INTO subscription_type_enum_display_name_translation (subscription_type_enum_id, translation_id) VALUES (
+						(SELECT id FROM ste), 
+						(SELECT id FROM tn)
+					);
+		</sql>
+	</changeSet>
+	
+	<changeSet author="achri" id="1698387633-22" >  
+		<dropView  
+            ifExists="true"
+            schemaName="public"
+            viewName="recipe_view"/>
+	    <createView 
+	            schemaName="public"  
+	            viewName="recipe_view">
+					SELECT 
+						r.*,
+						p.pinned_by AS pinned_by,
+						rr.rated_by AS rated_by,
+						diet.diet_categories AS diet_categories,
+						meal.meal_categories AS meal_categories
+						FROM recipe r
+						FULL OUTER JOIN 
+							(SELECT 
+								rp.recipe_id AS recipe_id, 
+								COALESCE(string_agg(rp.user_id::VARCHAR, ', '), '') AS pinned_by 
+								FROM recipe_pinned rp GROUP BY rp.recipe_id) AS p 
+									ON p.recipe_id = r.id
+						FULL OUTER JOIN 
+							(SELECT 
+								rr.recipe_id AS recipe_id, 
+									COALESCE(string_agg(rr.user_id::VARCHAR, ', '), '') AS rated_by 
+									FROM recipe_rating rr GROUP BY rr.recipe_id) AS rr 
+										ON rr.recipe_id = r.id
+						JOIN 
+							(SELECT 
+								diet.recipe_id, 
+								string_agg(DISTINCT CONCAT('{', diet.diet_classification_id::TEXT, '}'), ', ') AS diet_categories 
+								FROM recipe_diet_classification diet 
+									GROUP BY diet.recipe_id) AS diet ON diet.recipe_id = r.id
+						JOIN 
+							(SELECT 
+								meal.recipe_id, 
+								string_agg(DISTINCT CONCAT('{', meal.meal_classification_id::TEXT, '}'), ', ') AS meal_categories 
+								FROM recipe_meal_classification meal 
+									GROUP BY meal.recipe_id) AS meal ON meal.recipe_id = r.id;
+			</createView>  
+	</changeSet>
+	
+	<changeSet author="achri" id="1698387633-23" >  
+		<dropView  
+            ifExists="true"
+            schemaName="public"
+            viewName="workout_view"/>
+	    <createView 
+	            schemaName="public"  
+	            viewName="workout_view">
+					SELECT 
+					w.*, 
+					string_agg(DISTINCT t.text, ', ') AS titles, 
+					string_agg(DISTINCT CONCAT('{', sl.language, '}'), ', ') AS supported_languages, 
+					string_agg(DISTINCT CONCAT('{', sc.id::TEXT, '}'), ', ') AS supported_subcategories, 
+					string_agg(DISTINCT CONCAT('{', sc.equipment_category_id::TEXT, '}'), ', ') AS supported_categories, 
+					string_agg(DISTINCT CONCAT('{', trainer.id::TEXT, '}'), ', ') AS trainer_ids, 
+					string_agg(DISTINCT trainer.name, ', ') AS trainer_names 
+					FROM workout w
+						JOIN workout_title_translation tt ON tt.workout_id = w.id
+						JOIN translation t ON tt.translation_id = t.id
+						JOIN workout_supported_language sl ON sl.workout_id = w.id
+						JOIN supported_workout_equipment_subcategory ssc ON ssc.workout_id = w.id
+						JOIN equipment_subcategory sc ON ssc.equipment_subcategory_id = sc.id
+						JOIN workout_trainer wt ON wt.workout_id = w.id
+						JOIN trainer ON wt.trainer_id = trainer.id
+					WHERE w.type != 'QUICKSTART' AND w.published = TRUE AND w.status = 'ACTIVE'
+					GROUP BY w.id;
+	    </createView>
+	</changeSet>
+	
+	<changeSet id="1707400827-1" author="sanmitha">
+		<addColumn tableName="subscription_webhook_event">
+			<column name="ext_ref" type="VARCHAR2(128)" />
+		</addColumn>
+	</changeSet>
+	
+	<changeSet id="1707400827-2" author="sanmitha">
+		<addColumn tableName="subscription">
+			<column name="expiry_type" type="VARCHAR2(64)" defaultValue="RENEW" > 
+				<constraints nullable="false" /> 
+			</column>
+		</addColumn>
+	</changeSet>
+	
+	<changeSet author="achri" id="1698387633-24">
+		<sql>
+			UPDATE user_preference SET distance_unit='KM' WHERE distance_unit='KL';
+		</sql>
+	</changeSet>
+	
+	<changeSet author="sanmitha" id="1707400827-3" >  
+		<dropView  
+            ifExists="true"
+            schemaName="public"
+            viewName="workout_view"/>
+	    <createView 
+	            schemaName="public"  
+	            viewName="workout_view">
+					SELECT 
+					w.*, 
+					string_agg(DISTINCT t.text, ', ') AS titles, 
+					string_agg(DISTINCT CONCAT('{', sl.language, '}'), ', ') AS supported_languages, 
+					string_agg(DISTINCT CONCAT('{', sc.id::TEXT, '}'), ', ') AS supported_subcategories, 
+					string_agg(DISTINCT CONCAT('{', sc.equipment_category_id::TEXT, '}'), ', ') AS supported_categories, 
+					string_agg(DISTINCT CONCAT('{', trainer.id::TEXT, '}'), ', ') AS trainer_ids, 
+					string_agg(DISTINCT trainer.name, ', ') AS trainer_names,
+					string_agg(DISTINCT concat('{', wca.content_access_type::text, '}'), ', '::text) AS supported_content_access_type
+					FROM workout w
+						JOIN workout_title_translation tt ON tt.workout_id = w.id
+						JOIN translation t ON tt.translation_id = t.id
+						JOIN workout_supported_language sl ON sl.workout_id = w.id
+						JOIN supported_workout_equipment_subcategory ssc ON ssc.workout_id = w.id
+						JOIN equipment_subcategory sc ON ssc.equipment_subcategory_id = sc.id
+						JOIN workout_trainer wt ON wt.workout_id = w.id
+						JOIN trainer ON wt.trainer_id = trainer.id
+						JOIN workout_supported_content_access_type wca ON wca.workout_id = w.id
+					WHERE w.type != 'QUICKSTART' AND w.published = TRUE AND w.status = 'ACTIVE'
+					GROUP BY w.id;
+	    </createView>
+	</changeSet>
+	
+	<changeSet id="1698387633-25" author="achri">
+		<sqlFile
+			path="../sql/NewsletterEmails.sql"
+			relativeToChangelogFile="true" 
+			splitStatements="false" />
+			
+		<sqlFile
+			path="../sql/NewsletterNotification.sql"
+			relativeToChangelogFile="true" 
+			splitStatements="false" />
+	</changeSet>
+	
+	
+	<changeSet id="1707916054-1" author="sanmitha">
+			<addForeignKeyConstraint baseTableName="subscription"
+			baseColumnNames="user_id"
+			constraintName="fk_subscription_user_id"
+			referencedTableName="users"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1708066335-1" author="banchan">
+		<addColumn tableName="workout">
+			<column name="content_access_level" type="INTEGER" defaultValue="0" > 
+				<constraints nullable="false" /> 
+			</column>
+		</addColumn>
+		<addColumn tableName="stl_challenge">
+			<column name="content_access_level" type="INTEGER" defaultValue="0" > 
+				<constraints nullable="false" /> 
+			</column>
+		</addColumn>
+		<addColumn tableName="training_programme">
+			<column name="content_access_level" type="INTEGER" defaultValue="0" > 
+				<constraints nullable="false" /> 
+			</column>
+		</addColumn>
+		<addColumn tableName="recipe">
+			<column name="content_access_level" type="INTEGER" defaultValue="0" > 
+				<constraints nullable="false" /> 
+			</column>
+		</addColumn>
+	</changeSet>
+	
+	<changeSet id="1708066335-2" author="banchan">
+		<sql>
+			UPDATE workout SET content_access_level = 1 WHERE id NOT IN (SELECT w.id FROM workout w JOIN (SELECT * FROM workout_supported_content_access_type c WHERE c.content_access_type = 'FREEMIUM') AS cat ON cat.workout_id = w.id);
+		</sql>
+	</changeSet>
+	
+	<changeSet id="1708066335-3" author="banchan">
+		<dropView  
+            ifExists="true"
+            schemaName="public"
+            viewName="workout_view"/>
+	    <createView 
+	            schemaName="public"  
+	            viewName="workout_view">
+					SELECT 
+					w.*, 
+					string_agg(DISTINCT t.text, ', ') AS titles, 
+					string_agg(DISTINCT CONCAT('{', sl.language, '}'), ', ') AS supported_languages, 
+					string_agg(DISTINCT CONCAT('{', sc.id::TEXT, '}'), ', ') AS supported_subcategories, 
+					string_agg(DISTINCT CONCAT('{', sc.equipment_category_id::TEXT, '}'), ', ') AS supported_categories, 
+					string_agg(DISTINCT CONCAT('{', trainer.id::TEXT, '}'), ', ') AS trainer_ids, 
+					string_agg(DISTINCT trainer.name, ', ') AS trainer_names,
+					string_agg(DISTINCT concat('{', wca.content_access_type::text, '}'), ', '::text) AS supported_content_access_type
+					FROM workout w
+						JOIN workout_title_translation tt ON tt.workout_id = w.id
+						JOIN translation t ON tt.translation_id = t.id
+						JOIN workout_supported_language sl ON sl.workout_id = w.id
+						JOIN supported_workout_equipment_subcategory ssc ON ssc.workout_id = w.id
+						JOIN equipment_subcategory sc ON ssc.equipment_subcategory_id = sc.id
+						JOIN workout_trainer wt ON wt.workout_id = w.id
+						JOIN trainer ON wt.trainer_id = trainer.id
+						JOIN workout_supported_content_access_type wca ON wca.workout_id = w.id
+					WHERE w.type != 'QUICKSTART' AND w.published = TRUE AND w.status = 'ACTIVE'
+					GROUP BY w.id;
+	    </createView>
+	</changeSet>
+	
+	<changeSet id="1698387633-26" author="achri">
+		<sql>
+			INSERT INTO recipe_calorie_count (value, display_name, description, index)
+			VALUES
+			('&lt;500', '&lt;500', '&lt;500', 6);
+		</sql>
+	</changeSet>
+	
+	<changeSet id="1708425461-1" author="sanmitha">
+		<sql>
+			INSERT INTO system_messages (code,scope,body,language)
+			VALUES
+			('PAYMENT_GATEWAY_NOT_ABLE_TO_VERIFY','verification','Something went wrong. Please try again','en'),
+			('PAYMENT_GATEWAY_NOT_ABLE_TO_VERIFY','verification','Es ist ein Fehler aufgetreten. Bitte versuchen Sie es erneut.','de');
+		</sql>
+	</changeSet>
+	
+	<changeSet id="1698387633-27" author="achri">
+		<sql>
+			WITH nt_de AS 
+						(INSERT INTO translation (version,language,text) VALUES(0,'de','wöchentlich') RETURNING id)
+						INSERT INTO subscription_billing_cycle_enum_display_name_translation (subscription_billing_cycle_enum_id,translation_id)
+									VALUES((select id from subscription_billing_cycle_enum WHERE value = 'WEEKLY'), (select id from nt_de));
+
+			WITH nt_de AS 
+						(INSERT INTO translation (version,language,text) VALUES(0,'de','zweiwöchentlich') RETURNING id)
+						INSERT INTO subscription_billing_cycle_enum_display_name_translation (subscription_billing_cycle_enum_id,translation_id)
+									VALUES((select id from subscription_billing_cycle_enum WHERE value = 'BI_WEEKLY'), (select id from nt_de));
+			
+			WITH nt_de AS 
+						(INSERT INTO translation (version,language,text) VALUES(0,'de','monatlich') RETURNING id)
+						INSERT INTO subscription_billing_cycle_enum_display_name_translation (subscription_billing_cycle_enum_id,translation_id)
+									VALUES((select id from subscription_billing_cycle_enum WHERE value = 'MONTHLY'), (select id from nt_de));
+			
+			WITH nt_de AS 
+						(INSERT INTO translation (version,language,text) VALUES(0,'de','vierteljährlich') RETURNING id)
+						INSERT INTO subscription_billing_cycle_enum_display_name_translation (subscription_billing_cycle_enum_id,translation_id)
+									VALUES((select id from subscription_billing_cycle_enum WHERE value = 'QUARTERLY'), (select id from nt_de));
+			
+			WITH nt_de AS 
+						(INSERT INTO translation (version,language,text) VALUES(0,'de','halbjährlich') RETURNING id)
+						INSERT INTO subscription_billing_cycle_enum_display_name_translation (subscription_billing_cycle_enum_id,translation_id)
+									VALUES((select id from subscription_billing_cycle_enum WHERE value = 'HALF_YEARLY'), (select id from nt_de));
+			
+			WITH nt_de AS 
+						(INSERT INTO translation (version,language,text) VALUES(0,'de','jährlich') RETURNING id)
+						INSERT INTO subscription_billing_cycle_enum_display_name_translation (subscription_billing_cycle_enum_id,translation_id)
+									VALUES((select id from subscription_billing_cycle_enum WHERE value = 'YEARLY'), (select id from nt_de));
+		</sql>
+	</changeSet>
+	
+	<changeSet  id="1708425461-2" author="sanmitha">
+		<dropForeignKeyConstraint
+			baseTableName="user_activity"
+			baseTableSchemaName="public"
+			constraintName="fk_user_activity_user_id" />
+	</changeSet>
+	
+	<changeSet id="1708443352-1" author="banchan">
+		<!-- Add Unique Constraint-->
+		<addUniqueConstraint
+			columnNames="user_id,status,expiration_date"
+			constraintName="unique-subscription-expiration_date"
+			tableName="subscription" />
+	</changeSet>
+	
+	<changeSet id="1698387633-28" author="achri">
+		<addColumn tableName="users">
+			<column name="user_key" type="uuid" defaultValueComputed="uuid_generate_v4()">
+    			<constraints nullable="false" unique="true" />
+			</column>
+		</addColumn>
+	</changeSet>
+	
+	<changeSet id="1698387633-29" author="achri">
+		<addColumn tableName="subscription">
+			<column name="subscription_type" type="VARCHAR2(128)" />
+		</addColumn>
+	</changeSet>
+	
+	
+	<changeSet id="1708696049-1" author="sanmitha">
+		<addForeignKeyConstraint baseTableName="subscription"
+			baseColumnNames="subscription_payment_id"
+			constraintName="fk_subscription_subscription_payment"
+			referencedTableName="subscription_payment"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+			
+		<dropColumn tableName="subscription_payment">
+			<column name="subscription_id"/>
+		</dropColumn>
+	</changeSet>
+	
+	<changeSet id="1698387633-30" author="achri">
+		<addColumn tableName="otp_history">
+			<column name="phone_code" type="VARCHAR2(32)" />
+		</addColumn>
+	</changeSet>
+	
+	<changeSet id="1698387633-31" author="achri">
+		<addForeignKeyConstraint baseTableName="workout_history"
+			baseColumnNames="user_id"
+			constraintName="fk-workout_history-user_id"
+			referencedTableName="users"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1709652212-1" author="sanmitha">
+		<addForeignKeyConstraint baseTableName="subscription_plan"
+			baseColumnNames="type"
+			constraintName="fk-subscription_plan-type"
+			referencedTableName="subscription_type_enum"
+			referencedColumnNames="value"
+			onDelete="SET NULL" />
+	</changeSet>
 </databaseChangeLog>
