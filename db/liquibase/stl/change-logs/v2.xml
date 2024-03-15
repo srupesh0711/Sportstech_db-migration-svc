@@ -1783,4 +1783,11 @@
 			referencedColumnNames="value"
 			onDelete="SET NULL" />
 	</changeSet>
+	
+	<changeSet id="1710406168-10" author="banchan">
+		<!-- Insert Data-->
+		<sqlFile
+			path="../sql/client_enum_2.sql"
+			relativeToChangelogFile="true" splitStatements="false"/>
+	</changeSet>
 </databaseChangeLog>
