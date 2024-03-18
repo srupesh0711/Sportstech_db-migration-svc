@@ -1784,6 +1784,20 @@
 			onDelete="SET NULL" />
 	</changeSet>
 	
+	<changeSet id="1710483876-1" author="achri">
+		<createView viewName="subscription_analytics_view">
+			SELECT *
+			    FROM ( 
+				    SELECT
+				    *,
+				    ROW_NUMBER() OVER (PARTITION BY user_id ORDER BY created_date DESC) AS rank_by_created_date_desc
+					FROM
+					    subscription
+					WHERE user_id IS NOT NULL ORDER BY user_id ASC
+			    ) sub_details WHERE rank_by_created_date_desc = 1;
+		</createView>
+	</changeSet>
+	
 	<changeSet id="1710406168-10" author="banchan">
 		<!-- Insert Data-->
 		<sqlFile
