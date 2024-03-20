@@ -1831,7 +1831,6 @@
 			
 	</changeSet>
 	
-	
 	<changeSet id="1710488032-1" author="sanmitha">
 		<createSequence
 			dataType="BIGINT"
@@ -1942,7 +1941,7 @@
 	</changeSet>
 	
 	<changeSet id="1710488032-5" author="sanmitha">
-			<createSequence
+		<createSequence
 			dataType="BIGINT"
 			incrementBy="1"
 			maxValue="1000000000"
@@ -2327,7 +2326,7 @@
 	</changeSet>
 	
 	<changeSet id="1710488032-23" author="sanmitha">
-			<createSequence
+		<createSequence
 			dataType="BIGINT"
 			incrementBy="1"
 			maxValue="1000000000"
@@ -2591,6 +2590,243 @@
 					WHERE user_id IS NOT NULL ORDER BY user_id ASC
 			    ) sub_details WHERE rank_by_created_date_desc = 1;
 		</createView>
+	</changeSet>
+	
+	<changeSet id="1710406168-1" author="banchan">
+		<addColumn tableName="otp_history">
+			<column name="communication_type" type="VARCHAR2(20)" />
+			<column name="language" type="VARCHAR2(10)" />
+		</addColumn>
+	</changeSet>
+
+	<changeSet id="1710406168-2" author="banchan">
+		<sql>
+			INSERT INTO otp_type (value,display_name,description,index)
+			VALUES
+			('APP_BUILD_MGMT_CREATE','Create Build Info','OTP type enum for Create Build Info', 4),
+			('APP_BUILD_MGMT_UPDATE','Update Build Info','OTP type enum for Update Build Info', 5),
+			('APP_BUILD_MGMT_ACTION','Perform Action on Build Info','OTP type enum to Perform Action on Build Info ', 6),
+			('APP_BUILD_MGMT_DELETE','Delete Build Info','OTP type enum to Delete Build Info', 7);
+		</sql>
+	</changeSet>
+	
+	<changeSet id="1710406168-3" author="banchan">
+		<!-- Create Sequence-->
+		<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="app_build_history_event_enum_sequence"
+			startValue="1" />
+			
+		<!-- Create Table-->
+		<createTable tableName="app_build_history_event_enum">
+			<column name="id" type="BIGINT"
+				defaultValueSequenceNext="app_build_history_event_enum_sequence">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_app_build_history_event_enum_id" />
+			</column>
+			<column name="value" type="VARCHAR2(64)" />
+			<column name="display_name" type="VARCHAR2(64)" />
+			<column name="description" type="TEXT" />
+			<column name="index" type="INTEGER" />
+		</createTable>
+			
+		<!-- Add Unique Constraint-->
+		<addUniqueConstraint
+			columnNames="value"
+			constraintName="unique-app_build_history_event_enum-value"
+			tableName="app_build_history_event_enum" />
+	</changeSet>
+
+	<changeSet id="1710406168-4" author="banchan">
+		<sql>
+			INSERT INTO app_build_history_event_enum (value,display_name,description,index)
+			VALUES
+			('UPLOADED','Build Uploaded','Build Uploaded', 0),
+			('INFO_UPDATED','Build Info Updated','Build Info Updated', 1),
+			('ACTION_PERFORMED','Action Performed on Build Info','Action Performed on Build Info', 2);
+		</sql>
+	</changeSet>
+	
+	<changeSet id="1710406168-5" author="banchan">
+		<!-- Create Sequence-->
+		<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="app_build_history_sequence"
+			startValue="1" />
+			
+		<!-- Create Table-->
+		<createTable tableName="app_build_history">
+			<column name="created_by" type="VARCHAR2(128)" />
+			<column name="created_date" type="TIMESTAMP" />
+			<column name="last_modified_by" type="VARCHAR2(128)"/>
+			<column name="last_modified_date" type="TIMESTAMP" />
+			<column name="version" type="INTEGER" defaultValue="0">
+				<constraints nullable="false"/>
+			</column>
+				
+			<column name="id" type="BIGINT"
+				defaultValueSequenceNext="app_build_history_sequence">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_app_build_history_id" />
+			</column>
+			<column name="event" type="VARCHAR2(64)" />
+			<column name="ip_address" type="VARCHAR2(40)" />
+			<column name="user_id" type="BIGINT" />
+			<column name="browser_details" type="TEXT" />
+			<column name="reason" type="VARCHAR2(128)" />
+			<column name="update_data" type="TEXT" />
+			<column name="build_info_id" type="BIGINT" />
+		</createTable>
+		
+		<!-- Link to user-->
+		<addForeignKeyConstraint baseTableName="app_build_history"
+			baseColumnNames="user_id"
+			constraintName="fk-app_build_history-user_id"
+			referencedTableName="users"
+			referencedColumnNames="id"
+			onDelete="SET NULL" />
+			
+		<!-- Link to event enum-->
+		<addForeignKeyConstraint baseTableName="app_build_history"
+			baseColumnNames="event"
+			constraintName="fk-app_build_history-event_enum"
+			referencedTableName="app_build_history_event_enum"
+			referencedColumnNames="value"
+			onDelete="SET NULL" 
+			onUpdate="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1710406168-6" author="banchan">
+		<!-- Create Sequence-->
+		<createSequence			
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="app_build_type_enum_sequence"
+			startValue="1" />
+			
+		<!-- Create Table-->
+		<createTable tableName="app_build_type_enum">
+			<column name="id" type="BIGINT"
+				defaultValueSequenceNext="app_build_type_enum_sequence">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_app_build_type_enum_id" />
+			</column>
+			<column name="value" type="VARCHAR2(64)" />
+			<column name="display_name" type="VARCHAR2(64)" />
+			<column name="description" type="TEXT" />
+			<column name="index" type="INTEGER" />
+		</createTable>
+			
+		<!-- Add Unique Constraint-->
+		<addUniqueConstraint
+			columnNames="value"
+			constraintName="unique-app_build_type_enum-value"
+			tableName="app_build_type_enum" />
+	</changeSet>
+
+	<changeSet id="1710406168-7" author="banchan">
+		<sql>
+			INSERT INTO app_build_type_enum (value,display_name,description,index)
+			VALUES
+			('SBIKE_ARCANA','SBike Arcana','Arcana SBike', 0),
+			('SBIKE_CVTE','SBike CVTE','CVTE SBike', 1),
+			('SROW_CVTE','SRow CVTE','CVTE SRow', 2);
+		</sql>
+	</changeSet>
+	
+	<changeSet id="1710406168-8" author="banchan">
+		<!-- Create Sequence-->
+		<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="app_build_info_sequence"
+			startValue="1" />
+			
+		<!-- Create Table-->
+		<createTable tableName="app_build_info">
+			<column name="created_by" type="VARCHAR2(128)" />
+			<column name="created_date" type="TIMESTAMP" />
+			<column name="last_modified_by" type="VARCHAR2(128)"/>
+			<column name="last_modified_date" type="TIMESTAMP" />
+			<column name="version" type="INTEGER" defaultValue="0">
+				<constraints nullable="false"/>
+			</column>
+				
+			<column name="id" type="BIGINT"
+				defaultValueSequenceNext="app_build_info_sequence">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_app_build_info_id" />
+			</column>
+			<column name="type" type="VARCHAR2(64)" />
+			<column name="app_version" type="VARCHAR2(40)" />
+			<column name="app_version_code" type="BIGINT" />
+			<column name="enabled" type="BOOLEAN" />
+			<column name="mandatory" type="BOOLEAN" />
+			<column name="beta" type="BOOLEAN" />
+			<column name="patchable" type="BOOLEAN" />
+			<column name="file_id" type="BIGINT" />
+		</createTable>
+		
+		<!-- Link to user-->
+		<addForeignKeyConstraint baseTableName="app_build_history"
+			baseColumnNames="build_info_id"
+			constraintName="fk-app_build_history-build_info_id"
+			referencedTableName="app_build_info"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+			
+		<!-- Link to event enum-->
+		<addForeignKeyConstraint baseTableName="app_build_info"
+			baseColumnNames="type"
+			constraintName="fk-app_build_info-type_enum"
+			referencedTableName="app_build_type_enum"
+			referencedColumnNames="value"
+			onDelete="SET NULL" 
+			onUpdate="CASCADE" />
+		
+		<!-- Link to file-->
+		<addForeignKeyConstraint baseTableName="app_build_info"
+			baseColumnNames="file_id"
+			constraintName="fk-app_build_info-file_id"
+			referencedTableName="file"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+
+	<changeSet id="1710406168-9" author="banchan">
+		<createTable tableName="app_build_imp_notes">
+			<column name="build_info_id" type="BIGINT" />
+			<column name="note" type="TEXT" />
+		</createTable>
+		
+		<addForeignKeyConstraint baseTableName="app_build_imp_notes"
+			baseColumnNames="build_info_id"
+			constraintName="fk-app_build_imp_notes-build_info_id"
+			referencedTableName="app_build_info"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+		
+		<createTable tableName="app_build_release_notes">
+			<column name="build_info_id" type="BIGINT" />
+			<column name="note" type="TEXT" />
+		</createTable>
+		
+		<addForeignKeyConstraint baseTableName="app_build_release_notes"
+			baseColumnNames="build_info_id"
+			constraintName="fk-app_build_release_notes-build_info_id"
+			referencedTableName="app_build_info"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
 	</changeSet>
 	
 	<changeSet id="1710406168-10" author="banchan">
