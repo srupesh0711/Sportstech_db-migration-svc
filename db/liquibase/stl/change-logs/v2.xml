@@ -1784,6 +1784,801 @@
 			onDelete="SET NULL" />
 	</changeSet>
 	
+	<changeSet id="1710488031-1" author="sanmitha">
+	
+		<createSequence dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="customer_preference_id_seq"
+			startValue="1" />
+			
+		<!-- Create Table-->
+		<createTable tableName="customer_preference">
+			<!-- Primary Key -->
+			<column name="id" type="BIGINT"
+				defaultValueSequenceNext="customer_preference_id_seq">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_customer_persona_preference_id" />
+			</column>
+			<!-- Entity Audit -->
+			<column name="created_by" type="VARCHAR2(128)" />
+			<column name="created_date" type="TIMESTAMP" />
+			<column name="last_modified_by" type="VARCHAR2(128)"/>
+			<column name="last_modified_date" type="TIMESTAMP" />
+			<column name="version" type="INTEGER" defaultValue="0">
+				<constraints nullable="false"/>
+			</column>
+			<!-- Entity Properties -->
+			<column name="workout_per_week" type="VARCHAR2(64)" />
+			<column name="user_activity_level" type="VARCHAR2(64)" />
+			<column name="fitness_goal" type="VARCHAR2(64)" />
+			<column name="workout_duration" type="VARCHAR2(64)" />
+			<column name="fitness_level" type="VARCHAR2(64)" />
+			<column name="training_type" type="VARCHAR2(64)" />		
+		</createTable>
+		
+		<addColumn tableName="customer">
+			<column name="customer_preference_id" type="BIGINT" />
+		</addColumn>
+		
+		<addForeignKeyConstraint baseTableName="customer"
+			baseColumnNames="customer_preference_id"
+			constraintName="fk_customer_customer_preference"
+			referencedTableName="customer_preference"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+			
+	</changeSet>
+	
+	
+	<changeSet id="1710488032-1" author="sanmitha">
+		<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="training_type_enum_sequence"
+			startValue="1" />
+		<createTable tableName="training_type_enum">
+			<column name="id" type="BIGINT"
+				defaultValueSequenceNext="training_type_enum_sequence">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_training_type_enum_id" />
+			</column>
+			<column name="value" type="VARCHAR2(64)" />
+			<column name="index" type="INTEGER" />
+		</createTable>
+		
+		<addUniqueConstraint
+			columnNames="value"
+			constraintName="unique-training_type_enum-value"
+			tableName="training_type_enum" />
+		
+		<addForeignKeyConstraint baseTableName="customer_preference"
+			baseColumnNames="training_type"
+			constraintName="fk-customer_preference-training_type_enum"
+			referencedTableName="training_type_enum"
+			referencedColumnNames="value"
+			onDelete="SET NULL"
+			onUpdate="CASCADE" />
+	</changeSet>
+
+	<changeSet id="1710488032-2" author="sanmitha">
+	
+		<createTable tableName="training_type_enum_display_name_translation">
+			<column name="training_type_enum_id" type="BIGINT" />
+			<column name="translation_id" type="BIGINT" />
+		</createTable>
+	
+		<addForeignKeyConstraint baseTableName="training_type_enum_display_name_translation"
+			baseColumnNames="training_type_enum_id"
+			constraintName="fk_training_type_enum_display_name_translation"
+			referencedTableName="training_type_enum"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+		
+		<addForeignKeyConstraint baseTableName="training_type_enum_display_name_translation"
+			baseColumnNames="translation_id"
+			constraintName="fk_translation_training_type_enum_display_name_translation"
+			referencedTableName="translation"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1710488032-3" author="sanmitha">
+			<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="fitness_level_enum_sequence"
+			startValue="1" />
+			
+		<createTable tableName="fitness_level_enum">
+			<column name="id" type="BIGINT"
+				defaultValueSequenceNext="fitness_level_enum_sequence">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_fitness_level_enum_id" />
+			</column>
+			<column name="value" type="VARCHAR2(64)" />
+			<column name="index" type="INTEGER" />
+		</createTable>
+			
+		<addUniqueConstraint
+			columnNames="value"
+			constraintName="unique-fitness_level_enum-value"
+			tableName="fitness_level_enum" />
+		
+		<addForeignKeyConstraint baseTableName="customer_preference"
+			baseColumnNames="fitness_level"
+			constraintName="fk-customer_preference-fitness_level_enum"
+			referencedTableName="fitness_level_enum"
+			referencedColumnNames="value"
+			onDelete="SET NULL"
+			onUpdate="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1710488032-4" author="sanmitha">
+	
+		<createTable tableName="fitness_level_enum_display_name_translation">
+			<column name="fitness_level_enum_id" type="BIGINT" />
+			<column name="translation_id" type="BIGINT" />
+		</createTable>
+	
+		<addForeignKeyConstraint baseTableName="fitness_level_enum_display_name_translation"
+			baseColumnNames="fitness_level_enum_id"
+			constraintName="fk_fitness_level_enum_display_name_translation"
+			referencedTableName="fitness_level_enum"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+		
+		<addForeignKeyConstraint baseTableName="fitness_level_enum_display_name_translation"
+			baseColumnNames="translation_id"
+			constraintName="fk_translation_fitness_level_enum_display_name_translation"
+			referencedTableName="translation"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1710488032-5" author="sanmitha">
+			<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="workout_duration_enum_sequence"
+			startValue="1" />
+			
+		<createTable tableName="workout_duration_enum">
+			<column name="id" type="BIGINT"
+				defaultValueSequenceNext="workout_duration_enum_sequence">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_workout_duration_enum_id" />
+			</column>
+			<column name="value" type="VARCHAR2(64)" />
+			<column name="index" type="INTEGER" />
+		</createTable>
+			
+		<addUniqueConstraint
+			columnNames="value"
+			constraintName="unique-workout_duration_enum-value"
+			tableName="workout_duration_enum" />
+		
+		<addForeignKeyConstraint baseTableName="customer_preference"
+			baseColumnNames="workout_duration"
+			constraintName="fk-customer_preference-workout_duration_enum"
+			referencedTableName="workout_duration_enum"
+			referencedColumnNames="value"
+			onDelete="SET NULL"
+			onUpdate="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1710488032-6" author="sanmitha">
+	
+		<createTable tableName="workout_duration_enum_display_name_translation">
+			<column name="workout_duration_enum_id" type="BIGINT" />
+			<column name="translation_id" type="BIGINT" />
+		</createTable>
+	
+		<addForeignKeyConstraint baseTableName="workout_duration_enum_display_name_translation"
+			baseColumnNames="workout_duration_enum_id"
+			constraintName="fk_workout_duration_enum_display_name_translation"
+			referencedTableName="workout_duration_enum"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+		
+		<addForeignKeyConstraint baseTableName="workout_duration_enum_display_name_translation"
+			baseColumnNames="translation_id"
+			constraintName="fk_translation_workout_duration_enum_display_name_translation"
+			referencedTableName="translation"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1710488032-7" author="sanmitha">
+	
+		<createTable tableName="workout_duration_enum_description_translation">
+			<column name="workout_duration_enum_id" type="BIGINT" />
+			<column name="translation_id" type="BIGINT" />
+		</createTable>
+	
+		<addForeignKeyConstraint baseTableName="workout_duration_enum_description_translation"
+			baseColumnNames="workout_duration_enum_id"
+			constraintName="fk_workout_duration_enum_description_translation"
+			referencedTableName="workout_duration_enum"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+		
+		<addForeignKeyConstraint baseTableName="workout_duration_enum_description_translation"
+			baseColumnNames="translation_id"
+			constraintName="fk_translation_workout_duration_enum_description_translation"
+			referencedTableName="translation"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1710488032-8" author="sanmitha">
+	
+		<createTable tableName="fitness_level_enum_description_translation">
+			<column name="fitness_level_enum_id" type="BIGINT" />
+			<column name="translation_id" type="BIGINT" />
+		</createTable>
+	
+		<addForeignKeyConstraint baseTableName="fitness_level_enum_description_translation"
+			baseColumnNames="fitness_level_enum_id"
+			constraintName="fk_fitness_level_enum_description_translation"
+			referencedTableName="fitness_level_enum"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+		
+		<addForeignKeyConstraint baseTableName="fitness_level_enum_description_translation"
+			baseColumnNames="translation_id"
+			constraintName="fk_translation_fitness_level_enum_description_translation"
+			referencedTableName="translation"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1710488032-9" author="sanmitha">
+	
+		<createTable tableName="training_type_enum_description_translation">
+			<column name="training_type_enum_id" type="BIGINT" />
+			<column name="translation_id" type="BIGINT" />
+		</createTable>
+	
+		<addForeignKeyConstraint baseTableName="training_type_enum_description_translation"
+			baseColumnNames="training_type_enum_id"
+			constraintName="fk_training_type_enum_description_translation"
+			referencedTableName="training_type_enum"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+		
+		<addForeignKeyConstraint baseTableName="training_type_enum_description_translation"
+			baseColumnNames="translation_id"
+			constraintName="fk_translation_training_type_enum_description_translation"
+			referencedTableName="translation"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1710488032-10" author="sanmitha">
+	
+		<createTable tableName="workout_per_week_description_translation">
+			<column name="workout_per_week_id" type="BIGINT" />
+			<column name="translation_id" type="BIGINT" />
+		</createTable>
+	
+		<addForeignKeyConstraint baseTableName="workout_per_week_description_translation"
+			baseColumnNames="workout_per_week_id"
+			constraintName="fk_workout_per_week_description_translation"
+			referencedTableName="workout_per_week"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+		
+		<addForeignKeyConstraint baseTableName="workout_per_week_description_translation"
+			baseColumnNames="translation_id"
+			constraintName="fk_translation_workout_per_week_description_translation"
+			referencedTableName="translation"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1710488032-11" author="sanmitha">
+	
+		<createTable tableName="training_target_description_translation">
+			<column name="training_target_id" type="BIGINT" />
+			<column name="translation_id" type="BIGINT" />
+		</createTable>
+	
+		<addForeignKeyConstraint baseTableName="training_target_description_translation"
+			baseColumnNames="training_target_id"
+			constraintName="fk_training_target_description_translation"
+			referencedTableName="training_target"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+		
+		<addForeignKeyConstraint baseTableName="training_target_description_translation"
+			baseColumnNames="translation_id"
+			constraintName="fk_translation_training_target_description_translation"
+			referencedTableName="translation"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1710488032-12" author="sanmitha">
+	
+		<createTable tableName="subscription_type_enum_description_translation">
+			<column name="subscription_type_enum_id" type="BIGINT" />
+			<column name="translation_id" type="BIGINT" />
+		</createTable>
+	
+		<addForeignKeyConstraint baseTableName="subscription_type_enum_description_translation"
+			baseColumnNames="subscription_type_enum_id"
+			constraintName="fk_subscription_type_enum_description_translation"
+			referencedTableName="subscription_type_enum"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+		
+		<addForeignKeyConstraint baseTableName="subscription_type_enum_description_translation"
+			baseColumnNames="translation_id"
+			constraintName="fk_translation_subscription_type_enum_description_translation"
+			referencedTableName="translation"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1710488032-13" author="sanmitha">
+	
+		<createTable tableName="subscription_billing_cycle_enum_description_translation">
+			<column name="subscription_billing_cycle_enum_id" type="BIGINT" />
+			<column name="translation_id" type="BIGINT" />
+		</createTable>
+	
+		<addForeignKeyConstraint baseTableName="subscription_billing_cycle_enum_description_translation"
+			baseColumnNames="subscription_billing_cycle_enum_id"
+			constraintName="fk_subscription_billing_cycle_enum_description_translation"
+			referencedTableName="subscription_billing_cycle_enum"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+		
+		<addForeignKeyConstraint baseTableName="subscription_billing_cycle_enum_description_translation"
+			baseColumnNames="translation_id"
+			constraintName="fk_translation_subscription_billing_cycle_enum_description_translation"
+			referencedTableName="translation"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1710488032-14" author="sanmitha">
+	
+		<createTable tableName="news_type_enum_description_translation">
+			<column name="news_type_enum_id" type="BIGINT" />
+			<column name="translation_id" type="BIGINT" />
+		</createTable>
+	
+		<addForeignKeyConstraint baseTableName="news_type_enum_description_translation"
+			baseColumnNames="news_type_enum_id"
+			constraintName="fk_news_type_enum_description_translation"
+			referencedTableName="news_type_enum"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+		
+		<addForeignKeyConstraint baseTableName="news_type_enum_description_translation"
+			baseColumnNames="translation_id"
+			constraintName="fk_translation_news_type_enum_description_translation"
+			referencedTableName="translation"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1710488032-15" author="sanmitha">
+	
+		<createTable tableName="news_category_enum_description_translation">
+			<column name="news_category_enum_id" type="BIGINT" />
+			<column name="translation_id" type="BIGINT" />
+		</createTable>
+	
+		<addForeignKeyConstraint baseTableName="news_category_enum_description_translation"
+			baseColumnNames="news_category_enum_id"
+			constraintName="fk_news_category_enum_description_translation"
+			referencedTableName="news_category_enum"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+		
+		<addForeignKeyConstraint baseTableName="news_category_enum_description_translation"
+			baseColumnNames="translation_id"
+			constraintName="fk_translation_news_category_enum_description_translation"
+			referencedTableName="translation"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1710488032-16" author="sanmitha">
+	
+		<createTable tableName="most_timespent_description_translation">
+			<column name="most_timespent_id" type="BIGINT" />
+			<column name="translation_id" type="BIGINT" />
+		</createTable>
+	
+		<addForeignKeyConstraint baseTableName="most_timespent_description_translation"
+			baseColumnNames="most_timespent_id"
+			constraintName="fk_most_timespent_description_translation"
+			referencedTableName="most_timespent"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+		
+		<addForeignKeyConstraint baseTableName="most_timespent_description_translation"
+			baseColumnNames="translation_id"
+			constraintName="fk_translation_most_timespent_description_translation"
+			referencedTableName="translation"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1710488032-17" author="sanmitha">
+	
+		<createTable tableName="meal_classification_description_translation">
+			<column name="meal_classification_id" type="BIGINT" />
+			<column name="translation_id" type="BIGINT" />
+		</createTable>
+	
+		<addForeignKeyConstraint baseTableName="meal_classification_description_translation"
+			baseColumnNames="meal_classification_id"
+			constraintName="fk_meal_classification_description_translation"
+			referencedTableName="meal_classification"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+		
+		<addForeignKeyConstraint baseTableName="meal_classification_description_translation"
+			baseColumnNames="translation_id"
+			constraintName="fk_translation_meal_classification_description_translation"
+			referencedTableName="translation"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1710488032-18" author="sanmitha">
+	
+		<createTable tableName="issue_type_enum_description_translation">
+			<column name="issue_type_enum_id" type="BIGINT" />
+			<column name="translation_id" type="BIGINT" />
+		</createTable>
+	
+		<addForeignKeyConstraint baseTableName="issue_type_enum_description_translation"
+			baseColumnNames="issue_type_enum_id"
+			constraintName="fk_issue_type_enum_description_translation"
+			referencedTableName="issue_type_enum"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+		
+		<addForeignKeyConstraint baseTableName="issue_type_enum_description_translation"
+			baseColumnNames="translation_id"
+			constraintName="fk_translation_issue_type_enum_description_translation"
+			referencedTableName="translation"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1710488032-19" author="sanmitha">
+	
+		<createTable tableName="issue_reason_enum_description_translation">
+			<column name="issue_reason_enum_id" type="BIGINT" />
+			<column name="translation_id" type="BIGINT" />
+		</createTable>
+	
+		<addForeignKeyConstraint baseTableName="issue_reason_enum_description_translation"
+			baseColumnNames="issue_reason_enum_id"
+			constraintName="fk_issue_reason_enum_description_translation"
+			referencedTableName="issue_reason_enum"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+		
+		<addForeignKeyConstraint baseTableName="issue_reason_enum_description_translation"
+			baseColumnNames="translation_id"
+			constraintName="fk_translation_issue_reason_enum_description_translation"
+			referencedTableName="translation"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+		
+	<changeSet id="1710488032-20" author="sanmitha">
+	
+		<createTable tableName="faq_enum_description_translation">
+			<column name="faq_enum_id" type="BIGINT" />
+			<column name="translation_id" type="BIGINT" />
+		</createTable>
+	
+		<addForeignKeyConstraint baseTableName="faq_enum_description_translation"
+			baseColumnNames="faq_enum_id"
+			constraintName="fk_faq_enum_description_translation"
+			referencedTableName="faq_enum"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+		
+		<addForeignKeyConstraint baseTableName="faq_enum_description_translation"
+			baseColumnNames="translation_id"
+			constraintName="fk_translation_faq_enum_description_translation"
+			referencedTableName="translation"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1710488032-21" author="sanmitha">
+	
+		<createTable tableName="diet_classification_description_translation">
+			<column name="diet_classification_id" type="BIGINT" />
+			<column name="translation_id" type="BIGINT" />
+		</createTable>
+	
+		<addForeignKeyConstraint baseTableName="diet_classification_description_translation"
+			baseColumnNames="diet_classification_id"
+			constraintName="fk_diet_classification_description_translation"
+			referencedTableName="diet_classification"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+		
+		<addForeignKeyConstraint baseTableName="diet_classification_description_translation"
+			baseColumnNames="translation_id"
+			constraintName="fk_translation_diet_classification_description_translation"
+			referencedTableName="translation"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1710488032-23" author="sanmitha">
+			<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="fitness_goal_enum_sequence"
+			startValue="1" />
+			
+		<createTable tableName="fitness_goal_enum">
+			<column name="id" type="BIGINT"
+				defaultValueSequenceNext="fitness_goal_enum_sequence">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_fitness_goal_enum_id" />
+			</column>
+			<column name="value" type="VARCHAR2(64)" />
+			<column name="index" type="INTEGER" />
+		</createTable>
+			
+		<addUniqueConstraint
+			columnNames="value"
+			constraintName="unique-fitness_goal_enum-value"
+			tableName="fitness_goal_enum" />
+		
+		<addForeignKeyConstraint baseTableName="customer_preference"
+			baseColumnNames="fitness_goal"
+			constraintName="fk-customer_preference-fitness_goal_enum"
+			referencedTableName="fitness_goal_enum"
+			referencedColumnNames="value"
+			onDelete="SET NULL"
+			onUpdate="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1710488032-24" author="sanmitha">
+	
+		<createTable tableName="fitness_goal_enum_display_name_translation">
+			<column name="fitness_goal_enum_id" type="BIGINT" />
+			<column name="translation_id" type="BIGINT" />
+		</createTable>
+	
+		<addForeignKeyConstraint baseTableName="fitness_goal_enum_display_name_translation"
+			baseColumnNames="fitness_goal_enum_id"
+			constraintName="fk_fitness_goal_enum_display_name_translation"
+			referencedTableName="fitness_goal_enum"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+		
+		<addForeignKeyConstraint baseTableName="fitness_goal_enum_display_name_translation"
+			baseColumnNames="translation_id"
+			constraintName="fk_translation_fitness_goal_enum_display_name_translation"
+			referencedTableName="translation"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1710488032-25" author="sanmitha">
+	
+		<createTable tableName="fitness_goal_enum_description_translation">
+			<column name="fitness_goal_enum_id" type="BIGINT" />
+			<column name="translation_id" type="BIGINT" />
+		</createTable>
+	
+		<addForeignKeyConstraint baseTableName="fitness_goal_enum_description_translation"
+			baseColumnNames="fitness_goal_enum_id"
+			constraintName="fk_fitness_goal_enum_description_translation"
+			referencedTableName="fitness_goal_enum"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+		
+		<addForeignKeyConstraint baseTableName="fitness_goal_enum_description_translation"
+			baseColumnNames="translation_id"
+			constraintName="fk_translation_fitness_goal_enum_description_translation"
+			referencedTableName="translation"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1710488032-26" author="sanmitha">
+			<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="user_activity_level_enum_sequence"
+			startValue="1" />
+			
+		<createTable tableName="user_activity_level_enum">
+			<column name="id" type="BIGINT"
+				defaultValueSequenceNext="user_activity_level_enum_sequence">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_user_activity_level_enum_id" />
+			</column>
+			<column name="value" type="VARCHAR2(64)" />
+			<column name="index" type="INTEGER" />
+		</createTable>
+			
+		<addUniqueConstraint
+			columnNames="value"
+			constraintName="unique-user_activity_level_enum-value"
+			tableName="user_activity_level_enum" />
+		
+		<addForeignKeyConstraint baseTableName="customer_preference"
+			baseColumnNames="user_activity_level"
+			constraintName="fk-customer_preference-user_activity_level_enum"
+			referencedTableName="user_activity_level_enum"
+			referencedColumnNames="value"
+			onDelete="SET NULL"
+			onUpdate="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1710488032-27" author="sanmitha">
+	
+		<createTable tableName="user_activity_level_enum_display_name_translation">
+			<column name="user_activity_level_enum_id" type="BIGINT" />
+			<column name="translation_id" type="BIGINT" />
+		</createTable>
+	
+		<addForeignKeyConstraint baseTableName="user_activity_level_enum_display_name_translation"
+			baseColumnNames="user_activity_level_enum_id"
+			constraintName="fk_user_activity_level_enum_display_name_translation"
+			referencedTableName="user_activity_level_enum"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+		
+		<addForeignKeyConstraint baseTableName="user_activity_level_enum_display_name_translation"
+			baseColumnNames="translation_id"
+			constraintName="fk_translation_user_activity_level_enum_display_name_translation"
+			referencedTableName="translation"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1710488032-28" author="sanmitha">
+	
+		<createTable tableName="user_activity_level_enum_description_translation">
+			<column name="user_activity_level_enum_id" type="BIGINT" />
+			<column name="translation_id" type="BIGINT" />
+		</createTable>
+	
+		<addForeignKeyConstraint baseTableName="user_activity_level_enum_description_translation"
+			baseColumnNames="user_activity_level_enum_id"
+			constraintName="fk_user_activity_level_enum_description_translation"
+			referencedTableName="user_activity_level_enum"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+		
+		<addForeignKeyConstraint baseTableName="user_activity_level_enum_description_translation"
+			baseColumnNames="translation_id"
+			constraintName="fk_translation_user_activity_level_enum_description_translation"
+			referencedTableName="translation"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	
+	<changeSet id="1710488032-29" author="sanmitha">
+			<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="user_workout_per_week_enum_sequence"
+			startValue="1" />
+			
+		<createTable tableName="user_workout_per_week_enum">
+			<column name="id" type="BIGINT"
+				defaultValueSequenceNext="user_workout_per_week_enum_sequence">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_user_workout_per_week_enum_id" />
+			</column>
+			<column name="value" type="VARCHAR2(64)" />
+			<column name="index" type="INTEGER" />
+		</createTable>
+			
+		<addUniqueConstraint
+			columnNames="value"
+			constraintName="unique-user_workout_per_week_enum-value"
+			tableName="user_workout_per_week_enum" />
+		
+		<addForeignKeyConstraint baseTableName="customer_preference"
+			baseColumnNames="workout_per_week"
+			constraintName="fk-customer_preference-user_workout_per_week_enum"
+			referencedTableName="user_workout_per_week_enum"
+			referencedColumnNames="value"
+			onDelete="SET NULL"
+			onUpdate="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1710488032-30" author="sanmitha">
+	
+		<createTable tableName="user_workout_per_week_enum_display_name_translation">
+			<column name="user_workout_per_week_enum_id" type="BIGINT" />
+			<column name="translation_id" type="BIGINT" />
+		</createTable>
+	
+		<addForeignKeyConstraint baseTableName="user_workout_per_week_enum_display_name_translation"
+			baseColumnNames="user_workout_per_week_enum_id"
+			constraintName="fk_user_workout_per_week_enum_display_name_translation"
+			referencedTableName="user_workout_per_week_enum"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+		
+		<addForeignKeyConstraint baseTableName="user_workout_per_week_enum_display_name_translation"
+			baseColumnNames="translation_id"
+			constraintName="fk_translation_user_workout_per_week_enum_display_name_translation"
+			referencedTableName="translation"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1710488032-31" author="sanmitha">
+	
+		<createTable tableName="user_workout_per_week_enum_description_translation">
+			<column name="user_workout_per_week_enum_id" type="BIGINT" />
+			<column name="translation_id" type="BIGINT" />
+		</createTable>
+	
+		<addForeignKeyConstraint baseTableName="user_workout_per_week_enum_description_translation"
+			baseColumnNames="user_workout_per_week_enum_id"
+			constraintName="fk_user_workout_per_week_enum_description_translation"
+			referencedTableName="user_workout_per_week_enum"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+		
+		<addForeignKeyConstraint baseTableName="user_workout_per_week_enum_description_translation"
+			baseColumnNames="translation_id"
+			constraintName="fk_translation_user_workout_per_week_enum_description_translation"
+			referencedTableName="translation"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1710488032-32" author="sanmitha">
+		<sqlFile
+			path="../sql/workout/workout_duration.sql"
+			relativeToChangelogFile="true" splitStatements="false"/>
+		<sqlFile
+			path="../sql/workout/training_type.sql"
+			relativeToChangelogFile="true" splitStatements="false"/>
+		<sqlFile
+			path="../sql/workout/workout_fitness.sql"
+			relativeToChangelogFile="true" splitStatements="false"/>
+		<sqlFile
+			path="../sql/workout/fitness_goal.sql"
+			relativeToChangelogFile="true" splitStatements="false"/>
+		<sqlFile
+			path="../sql/workout/user_activity_level.sql"
+			relativeToChangelogFile="true" splitStatements="false"/>
+		<sqlFile
+			path="../sql/workout/user_workout_per_week.sql"
+			relativeToChangelogFile="true" splitStatements="false"/>
+	</changeSet>
+
 	<changeSet id="1710483876-1" author="achri">
 		<createView viewName="subscription_analytics_view">
 			SELECT *
