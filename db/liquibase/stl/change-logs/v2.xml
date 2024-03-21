@@ -2835,4 +2835,57 @@
 			path="../sql/client_enum_2.sql"
 			relativeToChangelogFile="true" splitStatements="false"/>
 	</changeSet>
+	
+	<changeSet id="1710928964-1" author="Asutosh">
+		<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="create_subscription_coupon_sequence"
+			startValue="1" />
+			<createTable tableName="subscription_coupon">
+			<column name="id" type="BIGINT"
+				defaultValueSequenceNext="create_subscription_coupon_sequence">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_subscription_coupon_id" />
+			</column>
+			<column name="coupon" type="VARCHAR2(20)" />
+			<column name="redeemed" type="BOOLEAN" />
+			<column name="client" type="VARCHAR2(50)" />
+			<column name="app_version" type="VARCHAR2(50)" />
+			<column name="os" type="VARCHAR2(50)" />
+			<column name="device" type="VARCHAR2(50)" />
+			<column name="redeemed_by" type="BIGINT" />
+			<column name="redeemed_at" type="TIMESTAMP" />
+			<column name="created_by" type="VARCHAR2(128)" />
+			<column name="created_date" type="TIMESTAMP" />
+			<column name="last_modified_by" type="VARCHAR2(128)"/>
+			<column name="last_modified_date" type="TIMESTAMP" />
+			<column name="version" type="INTEGER" defaultValue="0"/>
+		</createTable>
+	</changeSet>
+	
+	<changeSet author="asutosh" id="1710928964-2">
+		<sql>
+			INSERT INTO system_messages (code,scope,body,language)
+			VALUES
+			('INVALID_COUPON_CODE','subscription_coupon','Invalid coupon code','en'),
+			('INVALID_COUPON_CODE','subscription_coupon','Ungültiger Gutscheincode','de'),
+			('COUPON_CODE_REDEEMED','subscription_coupon','Coupon code already redeemed','en'),
+			('COUPON_CODE_REDEEMED','subscription_coupon','Gutscheincode bereits eingelöst','de'),
+			('ACTIVE_SUBSCRIPTION','subscription_coupon','Subscription is active','en'),
+			('ACTIVE_SUBSCRIPTION','subscription_coupon','Abonnement ist aktiv','de');
+		</sql>
+	</changeSet>
+	
+	<changeSet author="asutosh" id="1710928964-3">
+	<!-- Add Unique Constraint-->
+		<addUniqueConstraint
+			columnNames="coupon"
+			constraintName="unique-subscription-coupon-value"
+			tableName="subscription_coupon" />
+	</changeSet>
+
+
 </databaseChangeLog>
