@@ -2887,5 +2887,30 @@
 			tableName="subscription_coupon" />
 	</changeSet>
 
+	<changeSet id="1711016682-1" author="achri">
+		<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="amplitude_data_sequence"
+			startValue="1" />
+			
+			<createTable tableName="amplitude_data">
+				<column name="id" type="BIGINT"
+					defaultValueSequenceNext="amplitude_data_sequence">
+					<constraints nullable="false" primaryKey="true"
+						primaryKeyName="pk_amplitude_data_id" />
+				</column>
+				<column name="data" type="TEXT" />
+				<column name="created_by" type="VARCHAR2(128)" />
+				<column name="created_date" type="TIMESTAMP" />
+				<column name="last_modified_by" type="VARCHAR2(128)"/>
+				<column name="last_modified_date" type="TIMESTAMP" />
+				<column name="version" type="INTEGER" defaultValue="0">
+					<constraints nullable="false"/>
+				</column>
+		</createTable>
+	</changeSet>
 
 </databaseChangeLog>
