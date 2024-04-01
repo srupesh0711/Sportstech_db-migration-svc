@@ -2913,6 +2913,14 @@
 		</createTable>
 	</changeSet>
 	
+	<changeSet author="asutosh" id="1711606906-1">
+		
+		<addColumn tableName="feedback">
+			<column name="zendesk_id" type="BIGINT" />
+			<column name="zendesk_ticket_count" type="BIGINT" defaultValue="1" />
+		</addColumn>
+	</changeSet>
+
 	<changeSet id="1711605966-4" author="sanmitha">		
 		<addColumn tableName="subscription">
 			<column name="free_subscription_reason" type="VARCHAR2(250)" /> 
