@@ -2912,5 +2912,21 @@
 				</column>
 		</createTable>
 	</changeSet>
+	
+	<changeSet id="1711605966-4" author="sanmitha">		
+		<addColumn tableName="subscription">
+			<column name="free_subscription_reason" type="VARCHAR2(250)" /> 
+			<column name="cancellation_reason" type="VARCHAR2(250)" /> 
+			<column name="cancellation_feedback" type="TEXT" /> 
+		</addColumn>
+	</changeSet>
+	
+	<changeSet id="1711605966-5" author="sanmitha">
+    	<modifyDataType 
+            columnName="free_subscription_reason"
+            newDataType="TEXT"
+            schemaName="public"
+            tableName="subscription"/>
+	</changeSet>
 
 </databaseChangeLog>
