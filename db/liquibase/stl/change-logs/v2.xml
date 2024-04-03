@@ -2887,7 +2887,208 @@
 			tableName="subscription_coupon" />
 	</changeSet>
 	
+	<changeSet id="1710599374-1" author="sanmitha">
+	
+		<createSequence dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="banner_id_seq"
+			startValue="1" />
+			
+		<!-- Create Table-->
+		<createTable tableName="banner">
+			<!-- Primary Key -->
+			<column name="id" type="BIGINT"
+				defaultValueSequenceNext="banner_id_seq">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_banner_id" />
+			</column>
+			<!-- Entity Audit -->
+			<column name="created_by" type="VARCHAR2(128)" />
+			<column name="created_date" type="TIMESTAMP" />
+			<column name="last_modified_by" type="VARCHAR2(128)"/>
+			<column name="last_modified_date" type="TIMESTAMP" />
+			<column name="version" type="INTEGER" defaultValue="0">
+				<constraints nullable="false"/>
+			</column>
+			<!-- Entity Properties -->
+			<column name="page_name" type="VARCHAR2(64)" />
+			<column name="page_id" type="VARCHAR2(64)" />
+			<column name="published" type="BOOLEAN" />	
+			<column name="is_redirected" type="BOOLEAN" />	
+			<column name="redirection_url" type="VARCHAR2(250)" />
+		</createTable>
+					
+	</changeSet>
+	
+	
+	<changeSet id="1710599374-2" author="sanmitha">
+		<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="banner_page_name_enum_sequence"
+			startValue="1" />
+		<createTable tableName="banner_page_name_enum">
+			<column name="id" type="BIGINT"
+				defaultValueSequenceNext="banner_page_name_enum_sequence">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_banner_page_name_enum_id" />
+			</column>
+			<column name="value" type="VARCHAR2(64)" />
+			<column name="index" type="INTEGER" />
+		</createTable>
+		
+		<addUniqueConstraint
+			columnNames="value"
+			constraintName="unique-banner_page_name_enum-value"
+			tableName="banner_page_name_enum" />
+		
+		<addForeignKeyConstraint baseTableName="banner"
+			baseColumnNames="page_name"
+			constraintName="fk-banner-banner_page_name_enum"
+			referencedTableName="banner_page_name_enum"
+			referencedColumnNames="value"
+			onDelete="SET NULL"
+			onUpdate="CASCADE" />
+	</changeSet>
+	
+	
+	<changeSet id="1710599374-3" author="sanmitha">
+	
+		<createTable tableName="banner_page_name_enum_display_name_translation">
+			<column name="banner_page_name_enum_id" type="BIGINT" />
+			<column name="translation_id" type="BIGINT" />
+		</createTable>
+	
+		<addForeignKeyConstraint baseTableName="banner_page_name_enum_display_name_translation"
+			baseColumnNames="banner_page_name_enum_id"
+			constraintName="fk_banner_page_name_enum_display_name_translation"
+			referencedTableName="banner_page_name_enum"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+		
+		<addForeignKeyConstraint baseTableName="banner_page_name_enum_display_name_translation"
+			baseColumnNames="translation_id"
+			constraintName="fk_translation_banner_page_name_enum_display_name_translation"
+			referencedTableName="translation"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1710599374-4" author="sanmitha">
+	
+		<createTable tableName="banner_page_name_enum_description_translation">
+			<column name="banner_page_name_enum_id" type="BIGINT" />
+			<column name="translation_id" type="BIGINT" />
+		</createTable>
+	
+		<addForeignKeyConstraint baseTableName="banner_page_name_enum_description_translation"
+			baseColumnNames="banner_page_name_enum_id"
+			constraintName="fk_banner_page_name_enum_description_translation"
+			referencedTableName="banner_page_name_enum"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+		
+		<addForeignKeyConstraint baseTableName="banner_page_name_enum_description_translation"
+			baseColumnNames="translation_id"
+			constraintName="fk_translation_banner_page_name_enum_description_translation"
+			referencedTableName="translation"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	
+	<changeSet id="1710599374-5" author="sanmitha">
+		<sqlFile
+			path="../sql/banner_page_name_enum.sql"
+			relativeToChangelogFile="true" splitStatements="false"/>
+	</changeSet>
+	
+	<changeSet id="1710599374-6" author="sanmitha">
+	
+		<createSequence dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="banner_image_id_seq"
+			startValue="1" />
+			
+		<createTable tableName="banner_image">
+			<column name="id" type="BIGINT" defaultValueSequenceNext="banner_image_id_seq">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_banner_image_id" />
+			</column>
+			<column name="type" type="VARCHAR2(40)" />
+			<column name="banner_id" type="BIGINT" />
+			<column name="file_id" type="BIGINT"/>
+		</createTable>
+	
+		<addForeignKeyConstraint baseTableName="banner_image"
+			baseColumnNames="banner_id"
+			constraintName="fk-banner_image-banner"
+			referencedTableName="banner"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+
+		<addForeignKeyConstraint baseTableName="banner_image"
+			baseColumnNames="file_id"
+			constraintName="fk-banner_image-file"
+				referencedTableName="file"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+
+
+	
+	<changeSet id="1710599374-7" author="sanmitha">
+	
+		<createTable tableName="banner_title_translation">
+			<column name="banner_id" type="BIGINT" />
+			<column name="translation_id" type="BIGINT" />
+		</createTable>
+	
+		<addForeignKeyConstraint baseTableName="banner_title_translation"
+			baseColumnNames="banner_id"
+			constraintName="fk_banner_title_translation_translation"
+			referencedTableName="banner"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+		
+		<addForeignKeyConstraint baseTableName="banner_title_translation"
+			baseColumnNames="translation_id"
+			constraintName="fk_translation_banner_title_translation"
+			referencedTableName="translation"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1710599374-8" author="sanmitha">
+	
+		<createTable tableName="banner_description_translation">
+			<column name="banner_id" type="BIGINT" />
+			<column name="translation_id" type="BIGINT" />
+		</createTable>
+	
+		<addForeignKeyConstraint baseTableName="banner_description_translation"
+			baseColumnNames="banner_id"
+			constraintName="fk_banner_description_translation"
+			referencedTableName="banner"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+		
+		<addForeignKeyConstraint baseTableName="banner_description_translation"
+			baseColumnNames="translation_id"
+			constraintName="fk_translation_banner_description_translation"
+			referencedTableName="translation"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
 	<changeSet id="1711265437-1" author="sanmitha">
+
 		<createSequence
 			dataType="BIGINT"
 			incrementBy="1"
@@ -3018,7 +3219,7 @@
 				</column>
 		</createTable>
 	</changeSet>
-	
+
 	<changeSet author="asutosh" id="1711606906-1">
 		
 		<addColumn tableName="feedback">
@@ -3042,5 +3243,43 @@
             schemaName="public"
             tableName="subscription"/>
 	</changeSet>
+	
+	<changeSet id="1711605966-1" author="sanmitha">		
+		<addColumn tableName="banner">
+			<column name="content_access_level" type="INTEGER" defaultValue="0" > 
+				<constraints nullable="false" /> 
+			</column>
+		</addColumn>
+	</changeSet>
+	
+	<changeSet id="1711605966-2" author="sanmitha">		
+		<createTable tableName="banner_supported_content_access_type">
+			<column name="banner_id" type="BIGINT" />
+			<column name="content_access_type" type="VARCHAR2(64)" />
+		</createTable>
 
+		<addForeignKeyConstraint baseTableName="banner_supported_content_access_type"
+			baseColumnNames="banner_id"
+			constraintName="fk_banner_id_banner_supported_content_access_type"
+			referencedTableName="banner"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+
+		<addForeignKeyConstraint baseTableName="banner_supported_content_access_type"
+			baseColumnNames="content_access_type"
+			constraintName="fk_subsctiption_type_banner_supported_content_access_type"
+			referencedTableName="subscription_type_enum"
+			referencedColumnNames="value"
+			onDelete="SET NULL" 
+			onUpdate="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1711605966-3" author="sanmitha">		
+		<addColumn tableName="customer">
+			<column name="renewal_coupon_eligible" type="BOOLEAN" defaultValueBoolean="true" > 
+				<constraints nullable="false" /> 
+			</column>
+		</addColumn>
+	</changeSet>
+	
 </databaseChangeLog>
