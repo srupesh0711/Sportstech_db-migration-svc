@@ -2886,7 +2886,113 @@
 			constraintName="unique-subscription-coupon-value"
 			tableName="subscription_coupon" />
 	</changeSet>
+	
+	<changeSet id="1711265437-1" author="sanmitha">
+		<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="fitness_goal_enum_image_sequence"
+			startValue="1" />
+			
+		<createTable tableName="fitness_goal_enum_image">
+			<column name="id" type="BIGINT"
+				defaultValueSequenceNext="fitness_goal_enum_image_sequence">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_fitness_goal_enum_image_id" />
+			</column>
+			<column name="type" type="VARCHAR2(40)" />
+			<column name="fitness_goal_enum_id" type="BIGINT" />
+			<column name="file_id" type="BIGINT"/>
+		</createTable>
+			
+		<!-- Foreign Key to Table 1-->
+		<addForeignKeyConstraint baseTableName="fitness_goal_enum_image"
+			baseColumnNames="fitness_goal_enum_id"
+			constraintName="fk-fitness_goal_enum_image-fitness_goal_enum"
+			referencedTableName="fitness_goal_enum"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+		<!-- Foreign Key to Table 2-->
+		<addForeignKeyConstraint baseTableName="fitness_goal_enum_image"
+			baseColumnNames="file_id"
+			constraintName="fk-fitness_goal_enum_image-file"
+			referencedTableName="file"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1711265437-2" author="sanmitha">
+		<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="fitness_level_enum_image_sequence"
+			startValue="1" />
+			
+		<createTable tableName="fitness_level_enum_image">
+			<column name="id" type="BIGINT"
+				defaultValueSequenceNext="fitness_level_enum_image_sequence">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_fitness_level_enum_image_id" />
+			</column>
+			<column name="type" type="VARCHAR2(40)" />
+			<column name="fitness_level_enum_id" type="BIGINT" />
+			<column name="file_id" type="BIGINT"/>
+		</createTable>
+			
+		<addForeignKeyConstraint baseTableName="fitness_level_enum_image"
+			baseColumnNames="fitness_level_enum_id"
+			constraintName="fk-fitness_level_enum_image-fitness_level_enum"
+			referencedTableName="fitness_level_enum"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	
+		<addForeignKeyConstraint baseTableName="fitness_level_enum_image"
+			baseColumnNames="file_id"
+			constraintName="fk-fitness_level_enum_image-file"
+			referencedTableName="file"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1711265437-3" author="sanmitha">
+		<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="training_type_enum_image_sequence"
+			startValue="1" />
+			
+		<createTable tableName="training_type_enum_image">
+			<column name="id" type="BIGINT"
+				defaultValueSequenceNext="training_type_enum_image_sequence">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_training_type_enum_image_id" />
+			</column>
+			<column name="type" type="VARCHAR2(40)" />
+			<column name="training_type_enum_id" type="BIGINT" />
+			<column name="file_id" type="BIGINT"/>
+		</createTable>
+			
+		<addForeignKeyConstraint baseTableName="training_type_enum_image"
+			baseColumnNames="training_type_enum_id"
+			constraintName="fk-training_type_enum_image-training_type_enum"
+			referencedTableName="training_type_enum"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
 
+		<addForeignKeyConstraint baseTableName="training_type_enum_image"
+			baseColumnNames="file_id"
+			constraintName="fk-training_type_enum_image-file"
+			referencedTableName="file"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
 	<changeSet id="1711016682-1" author="achri">
 		<createSequence
 			dataType="BIGINT"
