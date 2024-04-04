@@ -3221,7 +3221,6 @@
 	</changeSet>
 
 	<changeSet author="asutosh" id="1711606906-1">
-		
 		<addColumn tableName="feedback">
 			<column name="zendesk_id" type="BIGINT" />
 			<column name="zendesk_ticket_count" type="BIGINT" defaultValue="1" />
@@ -3280,6 +3279,60 @@
 				<constraints nullable="false" /> 
 			</column>
 		</addColumn>
+	</changeSet>
+
+	<changeSet id="1712223963-1" author="banchan">		
+		<addColumn tableName="banner">
+			<column name="content_access_type_search" type="VARCHAR2(250)" /> 
+		</addColumn>
+	</changeSet>
+	
+	<changeSet id="1712223963-2" author="banchan">
+		<sql>
+			INSERT INTO "public"."subscription_type_enum" ("value", "description", "index") VALUES ('NOT_APPLICABLE', 'Not Applicable', 3);
+		</sql>
+	</changeSet>
+	
+	<changeSet id="1712223963-3" author="banchan">
+		<dropView  
+            ifExists="true"
+            schemaName="public"
+            viewName="recipe_view"/>
+	    <createView 
+	            schemaName="public"  
+	            viewName="recipe_view">
+					SELECT 
+						r.*,
+						p.pinned_by AS pinned_by,
+						rr.rated_by AS rated_by,
+						diet.diet_categories AS diet_categories,
+						meal.meal_categories AS meal_categories
+						FROM recipe r
+						FULL OUTER JOIN 
+							(SELECT 
+								rp.recipe_id AS recipe_id, 
+								COALESCE(string_agg(rp.user_id::VARCHAR, ', '), '') AS pinned_by 
+								FROM recipe_pinned rp GROUP BY rp.recipe_id) AS p 
+									ON p.recipe_id = r.id
+						FULL OUTER JOIN 
+							(SELECT 
+								rr.recipe_id AS recipe_id, 
+									COALESCE(string_agg(rr.user_id::VARCHAR, ', '), '') AS rated_by 
+									FROM recipe_rating rr GROUP BY rr.recipe_id) AS rr 
+										ON rr.recipe_id = r.id
+						JOIN 
+							(SELECT 
+								diet.recipe_id, 
+								string_agg(DISTINCT CONCAT('{', diet.diet_classification_id::TEXT, '}'), ', ') AS diet_categories 
+								FROM recipe_diet_classification diet 
+									GROUP BY diet.recipe_id) AS diet ON diet.recipe_id = r.id
+						JOIN 
+							(SELECT 
+								meal.recipe_id, 
+								string_agg(DISTINCT CONCAT('{', meal.meal_classification_id::TEXT, '}'), ', ') AS meal_categories 
+								FROM recipe_meal_classification meal 
+									GROUP BY meal.recipe_id) AS meal ON meal.recipe_id = r.id;
+			</createView>  
 	</changeSet>
 	
 	<changeSet id="1712225117-1" author="achri">
