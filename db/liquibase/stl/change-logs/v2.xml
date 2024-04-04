@@ -3282,4 +3282,19 @@
 		</addColumn>
 	</changeSet>
 	
+	<changeSet id="1712225117-1" author="achri">
+		<dropView viewName="subscription_analytics_view" />
+		<createView viewName="subscription_analytics_view">
+			SELECT *
+			    FROM ( 
+				    SELECT
+				    *,
+				    ROW_NUMBER() OVER (PARTITION BY user_id ORDER BY created_date DESC) AS rank_by_created_date_desc
+					FROM
+					    subscription
+					WHERE user_id IS NOT NULL ORDER BY user_id ASC
+			    ) sub_details WHERE rank_by_created_date_desc = 1;
+		</createView>
+	</changeSet>
+	
 </databaseChangeLog>
