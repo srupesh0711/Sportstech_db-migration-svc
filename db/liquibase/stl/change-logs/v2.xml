@@ -3350,4 +3350,18 @@
 		</createView>
 	</changeSet>
 	
+	<changeSet id="1712556020-1" author="achri">
+		<sql>
+			INSERT INTO app_build_type_enum (value,display_name,description,index)
+			VALUES ('STREAD_CVTE','STread CVTE','CVTE STread', 3);
+		</sql>
+	</changeSet>
+	
+	<changeSet id="1712642653-1" author="banchan">
+		<!-- Insert Data-->
+		<sqlFile
+			path="../sql/client_enum_3.sql"
+			relativeToChangelogFile="true" splitStatements="false"/>
+	</changeSet>
+	
 </databaseChangeLog>
