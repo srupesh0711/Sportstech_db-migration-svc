@@ -3364,6 +3364,139 @@
 			relativeToChangelogFile="true" splitStatements="false"/>
 	</changeSet>
 	
+	<changeSet id="1713264013-1" author="banchan">		
+		<addColumn tableName="equipment_category">
+			<column name="equipment_category_const" type="VARCHAR" defaultValueBoolean="true" />
+		</addColumn>
+	</changeSet>
+	
+	<changeSet id="1713264013-2" author="banchan">
+		<sql>
+			UPDATE equipment_category c SET equipment_category_const = (SELECT 
+				UPPER(REPLACE(ect.text, ' ', '_'))
+			FROM equipment_category ec
+				LEFT JOIN equipment_category_name_translation ecnt ON ecnt.equipment_category_id = ec.id
+				LEFT JOIN translation ect ON ecnt.translation_id = ect.id
+			WHERE ect.language = 'en' AND ec.id = c.id);
+		</sql>
+	</changeSet>
+	
+	<changeSet id="1713264013-3a" author="banchan">		
+		<addUniqueConstraint tableName="equipment_category" columnNames="equipment_category_const" constraintName="unique-equipment_category-constant"/>
+	</changeSet>
+	
+	<changeSet id="1713264013-3" author="banchan">
+		<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="workout_auto_adjust_config_id_seq"
+			startValue="1" />
+			
+		<createTable tableName="workout_auto_adjust_config">
+			<column name="id" type="BIGINT"
+				defaultValueSequenceNext="workout_auto_adjust_config_id_seq">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_workout_auto_adjust_config_id" />
+			</column>
+			<column name="created_by" type="VARCHAR2(128)" />
+			<column name="created_date" type="TIMESTAMP" />
+			<column name="last_modified_by" type="VARCHAR2(128)"/>
+			<column name="last_modified_date" type="TIMESTAMP" />
+			<column name="version" type="INTEGER" defaultValue="0">
+				<constraints nullable="false"/>
+			</column>
+			<column name="workout_id" type="BIGINT" >
+				<constraints nullable="false"/>
+			</column>
+			<column name="equipment_category_const" type="VARCHAR2" >
+				<constraints nullable="false"/>
+			</column>
+		</createTable>
+
+		<addForeignKeyConstraint baseTableName="workout_auto_adjust_config"
+			baseColumnNames="workout_id"
+			constraintName="fk-workout_auto_adjust_config-workout_id"
+			referencedTableName="workout"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+
+		<addForeignKeyConstraint baseTableName="workout_auto_adjust_config"
+			baseColumnNames="equipment_category_const"
+			constraintName="fk-equipment_category-equipment_category_const"
+			referencedTableName="equipment_category"
+			referencedColumnNames="equipment_category_const"
+			onDelete="CASCADE" 
+			onUpdate="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1713264013-4" author="banchan">
+			
+		<addUniqueConstraint
+			columnNames="workout_id,equipment_category_const"
+			constraintName="unique-workout_auto_adjust_config-woid_catconst"
+			tableName="workout_auto_adjust_config" />
+	</changeSet>
+	
+	<changeSet id="1713264013-5" author="banchan">
+		<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="workout_auto_adjust_config_value_id_seq"
+			startValue="1" />
+			
+		<createTable tableName="workout_auto_adjust_config_value">
+			<column name="id" type="BIGINT"
+				defaultValueSequenceNext="workout_auto_adjust_config_value_id_seq">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_workout_auto_adjust_config_value_id" />
+			</column>
+			<column name="config_id" type="BIGINT" />
+			<column name="time" type="BIGINT" />
+			<column name="distance" type="NUMERIC(12,2)" />
+			<column name="inclination" type="NUMERIC(12,2)" />
+			<column name="resistance" type="NUMERIC(12,2)" />
+			<column name="speed" type="NUMERIC(12,2)" />
+		</createTable>
+
+		<addForeignKeyConstraint baseTableName="workout_auto_adjust_config_value"
+			baseColumnNames="config_id"
+			constraintName="fk-workout_auto_adjust_config_value-config_id"
+			referencedTableName="workout_auto_adjust_config"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+			
+	</changeSet>
+	
+	<changeSet id="1713264013-6" author="banchan">		
+		<addColumn tableName="workout_auto_adjust_config_value">
+			<column name="inclination_min" type="NUMERIC(12,2)" />
+			<column name="inclination_max" type="NUMERIC(12,2)" />
+			<column name="resistance_min" type="NUMERIC(12,2)" />
+			<column name="resistance_max" type="NUMERIC(12,2)" />
+			<column name="speed_min" type="NUMERIC(12,2)" />
+			<column name="speed_max" type="NUMERIC(12,2)" />
+		</addColumn>
+	</changeSet>
+	
+	<changeSet id="1713264013-7" author="banchan">		
+		<addColumn tableName="workout_auto_adjust_config">
+			<column name="enabled" type="BOOLEAN" />
+		</addColumn>
+	</changeSet>
+	
+	<changeSet id="1713264013-8" author="banchan">
+		<addColumn tableName="workout_auto_adjust_config">
+			<column name="option_inclination" type="BOOLEAN" />
+			<column name="option_resistance" type="BOOLEAN" />
+			<column name="option_speed" type="BOOLEAN" />
+			<column name="option_config_type" type="VARCHAR" />
+		</addColumn>
+	</changeSet>
+	
 	<changeSet id="1706103956-2" author="banchan" >  
 	    <createView schemaName="public" viewName="user_view">
 			SELECT
