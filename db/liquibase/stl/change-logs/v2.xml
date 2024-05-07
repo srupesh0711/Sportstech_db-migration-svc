@@ -3364,6 +3364,34 @@
 			relativeToChangelogFile="true" splitStatements="false"/>
 	</changeSet>
 	
+	<changeSet id="1706103956-2" author="banchan" >  
+	    <createView schemaName="public" viewName="user_view">
+			SELECT
+				u.*,
+				string_agg(DISTINCT concat('{', ua.client::text, '}'), ', '::text) AS filter_user_activity_clients
+			FROM users u
+				LEFT OUTER JOIN user_activity ua ON ua.user_id = u.id
+			GROUP BY u.id;
+		</createView>  
+	</changeSet>
+	
+	<changeSet id="1706103956-4" author="banchan" >  
+		<dropView viewName="user_view" />
+		<createView schemaName="public" viewName="user_view">
+			SELECT
+				u.*,
+				string_agg(DISTINCT concat('{', ua.client::text, '}'), ', '::text) AS filter_user_activity_clients,
+				string_agg(DISTINCT concat('{', ec.equipment_category_const::text, '}'), ', '::text) AS filter_preferred_category
+			FROM users u
+				LEFT OUTER JOIN user_activity ua ON ua.user_id = u.id
+				LEFT OUTER JOIN user_preference up ON up.id = u.user_preference_id
+				LEFT OUTER JOIN user_preference_equipment_subcategory upes ON up.id = upes.user_preference_id
+				LEFT OUTER JOIN equipment_subcategory es ON upes.equipment_subcategory_id = es.id
+				LEFT OUTER JOIN equipment_category ec ON es.equipment_category_id = ec.id
+			GROUP BY u.id;
+		</createView>  
+	</changeSet>
+	
 	<changeSet id="1714647891-1" author="banchan">
 		<sql>
 			INSERT INTO "public"."communication_template" ("message_template", "communication_type", "description", "status", "language", "created_by", "created_date", "last_modified_by", "last_modified_date", "version", "subject", "template_key", "html") VALUES
