@@ -3538,4 +3538,28 @@
 		</sql>
 	</changeSet>
 	
+	<changeSet id="1714993874-1" author="banchan">		
+		<addColumn tableName="subscription">
+			<column name="start_date" type="TIMESTAMP" />
+			<column name="duration_in_months" type="BIGINT" />
+			<column name="subscription_given_by_name" type="VARCHAR" />
+			<column name="subscription_given_by_email" type="VARCHAR" />
+		</addColumn>
+	</changeSet>
+	
+	
+	<changeSet id="1714993874-2" author="banchan">		
+		<sql>
+			UPDATE subscription SET 
+				subscription_given_by_name = name, 
+				subscription_given_by_email = email 
+			FROM users
+			WHERE 
+				subscription.user_id::BIGINT = users.id AND
+				subscription.created_by IS NOT NULL AND 
+				subscription.created_by != '1000001' AND 
+				subscription.manager in ('FREE', 'BUNDLE');
+		</sql>
+	</changeSet>
+	
 </databaseChangeLog>
