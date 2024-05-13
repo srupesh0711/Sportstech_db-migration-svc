@@ -3621,4 +3621,21 @@
 		</sql>
 	</changeSet>
 	
+	<changeSet id="1715238556-6" author="banchan" >  
+		<dropView viewName="user_view" />
+		<createView schemaName="public" viewName="user_view">
+			SELECT
+				u.*,
+				string_agg(DISTINCT CASE WHEN ua.client IS NOT NULL THEN concat('{', ua.client::text, '}') END, ', '::text) AS filter_user_activity_clients,
+				string_agg(DISTINCT CASE WHEN ec.equipment_category_const IS NOT NULL THEN concat('{', ec.equipment_category_const::text, '}') END, ', '::text) AS filter_preferred_category
+			FROM users u
+				LEFT OUTER JOIN user_activity ua ON ua.user_id = u.id
+				LEFT OUTER JOIN user_preference up ON up.id = u.user_preference_id
+				LEFT OUTER JOIN user_preference_equipment_subcategory upes ON up.id = upes.user_preference_id
+				LEFT OUTER JOIN equipment_subcategory es ON upes.equipment_subcategory_id = es.id
+				LEFT OUTER JOIN equipment_category ec ON es.equipment_category_id = ec.id
+			GROUP BY u.id
+		</createView>  
+	</changeSet>
+	
 </databaseChangeLog>
