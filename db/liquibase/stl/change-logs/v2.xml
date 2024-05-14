@@ -3349,6 +3349,304 @@
 			    ) sub_details WHERE rank_by_created_date_desc = 1;
 		</createView>
 	</changeSet>
+
+	<changeSet id="1711954006-1" author="achri">
+		<createView schemaName="public"  
+	            viewName="stl_challenge_view">
+				SELECT 
+					 c.*, 
+					 string_agg(DISTINCT CONCAT('{', nt.TEXT, '}'), ', ') AS name_translations,
+					 string_agg(DISTINCT CONCAT('{', cg.id::VARCHAR, '}'), ', ') AS goal_ids,
+					 string_agg(DISTINCT CONCAT('{', cg.goal_type, '}'), ', ') AS goal_types,
+					 string_agg(DISTINCT CONCAT('{', cat.content_access_type, '}'), ', ') AS access_types
+				 FROM stl_challenge c
+					 JOIN stl_challenge_name_translation AS cnt ON cnt.stl_challenge_id = c.id
+					 JOIN translation AS nt ON nt.id = cnt.translation_id
+					 LEFT OUTER JOIN stl_challenge_goal AS cg ON cg.stl_challenge_id = c.id
+					 LEFT OUTER JOIN stl_challenge_supported_content_access_type AS cat ON cat.stl_challenge_id = c.id 
+				 GROUP BY c.id;
+		</createView>
+	</changeSet>
+	
+	<changeSet id="1711954006-2" author="achri">
+		<dropView viewName="stl_challenge_view" />
+		<createView schemaName="public"  
+	            viewName="stl_challenge_view">
+			SELECT c.*, 
+				 string_agg(DISTINCT CONCAT('{', nt.TEXT, '}'), ', ') AS name_translations,
+				 string_agg(DISTINCT CONCAT('{', cg.id::VARCHAR, '}'), ', ') AS challenge_goal_ids,
+				 string_agg(DISTINCT CONCAT('{', cg.goal_type, '}'), ', ') AS goal_types,
+				 string_agg(DISTINCT CONCAT('{', cat.content_access_type, '}'), ', ') AS access_types,
+				 string_agg(DISTINCT CONCAT('{', user_id, '}'), ', ') AS user_ids,
+				 COALESCE(user_completed_stats.count, 0) AS completion_count,
+				 COALESCE(user_inprogress_stats.count, 0) AS in_progress_count,
+				 (COALESCE(user_completed_stats.count, 0) + COALESCE(user_inprogress_stats.count, 0)) AS total_participants
+				 FROM stl_challenge c
+				 JOIN stl_challenge_name_translation AS cnt ON cnt.stl_challenge_id = c.id
+				 JOIN translation AS nt ON nt.id = cnt.translation_id
+				 LEFT OUTER JOIN stl_challenge_goal AS cg ON cg.stl_challenge_id = c.id
+				 LEFT OUTER JOIN stl_challenge_supported_content_access_type AS cat ON cat.stl_challenge_id = c.id 
+				 LEFT OUTER JOIN user_stl_challenge_data AS ucd ON ucd.stl_challenge_id = c.id
+				 LEFT OUTER JOIN (
+					SELECT stl_challenge_id, completed, COUNT(*) FROM user_stl_challenge_data WHERE completed = TRUE GROUP BY completed, stl_challenge_id
+				 ) AS user_completed_stats ON user_completed_stats.stl_challenge_id = c.id
+				 LEFT OUTER JOIN (
+					SELECT stl_challenge_id, completed, COUNT(*) FROM user_stl_challenge_data WHERE completed = FALSE GROUP BY completed, stl_challenge_id
+				 ) AS user_inprogress_stats ON user_inprogress_stats.stl_challenge_id = c.id
+				 GROUP BY c.id, completion_count, in_progress_count;
+		</createView>
+	</changeSet>
+	
+	<changeSet id="1711954006-3" author="achri">
+		<createView schemaName="public"  
+	            viewName="stl_challenge_goal_view">
+			SELECT 
+				uscgd.id,
+				scg.id AS goal_id,
+				scg.stl_challenge_id,
+				scg.goal_type,
+				scg.goal, 
+			    scg.challenge_category,
+				uscgd.completed AS completed, 
+				uscgd.current_goal_progress AS current_goal_progress, 
+				uscgd.user_challenge_data_id AS user_challenge_data_id
+				FROM user_stl_challenge_goal_data uscgd 
+				JOIN stl_challenge_goal AS scg ON scg.id = uscgd.stl_challenge_goal_id;
+		</createView>
+	</changeSet>
+
+	<changeSet id="1711954006-4" author="achri">
+		<dropView viewName="stl_challenge_goal_view" />
+		<createView schemaName="public"  
+	            viewName="stl_challenge_goal_view">
+			SELECT 
+				uscgd.id,
+				scg.id AS goal_id,
+				scg.stl_challenge_id,
+				scg.goal_type,
+				scg.goal, 
+			    scg.challenge_category,
+				uscgd.completed AS completed, 
+				uscgd.current_goal_progress AS current_goal_progress, 
+				uscgd.user_challenge_data_id AS user_challenge_data_id,
+				uscgd.created_by,
+				uscgd.created_date,
+				uscgd.last_modified_by,
+				uscgd.last_modified_date,
+				uscgd.version
+				FROM user_stl_challenge_goal_data uscgd 
+				JOIN stl_challenge_goal AS scg ON scg.id = uscgd.stl_challenge_goal_id;
+		</createView>
+	</changeSet>
+	
+	<changeSet id="1711954006-5" author="achri">
+		<dropView viewName = "stl_challenge_view"/>
+		<createView schemaName="public"  
+	            viewName="stl_challenge_view">
+			SELECT c.*, 
+				 string_agg(DISTINCT CONCAT('{', nt.TEXT, '}'), ', ') AS name_translations,
+				 string_agg(DISTINCT CONCAT('{', cg.id::VARCHAR, '}'), ', ') AS challenge_goal_ids,
+				 string_agg(DISTINCT CONCAT('{', cg.goal_type, '}'), ', ') AS goal_types,
+				 string_agg(DISTINCT CONCAT('{', cat.content_access_type, '}'), ', ') AS access_types,
+				 string_agg(DISTINCT CONCAT('{', user_id, '}'), ', ') AS user_ids,
+				 COALESCE(user_completed_stats.count, 0) AS completion_count,
+				 COALESCE(user_inprogress_stats.count, 0) AS in_progress_count,
+				 (COALESCE(user_completed_stats.count, 0) + COALESCE(user_inprogress_stats.count, 0)) AS total_participants,
+				 CASE 
+				 WHEN start_date &lt; CURRENT_TIMESTAMP AND end_date &gt; CURRENT_TIMESTAMP THEN 'ACTIVE'
+				 WHEN start_date &gt; CURRENT_TIMESTAMP THEN 'UPCOMING'
+				 WHEN end_date &lt; CURRENT_TIMESTAMP THEN 'COMPLETED'
+				 END AS status
+				 FROM stl_challenge c
+				 JOIN stl_challenge_name_translation AS cnt ON cnt.stl_challenge_id = c.id
+				 JOIN translation AS nt ON nt.id = cnt.translation_id
+				 LEFT OUTER JOIN stl_challenge_goal AS cg ON cg.stl_challenge_id = c.id
+				 LEFT OUTER JOIN stl_challenge_supported_content_access_type AS cat ON cat.stl_challenge_id = c.id 
+				 LEFT OUTER JOIN user_stl_challenge_data AS ucd ON ucd.stl_challenge_id = c.id
+				 LEFT OUTER JOIN (
+					SELECT stl_challenge_id, completed, COUNT(*) FROM user_stl_challenge_data WHERE completed = TRUE GROUP BY completed, stl_challenge_id
+				 ) AS user_completed_stats ON user_completed_stats.stl_challenge_id = c.id
+				 LEFT OUTER JOIN (
+					SELECT stl_challenge_id, completed, COUNT(*) FROM user_stl_challenge_data WHERE completed = FALSE GROUP BY completed, stl_challenge_id
+				 ) AS user_inprogress_stats ON user_inprogress_stats.stl_challenge_id = c.id
+				 GROUP BY c.id, completion_count, in_progress_count;
+		</createView>
+	</changeSet>
+	
+	<changeSet id="1711954006-6" author="achri">
+		<addColumn tableName="stl_challenge">
+			<!-- description styling properties -->
+			<column name="stl_challenge_name_size" type="INTEGER"/>
+			<column name="stl_challenge_name_color" type="VARCHAR2(16)"/>
+			<column name="stl_challenge_name_bold" type="BOOLEAN"/>
+			<column name="stl_challenge_name_italic" type="BOOLEAN"/>
+			<column name="stl_challenge_name_strike_through" type="BOOLEAN"/>
+			<column name="stl_challenge_name_underlined" type="BOOLEAN"/>
+			<!-- description styling properties -->
+			<column name="stl_challenge_description_size" type="INTEGER"/>
+			<column name="stl_challenge_description_color" type="VARCHAR2(16)"/>
+			<column name="stl_challenge_description_bold" type="BOOLEAN"/>
+			<column name="stl_challenge_description_italic" type="BOOLEAN"/>
+			<column name="stl_challenge_description_strike_through" type="BOOLEAN"/>
+			<column name="stl_challenge_description_underlined" type="BOOLEAN"/>
+			<!-- progress bar styling properties -->
+			<column name="stl_challenge_progress_bar_color" type="VARCHAR2(16)"/>
+		</addColumn>
+	</changeSet>
+	
+	<changeSet id="1711954006-7" author="achri">
+		<dropView viewName = "stl_challenge_view"/>
+		<createView schemaName="public"  
+	            viewName="stl_challenge_view">
+			SELECT c.*, 
+				 string_agg(DISTINCT CONCAT('{', nt.TEXT, '}'), ', ') AS name_translations,
+				 string_agg(DISTINCT CONCAT('{', cg.id::VARCHAR, '}'), ', ') AS challenge_goal_ids,
+				 string_agg(DISTINCT CONCAT('{', cg.goal_type, '}'), ', ') AS goal_types,
+				 string_agg(DISTINCT CONCAT('{', cat.content_access_type, '}'), ', ') AS access_types,
+				 string_agg(DISTINCT CONCAT('{', user_id, '}'), ', ') AS user_ids,
+				 COALESCE(user_completed_stats.count, 0) AS completion_count,
+				 COALESCE(user_inprogress_stats.count, 0) AS in_progress_count,
+				 (COALESCE(user_completed_stats.count, 0) + COALESCE(user_inprogress_stats.count, 0)) AS total_participants,
+				 CASE 
+				 WHEN start_date &lt; CURRENT_TIMESTAMP AND end_date &gt; CURRENT_TIMESTAMP THEN 'ACTIVE'
+				 WHEN start_date &gt; CURRENT_TIMESTAMP THEN 'UPCOMING'
+				 WHEN end_date &lt; CURRENT_TIMESTAMP THEN 'COMPLETED'
+				 END AS status
+				 FROM stl_challenge c
+				 JOIN stl_challenge_name_translation AS cnt ON cnt.stl_challenge_id = c.id
+				 JOIN translation AS nt ON nt.id = cnt.translation_id
+				 LEFT OUTER JOIN stl_challenge_goal AS cg ON cg.stl_challenge_id = c.id
+				 LEFT OUTER JOIN stl_challenge_supported_content_access_type AS cat ON cat.stl_challenge_id = c.id 
+				 LEFT OUTER JOIN user_stl_challenge_data AS ucd ON ucd.stl_challenge_id = c.id
+				 LEFT OUTER JOIN (
+					SELECT stl_challenge_id, completed, COUNT(*) FROM user_stl_challenge_data WHERE completed = TRUE GROUP BY completed, stl_challenge_id
+				 ) AS user_completed_stats ON user_completed_stats.stl_challenge_id = c.id
+				 LEFT OUTER JOIN (
+					SELECT stl_challenge_id, completed, COUNT(*) FROM user_stl_challenge_data WHERE completed = FALSE GROUP BY completed, stl_challenge_id
+				 ) AS user_inprogress_stats ON user_inprogress_stats.stl_challenge_id = c.id
+				 GROUP BY c.id, completion_count, in_progress_count;
+		</createView>
+	</changeSet>
+	
+	<changeSet id="1711954006-8" author="achri">
+		<sql>
+			INSERT INTO stl_challenge_category (value, display_name, description, index)
+			VALUES
+			('TRAINING_PROGRAMME', 'Training Programme', 'Training Programme Challenge', 1);
+			
+			INSERT INTO stl_challenge_goal_type (value, display_name, description, index, challenge_category)
+			VALUES
+			('NO_OF_TRAINING_PROGRAMME', 'Number Of Training Programmes', 'Number Of Training Programmes', 2, 'TRAINING_PROGRAMME');
+		</sql>
+	</changeSet>
+	
+	<changeSet id="1711954006-9" author="achri">
+		<addColumn tableName="stl_challenge">
+			<!-- challenge completion footer styling properties -->
+			<column name="stlc_completion_footer_size" type="INTEGER"/>
+			<column name="stlc_completion_footer_color" type="VARCHAR2(16)"/>
+			<column name="stlc_completion_footer_bold" type="BOOLEAN"/>
+			<column name="stlc_completion_footer_italic" type="BOOLEAN"/>
+			<column name="stlc_completion_footer_strike_through" type="BOOLEAN"/>
+			<column name="stlc_completion_footer_underlined" type="BOOLEAN"/>
+			<!-- start date styling properties -->
+			<column name="stlc_start_date_size" type="INTEGER"/>
+			<column name="stlc_start_date_color" type="VARCHAR2(16)"/>
+			<column name="stlc_start_date_bold" type="BOOLEAN"/>
+			<column name="stlc_start_date_italic" type="BOOLEAN"/>
+			<column name="stlc_start_date_strike_through" type="BOOLEAN"/>
+			<column name="stlc_start_date_underlined" type="BOOLEAN"/>
+		</addColumn>
+	</changeSet>
+	
+	<changeSet id="1711954006-10" author="achri">
+		<dropView viewName = "stl_challenge_view"/>
+		<createView schemaName="public"  
+	            viewName="stl_challenge_view">
+			SELECT c.*, 
+				 string_agg(DISTINCT CONCAT('{', nt.TEXT, '}'), ', ') AS name_translations,
+				 string_agg(DISTINCT CONCAT('{', cg.id::VARCHAR, '}'), ', ') AS challenge_goal_ids,
+				 string_agg(DISTINCT CONCAT('{', cg.goal_type, '}'), ', ') AS goal_types,
+				 string_agg(DISTINCT CONCAT('{', cat.content_access_type, '}'), ', ') AS access_types,
+				 string_agg(DISTINCT CONCAT('{', user_id, '}'), ', ') AS user_ids,
+				 COALESCE(user_completed_stats.count, 0) AS completion_count,
+				 COALESCE(user_inprogress_stats.count, 0) AS in_progress_count,
+				 (COALESCE(user_completed_stats.count, 0) + COALESCE(user_inprogress_stats.count, 0)) AS total_participants,
+				 CASE 
+				 WHEN start_date &lt; CURRENT_TIMESTAMP AND end_date &gt; CURRENT_TIMESTAMP THEN 'ACTIVE'
+				 WHEN start_date &gt; CURRENT_TIMESTAMP THEN 'UPCOMING'
+				 WHEN end_date &lt; CURRENT_TIMESTAMP THEN 'COMPLETED'
+				 END AS status
+				 FROM stl_challenge c
+				 JOIN stl_challenge_name_translation AS cnt ON cnt.stl_challenge_id = c.id
+				 JOIN translation AS nt ON nt.id = cnt.translation_id
+				 LEFT OUTER JOIN stl_challenge_goal AS cg ON cg.stl_challenge_id = c.id
+				 LEFT OUTER JOIN stl_challenge_supported_content_access_type AS cat ON cat.stl_challenge_id = c.id 
+				 LEFT OUTER JOIN user_stl_challenge_data AS ucd ON ucd.stl_challenge_id = c.id
+				 LEFT OUTER JOIN (
+					SELECT stl_challenge_id, completed, COUNT(*) FROM user_stl_challenge_data WHERE completed = TRUE GROUP BY completed, stl_challenge_id
+				 ) AS user_completed_stats ON user_completed_stats.stl_challenge_id = c.id
+				 LEFT OUTER JOIN (
+					SELECT stl_challenge_id, completed, COUNT(*) FROM user_stl_challenge_data WHERE completed = FALSE GROUP BY completed, stl_challenge_id
+				 ) AS user_inprogress_stats ON user_inprogress_stats.stl_challenge_id = c.id
+				 GROUP BY c.id, completion_count, in_progress_count;
+		</createView>
+	</changeSet>
+	
+	<changeSet id="1711954006-11" author="achri">
+		<createTable tableName="stl_challenge_footer_text_translation">
+			<column name="stl_challenge_id" type="BIGINT" />
+			<column name="translation_id" type="BIGINT" />
+		</createTable>
+	
+		<addForeignKeyConstraint baseTableName="stl_challenge_footer_text_translation"
+			baseColumnNames="stl_challenge_id"
+			constraintName="fk-stl_challenge_footer_translation_stlc"
+			referencedTableName="stl_challenge"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+		
+		<addForeignKeyConstraint baseTableName="stl_challenge_footer_text_translation"
+			baseColumnNames="translation_id"
+			constraintName="fk-stl_challenge_footer_translation_transl"
+			referencedTableName="translation"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1711954006-12" author="achri">
+		<dropView viewName = "stl_challenge_view"/>
+		<createView schemaName="public"  
+	            viewName="stl_challenge_view">
+			SELECT c.*, 
+				 string_agg(DISTINCT CONCAT('{', nt.TEXT, '}'), ', ') AS name_translations,
+				 string_agg(DISTINCT CONCAT('{', cg.id::VARCHAR, '}'), ', ') AS challenge_goal_ids,
+				 string_agg(DISTINCT CONCAT('{', cg.goal_type, '}'), ', ') AS goal_types,
+				 string_agg(DISTINCT CONCAT('{', cat.content_access_type, '}'), ', ') AS access_types,
+				 string_agg(DISTINCT CONCAT('{', user_id, '}'), ', ') AS user_ids,
+				 COALESCE(user_completed_stats.count, 0) AS completion_count,
+				 COALESCE(user_inprogress_stats.count, 0) AS in_progress_count,
+				 (COALESCE(user_completed_stats.count, 0) + COALESCE(user_inprogress_stats.count, 0)) AS total_participants,
+				 CASE 
+				 WHEN start_date &lt; CURRENT_TIMESTAMP AND end_date &gt; CURRENT_TIMESTAMP THEN 'ACTIVE'
+				 WHEN start_date &gt; CURRENT_TIMESTAMP THEN 'UPCOMING'
+				 WHEN end_date &lt; CURRENT_TIMESTAMP THEN 'COMPLETED'
+				 END AS status
+				 FROM stl_challenge c
+				 JOIN stl_challenge_name_translation AS cnt ON cnt.stl_challenge_id = c.id
+				 JOIN translation AS nt ON nt.id = cnt.translation_id
+				 LEFT OUTER JOIN stl_challenge_goal AS cg ON cg.stl_challenge_id = c.id
+				 LEFT OUTER JOIN stl_challenge_supported_content_access_type AS cat ON cat.stl_challenge_id = c.id 
+				 LEFT OUTER JOIN user_stl_challenge_data AS ucd ON ucd.stl_challenge_id = c.id
+				 LEFT OUTER JOIN (
+					SELECT stl_challenge_id, completed, COUNT(*) FROM user_stl_challenge_data WHERE completed = TRUE GROUP BY completed, stl_challenge_id
+				 ) AS user_completed_stats ON user_completed_stats.stl_challenge_id = c.id
+				 LEFT OUTER JOIN (
+					SELECT stl_challenge_id, completed, COUNT(*) FROM user_stl_challenge_data WHERE completed = FALSE GROUP BY completed, stl_challenge_id
+				 ) AS user_inprogress_stats ON user_inprogress_stats.stl_challenge_id = c.id
+				 GROUP BY c.id, completion_count, in_progress_count;
+		</createView>
+	</changeSet>
 	
 	<changeSet id="1712556020-1" author="achri">
 		<sql>
