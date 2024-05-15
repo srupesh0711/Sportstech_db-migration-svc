@@ -3936,4 +3936,13 @@
 		</createView>  
 	</changeSet>
 	
+	<changeSet id="1715777146-1"  author="sanmitha" >
+		<sql>
+			INSERT INTO system_messages (code,scope,body,language)
+			VALUES
+			('EXTENSION_NOT_AVAILABLE','subscription','You've already taken advantage of the free month offer','en'),
+			('EXTENSION_NOT_AVAILABLE','subscription','Du hast das Angebot für einen kostenlosen Monat schon genutzt.','de');
+		</sql>
+	</changeSet>
+	
 </databaseChangeLog>
