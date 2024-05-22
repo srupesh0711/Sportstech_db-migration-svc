@@ -3951,4 +3951,242 @@
 		</sql>
 	</changeSet>
 	
+	<changeSet author="achri" id="1713260927-1">
+		<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="notification_id_sequence"
+			startValue="1" />
+			
+		<createTable tableName="notification">
+			<column name="id" type="BIGINT"
+				defaultValueSequenceNext="notification_id_sequence">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_notification_id" />
+			</column>
+			<column name="user_id" type="BIGINT" />
+			<column name="read" type="BOOLEAN" />
+			<column name="silent" type="BOOLEAN" />
+		</createTable>
+	</changeSet>
+	
+	<changeSet author="achri" id="1713260927-2">
+		<createTable tableName="notification_applicable_client">
+		<column name="notification_id" type="BIGINT" />
+		<column name="client" type="VARCHAR2(32)" />
+	</createTable>
+	
+	<addForeignKeyConstraint baseTableName="notification_applicable_client"
+			baseColumnNames="notification_id"
+			constraintName="fk_notification_id_notification_applicable_client"
+			referencedTableName="notification"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+
+		<addForeignKeyConstraint baseTableName="notification_applicable_client"
+			baseColumnNames="client"
+			constraintName="fk_client_notification_applicable_client"
+			referencedTableName="client_enum"
+			referencedColumnNames="value"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet author="achri" id="1713260927-3">
+		<createTable tableName="notification_title_translation">
+			<column name="notification_id" type="BIGINT" />
+			<column name="translation_id" type="BIGINT" />
+		</createTable>
+	
+		<addForeignKeyConstraint baseTableName="notification_title_translation"
+			baseColumnNames="notification_id"
+			constraintName="fk_notification_notification_title_translation"
+			referencedTableName="notification"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+		
+		<addForeignKeyConstraint baseTableName="notification_title_translation"
+			baseColumnNames="translation_id"
+			constraintName="fk_translation_notification_title_translation"
+			referencedTableName="translation"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet author="achri" id="1713260927-4">
+		<createTable tableName="notification_body_translation">
+			<column name="notification_id" type="BIGINT" />
+			<column name="translation_id" type="BIGINT" />
+		</createTable>
+	
+		<addForeignKeyConstraint baseTableName="notification_body_translation"
+			baseColumnNames="notification_id"
+			constraintName="fk_notification_notification_body_translation"
+			referencedTableName="notification"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+		
+		<addForeignKeyConstraint baseTableName="notification_body_translation"
+			baseColumnNames="translation_id"
+			constraintName="fk_translation_notification_body_translation"
+			referencedTableName="translation"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet author="achri" id="1713260927-5">
+		<createSequence dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="notification_image_id_seq"
+			startValue="1" />
+			
+		<createTable tableName="notification_image">
+			<column name="id" type="BIGINT" defaultValueSequenceNext="notification_image_id_seq">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_notification_image_id" />
+			</column>
+			<column name="type" type="VARCHAR2(32)" />
+			<column name="notification_id" type="BIGINT" />
+			<column name="file_id" type="BIGINT"/>
+		</createTable>
+	
+		<addForeignKeyConstraint baseTableName="notification_image"
+			baseColumnNames="notification_id"
+			constraintName="fk-notification_notification_image"
+			referencedTableName="notification"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+
+		<addForeignKeyConstraint baseTableName="notification_image"
+			baseColumnNames="file_id"
+			constraintName="fk-notification_image_file"
+			referencedTableName="file"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet author="achri" id="1713260927-6">
+		<addColumn tableName = "notification">
+			<column name="created_by" type="VARCHAR2(128)" />
+			<column name="created_date" type="TIMESTAMP" />
+			<column name="last_modified_by" type="VARCHAR2(128)"/>
+			<column name="last_modified_date" type="TIMESTAMP" />
+			<column name="version" type="INTEGER" defaultValue="0">
+				<constraints nullable="false"/>
+			</column>
+		</addColumn>
+	</changeSet>
+	
+	<changeSet author="achri" id="1713260927-7">
+		<createSequence dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="communication_template_image_id_seq"
+			startValue="1" />
+			
+		<createTable tableName="communication_template_image">
+			<column name="id" type="BIGINT" defaultValueSequenceNext="communication_template_image_id_seq">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_communication_template_image" />
+			</column>
+			<column name="type" type="VARCHAR2(32)" />
+			<column name="communication_template_id" type="BIGINT" />
+			<column name="file_id" type="BIGINT"/>
+		</createTable>
+	
+		<addForeignKeyConstraint baseTableName="communication_template_image"
+			baseColumnNames="communication_template_id"
+			constraintName="fk-communication_template_image_communication"
+			referencedTableName="communication_template"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+			
+		<addForeignKeyConstraint baseTableName="communication_template_image"
+			baseColumnNames="file_id"
+			constraintName="fk-communication_template_image_file"
+			referencedTableName="file"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+
+	<changeSet author="achri" id="1713260927-8">
+		<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="notification_action_type_id_sequence"
+			startValue="1" />
+			
+		<createTable tableName="notification_action_type">
+			<column name="id" type="BIGINT"
+				defaultValueSequenceNext="notification_action_type_id_sequence">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_notification_action_type_id" />
+			</column>
+			<column name="value" type="VARCHAR2(64)" />
+			<column name="description" type="TEXT" />
+			<column name="index" type="INTEGER" />
+		</createTable>
+			
+		<addUniqueConstraint
+			columnNames="value"
+			constraintName="uniq-const_notification_action_val"
+			tableName="notification_action_type" />
+	</changeSet>
+	
+	<changeSet author="achri" id="1713260927-11">
+		<addColumn tableName="notification">
+			<column name="action_type" type="VARCHAR(64)"/>
+		    <column name="action_data" type="VARCHAR(64)"/>
+		</addColumn>
+
+		<addForeignKeyConstraint baseTableName="notification"
+			baseColumnNames="action_type"
+			constraintName="fk-notification_notification_action_type"
+			referencedTableName="notification_action_type"
+			referencedColumnNames="value"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet author="achri" id="1713260927-12">
+		<addColumn tableName="notification_action_type">
+			<column name="name" type="VARCHAR(64)"/>
+		</addColumn>
+		
+		<sql>
+			INSERT INTO notification_action_type (value,description,index) 
+			VALUES
+			('EXTERNAL_REDIRECTION', 'external redirection', 0),
+			('INTERNAL_REDIRECTION', 'internal redirection', 1),
+			('NO_ACTION', 'no action', 2);
+		</sql>
+	</changeSet>
+	
+	<changeSet author="achri" id="1713260927-13">
+		<sql>
+			UPDATE notification_action_type SET name = LOWER(REPLACE(value, '_', ' '));
+		</sql>
+	</changeSet>
+	
+	<changeSet author="achri" id="1713260927-14">
+        <dropForeignKeyConstraint
+            baseTableName="notification"
+            baseTableSchemaName="public"
+            constraintName="fk-notification_notification_action_type"/>
+    </changeSet>
+	
+	<changeSet author="achri" id="1713260927-15">
+		<addForeignKeyConstraint baseTableName="notification"
+			baseColumnNames="action_type"
+			constraintName="fk-notification_notification_action_type"
+			referencedTableName="notification_action_type"
+			referencedColumnNames="value"
+			onDelete="SET NULL"/>
+	</changeSet>
+	
 </databaseChangeLog>
