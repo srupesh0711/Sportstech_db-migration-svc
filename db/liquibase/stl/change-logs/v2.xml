@@ -4189,4 +4189,393 @@
 			onDelete="SET NULL"/>
 	</changeSet>
 	
+	<changeSet id="1711969143-1" author="asutosh">
+		<!-- Create Sequence-->
+		<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="chat_message_sequence"
+			startValue="1" />
+			
+		<!-- Create Table-->
+		<createTable tableName="chat_message">
+			<column name="id" type="BIGINT"
+					defaultValueSequenceNext="chat_message_sequence">
+					<constraints nullable="false" primaryKey="true"
+						primaryKeyName="pk_chat_message_id" />
+			</column>
+			<column name="status" type="VARCHAR2(64)" />
+			<column name="message" type="TEXT" />
+			<column name="chat_id" type="BIGINT" />
+			<column name="user_id" type="BIGINT" />
+			<column name="created_by" type="VARCHAR2(128)" />
+			<column name="created_date" type="TIMESTAMP" />
+			<column name="last_modified_by" type="VARCHAR2(128)"/>
+			<column name="last_modified_date" type="TIMESTAMP" />
+			<column name="version" type="INTEGER" defaultValue="0">
+				<constraints nullable="false"/>
+			</column>
+		</createTable>
+	</changeSet>
+	
+	<changeSet id="1711969143-2" author="asutosh">
+		<!-- Create Sequence-->
+		<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="chat_sequence"
+			startValue="1" />
+			
+		<!-- Create Table-->
+		<createTable tableName="chat">
+			<column name="id" type="BIGINT"
+					defaultValueSequenceNext="chat_sequence">
+					<constraints nullable="false" primaryKey="true"
+						primaryKeyName="pk_chat_id" />
+			</column>
+			<column name="chat_type" type="VARCHAR2(64)" />
+			<column name="chat_name" type="VARCHAR2(40)" />
+			<column name="last_message_id" type="BIGINT" />
+			<column name="created_by" type="VARCHAR2(128)" />
+			<column name="created_date" type="TIMESTAMP" />
+			<column name="last_modified_by" type="VARCHAR2(128)"/>
+			<column name="last_modified_date" type="TIMESTAMP" />
+			<column name="version" type="INTEGER" defaultValue="0">
+				<constraints nullable="false"/>
+			</column>
+		</createTable>
+	</changeSet>
+	
+	<changeSet id="1712053313-1" author="asutosh">
+		<!-- Link to user-->
+		<addForeignKeyConstraint baseTableName="chat"
+			baseColumnNames="last_message_id"
+			constraintName="fk-chat_message_id"
+			referencedTableName="chat_message"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+			
+		<!-- Link to user-->
+		<addForeignKeyConstraint baseTableName="chat_message"
+			baseColumnNames="chat_id"
+			constraintName="fk-chat_id"
+			referencedTableName="chat"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+			
+		<!-- Link to user-->
+		<addForeignKeyConstraint baseTableName="chat_message"
+			baseColumnNames="user_id"
+			constraintName="fk-chat_user_id"
+			referencedTableName="users"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1712053313-2" author="asutosh">
+		<!-- Create Sequence-->
+		<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="chat_member_sequence"
+			startValue="1" />
+			
+		<!-- Create Table-->
+		<createTable tableName="chat_member">
+			<column name="id" type="BIGINT"
+					defaultValueSequenceNext="chat_member_sequence">
+					<constraints nullable="false" primaryKey="true"
+						primaryKeyName="pk_chat_member_id" />
+			</column>
+			<column name="chat_id" type="BIGINT" />
+			<column name="user_id" type="BIGINT" />
+			<column name="created_by" type="VARCHAR2(128)" />
+			<column name="created_date" type="TIMESTAMP" />
+			<column name="last_modified_by" type="VARCHAR2(128)"/>
+			<column name="last_modified_date" type="TIMESTAMP" />
+			<column name="version" type="INTEGER" defaultValue="0">
+				<constraints nullable="false"/>
+			</column>
+		</createTable>
+		
+		<!-- Link to user-->
+		<addForeignKeyConstraint baseTableName="chat_member"
+			baseColumnNames="user_id"
+			constraintName="fk-chat_member_user_id"
+			referencedTableName="users"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+		<addForeignKeyConstraint baseTableName="chat_member"
+			baseColumnNames="chat_id"
+			constraintName="fk-chat_member_chat_id"
+			referencedTableName="chat"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1712579076-1" author="asutosh">
+		<!-- Create Sequence-->
+		<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="chat_member_message_status_sequence"
+			startValue="1" />
+			
+		<!-- Create Table-->
+		<createTable tableName="chat_member_message_status">
+			<column name="id" type="BIGINT"
+					defaultValueSequenceNext="chat_member_message_status_sequence">
+					<constraints nullable="false" primaryKey="true"
+						primaryKeyName="pk_chat_member_status_id" />
+			</column>
+			<column name="message_id" type="BIGINT" />
+			<column name="user_id" type="BIGINT" />
+			<column name="status" type="VARCHAR2(20)" />
+			<column name="created_by" type="VARCHAR2(128)" />
+			<column name="created_date" type="TIMESTAMP" />
+			<column name="last_modified_by" type="VARCHAR2(128)"/>
+			<column name="last_modified_date" type="TIMESTAMP" />
+			<column name="version" type="INTEGER" defaultValue="0">
+				<constraints nullable="false"/>
+			</column>
+		</createTable>
+		
+		<!-- Link to user-->
+		<addForeignKeyConstraint baseTableName="chat_member_message_status"
+			baseColumnNames="user_id"
+			constraintName="fk-chat_member_message_status_user_id"
+			referencedTableName="users"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+		<addForeignKeyConstraint baseTableName="chat_member_message_status"
+			baseColumnNames="message_id"
+			constraintName="fk-chat_member_message_status_message_id"
+			referencedTableName="chat_message"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1712579076-2" author="asutosh">
+		<createView viewName="chat_list_view">
+			SELECT
+			c.id AS chat_id,
+			c.chat_name,
+            c.chat_type,            
+            cm.user_id AS user_id,
+            SUM(CASE WHEN cms.status != 'READ' THEN 1 ELSE 0 END) AS unread_count
+            FROM
+            chat c
+            JOIN
+            chat_member cm ON c.id = cm.chat_id
+            LEFT JOIN
+            chat_message cmg ON c.id = cmg.chat_id
+            LEFT JOIN
+            chat_member_message_status cms ON cmg.id = cms.message_id
+            WHERE
+            cm.user_id != cmg.user_id
+            GROUP BY
+            c.id, c.chat_name, c.chat_type, cm.user_id
+		</createView>
+	</changeSet>
+	
+	<changeSet id="1712579076-3" author="asutosh">
+			<sql>
+				ALTER TABLE chat_message
+				DROP COLUMN status
+			</sql>
+	</changeSet>
+	
+	<changeSet id="1712579076-4" author="asutosh">
+		<createView viewName="chat_sender_view">
+			SELECT
+			c.*,
+            cm.user_id AS user_id,
+            SUM(CASE WHEN cms.status != 'READ' THEN 1 ELSE 0 END) AS message_unread_count
+            FROM
+            chat c
+            JOIN
+            chat_member cm ON c.id = cm.chat_id
+            LEFT JOIN
+            chat_message cmg ON c.id = cmg.chat_id
+            LEFT JOIN
+            chat_member_message_status cms ON cmg.id = cms.message_id AND cms.user_id = cm.user_id
+            GROUP BY
+            c.id, c.chat_name, c.chat_type, cm.user_id
+		</createView>
+	</changeSet>
+	
+	<changeSet id="1712579076-5" author="asutosh">
+			<sql>
+				DROP VIEW chat_list_view
+			</sql>
+	</changeSet>
+	
+	<changeSet id="1716191742-1" author="asutosh">
+		<!-- Create Sequence-->
+		<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="chat_member_blocked_sequence"
+			startValue="1" />
+			
+		<!-- Create Table-->
+		<createTable tableName="chat_member_block">
+			<column name="id" type="BIGINT"
+					defaultValueSequenceNext="chat_member_blocked_sequence">
+					<constraints nullable="false" primaryKey="true"
+						primaryKeyName="pk_chat_member_block_id" />
+			</column>
+			<column name="chat_id" type="BIGINT" />
+			<column name="blocked_user" type="BIGINT" />
+			<column name="blocked_by" type="BIGINT" />
+			<column name="status" type="VARCHAR2(128)" />
+			<column name="created_by" type="VARCHAR2(128)" />
+			<column name="created_date" type="TIMESTAMP" />
+			<column name="last_modified_by" type="VARCHAR2(128)"/>
+			<column name="last_modified_date" type="TIMESTAMP" />
+			<column name="version" type="INTEGER" defaultValue="0">
+				<constraints nullable="false"/>
+			</column>
+		</createTable>
+		<addForeignKeyConstraint baseTableName="chat_member_block"
+			baseColumnNames="blocked_user"
+			constraintName="fk-chat_member_block_user_id"
+			referencedTableName="users"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+		<addForeignKeyConstraint baseTableName="chat_member_block"
+			baseColumnNames="blocked_by"
+			constraintName="fk-chat_member_block_blocked_by"
+			referencedTableName="users"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+		<addForeignKeyConstraint baseTableName="chat_member_block"
+			baseColumnNames="chat_id"
+			constraintName="fk-chat_member_bock_chat_id"
+			referencedTableName="chat"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+		</changeSet>
+	
+	<changeSet id="1716531597-1" author="asutosh">
+		<createView viewName="chat_member_message_status_view">
+		SELECT 
+        ROW_NUMBER() OVER (ORDER BY cm.id) AS id,
+        cm.id AS message_id,
+        cm.user_id,
+        cm.chat_id,
+        cm.message,
+        cms.status,
+        cm.created_date
+        FROM
+        chat_message cm
+        JOIN
+        chat_member_message_status cms ON cm.id = cms.message_id;
+		</createView>
+	</changeSet>
+	
+	<changeSet id="1716793807-1" author="asutosh">
+		<!-- Create Sequence-->
+		<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="chat_report_sequence"
+			startValue="1" />
+			
+		<!-- Create Table-->
+		<createTable tableName="chat_report">
+			<column name="id" type="BIGINT"
+					defaultValueSequenceNext="chat_report_sequence">
+					<constraints nullable="false" primaryKey="true"
+						primaryKeyName="pk_chat_report_id" />
+			</column>
+			<column name="chat_id" type="BIGINT" />
+			<column name="reported_user" type="BIGINT" />
+			<column name="reporting_user" type="BIGINT" />
+			<column name="status" type="VARCHAR2(128)" />
+			<column name="reason" type="VARCHAR2(128)" />
+			<column name="comment" type="TEXT" />
+			<column name="created_by" type="VARCHAR2(128)" />
+			<column name="created_date" type="TIMESTAMP" />
+			<column name="last_modified_by" type="VARCHAR2(128)"/>
+			<column name="last_modified_date" type="TIMESTAMP" />
+			<column name="version" type="INTEGER" defaultValue="0">
+				<constraints nullable="false"/>
+			</column>
+		</createTable>
+		<addForeignKeyConstraint baseTableName="chat_report"
+			baseColumnNames="reported_user"
+			constraintName="fk-chat_report_reported_user"
+			referencedTableName="users"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+		<addForeignKeyConstraint baseTableName="chat_report"
+			baseColumnNames="reporting_user"
+			constraintName="fk-chat_report_reporting_user"
+			referencedTableName="users"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+		<addForeignKeyConstraint baseTableName="chat_report"
+			baseColumnNames="chat_id"
+			constraintName="fk-chat_report_chat_id"
+			referencedTableName="chat"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+		</changeSet>
+	
+	<changeSet id="1716880754-1" author="asutosh">
+		<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="create_chat_report_reason_sequence"
+			startValue="1" />
+			<createTable tableName="chat_report_reason">
+			<column name="id" type="BIGINT"
+				defaultValueSequenceNext="create_chat_report_reason_sequence">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_chat_report_reason_id" />
+			</column>
+			<column name="value" type="VARCHAR2(64)" />
+			<column name="description" type="TEXT" />
+			<column name="index" type="INTEGER" />
+		</createTable>
+	</changeSet>
+	
+	<changeSet id="1716880754-2" author="asutosh">
+		<!-- Create Mapping Table-->
+		<createTable tableName="chat_report_reason_display_name_translation">
+			<column name="chat_report_reason_id" type="BIGINT" />
+			<column name="translation_id" type="BIGINT" />
+		</createTable>
+		<!-- Foreign Key to Table 1-->
+		<addForeignKeyConstraint baseTableName="chat_report_reason_display_name_translation"
+			baseColumnNames="chat_report_reason_id"
+			constraintName="fk_chat_report_reason_display_name_translation"
+			referencedTableName="chat_report_reason"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+		<!-- Foreign Key to Table 2-->
+		<addForeignKeyConstraint baseTableName="chat_report_reason_display_name_translation"
+			baseColumnNames="translation_id"
+			constraintName="fk_translation_chat_report_reason_display_name_translation"
+			referencedTableName="translation"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+
 </databaseChangeLog>
