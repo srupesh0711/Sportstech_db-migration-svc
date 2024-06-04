@@ -4578,4 +4578,11 @@
 	</changeSet>
 	
 
+	<changeSet author="achri" id="1717480389-1">
+		<modifyDataType
+            columnName="action_data"
+            newDataType="TEXT"
+            schemaName="public"
+            tableName="notification"/>
+	</changeSet>
 </databaseChangeLog>
