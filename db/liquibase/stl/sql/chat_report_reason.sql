@@ -3,7 +3,6 @@ do $$
         DECLARE translation_id translation.id%TYPE;
         DECLARE chat_report_reason_id chat_report_reason.id%TYPE;
 	DECLARE translation_id_2 translation.id%TYPE;
-	DECLARE chat_report_reason_id chat_report_reason.id%TYPE;
 	
 begin
         INSERT INTO translation (language, text)
