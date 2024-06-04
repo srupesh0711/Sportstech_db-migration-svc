@@ -4363,29 +4363,6 @@
 			onDelete="CASCADE" />
 	</changeSet>
 	
-	<changeSet id="1712579076-2" author="asutosh">
-		<createView viewName="chat_list_view">
-			SELECT
-			c.id AS chat_id,
-			c.chat_name,
-            c.chat_type,            
-            cm.user_id AS user_id,
-            SUM(CASE WHEN cms.status != 'READ' THEN 1 ELSE 0 END) AS unread_count
-            FROM
-            chat c
-            JOIN
-            chat_member cm ON c.id = cm.chat_id
-            LEFT JOIN
-            chat_message cmg ON c.id = cmg.chat_id
-            LEFT JOIN
-            chat_member_message_status cms ON cmg.id = cms.message_id
-            WHERE
-            cm.user_id != cmg.user_id
-            GROUP BY
-            c.id, c.chat_name, c.chat_type, cm.user_id
-		</createView>
-	</changeSet>
-	
 	<changeSet id="1712579076-3" author="asutosh">
 			<sql>
 				ALTER TABLE chat_message
@@ -4410,12 +4387,6 @@
             GROUP BY
             c.id, c.chat_name, c.chat_type, cm.user_id
 		</createView>
-	</changeSet>
-	
-	<changeSet id="1712579076-5" author="asutosh">
-			<sql>
-				DROP VIEW chat_list_view
-			</sql>
 	</changeSet>
 	
 	<changeSet id="1716191742-1" author="asutosh">
@@ -4577,6 +4548,21 @@
 			onDelete="CASCADE" />
 	</changeSet>
 	
+	<changeSet id="1717396817-1" author="asutosh">
+		<sqlFile
+			path="../sql/chat_report_reason.sql"
+			relativeToChangelogFile="true" splitStatements="false"/>
+	</changeSet>
+	
+	<changeSet id="1717487024-1" author="asutosh">
+		<sql>
+			INSERT INTO "public"."communication_template" 
+			("message_template", "communication_type", "description", "status", "language", "subject", "html", "template_key") 
+			VALUES 
+			('${message}', 'PUSH_NOTIFICATION', 'sent chat message', 'VERIFIED', 'en', '${userName}', false, 'd102b691-a02a-492e-bad0-adf853360504');
+		</sql>
+	</changeSet>
+
 
 	<changeSet author="achri" id="1717480389-1">
 		<modifyDataType
