@@ -4592,4 +4592,17 @@
 		</sql>
 	</changeSet>
 
+	<changeSet id="1715238556-8" author="banchan">
+		<addColumn tableName="workout_history_data">
+			<column name="auto_adjusted" type="BOOLEAN" defaultValueNumeric="false">
+				<constraints nullable="false" />
+			</column>
+		</addColumn>
+		<addColumn tableName="workout_summary">
+			<column name="auto_adjustment_used" type="BOOLEAN" defaultValueNumeric="false">
+				<constraints nullable="false" />
+			</column>
+		</addColumn>
+	</changeSet>
+	
 </databaseChangeLog>
