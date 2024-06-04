@@ -4547,7 +4547,7 @@
 			referencedColumnNames="id"
 			onDelete="CASCADE" />
 	</changeSet>
-	
+
 	<changeSet id="1717396817-1" author="asutosh">
 		<sqlFile
 			path="../sql/chat_report_reason.sql"
@@ -4563,7 +4563,6 @@
 		</sql>
 	</changeSet>
 
-
 	<changeSet author="achri" id="1717480389-1">
 		<modifyDataType
             columnName="action_data"
@@ -4571,4 +4570,26 @@
             schemaName="public"
             tableName="notification"/>
 	</changeSet>
+
+	<changeSet id="1717400763-1"  author="sanmitha" >
+		<sql>
+			INSERT INTO system_messages (code,scope,body,language)
+			VALUES
+			('SUBSCRIPTION_ALREADY_AVAILED','subscription','Subscription has already been restored using a different account','en'),
+			('SUBSCRIPTION_ALREADY_AVAILED','subscription','Das Abonnement wurde bereits mit einem anderen Konto wiederhergestellt','de');
+		</sql>
+		<sql>
+			INSERT INTO system_messages (code,scope,body,language)
+			VALUES
+			('SUBSCRIPTION_NOT_AVAILABLE','subscription','Subscription not available','en'),
+			('SUBSCRIPTION_NOT_AVAILABLE','subscription','Abonnement nicht verfügbar','de');
+		</sql>
+		<sql>
+			INSERT INTO system_messages (code,scope,body,language)
+			VALUES
+			('SUBSCRIPTION_NOT_RESTORED','subscription','Subscription not restored. Please try again','en'),
+			('SUBSCRIPTION_NOT_RESTORED','subscription','Abonnement nicht wiederhergestellt. Bitte versuchen Sie es erneut','de');
+		</sql>
+	</changeSet>
+
 </databaseChangeLog>
