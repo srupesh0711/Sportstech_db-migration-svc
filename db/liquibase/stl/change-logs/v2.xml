@@ -4441,7 +4441,7 @@
 	<changeSet id="1716531597-1" author="asutosh">
 		<createView viewName="chat_member_message_status_view">
 		SELECT 
-        ROW_NUMBER() OVER (ORDER BY cm.id) AS id,
+        cm.id AS id,
         cm.id AS message_id,
         cm.user_id,
         cm.chat_id,
