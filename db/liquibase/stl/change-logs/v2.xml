@@ -4605,4 +4605,13 @@
 		</addColumn>
 	</changeSet>
 	
+	<changeSet id="1717649773-1" author="achri">
+		<sql>
+			INSERT INTO "public"."communication_template" 
+			("message_template", "communication_type", "description", "status", "language", "subject", "html", "template_key") 
+			VALUES 
+			('${message}', 'PUSH_NOTIFICATION', 'sent chat message', 'VERIFIED', 'de', '${userName}', false, '37d3f3ea-0d29-4603-9e73-4969e80e92d6');
+		</sql>
+	</changeSet>
+	
 </databaseChangeLog>
