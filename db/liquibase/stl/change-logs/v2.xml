@@ -3936,6 +3936,65 @@
 		</createView>  
 	</changeSet>
 	
+	<changeSet id="1714720335-1" author="asutosh">
+			
+		<!-- Create Table-->
+		<createTable tableName="system_activity">
+			<column name="context_id" type="VARCHAR2(64)">
+					<constraints nullable="false" primaryKey="true"
+						primaryKeyName="pk_system_activity_id" />
+			</column>
+			<column name="session_id" type="VARCHAR2(64)" />
+			<column name="user_activity_id" type="BIGINT" />
+			<column name="user_id" type="BIGINT" />
+			<column name="client" type="VARCHAR2(64)" />
+			<column name="end_point" type="VARCHAR2(64)" />
+			<column name="data_in" type="TEXT" />
+			<column name="ip_address" type="VARCHAR2(64)" />
+			<column name="os" type="VARCHAR2(64)" />
+			<column name="os_version" type="VARCHAR2(64)" />
+			<column name="device" type="VARCHAR2(64)" />
+			<column name="app_version" type="VARCHAR2(64)" />
+			<column name="data_out" type="TEXT" />
+			<column name="status" type="VARCHAR2(64)" />
+			<column name="response_time" type="BIGINT" />
+			<column name="finish_time" type="TIMESTAMP" />
+			<column name="created_by" type="VARCHAR2(128)" />
+			<column name="created_date" type="TIMESTAMP" />
+			<column name="last_modified_by" type="VARCHAR2(128)"/>
+			<column name="last_modified_date" type="TIMESTAMP" />
+			<column name="version" type="INTEGER" defaultValue="0">
+				<constraints nullable="false"/>
+			</column>
+		</createTable>
+	</changeSet>
+
+	<changeSet id="1714720335-2" author="asutosh">
+	<!-- Create Sequence-->
+		<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="system_activity_log_sequence"
+			startValue="1" />
+			
+		<!-- Create Table-->
+		<createTable tableName="system_activity_log">
+			<column name="id" type="BIGINT"
+					defaultValueSequenceNext="system_activity_log_sequence">
+					<constraints nullable="false" primaryKey="true"
+						primaryKeyName="pk_system_activity_log_id" />
+			</column>
+			<column name="system_activity" type="BIGINT" />
+			<column name="log" type="VARCHAR2(64)" />
+			<column name="data" type="TEXT" />
+			<column name="level" type="VARCHAR2(64)" />
+			<column name="service" type="VARCHAR2(64)" />
+			<column name="time" type="TIMESTAMP" />
+		</createTable>
+	</changeSet>
+	
 	<changeSet id="1715777146-1"  author="sanmitha" >
 		<sql>
 			INSERT INTO system_messages (code,scope,body,language)
@@ -4614,4 +4673,10 @@
 		</sql>
 	</changeSet>
 	
+	<changeSet id="1718196435-1"  author="banchan" >
+		<sql>
+			ALTER TABLE system_activity ALTER COLUMN end_point TYPE varchar(2048);
+		</sql>
+	</changeSet>
+
 </databaseChangeLog>
