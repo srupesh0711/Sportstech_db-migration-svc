@@ -4072,7 +4072,7 @@
 			referencedColumnNames="id"
 			onDelete="CASCADE" />
 	</changeSet>
-	
+
 	<changeSet author="achri" id="1713260927-4">
 		<createTable tableName="notification_body_translation">
 			<column name="notification_id" type="BIGINT" />
@@ -4677,6 +4677,198 @@
 		<sql>
 			ALTER TABLE system_activity ALTER COLUMN end_point TYPE varchar(2048);
 		</sql>
+	</changeSet>
+	
+	<changeSet id="1715753778-1" author="sanmitha">
+		<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="user_health_file_device_id_seq"
+			startValue="1" />
+			
+		<createTable tableName="user_health_file_device">
+			<column name="id" type="BIGINT"
+				defaultValueSequenceNext="user_health_file_device_id_seq">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_user_health_file_device_id" />
+			</column>
+			<column name="created_by" type="VARCHAR2(128)" />
+			<column name="created_date" type="TIMESTAMP" />
+			<column name="last_modified_by" type="VARCHAR2(128)"/>
+			<column name="last_modified_date" type="TIMESTAMP" />
+			<column name="version" type="INTEGER" defaultValue="0">
+				<constraints nullable="false"/>
+			</column>
+			<column name="user_id" type="BIGINT" >
+				<constraints nullable="false"/>
+			</column>
+			<column name="last_synced_time" type="TIMESTAMP" />
+			<column name="enable_sync" type="BOOLEAN" />	
+			<column name="fitbit" type="BOOLEAN" />		
+		</createTable>
+
+		<addForeignKeyConstraint baseTableName="user_health_file_device"
+			baseColumnNames="user_id"
+			constraintName="fk_user_health_file_device_user_id"
+			referencedTableName="users"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1715753778-2" author="sanmitha">
+		<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="fitbit_device_id_seq"
+			startValue="1" />
+			
+		<createTable tableName="fitbit_device">
+			<column name="id" type="BIGINT"
+				defaultValueSequenceNext="fitbit_device_id_seq">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_fitbit_device_id" />
+			</column>
+			<column name="created_by" type="VARCHAR2(128)" />
+			<column name="created_date" type="TIMESTAMP" />
+			<column name="last_modified_by" type="VARCHAR2(128)"/>
+			<column name="last_modified_date" type="TIMESTAMP" />
+			<column name="version" type="INTEGER" defaultValue="0">
+				<constraints nullable="false"/>
+			</column>
+			<column name="user_id" type="BIGINT" >
+				<constraints nullable="false"/>
+			</column>
+			<column name="fitbit_user_id" type="VARCHAR2(64)"/>
+			<column name="access_token" type="VARCHAR2(320)"/>
+			<column name="refresh_token" type="VARCHAR2(128)"/>
+			<column name="token_type" type="VARCHAR2(64)"/>
+			<column name="scope" type="VARCHAR2(256)"/>
+			<column name="expires_in_seconds" type="BIGINT" />
+			<column name="last_token_updated_time" type="TIMESTAMP" />
+			<column name="last_synced_time" type="TIMESTAMP" />	
+		</createTable>
+
+		<addForeignKeyConstraint baseTableName="fitbit_device"
+			baseColumnNames="user_id"
+			constraintName="fk_fitbit_device_user_id"
+			referencedTableName="users"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+		
+	<changeSet id="1715753778-3" author="sanmitha">
+		<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="fitbit_acitivity_log_id_seq"
+			startValue="1" />
+			
+		<createTable tableName="fitbit_acitivity_log">
+			<column name="id" type="BIGINT"
+				defaultValueSequenceNext="fitbit_acitivity_log_id_seq">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_fitbit_acitivity_log_id" />
+			</column>
+			<column name="created_by" type="VARCHAR2(128)" />
+			<column name="created_date" type="TIMESTAMP" />
+			<column name="last_modified_by" type="VARCHAR2(128)"/>
+			<column name="last_modified_date" type="TIMESTAMP" />
+			<column name="version" type="INTEGER" defaultValue="0">
+				<constraints nullable="false"/>
+			</column>
+			<column name="user_id" type="BIGINT" >
+				<constraints nullable="false"/>
+			</column>
+			<column name="fitbit_user_id" type="VARCHAR2(64)"/>
+			<column name="active_duration" type="BIGINT" />
+			<column name="activity_name" type="VARCHAR2(64)"/>
+			<column name="activity_type_id" type="BIGINT" />
+			<column name="average_heart_rate" type="NUMERIC(12,2)" />
+			<column name="calories" type="NUMERIC(12,2)" />
+			<column name="distance" type="NUMERIC(12,2)" />
+			<column name="distance_unit" type="VARCHAR2(32)"/>
+			<column name="duration" type="BIGINT" />
+			<column name="elevation_gain" type="NUMERIC(12,2)" />
+			<column name="has_active_zone_minutes" type="BOOLEAN" />
+			<column name="heart_rate_link" type="VARCHAR2(128)"/>
+			<column name="last_modified" type="VARCHAR2(128)" />
+			<column name="log_id" type="BIGINT" />
+			<column name="log_type" type="VARCHAR2(64)" />
+			<column name="original_duration" type="BIGINT" />
+			<column name="original_start_time" type="VARCHAR2(128)" />
+			<column name="pace" type="NUMERIC(12,2)" />
+			<column name="speed" type="NUMERIC(12,2)" />
+			<column name="start_time" type="VARCHAR2(128)" />
+			<column name="steps" type="BIGINT" />
+			<column name="tcx_link" type="VARCHAR2(128)" />
+		</createTable>
+
+		<addForeignKeyConstraint baseTableName="fitbit_acitivity_log"
+			baseColumnNames="user_id"
+			constraintName="fk_fitbit_acitivity_log_user_id"
+			referencedTableName="users"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+
+	<changeSet id="1715753778-4" author="sanmitha">
+		<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="health_file_data_id_seq"
+			startValue="1" />
+			
+		<createTable tableName="health_file_data">
+			<column name="id" type="BIGINT"
+				defaultValueSequenceNext="health_file_data_id_seq">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_health_file_data_id" />
+			</column>
+			<column name="created_by" type="VARCHAR2(128)" />
+			<column name="created_date" type="TIMESTAMP" />
+			<column name="last_modified_by" type="VARCHAR2(128)"/>
+			<column name="last_modified_date" type="TIMESTAMP" />
+			<column name="version" type="INTEGER" defaultValue="0">
+				<constraints nullable="false"/>
+			</column>
+			<column name="user_id" type="BIGINT" >
+				<constraints nullable="false"/>
+			</column>
+			<column name="source" type="VARCHAR2(64)" />
+			<column name="source_type" type="VARCHAR2(64)" />
+			<column name="activity_name" type="VARCHAR2(64)" />
+			<column name="activity_id" type="VARCHAR2(64)" />
+			<column name="start_time" type="TIMESTAMP" />
+			<column name="end_time" type="TIMESTAMP" />
+			<column name="calories" type="NUMERIC(12,2)" />
+			<column name="speed" type="NUMERIC(12,2)" />
+			<column name="distance" type="NUMERIC(12,2)" />
+			<column name="duration" type="BIGINT" />
+			<column name="steps" type="BIGINT" />
+			<column name="pace" type="NUMERIC(12,2)" />
+			<column name="avg_bpm" type="NUMERIC(12,2)" />
+			<column name="power_consumption" type="NUMERIC(12,2)" />
+			<column name="resistance" type="NUMERIC(12,2)" />
+			<column name="frequency" type="NUMERIC(12,2)" />
+			<column name="incline" type="NUMERIC(12,2)" />
+			<column name="rpm" type="NUMERIC(12,2)" />
+			<column name="spm" type="NUMERIC(12,2)" />
+		</createTable>
+	</changeSet>
+	
+	<changeSet id="1715753778-5" author="sanmitha">
+		<sqlFile
+			path="../sql/healthfile_workout_data_migration.sql"
+			relativeToChangelogFile="true" splitStatements="false"/>
 	</changeSet>
 
 </databaseChangeLog>
