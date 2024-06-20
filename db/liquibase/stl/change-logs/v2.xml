@@ -4870,5 +4870,14 @@
 			path="../sql/healthfile_workout_data_migration.sql"
 			relativeToChangelogFile="true" splitStatements="false"/>
 	</changeSet>
+	
+	<changeSet id="1718881686-1" author="sanmitha">
+		<sql>
+			DROP INDEX IF EXISTS idx_health_file_data_source_type, idx_health_file_data_user_id, idx_health_file_data_start_end_time;
+			CREATE INDEX idx_health_file_data_source_type ON health_file_data(source_type);
+			CREATE INDEX idx_health_file_data_user_id ON health_file_data(user_id);
+			CREATE INDEX idx_health_file_data_start_end_time ON health_file_data(start_time, end_time);
+		</sql>
+	</changeSet>
 
 </databaseChangeLog>
