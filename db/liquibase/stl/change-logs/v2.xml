@@ -4880,4 +4880,88 @@
 		</sql>
 	</changeSet>
 
+    <changeSet id="1718868411-1" author="asutosh">		
+		<addColumn tableName="subscription_coupon">
+			<column name="status" type="VARCHAR(64)" />
+		    <column name="expiration_date" type="TIMESTAMP" />
+		    <column name="batch_id" type="BIGINT" />
+		</addColumn>
+	</changeSet>
+	
+	<changeSet id="1718868411-2" author="asutosh">
+		<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="subscription_coupon_batch_id_seq"
+			startValue="1" />
+			
+		<createTable tableName="subscription_coupon_batch">
+			<column name="id" type="BIGINT"
+				defaultValueSequenceNext="subscription_coupon_batch_id_seq">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="subscription_coupon_batch_id" />
+			</column>
+			<column name="subscription_plan_id" type="BIGINT" />
+			<column name="billing_cycle" type="VARCHAR2(64)" />
+			<column name="subscription_duration" type="BIGINT" />
+			<column name="purpose" type="VARCHAR2(64)" />
+			<column name="expiration_date" type="TIMESTAMP" />
+			<column name="number_of_coupon_generation" type="BIGINT" />
+			<column name="coupon_length" type="BIGINT" />
+			<column name="coupon_charset" type="VARCHAR2(64)" />
+			<column name="coupon_pattern" type="VARCHAR2(64)" />
+			<column name="coupon_prefix" type="VARCHAR2(64)" />
+			<column name="coupon_postfix" type="VARCHAR2(64)" />
+			<column name="status" type="VARCHAR2(64)" />
+			<column name="document_link" type="VARCHAR2(250)" />
+			<column name="generation_status" type="VARCHAR2(64)" />
+			<column name="created_by" type="VARCHAR2(128)" />
+			<column name="created_date" type="TIMESTAMP" />
+			<column name="last_modified_by" type="VARCHAR2(128)"/>
+			<column name="last_modified_date" type="TIMESTAMP" />
+			<column name="version" type="INTEGER" defaultValue="0">
+				<constraints nullable="false"/>
+			</column>
+		</createTable>
+	</changeSet>
+	
+	<changeSet id="1718946596-1"  author="asutosh" >
+		<sql>
+			INSERT INTO system_messages (code,scope,body,language)
+			VALUES
+			('COUPON_BATCH_NOT_FOUND','subscription_coupon','Coupon batch is not available','en'),
+			('COUPON_BATCH_NOT_FOUND','subscription_coupon','Couponstapel ist nicht verfügbar','de');
+		</sql>
+		<sql>
+			INSERT INTO system_messages (code,scope,body,language)
+			VALUES
+			('COUPON_BATCH_IS_INACTIVE','subscription_coupon','Coupon batch is inactive','en'),
+			('COUPON_BATCH_IS_INACTIVE','subscription_coupon','Couponstapel ist inaktiv','de');
+		</sql>
+	</changeSet>
+	
+	
+    <changeSet id="1718946596-2" author="asutosh">		
+		<addColumn tableName="subscription_coupon">
+		    <column name="expired" type="BOOLEAN" />
+		</addColumn>
+	</changeSet>
+	
+	<changeSet id="1718946596-3" author="asutosh">		
+		<sql>
+			INSERT INTO system_messages (code,scope,body,language)
+			VALUES
+			('COUPON_CODE_EXPIRED','subscription_coupon','coupon code is expired','en'),
+			('COUPON_CODE_EXPIRED','subscription_coupon','Gutscheincode ist abgelaufen','de');
+		</sql>
+	</changeSet>
+	
+	<changeSet id="1718946596-4" author="asutosh">		
+		<addColumn tableName="subscription">
+		    <column name="purpose" type="VARCHAR2(64)" />
+		</addColumn>
+	</changeSet>
+	
 </databaseChangeLog>
