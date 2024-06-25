@@ -4964,4 +4964,16 @@
 		</addColumn>
 	</changeSet>
 	
+	<changeSet id="1718946596-5" author="asutosh">		
+		<sql>
+			INSERT INTO system_messages (code,scope,body,language)
+			VALUES
+			('MAXIMUM_COUPON_GENERATED','subscription_coupon','Maximum limit is','en'),
+			('MAXIMUM_COUPON_GENERATED','subscription_coupon','Die Höchstgrenze beträgt','de');
+			('SUBSCRIPTION_PLAN_NOT_FOUND','subscription_coupon','Subscription plan not found','en'),
+			('SUBSCRIPTION_PLAN_NOT_FOUND','subscription_coupon','Abonnementplan nicht gefunden','de');
+		</sql>
+	</changeSet>
+	
+	
 </databaseChangeLog>
