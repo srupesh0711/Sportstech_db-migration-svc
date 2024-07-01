@@ -3226,7 +3226,7 @@
 			<column name="zendesk_ticket_count" type="BIGINT" defaultValue="1" />
 		</addColumn>
 	</changeSet>
-
+	
 	<changeSet id="1711605966-4" author="sanmitha">		
 		<addColumn tableName="subscription">
 			<column name="free_subscription_reason" type="VARCHAR2(250)" /> 
@@ -3242,7 +3242,7 @@
             schemaName="public"
             tableName="subscription"/>
 	</changeSet>
-	
+
 	<changeSet id="1711605966-1" author="sanmitha">		
 		<addColumn tableName="banner">
 			<column name="content_access_level" type="INTEGER" defaultValue="0" > 
@@ -3655,6 +3655,18 @@
 		</sql>
 	</changeSet>
 	
+	<changeSet id="1712551130-1" author="sanmitha">
+		<addColumn tableName="subscription">
+			<column name="account_id" type="BIGINT" />
+		</addColumn>
+		<addForeignKeyConstraint baseTableName="subscription"
+			baseColumnNames="account_id"
+			constraintName="fk_subscription_account_id"
+			referencedTableName="account"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+
 	<changeSet id="1712642653-1" author="banchan">
 		<!-- Insert Data-->
 		<sqlFile
@@ -3662,6 +3674,152 @@
 			relativeToChangelogFile="true" splitStatements="false"/>
 	</changeSet>
 	
+	<changeSet id="1712748513-1" author="achri">
+		<addColumn tableName="customer">
+			<column name="user_name" type="VARCHAR2(64)"/>
+		</addColumn>
+		
+		<addUniqueConstraint
+			columnNames="user_name"
+			constraintName="unique-user_name"
+			tableName="customer" />
+	</changeSet>
+	
+	<changeSet id="1712748513-2" author="achri">
+		<addColumn tableName="account">
+			<column name="parent_user_id" type="BIGINT"/>
+		</addColumn>
+		
+		<addForeignKeyConstraint baseTableName="account"
+			baseColumnNames="parent_user_id"
+			constraintName="fk-user_id_user_account"
+			referencedTableName="users"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1712748513-3" author="achri">
+		<renameColumn  
+            newColumnName="admin_user_id"  
+            oldColumnName="parent_user_id"   
+            schemaName="public"  
+            tableName="account"/>  
+	</changeSet>
+	
+	<changeSet id="1712748513-4" author="achri">
+		<dropView viewName="subscription_analytics_view" />
+		<createView viewName="subscription_analytics_view">
+			SELECT *
+			    FROM ( 
+				    SELECT
+				    *,
+				    ROW_NUMBER() OVER (PARTITION BY user_id ORDER BY created_date DESC) AS rank_by_created_date_desc
+					FROM
+					    subscription
+					WHERE user_id IS NOT NULL ORDER BY user_id ASC
+			    ) sub_details WHERE rank_by_created_date_desc = 1;
+		</createView>
+	</changeSet>
+	
+	<changeSet id="1713432691-1" author="sanmitha">
+		<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="group_sequence"
+			startValue="1" />
+			
+			<createTable tableName="groups">
+				<column name="id" type="BIGINT"
+					defaultValueSequenceNext="group_sequence">
+					<constraints nullable="false" primaryKey="true"
+						primaryKeyName="pk_group_id" />
+				</column>
+				<column name="created_by" type="VARCHAR2(128)" />
+				<column name="created_date" type="TIMESTAMP" />
+				<column name="last_modified_by" type="VARCHAR2(128)"/>
+				<column name="last_modified_date" type="TIMESTAMP" />
+				<column name="version" type="INTEGER" defaultValue="0">
+					<constraints nullable="false"/>
+				</column>
+				<column name="account_id" type="BIGINT" />
+				<column name="creator_id" type="BIGINT" />
+				<column name="type" type="VARCHAR2(64)" />
+		</createTable>
+	</changeSet>
+	
+	<changeSet id="1713432691-2" author="sanmitha">
+		<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="group_member_sequence"
+			startValue="1" />
+			
+			<createTable tableName="group_member">
+				<column name="id" type="BIGINT"
+					defaultValueSequenceNext="group_member_sequence">
+					<constraints nullable="false" primaryKey="true"
+						primaryKeyName="pk_group_mmember_id" />
+				</column>
+				<column name="group_id" type="BIGINT" />
+				<column name="member_id" type="BIGINT" />
+				<column name="type" type="VARCHAR2(64)" />
+		</createTable>
+	</changeSet>
+	
+	<changeSet id="1713432691-3" author="sanmitha">		
+		<addForeignKeyConstraint baseTableName="groups"
+			baseColumnNames="account_id"
+			constraintName="fk-group_account"
+			referencedTableName="account"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+			
+		<addForeignKeyConstraint baseTableName="groups"
+			baseColumnNames="creator_id"
+			constraintName="fk-group_user"
+			referencedTableName="users"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1713432691-4" author="sanmitha">		
+		<addForeignKeyConstraint baseTableName="group_member"
+			baseColumnNames="group_id"
+			constraintName="fk-group_member_group"
+			referencedTableName="groups"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+			
+		<addForeignKeyConstraint baseTableName="group_member"
+			baseColumnNames="member_id"
+			constraintName="fk-group_member_user"
+			referencedTableName="users"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1713849916-1" author="sanmitha" >  
+		<dropView  
+            ifExists="true"
+            schemaName="public"
+            viewName="user_group_profile_view"/>
+	    <createView 
+	            schemaName="public"  
+	            viewName="user_group_profile_view">
+				SELECT u.*, gm.type as profile_type, g.account_id as group_account_id, g.type as group_type FROM users u JOIN group_member gm ON u.id = gm.member_id JOIN groups g ON gm.group_id = g.id;
+		</createView>  
+	</changeSet>
+	
+	<changeSet id="1713849916-2" author="sanmitha">
+		<addColumn tableName="customer">
+			<column name="username_updatable" type="BOOLEAN" > 
+			</column>
+		</addColumn>
+	</changeSet>
 	<changeSet id="1713264013-1" author="banchan">		
 		<addColumn tableName="equipment_category">
 			<column name="equipment_category_const" type="VARCHAR" defaultValueBoolean="true" />
