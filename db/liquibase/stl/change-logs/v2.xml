@@ -3816,10 +3816,11 @@
 	
 	<changeSet id="1713849916-2" author="sanmitha">
 		<addColumn tableName="customer">
-			<column name="username_updatable" type="BOOLEAN" > 
+			<column name="username_updatable" type="BOOLEAN" defaultValueBoolean="false" > 
 			</column>
 		</addColumn>
 	</changeSet>
+	
 	<changeSet id="1713264013-1" author="banchan">		
 		<addColumn tableName="equipment_category">
 			<column name="equipment_category_const" type="VARCHAR" defaultValueBoolean="true" />
