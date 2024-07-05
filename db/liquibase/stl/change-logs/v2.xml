@@ -5134,4 +5134,10 @@
 		</sql>
 	</changeSet>
 	
+	<changeSet id="1720096081-1" author="banchan">		
+		<addColumn tableName="workout_history">
+		    <column name="connected_equipment_model" type="VARCHAR2" />
+		</addColumn>
+	</changeSet>
+	
 </databaseChangeLog>
