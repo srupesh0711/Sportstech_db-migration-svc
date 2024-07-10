@@ -5140,4 +5140,23 @@
 		</addColumn>
 	</changeSet>
 	
+	<changeSet id="1720518491-1" author="achri">		
+		<sql>
+			INSERT INTO system_messages (code,scope,body,language)
+			VALUES
+			('USERNAME_MANDATORY','username','Username is mandatory.','en'),
+			('USERNAME_MANDATORY','username','Benutzername ist erforderlich.','de'),
+			('USERNAME_SPACE_RESTRICTION','username','Username cannot contain spaces.','en'),
+			('USERNAME_SPACE_RESTRICTION','username','Benutzername darf keine Leerzeichen enthalten.','de'),
+			('USERNAME_ALREADY_EXISTS','username','This username is already taken. Please choose a different username.','en'),
+			('USERNAME_ALREADY_EXISTS','username','Dieser Benutzername ist bereits vergeben.','de'),
+			('USERNAME_EQUALS_NAME','username','Username cannot be the same as your name.','en'),
+			('USERNAME_EQUALS_NAME','username','Benutzername darf nicht mit deinem Namen übereinstimmen.','de'),
+			('USERNAME_IS_NOT_ALPHANUMERIC','username','Username must be alphanumeric. Please use letters and numbers.','en'),
+			('USERNAME_IS_NOT_ALPHANUMERIC','username','Benutzername muss alphanumerisch sein. Bitte verwende Buchstaben und Zahlen.','de'),
+			('USERNAME_CONTAINS_RESTRICTED_CHAR','username','Username can only include letters, numbers, _, -, and . Please remove any other special characters.','en'),
+			('USERNAME_CONTAINS_RESTRICTED_CHAR','username','Benutzername darf nur Buchstaben, Zahlen sowie die Zeichen _, - und . enthalten.','de');
+		</sql>
+	</changeSet>
+	
 </databaseChangeLog>
