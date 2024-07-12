@@ -5140,6 +5140,94 @@
 		</addColumn>
 	</changeSet>
 	
+	<changeSet author="sanmitha" id="1720432827-1" >  
+		<dropView  
+            ifExists="true"
+            schemaName="public"
+            viewName="workout_list_view"/>
+	    <createView 
+	            schemaName="public"  
+	            viewName="workout_list_view">
+				SELECT w.id,
+			    w.created_by,
+			    w.created_date,
+			    w.last_modified_by,
+			    w.last_modified_date,
+			    w.version,
+			    w.duration,
+			    w.type,
+			    w.video_url,
+			    w.difficulty,
+			    w.equipment_type,
+			    w.published,
+			    w.start_date,
+			    w.status,
+			    w.count,
+			    w.content_access_level,
+			    string_agg(DISTINCT t.text, ', '::text) AS titles,
+			    string_agg(DISTINCT concat('{', sl.language, '}'), ', '::text) AS supported_languages,
+			    string_agg(DISTINCT concat('{', sc.id::text, '}'), ', '::text) AS supported_subcategories,
+			    string_agg(DISTINCT concat('{', sc.equipment_category_id::text, '}'), ', '::text) AS supported_categories,
+			    string_agg(DISTINCT concat('{', trainer.id::text, '}'), ', '::text) AS trainer_ids,
+			    string_agg(DISTINCT trainer.name::text, ', '::text) AS trainer_names,
+			    string_agg(DISTINCT concat('{', wca.content_access_type::text, '}'), ', '::text) AS supported_content_access_type
+			   FROM workout w
+			     JOIN workout_title_translation tt ON tt.workout_id = w.id
+			     JOIN translation t ON tt.translation_id = t.id
+			     JOIN workout_supported_language sl ON sl.workout_id = w.id
+			     JOIN supported_workout_equipment_subcategory ssc ON ssc.workout_id = w.id
+			     JOIN equipment_subcategory sc ON ssc.equipment_subcategory_id = sc.id
+			     JOIN workout_trainer wt ON wt.workout_id = w.id
+			     JOIN trainer ON wt.trainer_id = trainer.id
+			     JOIN workout_supported_content_access_type wca ON wca.workout_id = w.id
+			  GROUP BY w.id;
+		</createView>  
+	</changeSet>
+	
+	<changeSet author="sanmitha" id="1720432827-2" >  
+		<dropView  
+            ifExists="true"
+            schemaName="public"
+            viewName="workout_list_view"/>
+	    <createView 
+	            schemaName="public"  
+	            viewName="workout_list_view">
+				 SELECT w.id,
+				    w.created_by,
+				    w.created_date,
+				    w.last_modified_by,
+				    w.last_modified_date,
+				    w.version,
+				    w.duration,
+				    w.type,
+				    w.video_url,
+				    w.difficulty,
+				    w.equipment_type,
+				    w.published,
+				    w.start_date,
+				    w.status,
+				    w.count,
+				    w.content_access_level,
+				    string_agg(DISTINCT t.text, ', '::text) AS titles,
+				    string_agg(DISTINCT concat('{', sl.language, '}'), ', '::text) AS supported_languages,
+				    string_agg(DISTINCT concat('{', sc.id::text, '}'), ', '::text) AS supported_subcategories,
+				    string_agg(DISTINCT concat('{', sc.equipment_category_id::text, '}'), ', '::text) AS supported_categories,
+				    string_agg(DISTINCT concat('{', trainer.id::text, '}'), ', '::text) AS trainer_ids,
+				    string_agg(DISTINCT trainer.name::text, ', '::text) AS trainer_names,
+				    string_agg(DISTINCT concat('{', wca.content_access_type::text, '}'), ', '::text) AS supported_content_access_type
+				   FROM workout w
+				    LEFT JOIN workout_title_translation tt ON tt.workout_id = w.id
+				    LEFT JOIN translation t ON tt.translation_id = t.id
+				    LEFT JOIN workout_supported_language sl ON sl.workout_id = w.id
+				    LEFT JOIN supported_workout_equipment_subcategory ssc ON ssc.workout_id = w.id
+				    LEFT JOIN equipment_subcategory sc ON ssc.equipment_subcategory_id = sc.id
+				    LEFT JOIN workout_trainer wt ON wt.workout_id = w.id
+				    LEFT JOIN trainer ON wt.trainer_id = trainer.id
+				    LEFT JOIN workout_supported_content_access_type wca ON wca.workout_id = w.id
+				  GROUP BY w.id;
+		</createView>  
+	</changeSet>
+	
 	<changeSet id="1720518491-1" author="achri">		
 		<sql>
 			INSERT INTO system_messages (code,scope,body,language)
