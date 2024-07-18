@@ -5246,6 +5246,20 @@
 			('USERNAME_CONTAINS_RESTRICTED_CHAR','username','Benutzername darf nur Buchstaben, Zahlen sowie die Zeichen _, - und . enthalten.','de');
 		</sql>
 	</changeSet>
+		
+	<changeSet id="1720700427-1" author="sanmitha">		
+		<addColumn tableName="trainer">
+			<column name="gender_updatable" type="BOOLEAN" defaultValue="FALSE" > 
+				<constraints nullable="false" /> 
+			</column>
+		</addColumn>
+	</changeSet>
+	
+	<changeSet id="1720700427-2" author="sanmitha">		
+		<sql>
+			UPDATE trainer SET gender_updatable='TRUE';
+		</sql>
+	</changeSet>
 
 	<changeSet id="1721286183-1" author="achri">
 		<dropView viewName="subscription_analytics_view" />
