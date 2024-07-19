@@ -5306,4 +5306,58 @@
 	
 	
 	
+	<changeSet id="1721028522-1" author="sanmitha">
+		<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="apple_health_app_id_seq"
+			startValue="1" />
+			
+		<createTable tableName="apple_health_app">
+			<column name="id" type="BIGINT"
+				defaultValueSequenceNext="apple_health_app_id_seq">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_apple_health_app_id" />
+			</column>
+			<column name="created_by" type="VARCHAR2(128)" />
+			<column name="created_date" type="TIMESTAMP" />
+			<column name="last_modified_by" type="VARCHAR2(128)"/>
+			<column name="last_modified_date" type="TIMESTAMP" />
+			<column name="version" type="INTEGER" defaultValue="0">
+				<constraints nullable="false"/>
+			</column>
+			<column name="user_id" type="BIGINT" >
+				<constraints nullable="false"/>
+			</column>
+			
+			<column name="last_synced_time" type="TIMESTAMP" />
+			<column name="connection_time" type="TIMESTAMP" />
+			<column name="disconnection_time" type="TIMESTAMP" />
+			<column name="health_app" type="BOOLEAN" />	
+			<column name="status" type="VARCHAR2(64)" />
+		</createTable>
+
+		<addForeignKeyConstraint baseTableName="apple_health_app"
+			baseColumnNames="user_id"
+			constraintName="fk_apple_health_app_user_id"
+			referencedTableName="users"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1721028522-2" author="sanmitha">
+		<addColumn tableName="workout_history">
+			<column name="client" type="VARCHAR2(128)" />
+		</addColumn>
+	</changeSet>
+	
+	<changeSet id="1721028522-3" author="sanmitha">
+		<addColumn tableName="health_file_data">
+			<column name="client" type="VARCHAR2(128)" />
+			<column name="category_name" type="VARCHAR2(128)" />
+		</addColumn>
+	</changeSet>
+	
 </databaseChangeLog>
