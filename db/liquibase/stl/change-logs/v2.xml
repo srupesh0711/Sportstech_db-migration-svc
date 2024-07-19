@@ -5285,4 +5285,25 @@
 		</createView>
 	</changeSet>
 	
+	<changeSet id="1721374006-1" author="sanmitha">
+	    <addDefaultValue 
+	            columnDataType="VARCHAR2(50)"
+	            columnName="gender"
+	            defaultValue="PREFER_NOT_TO_SAY"
+	            schemaName="public"
+	            tableName="users"/>
+	</changeSet>
+	
+	<changeSet id="1721374006-2" author="sanmitha">
+		<addNotNullConstraint
+           columnName="gender"  
+           constraintName="users-gender-not_null"  
+           defaultNullValue="PREFER_NOT_TO_SAY"  
+           schemaName="public" 
+           tableName="users"  
+           validate="true"/> 
+	</changeSet>
+	
+	
+	
 </databaseChangeLog>
