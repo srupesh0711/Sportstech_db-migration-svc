@@ -5304,8 +5304,6 @@
            validate="true"/> 
 	</changeSet>
 	
-	
-	
 	<changeSet id="1721028522-1" author="sanmitha">
 		<createSequence
 			dataType="BIGINT"
@@ -5359,5 +5357,310 @@
 			<column name="category_name" type="VARCHAR2(128)" />
 		</addColumn>
 	</changeSet>
+
+	<changeSet id="1719229914-1" author="moupriya">		
+		<addColumn tableName="fitbit_device">
+			<column name="connected_platform" type="VARCHAR(64)" />
+			<column name="connection_time" type="TIMESTAMP" defaultValueComputed="CURRENT_TIMESTAMP"/>
+        	<column name="disconnection_time" type="TIMESTAMP"/>
+        	<column name="status" type="VARCHAR(64)" defaultValue="ACTIVE"/>
+		</addColumn>
+	</changeSet>
 	
+	<changeSet id="1719229914-2" author="moupriya">		
+		<sql>
+			UPDATE fitbit_device f
+			SET connected_platform = ua.client
+			FROM (
+					SELECT 
+						DISTINCT ON(user_id) * 
+					FROM user_activity 
+					WHERE 
+						client IS NOT NULL AND 
+						client != 'CMS' 
+					ORDER BY user_id, created_date ASC
+				) ua
+			WHERE ua.user_id = f.user_id;
+		</sql>
+	</changeSet>
+ 
+ 	<changeSet id="1719229914-3" author="moupriya">
+
+    <!-- Add foreign key constraint -->
+   		<addForeignKeyConstraint baseTableName="fitbit_device"
+                              baseColumnNames="connected_platform"
+                              constraintName="fk-fitbit_device-client_enum"
+                              referencedTableName="client_enum"
+                              referencedColumnNames="value"
+                              onDelete="CASCADE"/>
+	</changeSet>
+
+	<changeSet id="1719317963-1" author="moupriya">
+    	<createView schemaName="public" viewName="user_health_file_view">
+        SELECT
+            fd.user_id as user_id,
+            fd.connection_time,
+            fd.disconnection_time,
+            fd.connected_platform AS platform,
+            fd.status,
+            'FITBIT' AS device_type
+        FROM
+            fitbit_device fd;
+    	</createView>
+	</changeSet>
+	
+	<changeSet id="1721621406-1" author="sanmitha">		
+		<sql>
+			UPDATE fitbit_device SET status='ACTIVE', connection_time=created_date;
+		</sql>
+	</changeSet>
+	
+	
+	<changeSet id="1719995685-1" author="sanmitha">		
+		<addColumn tableName="user_health_file_device">
+		    <column name="apple_watch" type="BOOLEAN" />		
+		</addColumn>
+	</changeSet>
+	
+	<changeSet id="1719995685-2" author="sanmitha">
+		<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="apple_watch_id_seq"
+			startValue="1" />
+			
+		<createTable tableName="apple_watch">
+			<column name="id" type="BIGINT"
+				defaultValueSequenceNext="apple_watch_id_seq">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_apple_watch_id" />
+			</column>
+			<column name="created_by" type="VARCHAR2(128)" />
+			<column name="created_date" type="TIMESTAMP" />
+			<column name="last_modified_by" type="VARCHAR2(128)"/>
+			<column name="last_modified_date" type="TIMESTAMP" />
+			<column name="version" type="INTEGER" defaultValue="0">
+				<constraints nullable="false"/>
+			</column>
+			
+			<column name="user_id" type="BIGINT" >
+				<constraints nullable="false"/>
+			</column>
+			<column name="status" type="VARCHAR2(64)" />
+			<column name="connection_time" type="TIMESTAMP" />	
+			<column name="disconnection_time" type="TIMESTAMP" />	
+			<column name="last_synced_time" type="TIMESTAMP" />	
+			<column name="connected_platform" type="VARCHAR2(64)" />
+		</createTable>
+
+		<addForeignKeyConstraint baseTableName="apple_watch"
+			baseColumnNames="user_id"
+			constraintName="fk_apple_watch_user_id"
+			referencedTableName="users"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1720509644-1" author="sanmitha">
+		<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="apple_watch_acitivity_log_id_seq"
+			startValue="1" />
+
+		<createTable tableName="apple_watch_acitivity_log">
+			<column name="id" type="BIGINT"
+				defaultValueSequenceNext="apple_watch_acitivity_log_id_seq">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_apple_watch_acitivity_log_id" />
+			</column>
+			<column name="created_by" type="VARCHAR2(128)" />
+			<column name="created_date" type="TIMESTAMP" />
+			<column name="last_modified_by" type="VARCHAR2(128)" />
+			<column name="last_modified_date" type="TIMESTAMP" />
+			<column name="version" type="INTEGER" defaultValue="0">
+				<constraints nullable="false" />
+			</column>
+			<column name="user_id" type="BIGINT">
+				<constraints nullable="false" />
+			</column>
+			<column name="log_id" type="VARCHAR2(264)" />
+			<column name="activity_name" type="VARCHAR2(64)" />
+			<column name="source" type="VARCHAR2(128)" />
+			<column name="calories" type="NUMERIC(12,2)" />
+			<column name="distance" type="NUMERIC(12,2)" />
+			<column name="distance_unit" type="VARCHAR2(32)" />
+			<column name="duration" type="BIGINT" />
+			<column name="bpm" type="NUMERIC(12,2)" />
+			<column name="steps" type="BIGINT" />
+			<column name="pace" type="NUMERIC(12,2)" />
+			<column name="speed" type="NUMERIC(12,2)" />
+			<column name="start_time" type="TIMESTAMP" />
+			<column name="end_time" type="TIMESTAMP" />
+		</createTable>
+
+		<addForeignKeyConstraint baseTableName="apple_watch_acitivity_log"
+			baseColumnNames="user_id"
+			constraintName="fk_apple_watch_acitivity_log_user_id"
+			referencedTableName="users"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+
+	<changeSet id="1720509644-2" author="sanmitha">
+		<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="apple_watch_daily_metrics_id_seq"
+			startValue="1" />
+
+		<createTable tableName="apple_watch_daily_metrics">
+			<column name="id" type="BIGINT"
+				defaultValueSequenceNext="apple_watch_daily_metrics_id_seq">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_apple_watch_daily_metrics_id" />
+			</column>
+			<column name="created_by" type="VARCHAR2(128)" />
+			<column name="created_date" type="TIMESTAMP" />
+			<column name="last_modified_by" type="VARCHAR2(128)" />
+			<column name="last_modified_date" type="TIMESTAMP" />
+			<column name="version" type="INTEGER" defaultValue="0">
+				<constraints nullable="false" />
+			</column>
+			<column name="user_id" type="BIGINT">
+				<constraints nullable="false" />
+			</column>
+			<column name="log_id" type="VARCHAR2(264)" />
+			<column name="activity_name" type="VARCHAR2(64)" />
+			<column name="source" type="VARCHAR2(128)" />
+			<column name="calories" type="NUMERIC(12,2)" />
+			<column name="distance" type="NUMERIC(12,2)" />
+			<column name="distance_unit" type="VARCHAR2(32)" />
+			<column name="duration" type="BIGINT" />
+			<column name="bpm" type="NUMERIC(12,2)" />
+			<column name="steps" type="BIGINT" />
+			<column name="pace" type="NUMERIC(12,2)" />
+			<column name="speed" type="NUMERIC(12,2)" />
+			<column name="start_time" type="TIMESTAMP" />
+			<column name="end_time" type="TIMESTAMP" />
+		</createTable>
+
+		<addForeignKeyConstraint baseTableName="apple_watch_daily_metrics"
+			baseColumnNames="user_id"
+			constraintName="fk_apple_watch_daily_metrics_user_id"
+			referencedTableName="users"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+
+	<changeSet id="1720509644-3" author="sanmitha">
+		<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="health_file_daily_metrics_id_seq"
+			startValue="1" />
+
+		<createTable tableName="health_file_daily_metrics">
+			<column name="id" type="BIGINT"
+				defaultValueSequenceNext="health_file_daily_metrics_id_seq">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_health_file_daily_metrics_id" />
+			</column>
+			<column name="created_by" type="VARCHAR2(128)" />
+			<column name="created_date" type="TIMESTAMP" />
+			<column name="last_modified_by" type="VARCHAR2(128)" />
+			<column name="last_modified_date" type="TIMESTAMP" />
+			<column name="version" type="INTEGER" defaultValue="0">
+				<constraints nullable="false" />
+			</column>
+			<column name="user_id" type="BIGINT">
+				<constraints nullable="false" />
+			</column>
+			
+			<column name="source" type="VARCHAR2(64)" />
+			<column name="source_type" type="VARCHAR2(64)" />
+			<column name="activity_name" type="VARCHAR2(64)" />
+			<column name="activity_id" type="VARCHAR2(64)" />
+			<column name="start_time" type="TIMESTAMP" />
+			<column name="end_time" type="TIMESTAMP" />
+			
+			<column name="calories" type="NUMERIC(12,2)" />
+			<column name="distance" type="NUMERIC(12,2)" />
+			<column name="distance_unit" type="VARCHAR2(32)" />
+			<column name="duration" type="BIGINT" />
+			<column name="avg_bpm" type="NUMERIC(12,2)" />
+			<column name="steps" type="BIGINT" />
+			<column name="pace" type="NUMERIC(12,2)" />
+			<column name="speed" type="NUMERIC(12,2)" />
+			<column name="power_consumption" type="NUMERIC(12,2)" />
+			<column name="resistance" type="NUMERIC(12,2)" />
+			<column name="frequency" type="NUMERIC(12,2)" />
+			<column name="incline" type="NUMERIC(12,2)" />
+			<column name="rpm" type="NUMERIC(12,2)" />
+			<column name="spm" type="NUMERIC(12,2)" />
+		</createTable>
+		
+		<addForeignKeyConstraint baseTableName="health_file_daily_metrics"
+			baseColumnNames="user_id"
+			constraintName="fk_health_file_daily_metrics_user_id"
+			referencedTableName="users"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1721654089-1" author="sanmitha">
+		<addColumn tableName="user_health_file_device">
+			<column name="device_connected" type="BOOLEAN" defaultValueBoolean="true" />
+			<column name="device_name" type="VARCHAR2(64)" />
+		</addColumn>
+	</changeSet>
+	
+	<changeSet id="1721734246-1" author="sanmitha">
+		<sql>
+			UPDATE user_health_file_device SET device_connected = fitbit, device_name = 'FITBIT';
+		</sql>
+	</changeSet>
+		
+	<changeSet id="1721654089-2" author="sanmitha">			
+		<dropColumn tableName="user_health_file_device">
+			<column name="apple_watch"></column>
+		</dropColumn>
+	</changeSet>
+	
+	<changeSet id="1721654089-3" author="sanmitha">
+		<dropView  
+            ifExists="true"
+            schemaName="public"
+            viewName="user_health_file_view"/>
+    	<createView schemaName="public" viewName="user_health_file_view">
+	        SELECT
+	            fd.user_id as user_id,
+	            fd.connection_time,
+	            fd.disconnection_time,
+	            fd.connected_platform AS platform,
+	            fd.status,
+	            'FITBIT' AS device_type
+	        FROM
+	            fitbit_device fd
+	        UNION ALL
+			SELECT 
+		        aw.user_id as user_id,
+	            aw.connection_time,
+	            aw.disconnection_time,
+	            aw.connected_platform AS platform,
+	            aw.status,
+	            'APPLE_WATCH' AS device_type 
+			FROM 
+			    apple_watch aw;
+    	</createView>
+	</changeSet>
 </databaseChangeLog>
+
