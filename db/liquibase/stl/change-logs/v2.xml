@@ -5184,7 +5184,7 @@
 			UPDATE subscription s
             SET cancel_initiate_date = sw.created_date
             FROM subscription_webhook_event sw
-            WHERE s.ext_ref = sw.ext_ref AND s.expiry_type = 'CANCEL' AND sw.update_type = "CANCEL_INITIATED";
+            WHERE s.ext_ref = sw.ext_ref AND s.expiry_type = 'CANCEL' AND sw.update_type = 'CANCEL_INITIATED';
 		</sql>
 	</changeSet>
 	
