@@ -5133,11 +5133,67 @@
 			('SUBSCRIPTION_PLAN_NOT_FOUND','subscription_coupon','Abonnementplan nicht gefunden','de');
 		</sql>
 	</changeSet>
-	
+
 	<changeSet id="1720096081-1" author="banchan">		
 		<addColumn tableName="workout_history">
 		    <column name="connected_equipment_model" type="VARCHAR2" />
 		</addColumn>
+	</changeSet>
+
+	<changeSet id="1719558655-1" author="asutosh">		
+		<addColumn tableName="subscription">
+		    <column name="platform" type="VARCHAR2(64)" />
+		</addColumn>
+	</changeSet>
+
+	<changeSet id="1719558655-2" author="asutosh">		
+		<sql>
+		    UPDATE subscription s
+            SET platform = sc.client
+            FROM subscription_coupon sc
+            WHERE s.user_id = sc.redeemed_by
+                AND sc.redeemed = TRUE
+                AND s.ext_ref LIKE '%_'|| sc.coupon;
+		</sql>
+	</changeSet>
+	
+	<changeSet id="1719558655-3" author="asutosh">
+		<sql>
+			UPDATE subscription s
+            SET platform = 'STLIOS'
+            WHERE manager LIKE 'APP_STORE'
+		</sql>
+	</changeSet>
+	
+	<changeSet id="1719558655-4" author="asutosh">
+		<sql>
+			UPDATE subscription s
+            SET platform = 'STLANDROID'
+            WHERE manager LIKE 'PLAY_CONSOLE'
+		</sql>
+	</changeSet>
+	
+	<changeSet id="1719558655-5" author="asutosh">
+		<addColumn tableName="subscription">
+		    <column name="cancel_initiate_date" type="TIMESTAMP" />
+		</addColumn>
+	</changeSet>
+	
+	<changeSet id="1719558655-6" author="asutosh">
+		<sql>
+			UPDATE subscription s
+            SET cancel_initiate_date = sw.created_date
+            FROM subscription_webhook_event sw
+            WHERE s.ext_ref = sw.ext_ref AND s.expiry_type = 'CANCEL' AND sw.updateType = "CANCEL_INITIATED";
+		</sql>
+	</changeSet>
+	
+	<changeSet id="1719558655-7" author="asutosh">
+		<sql>
+			UPDATE subscription
+            SET cancel_initiate_date = created_date
+            WHERE manager = 'BUNDLE' AND expiry_type = 'CANCEL';
+		</sql>
 	</changeSet>
 	
 	<changeSet author="sanmitha" id="1720432827-1" >  
@@ -5661,6 +5717,30 @@
 			FROM 
 			    apple_watch aw;
     	</createView>
+	</changeSet>
+
+	<changeSet id="1721205760-1" author="asutosh">
+		<sql>
+			UPDATE subscription s
+            SET platform = 'STLSROW'
+            FROM users u
+            WHERE s.user_id = u.id
+            AND s.manager = 'STRIPE'
+            AND s.platform = null
+            AND u.onboarding_platform = 'SROW';
+		</sql>
+	</changeSet>
+	
+	<changeSet id="1721205760-2" author="asutosh">
+		<sql>
+			UPDATE subscription s
+            SET platform = 'STLSBIKE'
+            FROM users u
+            WHERE s.user_id = u.id
+            AND s.manager = 'STRIPE'
+            AND s.platform = null
+            AND u.onboarding_platform = 'SBIKE';
+		</sql>
 	</changeSet>
 </databaseChangeLog>
 
