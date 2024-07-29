@@ -5745,18 +5745,18 @@
 	
 	<changeSet id="1721205760-3" author="asutosh">
 		<sql>
-			UPDATE subscription s
+			UPDATE subscription
             SET platform = 'STLSBIKE'
-            WHERE s.manager = 'STRIPE'
+            WHERE manager = 'STRIPE'
             AND platform = 'SBIKE';
 		</sql>
 	</changeSet>
 	
 	<changeSet id="1721205760-4" author="asutosh">
 		<sql>
-			UPDATE subscription s
+			UPDATE subscription
             SET platform = 'STLSROW'
-            WHERE s.manager = 'STRIPE'
+            WHERE manager = 'STRIPE'
             AND platform = 'SROW';
 		</sql>
 	</changeSet>
