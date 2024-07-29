@@ -5742,5 +5742,24 @@
             AND u.onboarding_platform = 'SBIKE';
 		</sql>
 	</changeSet>
+	
+	<changeSet id="1721205760-3" author="asutosh">
+		<sql>
+			UPDATE subscription s
+            SET platform = 'STLSBIKE'
+            WHERE s.manager = 'STRIPE'
+            AND platform = 'SBIKE';
+		</sql>
+	</changeSet>
+	
+	<changeSet id="1721205760-4" author="asutosh">
+		<sql>
+			UPDATE subscription s
+            SET platform = 'STLSROW'
+            WHERE s.manager = 'STRIPE'
+            AND platform = 'SROW';
+		</sql>
+	</changeSet>
+	
 </databaseChangeLog>
 
