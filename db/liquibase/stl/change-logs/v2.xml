@@ -5742,5 +5742,28 @@
             AND u.onboarding_platform = 'SBIKE';
 		</sql>
 	</changeSet>
+	
+	<changeSet id="1722255884-1" author="asutosh">
+		<sql>
+			UPDATE subscription s
+			SET platform = 'SROW'
+			WHERE
+			s.user_id IN (SELECT u.id FROM users u WHERE s.user_id = u.id AND u.onboarding_platform = 'SROW')
+			AND s.platform IS NULL
+			AND s.manager = 'STRIPE';
+		</sql>
+	</changeSet>
+	
+	<changeSet id="1722255884-2" author="asutosh">
+		<sql>
+			UPDATE subscription s
+			SET platform = 'SBIKE'
+			WHERE
+			s.user_id IN (SELECT u.id FROM users u WHERE s.user_id = u.id AND u.onboarding_platform = 'SBIKE')
+			AND s.platform IS NULL
+			AND s.manager = 'STRIPE';
+		</sql>
+	</changeSet>
+	
 </databaseChangeLog>
 
