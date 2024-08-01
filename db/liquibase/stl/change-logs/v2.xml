@@ -5791,8 +5791,8 @@
 		</sql>
 		<sql>
 			UPDATE subscription
-            SET start_date = created_date
-            WHERE start_date IS NULL AND manager IS NOT 'BUNDLE'
+			SET start_date = created_date
+			WHERE start_date IS NULL AND manager != 'BUNDLE';
 		</sql>
 		<sql>
 			UPDATE subscription s
