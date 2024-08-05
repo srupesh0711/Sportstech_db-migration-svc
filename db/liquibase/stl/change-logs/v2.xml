@@ -5157,6 +5157,14 @@
 		</sql>
 	</changeSet>
 	
+	<changeSet id="1720179356-1" author="banchan">	
+		<sql>
+			INSERT INTO workout_type (value, display_name, description, index)
+			VALUES
+			('ENTERTAINMENT', 'Entertainment', 'Entertainment', 3);
+		</sql>
+	</changeSet>
+	
 	<changeSet id="1719558655-3" author="asutosh">
 		<sql>
 			UPDATE subscription s
