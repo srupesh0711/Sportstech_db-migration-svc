@@ -1,0 +1,1240 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+	xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+	xmlns:pro="http://www.liquibase.org/xml/ns/pro"
+	xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd
+						http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd
+						http://www.liquibase.org/xml/ns/pro http://www.liquibase.org/xml/ns/pro/liquibase-pro-latest.xsd">
+
+	<changeSet id="1717592845-1" author="banchan">
+		<!-- Create Sequence-->
+		<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="game_pb_rider_profile_sequence"
+			startValue="1" />
+
+		<!-- Create Table-->
+		<createTable tableName="game_pb_rider_profile">
+			<column name="id" type="BIGINT"
+					defaultValueSequenceNext="game_pb_rider_profile_sequence">
+					<constraints nullable="false" primaryKey="true"
+						primaryKeyName="pk_game_pb_rider_profile_id" />
+			</column>
+			<column name="created_by" type="VARCHAR2(128)" />
+			<column name="created_date" type="TIMESTAMP" />
+			<column name="last_modified_by" type="VARCHAR2(128)"/>
+			<column name="last_modified_date" type="TIMESTAMP" />
+			<column name="version" type="INTEGER" defaultValue="0">
+				<constraints nullable="false"/>
+			</column>
+			<column name="user_id" type="BIGINT"/>
+			<column name="username" type="VARCHAR2(128)">
+				<constraints nullable="false" unique="true" uniqueConstraintName="unique-game_pb_rider_profile-username"/>
+			</column>
+			<column name="email" type="VARCHAR2(320)" />
+			<column name="tutorial_played" type="BOOLEAN" defaultValueBoolean="false"/>
+		</createTable>
+
+		<!-- Link to user-->
+		<addForeignKeyConstraint baseTableName="game_pb_rider_profile"
+			baseColumnNames="user_id"
+			constraintName="fk-game_pb_rider_profile-user_id"
+			referencedTableName="users"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1717592845-2" author="banchan">
+		<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="game_pb_difficulty_enum_sequence"
+			startValue="1" />
+
+		<createTable tableName="game_pb_difficulty_enum">
+			<column name="id" type="BIGINT"
+				defaultValueSequenceNext="game_pb_difficulty_enum_sequence">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_game_pb_difficulty_enum_id" />
+			</column>
+			<column name="value" type="VARCHAR2(64)" />
+			<column name="index" type="INTEGER" />
+		</createTable>
+
+		<addUniqueConstraint
+			columnNames="value"
+			constraintName="unique-game_pb_difficulty_enum-value"
+			tableName="game_pb_difficulty_enum" />
+
+		<createTable tableName="game_pb_difficulty_enum_name_tln">
+			<column name="game_pb_difficulty_enum_id" type="BIGINT" />
+			<column name="translation_id" type="BIGINT" />
+		</createTable>
+
+		<addForeignKeyConstraint baseTableName="game_pb_difficulty_enum_name_tln"
+			baseColumnNames="game_pb_difficulty_enum_id"
+			constraintName="fk_game_pb_difficulty_enum_name_tln"
+			referencedTableName="game_pb_difficulty_enum"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+
+		<addForeignKeyConstraint baseTableName="game_pb_difficulty_enum_name_tln"
+			baseColumnNames="translation_id"
+			constraintName="fk_translation_game_pb_difficulty_enum_name_tln"
+			referencedTableName="translation"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+
+		<createTable tableName="game_pb_difficulty_enum_description_tln">
+			<column name="game_pb_difficulty_enum_id" type="BIGINT" />
+			<column name="translation_id" type="BIGINT" />
+		</createTable>
+
+		<addForeignKeyConstraint baseTableName="game_pb_difficulty_enum_description_tln"
+			baseColumnNames="game_pb_difficulty_enum_id"
+			constraintName="fk_game_pb_difficulty_enum_description_tln"
+			referencedTableName="game_pb_difficulty_enum"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+
+		<addForeignKeyConstraint baseTableName="game_pb_difficulty_enum_description_tln"
+			baseColumnNames="translation_id"
+			constraintName="fk_translation_game_pb_difficulty_enum_description_tln"
+			referencedTableName="translation"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+
+	<changeSet id="1717592845-3" author="banchan">
+		<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="game_pb_duration_enum_sequence"
+			startValue="1" />
+
+		<createTable tableName="game_pb_duration_enum">
+			<column name="id" type="BIGINT"
+				defaultValueSequenceNext="game_pb_duration_enum_sequence">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_game_pb_duration_enum_id" />
+			</column>
+			<column name="value" type="VARCHAR2(64)" />
+			<column name="index" type="INTEGER" />
+		</createTable>
+
+		<addUniqueConstraint
+			columnNames="value"
+			constraintName="unique-game_pb_duration_enum-value"
+			tableName="game_pb_duration_enum" />
+
+		<createTable tableName="game_pb_duration_enum_name_tln">
+			<column name="game_pb_duration_enum_id" type="BIGINT" />
+			<column name="translation_id" type="BIGINT" />
+		</createTable>
+
+		<addForeignKeyConstraint baseTableName="game_pb_duration_enum_name_tln"
+			baseColumnNames="game_pb_duration_enum_id"
+			constraintName="fk_game_pb_duration_enum_name_tln"
+			referencedTableName="game_pb_duration_enum"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+
+		<addForeignKeyConstraint baseTableName="game_pb_duration_enum_name_tln"
+			baseColumnNames="translation_id"
+			constraintName="fk_translation_game_pb_duration_enum_name_tln"
+			referencedTableName="translation"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+
+		<createTable tableName="game_pb_duration_enum_description_tln">
+			<column name="game_pb_duration_enum_id" type="BIGINT" />
+			<column name="translation_id" type="BIGINT" />
+		</createTable>
+
+		<addForeignKeyConstraint baseTableName="game_pb_duration_enum_description_tln"
+			baseColumnNames="game_pb_duration_enum_id"
+			constraintName="fk_game_pb_duration_enum_description_tln"
+			referencedTableName="game_pb_duration_enum"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+
+		<addForeignKeyConstraint baseTableName="game_pb_duration_enum_description_tln"
+			baseColumnNames="translation_id"
+			constraintName="fk_translation_game_pb_duration_enum_description_tln"
+			referencedTableName="translation"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+
+	<changeSet id="1717592845-4" author="banchan">
+		<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="game_pb_rider_profile_image_sequence"
+			startValue="1" />
+			
+		<createTable tableName="game_pb_rider_profile_image">
+			<column name="id" type="BIGINT"
+				defaultValueSequenceNext="game_pb_rider_profile_image_sequence">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_game_pb_rider_profile_image_id" />
+			</column>
+			<column name="type" type="VARCHAR2(40)" />
+			<column name="game_pb_rider_profile_id" type="BIGINT" />
+			<column name="file_id" type="BIGINT"/>
+		</createTable>
+			
+		<addForeignKeyConstraint baseTableName="game_pb_rider_profile_image"
+			baseColumnNames="game_pb_rider_profile_id"
+			constraintName="fk-game_pb_rider_profile_image-game_pb_rider_profile"
+			referencedTableName="game_pb_rider_profile"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	
+		<addForeignKeyConstraint baseTableName="game_pb_rider_profile_image"
+			baseColumnNames="file_id"
+			constraintName="fk-game_pb_rider_profile_image-file"
+			referencedTableName="file"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+
+	<changeSet id="1717592845-5" author="banchan">
+		<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="game_pb_duration_image_sequence"
+			startValue="1" />
+			
+		<createTable tableName="game_pb_duration_image">
+			<column name="id" type="BIGINT"
+				defaultValueSequenceNext="game_pb_duration_image_sequence">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_game_pb_duration_image_id" />
+			</column>
+			<column name="type" type="VARCHAR2(40)" />
+			<column name="game_pb_duration_id" type="BIGINT" />
+			<column name="file_id" type="BIGINT"/>
+		</createTable>
+			
+		<addForeignKeyConstraint baseTableName="game_pb_duration_image"
+			baseColumnNames="game_pb_duration_id"
+			constraintName="fk-game_pb_duration_image-game_pb_duration"
+			referencedTableName="game_pb_duration_enum"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	
+		<addForeignKeyConstraint baseTableName="game_pb_duration_image"
+			baseColumnNames="file_id"
+			constraintName="fk-game_pb_duration_image-file"
+			referencedTableName="file"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+
+	<changeSet id="1717592845-6" author="banchan">
+		<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="game_pb_difficulty_image_sequence"
+			startValue="1" />
+			
+		<createTable tableName="game_pb_difficulty_image">
+			<column name="id" type="BIGINT"
+				defaultValueSequenceNext="game_pb_difficulty_image_sequence">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_game_pb_difficulty_image_id" />
+			</column>
+			<column name="type" type="VARCHAR2(40)" />
+			<column name="game_pb_difficulty_id" type="BIGINT" />
+			<column name="file_id" type="BIGINT"/>
+		</createTable>
+			
+		<addForeignKeyConstraint baseTableName="game_pb_difficulty_image"
+			baseColumnNames="game_pb_difficulty_id"
+			constraintName="fk-game_pb_difficulty_image-game_pb_difficulty"
+			referencedTableName="game_pb_difficulty_enum"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	
+		<addForeignKeyConstraint baseTableName="game_pb_difficulty_image"
+			baseColumnNames="file_id"
+			constraintName="fk-game_pb_difficulty_image-file"
+			referencedTableName="file"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1717592845-7" author="banchan">
+		<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="game_pb_genre_sequence"
+			startValue="1" />
+
+		<createTable tableName="game_pb_genre">
+			<column name="id" type="BIGINT"
+				defaultValueSequenceNext="game_pb_genre_sequence">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_game_pb_genre_id" />
+			</column>
+			<column name="created_by" type="VARCHAR2(128)" />
+			<column name="created_date" type="TIMESTAMP" />
+			<column name="last_modified_by" type="VARCHAR2(128)"/>
+			<column name="last_modified_date" type="TIMESTAMP" />
+			<column name="version" type="INTEGER" defaultValue="0">
+				<constraints nullable="false"/>
+			</column>
+			<column name="key" type="VARCHAR2(128)" />
+			<column name="published" type="BOOLEAN" />
+		</createTable>
+
+		<addUniqueConstraint
+			columnNames="key"
+			constraintName="unique-game_pb_genre-key"
+			tableName="game_pb_genre" />
+
+		<createTable tableName="game_pb_genre_name_tln">
+			<column name="game_pb_genre_id" type="BIGINT" />
+			<column name="translation_id" type="BIGINT" />
+		</createTable>
+
+		<addForeignKeyConstraint baseTableName="game_pb_genre_name_tln"
+			baseColumnNames="game_pb_genre_id"
+			constraintName="fk_game_pb_genre_name_tln"
+			referencedTableName="game_pb_genre"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+
+		<addForeignKeyConstraint baseTableName="game_pb_genre_name_tln"
+			baseColumnNames="translation_id"
+			constraintName="fk_translation_game_pb_genre_name_tln"
+			referencedTableName="translation"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1717592845-8" author="banchan">
+		<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="music_track_sequence"
+			startValue="1" />
+
+		<createTable tableName="music_track">
+			<column name="id" type="BIGINT"
+				defaultValueSequenceNext="music_track_sequence">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_music_track_id" />
+			</column>
+			<column name="created_by" type="VARCHAR2(128)" />
+			<column name="created_date" type="TIMESTAMP" />
+			<column name="last_modified_by" type="VARCHAR2(128)"/>
+			<column name="last_modified_date" type="TIMESTAMP" />
+			<column name="version" type="INTEGER" defaultValue="0">
+				<constraints nullable="false"/>
+			</column>
+			<column name="name" type="VARCHAR2" />
+			<column name="duration" type="INTEGER" />
+		</createTable>
+	</changeSet>
+	
+	<changeSet id="1717592845-9" author="banchan">
+		<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="game_pb_playlist_sequence"
+			startValue="1" />
+
+		<createTable tableName="game_pb_playlist">
+			<column name="id" type="BIGINT"
+				defaultValueSequenceNext="game_pb_playlist_sequence">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_game_pb_playlist_id" />
+			</column>
+			<column name="created_by" type="VARCHAR2(128)" />
+			<column name="created_date" type="TIMESTAMP" />
+			<column name="last_modified_by" type="VARCHAR2(128)"/>
+			<column name="last_modified_date" type="TIMESTAMP" />
+			<column name="version" type="INTEGER" defaultValue="0">
+				<constraints nullable="false"/>
+			</column>
+			<column name="published" type="Boolean" />
+			<column name="genre_id" type="BIGINT" />
+		</createTable>
+
+		<addForeignKeyConstraint baseTableName="game_pb_playlist"
+			baseColumnNames="genre_id"
+			constraintName="fk_game_pb_genre-playlist"
+			referencedTableName="game_pb_genre"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+
+		<createTable tableName="game_pb_playlist_name_tln">
+			<column name="game_pb_playlist_id" type="BIGINT" />
+			<column name="translation_id" type="BIGINT" />
+		</createTable>
+
+		<addForeignKeyConstraint baseTableName="game_pb_playlist_name_tln"
+			baseColumnNames="game_pb_playlist_id"
+			constraintName="fk_game_pb_playlist_name_tln"
+			referencedTableName="game_pb_playlist"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+
+		<addForeignKeyConstraint baseTableName="game_pb_playlist_name_tln"
+			baseColumnNames="translation_id"
+			constraintName="fk_translation_game_pb_playlist_name_tln"
+			referencedTableName="translation"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+
+		<createTable tableName="game_pb_playlist_description_tln">
+			<column name="game_pb_playlist_id" type="BIGINT" />
+			<column name="translation_id" type="BIGINT" />
+		</createTable>
+
+		<addForeignKeyConstraint baseTableName="game_pb_playlist_description_tln"
+			baseColumnNames="game_pb_playlist_id"
+			constraintName="fk_game_pb_playlist_description_tln"
+			referencedTableName="game_pb_playlist"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+
+		<addForeignKeyConstraint baseTableName="game_pb_playlist_description_tln"
+			baseColumnNames="translation_id"
+			constraintName="fk_translation_game_pb_playlist_description_tln"
+			referencedTableName="translation"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+
+		<createTable tableName="game_pb_playlist_track">
+			<column name="playlist_id" type="BIGINT" />
+			<column name="track_id" type="BIGINT" />
+		</createTable>
+
+		<addForeignKeyConstraint baseTableName="game_pb_playlist_track"
+			baseColumnNames="playlist_id"
+			constraintName="fk_game_pb_playlist_track_playlist"
+			referencedTableName="game_pb_playlist"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+
+		<addForeignKeyConstraint baseTableName="game_pb_playlist_track"
+			baseColumnNames="track_id"
+			constraintName="fk_game_pb_playlist_track_track"
+			referencedTableName="music_track"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+
+	<changeSet id="1717592845-10" author="banchan">
+		<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="game_pb_playlist_image_sequence"
+			startValue="1" />
+			
+		<createTable tableName="game_pb_playlist_image">
+			<column name="id" type="BIGINT"
+				defaultValueSequenceNext="game_pb_playlist_image_sequence">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_game_pb_playlist_image_id" />
+			</column>
+			<column name="type" type="VARCHAR2(40)" />
+			<column name="game_pb_playlist_id" type="BIGINT" />
+			<column name="file_id" type="BIGINT"/>
+		</createTable>
+			
+		<addForeignKeyConstraint baseTableName="game_pb_playlist_image"
+			baseColumnNames="game_pb_playlist_id"
+			constraintName="fk-game_pb_playlist_image-game_pb_playlist"
+			referencedTableName="game_pb_playlist"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	
+		<addForeignKeyConstraint baseTableName="game_pb_playlist_image"
+			baseColumnNames="file_id"
+			constraintName="fk-game_pb_playlist_image-file"
+			referencedTableName="file"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+
+	<changeSet id="1717592845-11" author="banchan">
+		<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="game_pb_genre_image_sequence"
+			startValue="1" />
+			
+		<createTable tableName="game_pb_genre_image">
+			<column name="id" type="BIGINT"
+				defaultValueSequenceNext="game_pb_genre_image_sequence">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_game_pb_genre_image_id" />
+			</column>
+			<column name="type" type="VARCHAR2(40)" />
+			<column name="game_pb_genre_id" type="BIGINT" />
+			<column name="file_id" type="BIGINT"/>
+		</createTable>
+			
+		<addForeignKeyConstraint baseTableName="game_pb_genre_image"
+			baseColumnNames="game_pb_genre_id"
+			constraintName="fk-game_pb_genre_image-game_pb_genre"
+			referencedTableName="game_pb_genre"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	
+		<addForeignKeyConstraint baseTableName="game_pb_genre_image"
+			baseColumnNames="file_id"
+			constraintName="fk-game_pb_genre_image-file"
+			referencedTableName="file"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+
+	<changeSet id="1717592845-12" author="banchan">
+		<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="music_track_image_sequence"
+			startValue="1" />
+			
+		<createTable tableName="music_track_image">
+			<column name="id" type="BIGINT"
+				defaultValueSequenceNext="music_track_image_sequence">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_music_track_image_id" />
+			</column>
+			<column name="type" type="VARCHAR2(40)" />
+			<column name="music_track_id" type="BIGINT" />
+			<column name="file_id" type="BIGINT"/>
+		</createTable>
+			
+		<addForeignKeyConstraint baseTableName="music_track_image"
+			baseColumnNames="music_track_id"
+			constraintName="fk-music_track_image-music_track"
+			referencedTableName="music_track"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	
+		<addForeignKeyConstraint baseTableName="music_track_image"
+			baseColumnNames="file_id"
+			constraintName="fk-music_track_image-file"
+			referencedTableName="file"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+
+	<changeSet id="1717592845-13" author="banchan">
+		<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="music_track_file_sequence"
+			startValue="1" />
+			
+		<createTable tableName="music_track_file">
+			<column name="id" type="BIGINT"
+				defaultValueSequenceNext="music_track_file_sequence">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_music_track_file_id" />
+			</column>
+			<column name="type" type="VARCHAR2(40)" />
+			<column name="format" type="VARCHAR2(40)" />
+			<column name="music_track_id" type="BIGINT" />
+			<column name="file_id" type="BIGINT"/>
+		</createTable>
+			
+		<addForeignKeyConstraint baseTableName="music_track_file"
+			baseColumnNames="music_track_id"
+			constraintName="fk-music_track_file-music_track"
+			referencedTableName="music_track"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	
+		<addForeignKeyConstraint baseTableName="music_track_file"
+			baseColumnNames="file_id"
+			constraintName="fk-music_track_file-file"
+			referencedTableName="file"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+
+	<changeSet id="1717592845-14" author="banchan">
+
+		<addUniqueConstraint
+			columnNames="type,game_pb_genre_id"
+			constraintName="unique-game_pb_genre_image-type"
+			tableName="game_pb_genre_image" />
+
+		<addUniqueConstraint
+			columnNames="type,game_pb_duration_id"
+			constraintName="unique-game_pb_duration_image-type"
+			tableName="game_pb_duration_image" />
+
+		<addUniqueConstraint
+			columnNames="type,game_pb_playlist_id"
+			constraintName="unique-game_pb_playlist_image-type"
+			tableName="game_pb_playlist_image" />
+
+		<addUniqueConstraint
+			columnNames="type,game_pb_difficulty_id"
+			constraintName="unique-game_pb_difficulty_image-type"
+			tableName="game_pb_difficulty_image" />
+
+		<addUniqueConstraint
+			columnNames="type,game_pb_rider_profile_id"
+			constraintName="unique-game_pb_rider_profile_image-type"
+			tableName="game_pb_rider_profile_image" />
+
+		<addUniqueConstraint
+			columnNames="type,music_track_id"
+			constraintName="unique-music_track_image-type"
+			tableName="music_track_image" />
+
+		<addUniqueConstraint
+			columnNames="type,music_track_id"
+			constraintName="unique-music_track_file-type"
+			tableName="music_track_file" />
+			
+	</changeSet>
+
+	<changeSet id="1717592845-15" author="banchan">
+		<addColumn tableName="game_pb_difficulty_enum">
+			<column name="min_resistance" type="BIGINT" defaultValueNumeric="0">
+				<constraints nullable="false" />
+			</column>
+			<column name="max_resistance" type="BIGINT" defaultValueNumeric="0">
+				<constraints nullable="false" />
+			</column>
+		</addColumn>
+	</changeSet>
+	
+	<changeSet id="1717592845-16" author="banchan">
+		<!-- Insert Data-->
+		<sqlFile
+			path="../sql/game_pulsebeat/difficulty_and_duration_enum.sql"
+			relativeToChangelogFile="true" splitStatements="false"/>
+	</changeSet>
+	
+	<changeSet id="1717592845-17" author="banchan">
+		<sql>
+			INSERT 
+			INTO 
+				app_build_type_enum 
+				(value, display_name, description, index) 
+			VALUES 
+				('PULSEBEAT_SBIKE_ARCANA', 'PulseBeat for Arcana sBike', 'PulseBeat for Arcana sBike', 4);
+		</sql>
+	</changeSet>
+	
+	<changeSet id="1717592845-18" author="banchan">
+		<!-- Insert Data-->
+		<sqlFile
+			path="../sql/client_enum_4.sql"
+			relativeToChangelogFile="true" splitStatements="false"/>
+	</changeSet>
+	
+	<changeSet id="1717592845-19" author="banchan">
+		<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="game_pb_item_slot_sequence"
+			startValue="1" />
+
+		<createTable tableName="game_pb_item_slot">
+			<column name="id" type="BIGINT"
+				defaultValueSequenceNext="game_pb_item_slot_sequence">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_game_pb_item_slot_id" />
+			</column>
+			<column name="created_by" type="VARCHAR2(128)" />
+			<column name="created_date" type="TIMESTAMP" />
+			<column name="last_modified_by" type="VARCHAR2(128)"/>
+			<column name="last_modified_date" type="TIMESTAMP" />
+			<column name="version" type="INTEGER" defaultValue="0">
+				<constraints nullable="false"/>
+			</column>
+			<column name="enabled" type="BOOLEAN" />
+		</createTable>
+
+		<createTable tableName="game_pb_item_slot_name_tln">
+			<column name="item_slot_id" type="BIGINT" />
+			<column name="translation_id" type="BIGINT" />
+		</createTable>
+
+		<addForeignKeyConstraint baseTableName="game_pb_item_slot_name_tln"
+			baseColumnNames="item_slot_id"
+			constraintName="fk-game_pb_item_slot_name_tln"
+			referencedTableName="game_pb_item_slot"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+
+		<addForeignKeyConstraint baseTableName="game_pb_item_slot_name_tln"
+			baseColumnNames="translation_id"
+			constraintName="fk-translation-game_pb_item_slot_name_tln"
+			referencedTableName="translation"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+			
+		<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="game_pb_item_slot_image_sequence"
+			startValue="1" />
+			
+		<createTable tableName="game_pb_item_slot_image">
+			<column name="id" type="BIGINT"
+				defaultValueSequenceNext="game_pb_item_slot_image_sequence">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_game_pb_item_slot_image_id" />
+			</column>
+			<column name="type" type="VARCHAR2(40)" />
+			<column name="game_pb_item_slot_id" type="BIGINT" />
+			<column name="file_id" type="BIGINT"/>
+		</createTable>
+			
+		<addForeignKeyConstraint baseTableName="game_pb_item_slot_image"
+			baseColumnNames="game_pb_item_slot_id"
+			constraintName="fk-game_pb_item_slot_image-item_slot"
+			referencedTableName="game_pb_item_slot"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	
+		<addForeignKeyConstraint baseTableName="game_pb_item_slot_image"
+			baseColumnNames="file_id"
+			constraintName="fk-game_pb_item_slot_image-file"
+			referencedTableName="file"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+
+		<addUniqueConstraint
+			columnNames="type,game_pb_item_slot_id"
+			constraintName="unique-game_pb_item_slot-type"
+			tableName="game_pb_item_slot_image" />
+	</changeSet>
+	
+	<changeSet id="1717592845-20" author="banchan">
+		<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="game_pb_item_sequence"
+			startValue="1" />
+
+		<createTable tableName="game_pb_item">
+			<column name="id" type="BIGINT"
+				defaultValueSequenceNext="game_pb_item_sequence">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_game_pb_item_id" />
+			</column>
+			<column name="created_by" type="VARCHAR2(128)" />
+			<column name="created_date" type="TIMESTAMP" />
+			<column name="last_modified_by" type="VARCHAR2(128)"/>
+			<column name="last_modified_date" type="TIMESTAMP" />
+			<column name="version" type="INTEGER" defaultValue="0">
+				<constraints nullable="false"/>
+			</column>
+			<column name="item_slot_id" type="BIGINT" />
+			<column name="published" type="BOOLEAN" />
+		</createTable>
+			
+		<addForeignKeyConstraint baseTableName="game_pb_item"
+			baseColumnNames="item_slot_id"
+			constraintName="fk-game_pb_item-item_slot"
+			referencedTableName="game_pb_item_slot"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+
+		<createTable tableName="game_pb_item_name_tln">
+			<column name="item_id" type="BIGINT" />
+			<column name="translation_id" type="BIGINT" />
+		</createTable>
+
+		<addForeignKeyConstraint baseTableName="game_pb_item_name_tln"
+			baseColumnNames="item_id"
+			constraintName="fk-game_pb_item_name_tln"
+			referencedTableName="game_pb_item"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+
+		<addForeignKeyConstraint baseTableName="game_pb_item_name_tln"
+			baseColumnNames="translation_id"
+			constraintName="fk-translation-game_pb_item_name_tln"
+			referencedTableName="translation"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+			
+		<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="game_pb_item_image_sequence"
+			startValue="1" />
+			
+		<createTable tableName="game_pb_item_image">
+			<column name="id" type="BIGINT"
+				defaultValueSequenceNext="game_pb_item_image_sequence">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_game_pb_item_image_id" />
+			</column>
+			<column name="type" type="VARCHAR2(40)" />
+			<column name="game_pb_item_id" type="BIGINT" />
+			<column name="file_id" type="BIGINT"/>
+		</createTable>
+			
+		<addForeignKeyConstraint baseTableName="game_pb_item_image"
+			baseColumnNames="game_pb_item_id"
+			constraintName="fk-game_pb_item_image-item"
+			referencedTableName="game_pb_item"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	
+		<addForeignKeyConstraint baseTableName="game_pb_item_image"
+			baseColumnNames="file_id"
+			constraintName="fk-game_pb_item_image-file"
+			referencedTableName="file"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+
+		<addUniqueConstraint
+			columnNames="type,game_pb_item_id"
+			constraintName="unique-game_pb_item-type"
+			tableName="game_pb_item_image" />
+	</changeSet>
+
+	<changeSet id="1717592845-21" author="banchan">
+		<addColumn tableName="game_pb_item_slot">
+			<column name="slot_constant" type="VARCHAR">
+				<constraints nullable="false" unique="true" uniqueConstraintName="unique-game_pb_item_slot-slot_constant"/>
+			</column>
+		</addColumn>
+	</changeSet>
+	
+	<changeSet id="1717592845-22" author="banchan">
+		<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="game_pb_avatar_sequence"
+			startValue="1" />
+
+		<createTable tableName="game_pb_avatar">
+			<column name="id" type="BIGINT"
+				defaultValueSequenceNext="game_pb_avatar_sequence">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_game_pb_avatar_id" />
+			</column>
+			<column name="created_by" type="VARCHAR2(128)" />
+			<column name="created_date" type="TIMESTAMP" />
+			<column name="last_modified_by" type="VARCHAR2(128)"/>
+			<column name="last_modified_date" type="TIMESTAMP" />
+			<column name="version" type="INTEGER" defaultValue="0">
+				<constraints nullable="false"/>
+			</column>
+			<column name="rider_id" type="BIGINT" />
+			<column name="name" type="VARCHAR"/>
+			<column name="sex" type="VARCHAR"/>
+			<column name="active" type="BOOLEAN" />
+		</createTable>
+			
+		<addForeignKeyConstraint baseTableName="game_pb_avatar"
+			baseColumnNames="rider_id"
+			constraintName="fk-game_pb_avatar-rider_profile"
+			referencedTableName="game_pb_rider_profile"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+
+		<createTable tableName="game_pb_avatar_item">
+			<column name="avatar_id" type="BIGINT" />
+			<column name="item_slot_constant" type="VARCHAR"/>
+			<column name="item_id" type="BIGINT" />
+		</createTable>
+
+		<addForeignKeyConstraint baseTableName="game_pb_avatar_item"
+			baseColumnNames="avatar_id"
+			constraintName="fk-game_pb_avatar_item-avatar"
+			referencedTableName="game_pb_avatar"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+
+		<addForeignKeyConstraint baseTableName="game_pb_avatar_item"
+			baseColumnNames="item_id"
+			constraintName="fk-game_pb_avatar_item-item"
+			referencedTableName="game_pb_item"
+			referencedColumnNames="id"
+			onDelete="SET NULL" />
+
+		<addForeignKeyConstraint baseTableName="game_pb_avatar_item"
+			baseColumnNames="item_slot_constant"
+			constraintName="fk-game_pb_avatar_item-item_slot"
+			referencedTableName="game_pb_item_slot"
+			referencedColumnNames="slot_constant"
+			onDelete="CASCADE" />
+
+		<addUniqueConstraint
+			columnNames="avatar_id,item_slot_constant,item_id"
+			constraintName="unique-game_pb_avatar_item"
+			tableName="game_pb_avatar_item" />
+	</changeSet>
+	
+	<changeSet id="1717592845-23" author="banchan">
+		<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="game_pb_avatar_item_sequence"
+			startValue="1" />
+			
+		<addColumn tableName="game_pb_avatar_item">
+			<column name="id" type="BIGINT"
+				defaultValueSequenceNext="game_pb_avatar_item_sequence">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_game_pb_avatar_id" />
+			</column>
+		</addColumn>
+	</changeSet>
+	
+	<changeSet id="1717592845-24" author="banchan">
+		<addColumn tableName="game_pb_item">
+			<column name="item_constant" type="VARCHAR"/>
+		</addColumn>
+	</changeSet>
+	
+	<changeSet id="1717592845-25" author="banchan">
+		<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="game_pb_ride_sequence"
+			startValue="1" />
+
+		<createTable tableName="game_pb_ride">
+			<column name="id" type="BIGINT"
+				defaultValueSequenceNext="game_pb_ride_sequence">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_game_pb_ride_id" />
+			</column>
+			<column name="created_by" type="VARCHAR2(128)" />
+			<column name="created_date" type="TIMESTAMP" />
+			<column name="last_modified_by" type="VARCHAR2(128)"/>
+			<column name="last_modified_date" type="TIMESTAMP" />
+			<column name="version" type="INTEGER" defaultValue="0">
+				<constraints nullable="false"/>
+			</column>
+			<column name="session_id" type="uuid" defaultValueComputed="uuid_generate_v4()">
+    			<constraints nullable="false" unique="true" />
+			</column>
+			<column name="rider_id" type="BIGINT" />
+			<column name="mode" type="VARCHAR"/>
+			<column name="duration" type="VARCHAR"/>
+			<column name="difficulty" type="VARCHAR"/>
+			<column name="playlist_id" type="BIGINT" />
+			<column name="points_total" type="NUMERIC(12,2)" />
+			<column name="points_red" type="NUMERIC(12,2)" />
+			<column name="points_yellow" type="NUMERIC(12,2)" />
+			<column name="points_white" type="NUMERIC(12,2)" />
+			<column name="points_total_percent" type="NUMERIC(12,2)" />
+			<column name="points_red_percent" type="NUMERIC(12,2)" />
+			<column name="points_yellow_percent" type="NUMERIC(12,2)" />
+			<column name="points_white_percent" type="NUMERIC(12,2)" />
+			<column name="feedback" type="TEXT" />
+			<column name="rating" type="INTEGER" />
+		</createTable>
+
+		<addForeignKeyConstraint baseTableName="game_pb_ride"
+			baseColumnNames="rider_id"
+			constraintName="fk-game_pb_ride-rider_profile"
+			referencedTableName="game_pb_rider_profile"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+
+		<addForeignKeyConstraint baseTableName="game_pb_ride"
+			baseColumnNames="playlist_id"
+			constraintName="fk-ride-playlist"
+			referencedTableName="game_pb_playlist"
+			referencedColumnNames="id"
+			onDelete="SET NULL" />
+			
+		<addForeignKeyConstraint baseTableName="game_pb_ride"
+			baseColumnNames="difficulty"
+			constraintName="fk-ride-difficulty"
+			referencedTableName="game_pb_difficulty_enum" 
+			referencedColumnNames="value"
+			onDelete="SET NULL" />
+			
+		<addForeignKeyConstraint baseTableName="game_pb_ride"
+			baseColumnNames="duration"
+			constraintName="fk-ride-duration"
+			referencedTableName="game_pb_duration_enum" 
+			referencedColumnNames="value"
+			onDelete="SET NULL" />
+	</changeSet>
+	
+	<changeSet id="1717592845-26" author="banchan">
+		<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="game_pb_ride_game_state_sequence"
+			startValue="1" />
+
+		<createTable tableName="game_pb_ride_game_state">
+			<column name="id" type="BIGINT"
+				defaultValueSequenceNext="game_pb_ride_game_state_sequence">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_game_pb_ride_game_state_id" />
+			</column>
+			<column name="created_by" type="VARCHAR2(128)" />
+			<column name="created_date" type="TIMESTAMP" />
+			<column name="last_modified_by" type="VARCHAR2(128)"/>
+			<column name="last_modified_date" type="TIMESTAMP" />
+			<column name="version" type="INTEGER" defaultValue="0">
+				<constraints nullable="false"/>
+			</column>
+			<column name="ride_id" type="BIGINT" />
+			<column name="time" type="BIGINT" />
+			<column name="pos_x" type="DOUBLE" />
+			<column name="pos_y" type="DOUBLE" />
+			<column name="pos_z" type="DOUBLE" />
+			<column name="rot_x" type="DOUBLE" />
+			<column name="rot_y" type="DOUBLE" />
+			<column name="rot_z" type="DOUBLE" />
+		</createTable>
+
+		<addForeignKeyConstraint baseTableName="game_pb_ride_game_state"
+			baseColumnNames="ride_id"
+			constraintName="fk-game_state-ride"
+			referencedTableName="game_pb_ride"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1717592845-27" author="banchan">
+		<!-- Create Sequence-->
+		<createSequence dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="game_pb_ride_data_id_seq"
+			startValue="1" />
+			
+		<!-- Create Table-->
+		<createTable tableName="game_pb_ride_data">
+			<column name="id" type="BIGINT" defaultValueSequenceNext="game_pb_ride_data_id_seq">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_game_pb_ride_data_id" />
+			</column>
+			<!-- Entity Audit -->
+			<column name="created_by" type="VARCHAR2(128)" />
+			<column name="created_date" type="TIMESTAMP" />
+			<column name="last_modified_by" type="VARCHAR2(128)"/>
+			<column name="last_modified_date" type="TIMESTAMP" />
+			<column name="version" type="INTEGER" />
+			<!-- Entity Properties -->
+			<column name="time" type="TIMESTAMP" />
+			<column name="ride_id" type="BIGINT" />
+			<column name="bpm" type="NUMERIC(12,2)" />
+			<column name="calories" type="NUMERIC(12,2)" />
+			<column name="distance" type="NUMERIC(12,2)" />
+			<column name="elapsed_time" type="BIGINT" />
+			<column name="frequency" type="NUMERIC(12,2)" />
+			<column name="incline" type="BIGINT" />
+			<column name="pace" type="NUMERIC(12,2)" />
+			<column name="power_consumption" type="NUMERIC(12,2)" />
+			<column name="resistance" type="BIGINT" />
+			<column name="speed" type="BIGINT" />
+			<column name="rpm" type="BIGINT" />
+			<column name="spm" type="BIGINT" />
+		</createTable>
+		
+		<!-- Foreign Key to Table game_pb_ride-->
+		<addForeignKeyConstraint baseTableName="game_pb_ride_data"
+			baseColumnNames="ride_id"
+			constraintName="fk-ride_data-ride"
+			referencedTableName="game_pb_ride"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1717592845-28" author="banchan">
+		<!-- Create Sequence-->
+		<createSequence dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="game_pb_ride_point_id_seq"
+			startValue="1" />
+			
+		<!-- Create Table-->
+		<createTable tableName="game_pb_ride_point">
+			<column name="id" type="BIGINT" defaultValueSequenceNext="game_pb_ride_point_id_seq">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_game_pb_ride_point_id" />
+			</column>
+			<!-- Entity Audit -->
+			<column name="created_by" type="VARCHAR2(128)" />
+			<column name="created_date" type="TIMESTAMP" />
+			<column name="last_modified_by" type="VARCHAR2(128)"/>
+			<column name="last_modified_date" type="TIMESTAMP" />
+			<column name="version" type="INTEGER" />
+			<!-- Entity Properties -->
+			<column name="time" type="TIMESTAMP" />
+			<column name="ride_id" type="BIGINT" />
+			<column name="lane" type="BIGINT" />
+			<column name="point" type="BIGINT" />
+			<column name="type" type="VARCHAR(10)" />
+		</createTable>
+		
+		<!-- Foreign Key to Table game_pb_ride-->
+		<addForeignKeyConstraint baseTableName="game_pb_ride_point"
+			baseColumnNames="ride_id"
+			constraintName="fk-ride_point-ride"
+			referencedTableName="game_pb_ride"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1717592845-29" author="banchan">
+		<modifyDataType
+            columnName="points_total"
+            newDataType="BIGINT"
+            tableName="game_pb_ride"/>
+		<modifyDataType
+            columnName="points_red"
+            newDataType="BIGINT"
+            tableName="game_pb_ride"/> 
+		<modifyDataType
+            columnName="points_yellow"
+            newDataType="BIGINT"
+            tableName="game_pb_ride"/> 
+		<modifyDataType
+            columnName="points_white"
+            newDataType="BIGINT"
+            tableName="game_pb_ride"/>
+			
+		<addColumn tableName="game_pb_ride">
+			<column name="distance" type="NUMERIC(12,2)" />
+			<column name="calories_burnt" type="NUMERIC(12,2)" />
+			<column name="finished" type="BOOLEAN" />
+		</addColumn>
+		
+	</changeSet>
+	
+	<changeSet id="1717592845-30" author="banchan">
+		<sql>
+			CREATE INDEX game_pb_ride_ranking ON game_pb_ride(playlist_id, duration, difficulty, points_total DESC NULLS LAST) ;
+		</sql>
+		<createView 
+	            schemaName="public"  
+	            viewName="game_pb_ride_rankings">
+					SELECT 
+						ROW_NUMBER() OVER (
+							PARTITION BY playlist_id, duration, difficulty 
+							ORDER BY points_total DESC
+						) AS rank, 
+						*
+					FROM 
+						game_pb_ride
+		</createView>
+	</changeSet>
+	
+	<changeSet id="1717592845-31" author="banchan">
+		<dropColumn tableName="game_pb_ride_game_state">
+			<column name="time"></column>
+		</dropColumn>
+			
+		<addColumn tableName="game_pb_ride_game_state">
+			<column name="time" type="TIMESTAMP" />
+		</addColumn>
+	</changeSet>
+	
+	<changeSet id="1717592845-32" author="banchan">
+		<modifyDataType
+            columnName="type"
+            newDataType="VARCHAR(32)"
+            tableName="game_pb_ride_point"/>
+	</changeSet>
+	
+	<changeSet id="1717592845-33" author="banchan">
+		<addColumn tableName="game_pb_genre">
+			<column name="display_order" type="BIGINT" />
+		</addColumn>
+		<addColumn tableName="game_pb_playlist">
+			<column name="display_order" type="BIGINT" />
+		</addColumn>
+	</changeSet>
+	
+	<changeSet id="1717592845-34" author="banchan">
+		<addColumn tableName="game_pb_item">
+			<column name="display_order" type="BIGINT" />
+		</addColumn>
+		<addColumn tableName="game_pb_item_slot">
+			<column name="display_order" type="BIGINT" />
+		</addColumn>
+	</changeSet>
+	
+	<changeSet id="1717592845-35" author="banchan">
+		<dropUniqueConstraint tableName="game_pb_avatar_item" constraintName="unique-game_pb_avatar_item"/>
+		<addUniqueConstraint
+			columnNames="avatar_id,item_slot_constant"
+			constraintName="unique-game_pb_avatar_item"
+			tableName="game_pb_avatar_item" />
+	</changeSet>
+	
+	<changeSet id="1717592845-36" author="banchan">
+		<dropColumn tableName="game_pb_rider_profile">
+			<column name="username"/>
+		</dropColumn>
+	</changeSet>
+	
+	<changeSet id="1717592845-37" author="banchan">
+		<addColumn tableName="game_pb_item_slot">
+			<column name="points_red_tiles" type="BIGINT" />
+			<column name="points_white_tiles" type="BIGINT" />
+			<column name="points_yellow_tiles" type="BIGINT" />
+			<column name="points_total_tiles" type="BIGINT" />
+		</addColumn>
+	</changeSet>
+	
+</databaseChangeLog>
