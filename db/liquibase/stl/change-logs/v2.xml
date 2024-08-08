@@ -5810,4 +5810,35 @@
 			AND s.expiry_type = 'CANCEL';
 		</sql>
 	</changeSet>
+	
+	<changeSet id="1708066335-4" author="banchan">
+		<dropView  
+            ifExists="true"
+            schemaName="public"
+            viewName="workout_view"/>
+	    <createView 
+            schemaName="public"  
+            viewName="workout_view">
+			SELECT
+				w.*,
+				string_agg(DISTINCT t.text, ', ') AS titles, 
+				string_agg(DISTINCT CONCAT('{', sl.language, '}'), ', ') AS supported_languages, 
+				string_agg(DISTINCT CONCAT('{', sc.id::TEXT, '}'), ', ') AS supported_subcategories, 
+				string_agg(DISTINCT CONCAT('{', sc.equipment_category_id::TEXT, '}'), ', ') AS supported_categories, 
+				string_agg(DISTINCT CONCAT('{', trainer.id::TEXT, '}'), ', ') AS trainer_ids, 
+				string_agg(DISTINCT trainer.name, ', ') AS trainer_names,
+				string_agg(DISTINCT concat('{', wca.content_access_type::text, '}'), ', '::text) AS supported_content_access_type
+			FROM workout w
+		    	LEFT JOIN workout_title_translation tt ON tt.workout_id = w.id
+		    	LEFT JOIN translation t ON tt.translation_id = t.id
+		    	LEFT JOIN workout_supported_language sl ON sl.workout_id = w.id
+		    	LEFT JOIN supported_workout_equipment_subcategory ssc ON ssc.workout_id = w.id
+		    	LEFT JOIN equipment_subcategory sc ON ssc.equipment_subcategory_id = sc.id
+		    	LEFT JOIN workout_trainer wt ON wt.workout_id = w.id
+		    	LEFT JOIN trainer ON wt.trainer_id = trainer.id
+		    	LEFT JOIN workout_supported_content_access_type wca ON wca.workout_id = w.id
+			WHERE w.type != 'QUICKSTART' AND w.published = TRUE AND w.status = 'ACTIVE'
+			GROUP BY w.id;
+	    </createView>
+	</changeSet>
 </databaseChangeLog>
