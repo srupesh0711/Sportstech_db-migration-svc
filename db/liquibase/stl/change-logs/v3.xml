@@ -1237,4 +1237,12 @@
 		</addColumn>
 	</changeSet>
 	
+	<changeSet id="1717592845-38" author="banchan">
+		<addColumn tableName="game_pb_ride_point">
+			<column name="incline" type="BIGINT" />
+			<column name="resistance" type="BIGINT" />
+			<column name="speed" type="BIGINT" />
+		</addColumn>
+	</changeSet>
+	
 </databaseChangeLog>
