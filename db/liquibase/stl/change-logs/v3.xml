@@ -7,6 +7,7 @@
 	xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd
 						http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd
 						http://www.liquibase.org/xml/ns/pro http://www.liquibase.org/xml/ns/pro/liquibase-pro-latest.xsd">
+						
 
 	<changeSet id="1717592845-1" author="banchan">
 		<!-- Create Sequence-->
@@ -1244,5 +1245,97 @@
 			<column name="speed" type="BIGINT" />
 		</addColumn>
 	</changeSet>
+	
+	<changeSet id="1723799365-1" author="moupriya">
+		<sqlFile
+			path="../sql/banner_page_name_enum_2.sql"
+			relativeToChangelogFile="true" splitStatements="false"/>
+	</changeSet>
+	
+	<changeSet id="1723799365-2" author="moupriya">
+        <!-- Create Sequence for banner_redirection_type -->
+        <createSequence
+            dataType="BIGINT"
+            incrementBy="1"
+            maxValue="1000000000"
+            minValue="1"
+            sequenceName="banner_redirection_type_id_sequence"
+            startValue="1" />
+        
+        <!-- Create banner_redirection_type table -->
+        <createTable tableName="banner_redirection_type">
+            <column name="id" type="BIGINT" defaultValueSequenceNext="banner_redirection_type_id_sequence">
+                <constraints primaryKey="true" nullable="false" primaryKeyName="pk_banner_redirection_type_id" />
+            </column>
+            <column name="value" type="VARCHAR(64)" />
+            <column name="description" type="TEXT" />
+            <column name="index" type="INTEGER" />
+        </createTable>
+
+        <!-- Create name translation table -->
+        <createTable tableName="banner_redirection_type_name_translation">
+            <column name="banner_redirection_type_id" type="BIGINT">
+                <constraints nullable="false" />
+            </column>
+            <column name="translation_id" type="BIGINT">
+                <constraints nullable="false" />
+            </column>
+        </createTable>
+
+        <!-- Create description translation table -->
+        <createTable tableName="banner_redirection_type_description_translation">
+            <column name="banner_redirection_type_id" type="BIGINT">
+                <constraints nullable="false" />
+            </column>
+            <column name="translation_id" type="BIGINT">
+                <constraints nullable="false" />
+            </column>
+        </createTable>
+        
+        <!-- Add Unique Constraint for value -->
+        <addUniqueConstraint
+            columnNames="value"
+            constraintName="uniq-const_banner_redirection_type_value"
+            tableName="banner_redirection_type" />
+        
+        <!-- Add redirection_type column to banner table -->
+        <addColumn tableName="banner">
+            <column name="redirection_type" type="VARCHAR(64)"/>
+        </addColumn>
+    </changeSet>
+
+    <changeSet id="1723799365-3" author="moupriya">
+        <!-- Add foreign key constraints separately after the tables are created -->
+        <addForeignKeyConstraint baseTableName="banner_redirection_type_name_translation"
+            baseColumnNames="banner_redirection_type_id"
+            constraintName="fk_banner_redirection_type_name"
+            referencedTableName="banner_redirection_type"
+            referencedColumnNames="id" />
+
+        <addForeignKeyConstraint baseTableName="banner_redirection_type_description_translation"
+            baseColumnNames="banner_redirection_type_id"
+            constraintName="fk_banner_redirection_type_description"
+            referencedTableName="banner_redirection_type"
+            referencedColumnNames="id" />
+
+        <addForeignKeyConstraint baseTableName="banner"
+            baseColumnNames="redirection_type"
+            constraintName="fk_banner_redirection_type"
+            referencedTableName="banner_redirection_type"
+            referencedColumnNames="value"
+            onDelete="CASCADE"/>
+    </changeSet>
+
+    <changeSet id="1723799365-4" author="moupriya">
+        <sql>
+            INSERT INTO banner_redirection_type (value, description, index) 
+            VALUES
+            ('EXTERNAL_REDIRECTION', 'external redirection', 0),
+            ('INTERNAL_REDIRECTION', 'internal redirection', 1),
+            ('NO_ACTION', 'no action', 2);
+        </sql>
+    </changeSet>
+
+	
 	
 </databaseChangeLog>
