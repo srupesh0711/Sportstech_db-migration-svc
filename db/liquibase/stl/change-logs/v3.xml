@@ -1335,6 +1335,19 @@
             ('NO_ACTION', 'no action', 2);
         </sql>
     </changeSet>
+    
+    <changeSet id="1724150625-1" author="moupriya">
+    <sql>
+        UPDATE banner
+        SET redirection_type = 
+            CASE
+                WHEN page_name IS NULL THEN 'NO_ACTION'
+                WHEN page_name = 'URL' THEN 'EXTERNAL_REDIRECTION'
+                ELSE 'INTERNAL_REDIRECTION'
+            END;
+    </sql>
+</changeSet>
+
 
 	
 	
