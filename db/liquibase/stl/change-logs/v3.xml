@@ -1349,6 +1349,90 @@
 </changeSet>
 
 
+	<changeSet id="1722587999-1" author="achri">
+		<createTable tableName="audit_log">
+			<column name="id" type="uuid"
+				defaultValueComputed="uuid_generate_v4()">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="audit_log_id" />
+			</column>
+			<column name="table_name" type="TEXT" />
+			<column name="operation_type" type="VARCHAR2(64)" />
+			<column name="row_id" type="TEXT" />
+			<column name="row_id_derivative_column" type="TEXT" />
+			<column name="row_version" type="INTEGER" defaultValue="0" />
+			<column name="changed_at" type=" TIMESTAMP" defaultValueComputed="CURRENT_TIMESTAMP" />
+			<column name="changed_by" type="TEXT" />
+			<column name="old_value" type="jsonb" />
+			<column name="new_value" type="jsonb"/>
+			<column name="columns_affected" type="TEXT" />
+		</createTable>
+	</changeSet>
 	
+	<changeSet id="1722587999-2" author="achri">
+		<sqlFile
+			path="../sql/audit_trigger_function_creation.sql"
+			relativeToChangelogFile="true"
+			splitStatements="false" />
+	</changeSet>
 	
+	<changeSet id="1722587999-3" author="achri">
+		<sqlFile
+			path="../sql/audit_trigger_creation.sql"
+			relativeToChangelogFile="true"
+			splitStatements="false" />
+	</changeSet>
+	
+	<changeSet id="1722587999-4" author="achri">
+		<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="entity_for_audit_sequence"
+			startValue="1" />
+ 
+		<createTable tableName="entity_for_audit">
+			<column name="id" type="BIGINT"
+				defaultValueSequenceNext="entity_for_audit_sequence">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_entity_for_audit_id" />
+			</column>
+			<column name="value" type="VARCHAR2(64)" />
+			<column name="index" type="INTEGER" />
+			<column name="core_entity" type="VARCHAR2(128)"/>
+		</createTable>
+	</changeSet>
+	
+	<changeSet id="1722587999-5" author="achri">
+		<createTable tableName="entity_for_audit_display_name_translation">
+			<column name="entity_for_audit_id" type="BIGINT" />
+			<column name="translation_id" type="BIGINT" />
+		</createTable>
+		
+		<createTable tableName="entity_for_audit_description_translation">
+			<column name="entity_for_audit_id" type="BIGINT" />
+			<column name="translation_id" type="BIGINT" />
+		</createTable>
+	</changeSet>
+	
+	<changeSet author="achri" id="1722587999-6">
+		<modifyDataType
+			tableName="entity_for_audit"
+			columnName="core_entity"
+			newDataType="BOOLEAN" />
+	</changeSet>
+	
+	<changeSet id="1722587999-7" author="achri">
+		<sqlFile
+			path="../sql/entity_for_audit.sql"
+			relativeToChangelogFile="true"
+			splitStatements="false" />
+	</changeSet>
+	
+	<changeSet id="1722587999-8" author="achri">
+	    <sql>
+	        UPDATE entity_for_audit SET core_entity = TRUE WHERE value = 'users';
+	    </sql>
+	</changeSet>
 </databaseChangeLog>
