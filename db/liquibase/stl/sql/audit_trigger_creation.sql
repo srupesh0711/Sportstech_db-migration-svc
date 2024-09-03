@@ -891,24 +891,6 @@ ON public.supported_workout_equipment_subcategory
     FOR EACH ROW EXECUTE FUNCTION audit_trigger();
 
 
-CREATE TRIGGER audit_log_trigger_system_activity 
-    BEFORE INSERT OR UPDATE OR DELETE 
-ON public.system_activity 
-    FOR EACH ROW EXECUTE FUNCTION audit_trigger();
-
-
-CREATE TRIGGER audit_log_trigger_system_activity_log 
-    BEFORE INSERT OR UPDATE OR DELETE 
-ON public.system_activity_log 
-    FOR EACH ROW EXECUTE FUNCTION audit_trigger();
-
-
-CREATE TRIGGER audit_log_trigger_system_messages 
-    BEFORE INSERT OR UPDATE OR DELETE 
-ON public.system_messages 
-    FOR EACH ROW EXECUTE FUNCTION audit_trigger();
-
-
 CREATE TRIGGER audit_log_trigger_trainer 
     BEFORE INSERT OR UPDATE OR DELETE 
 ON public.trainer 
