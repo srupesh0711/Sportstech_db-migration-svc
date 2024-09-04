@@ -14,10 +14,25 @@ DECLARE
     column_value TEXT;
     col_name TEXT;
     row_id_derivative_col TEXT := '';
+    last_modified_by_exists BOOLEAN;
+    last_modified_by VARCHAR := '';
 BEGIN
     user_id := current_setting('audit.user_id', true);
     IF user_id IS NULL THEN
         user_id := current_user;
+    END IF;
+
+    SELECT EXISTS (
+        SELECT 1
+        FROM information_schema.columns
+        WHERE table_name = TG_TABLE_NAME::VARCHAR
+        AND column_name = 'last_modified_by'
+    ) INTO last_modified_by_exists;
+
+    IF last_modified_by_exists THEN
+        IF NEW.last_modified_by IS NOT NULL THEN
+            last_modified_by := NEW.last_modified_by;
+        END IF;
     END IF;
 
     new_values := '{}';
@@ -85,8 +100,8 @@ BEGIN
             row_id_derivative_col := rtrim(row_id_derivative_col, '-');
         END IF;
 
-        INSERT INTO audit_log (table_name, row_id_derivative_column, row_id, operation_type, changed_by, old_value, new_value)
-        VALUES (TG_TABLE_NAME, row_id_derivative_col, table_id, TG_OP, user_id, old_values, new_values) RETURNING id INTO audit_log_id;
+        INSERT INTO audit_log (table_name, row_id_derivative_column, row_id, operation_type, changed_by, old_value, new_value, changed_by_user)
+        VALUES (TG_TABLE_NAME, row_id_derivative_col, table_id, TG_OP, user_id, old_values, new_values, last_modified_by) RETURNING id INTO audit_log_id;
 
         key := (SELECT string_agg(ky, ', ') FROM (SELECT jsonb_object_keys(new_values) AS ky) AS k);
 
@@ -117,8 +132,8 @@ BEGIN
             row_id_derivative_col := rtrim(row_id_derivative_col, '-');
         END IF;
 
-        INSERT INTO audit_log (table_name, row_id_derivative_column, row_id, operation_type, changed_by, old_value, new_value)
-        VALUES (TG_TABLE_NAME, row_id_derivative_col, table_id, TG_OP, user_id, old_values, new_values) RETURNING id INTO audit_log_id;
+        INSERT INTO audit_log (table_name, row_id_derivative_column, row_id, operation_type, changed_by, old_value, new_value, changed_by_user)
+        VALUES (TG_TABLE_NAME, row_id_derivative_col, table_id, TG_OP, user_id, old_values, new_values, last_modified_by) RETURNING id INTO audit_log_id;
 
         key := (SELECT string_agg(ky, ', ') FROM (SELECT jsonb_object_keys(old_values) AS ky) AS k);
 
