@@ -1347,8 +1347,7 @@
             END;
     </sql>
 </changeSet>
-
-
+ 
 	<changeSet id="1722587999-1" author="achri">
 		<createTable tableName="audit_log">
 			<column name="id" type="uuid"
@@ -1434,5 +1433,11 @@
 	    <sql>
 	        UPDATE entity_for_audit SET core_entity = TRUE WHERE value = 'users';
 	    </sql>
+	</changeSet>
+	
+	<changeSet id="1722587999-9" author="achri"> 
+		<addColumn tableName="audit_log">
+			<column name="changed_by_user" type="VARCHAR(128)"/>
+		</addColumn>
 	</changeSet>
 </databaseChangeLog>
