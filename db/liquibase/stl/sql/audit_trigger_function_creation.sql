@@ -29,12 +29,6 @@ BEGIN
         AND column_name = 'last_modified_by'
     ) INTO last_modified_by_exists;
 
-    IF last_modified_by_exists THEN
-        IF NEW.last_modified_by IS NOT NULL THEN
-            last_modified_by := NEW.last_modified_by;
-        END IF;
-    END IF;
-
     new_values := '{}';
     old_values := '{}';
 
@@ -42,9 +36,22 @@ BEGIN
         new_data := to_jsonb(NEW);
         new_values := new_data;
 
+        IF last_modified_by_exists THEN
+            IF NEW.last_modified_by IS NOT NULL THEN
+                last_modified_by := NEW.last_modified_by;
+            END IF;
+        END IF;
+
+
     ELSIF TG_OP = 'UPDATE' THEN
         new_data := to_jsonb(NEW);
         old_data := to_jsonb(OLD);
+
+        IF last_modified_by_exists THEN
+            IF NEW.last_modified_by IS NOT NULL THEN
+                last_modified_by := NEW.last_modified_by;
+            END IF;
+        END IF;
 
         FOR key IN SELECT jsonb_object_keys(new_data) INTERSECT SELECT jsonb_object_keys(old_data)
         LOOP
@@ -57,6 +64,12 @@ BEGIN
     ELSIF TG_OP = 'DELETE' THEN
         old_data := to_jsonb(OLD);
         old_values := old_data;
+
+        IF last_modified_by_exists THEN
+            IF OLD.last_modified_by IS NOT NULL THEN
+                last_modified_by := OLD.last_modified_by;
+            END IF;
+        END IF;
 
         FOR key IN SELECT jsonb_object_keys(old_data)
         LOOP
