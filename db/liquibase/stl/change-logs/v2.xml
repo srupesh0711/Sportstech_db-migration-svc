@@ -5310,6 +5310,18 @@
 			('USERNAME_CONTAINS_RESTRICTED_CHAR','username','Benutzername darf nur Buchstaben, Zahlen sowie die Zeichen _, - und . enthalten.','de');
 		</sql>
 	</changeSet>
+	<changeSet author="moupriya" id="1722870279">
+		<modifyDataType tableName="system_activity_log" columnName="system_activity" newDataType="VARCHAR2(64)" />
+		<modifyDataType tableName="system_activity_log" columnName="log" newDataType="TEXT" />
+	</changeSet>
+	<changeSet author="moupriya" id="1722870279-1">
+		<renameColumn  
+            columnDataType="VARCHAR2(64)"  
+            newColumnName="system_activity_id"  
+            oldColumnName="system_activity"   
+            schemaName="public"  
+            tableName="system_activity_log"/>  
+	</changeSet>
 		
 	<changeSet id="1720700427-1" author="sanmitha">		
 		<addColumn tableName="trainer">

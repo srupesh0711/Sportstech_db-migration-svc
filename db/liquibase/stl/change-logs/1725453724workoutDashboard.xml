@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+	xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+	xmlns:pro="http://www.liquibase.org/xml/ns/pro"
+	xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd
+						http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd
+						http://www.liquibase.org/xml/ns/pro http://www.liquibase.org/xml/ns/pro/liquibase-pro-latest.xsd">
+
+	<changeSet id="1725452873-1" author="banchan">
+
+        <addColumn tableName="workout_history">
+            <column name="country_code" type="VARCHAR(8)"/>
+            <column name="subscription_id" type="BIGINT"/>
+        </addColumn>
+
+        <addForeignKeyConstraint baseTableName="workout_history"
+            baseColumnNames="subscription_id"
+            constraintName="fk_workout_history_subscription"
+            referencedTableName="subscription"
+            referencedColumnNames="id" />
+
+    </changeSet>
+    
+    <changeSet id="1725452873-2" author="banchan">
+		<createView 
+	            schemaName="public"  
+	            viewName="workout_history_analytics_view">
+					SELECT 
+						wh.*,
+						s.billing_cycle,
+						u.gender,
+					    string_agg(DISTINCT concat('{', es.id, '}'), ', '::text) AS subcategories,
+					    string_agg(DISTINCT concat('{', ec.id, '}'), ', '::text) AS categories,
+					    string_agg(DISTINCT t.text, ', ') FILTER (WHERE t.language = 'de') AS workout_title_de,
+					    string_agg(DISTINCT t.text, ', ') FILTER (WHERE t.language = 'en') AS workout_title_en
+					FROM workout_history wh
+						LEFT JOIN users u ON wh.user_id = u.id
+						LEFT JOIN workout w ON wh.workout_id = w.id
+						LEFT JOIN workout_title_translation wtt ON wtt.workout_id = w.id
+						LEFT JOIN translation t ON wtt.translation_id = t.id
+						LEFT JOIN subscription s ON wh.subscription_id = s.id
+						LEFT JOIN supported_workout_equipment_subcategory swes ON swes.workout_id = w.id
+						LEFT JOIN equipment_subcategory es ON swes.equipment_subcategory_id = es.id
+						LEFT JOIN equipment_category ec ON es.equipment_category_id = ec.id
+					GROUP BY 
+						wh.id,
+						s.billing_cycle,
+						u.gender;
+		</createView>
+	</changeSet>	
+
+</databaseChangeLog>
