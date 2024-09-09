@@ -1745,4 +1745,23 @@
 			referencedColumnNames="id"
 			onDelete="CASCADE" />
 	</changeSet>
+	
+	<changeSet id="1724163995-11" author="achri">
+		<dropColumn tableName="notification_campaign">
+			<column name="platforms" />
+		</dropColumn>
+		
+		<dropColumn tableName="notification_campaign_target_audience">
+			<column name="platforms" />
+			<column name="eligibility" />
+			<column name="eligibility_percentage" />
+		</dropColumn>
+	</changeSet>
+	
+	<changeSet id="1724163995-12" author="achri">
+		<sqlFile
+			path="../sql/country_code_details_lookup_insert.sql"
+			relativeToChangelogFile="true"
+			splitStatements="false" />
+	</changeSet>
 </databaseChangeLog>
