@@ -1764,4 +1764,22 @@
 			relativeToChangelogFile="true"
 			splitStatements="false" />
 	</changeSet>
+	
+	<changeSet id="1724163995-13" author="achri">
+		<renameColumn tableName="notification_campaign_user_segment_condition_map" 
+			oldColumnName="condition_id" 
+			newColumnName="user_segment_condition_id" />
+	</changeSet>
+	
+	<changeSet id="1724163995-14" author="achri">
+		<dropForeignKeyConstraint baseTableName="notification_campaign_user_segment_condition_map" 
+			constraintName="fk_nc_us_c_map_c"/>
+        
+		<addForeignKeyConstraint baseTableName="notification_campaign_user_segment_condition_map"
+			baseColumnNames="user_segment_condition_id"
+			constraintName="fk_nc_us_c_map_c"
+			referencedTableName="notification_campaign_user_segment_condition"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
 </databaseChangeLog>
