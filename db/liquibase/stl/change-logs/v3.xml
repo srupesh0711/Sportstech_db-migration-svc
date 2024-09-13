@@ -1782,4 +1782,15 @@
 			referencedColumnNames="id"
 			onDelete="CASCADE" />
 	</changeSet>
+	
+	<changeSet id="1724163995-15" author="achri">
+		<dropColumn tableName="notification_campaign">
+			<column name="notification_details_id" type="BIGINT" />
+			<column name="scheduler_details_id" type="BIGINT" />
+		</dropColumn>
+		
+		<addColumn tableName="notification_campaign">
+			<column name="published" type="BOOLEAN"/>
+		</addColumn>
+	</changeSet>
 </databaseChangeLog>
