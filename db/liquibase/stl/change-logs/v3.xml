@@ -1440,4 +1440,10 @@
 	        UPDATE entity_for_audit SET core_entity = TRUE WHERE value = 'users';
 	    </sql>
 	</changeSet>
+	
+	<changeSet id="1726563580-1" author="moupriya">
+		<addColumn tableName="equipment_subcategory">
+			<column name="priority" type="BIGINT" />
+		</addColumn>
+	</changeSet>
 </databaseChangeLog>
