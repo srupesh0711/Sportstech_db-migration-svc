@@ -1814,4 +1814,22 @@
 										GROUP BY nc.id
 		</createView>
 	</changeSet>
+	
+	<changeSet id="1724163995-17" author="achri">
+		<createView schemaName="public"  
+	            viewName="notifiation_campaign_target_audience_view">
+			SELECT 
+				ta.*,
+				STRING_AGG(DISTINCT concat('{', cv.value, '}'), ', '::text) AS platforms
+					FROM notification_campaign_target_audience ta
+						JOIN notification_campaign_target_audience_user_segment_map taus ON taus.notification_campaign_target_audience_id = ta.id
+						JOIN notification_campaign_user_segment us ON us.id = taus.user_segment_id
+						JOIN notification_campaign_user_segment_condition_map ususc ON ususc.notification_campaign_user_segment_id = us.id
+						JOIN notification_campaign_user_segment_condition usc ON usc.id = ususc.user_segment_condition_id
+						JOIN condition c ON c.id = usc.condition_id
+						JOIN condition_value cv ON cv.condition_id = c.id
+							WHERE c.name = 'App'
+								GROUP BY ta.id;
+		</createView>
+	</changeSet>
 </databaseChangeLog>
