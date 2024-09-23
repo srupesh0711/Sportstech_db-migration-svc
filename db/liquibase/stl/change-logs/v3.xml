@@ -1465,4 +1465,9 @@
          <addNotNullConstraint tableName="equipment_subcategory" columnName="priority" />
      </changeSet>
 
+	<changeSet id="1727084589-1" author="moupriya">
+		<addColumn tableName="health_file_data">
+			<column name="category_constant" type="VARCHAR2(128)" />
+		</addColumn>
+	</changeSet>
 </databaseChangeLog>
