@@ -1470,4 +1470,67 @@
 			<column name="category_constant" type="VARCHAR2(128)" />
 		</addColumn>
 	</changeSet>
+	
+	<changeSet id="1727237123-1" author="sanmitha">
+		<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="garmin_deleted_user_activity_log_id_seq"
+			startValue="1" />
+			
+		<createTable tableName="garmin_deleted_user_activity_log">
+			<column name="id" type="BIGINT"
+				defaultValueSequenceNext="garmin_deleted_user_activity_log_id_seq">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_garmin_deleted_user_activity_log_id" />
+			</column>
+			<column name="created_by" type="VARCHAR2(128)" />
+			<column name="created_date" type="TIMESTAMP" />
+			<column name="last_modified_by" type="VARCHAR2(128)"/>
+			<column name="last_modified_date" type="TIMESTAMP" />
+			<column name="version" type="INTEGER" defaultValue="0">
+				<constraints nullable="false"/>
+			</column>
+			<column name="user_id" type="BIGINT" />
+			<column name="garmin_user_id" type="VARCHAR2(64)"/>
+			<column name="user_access_token" type="VARCHAR2(320)"/>
+			<column name="summary_id" type="VARCHAR2(64)"/>
+			<column name="activity_id" type="VARCHAR2(64)"/>
+			<column name="activity_name" type="VARCHAR2(64)"/>
+			<column name="activity_description" type="TEXT"/>
+			<column name="is_parent" type="BOOLEAN" />
+			<column name="parent_summary_id" type="VARCHAR2(64)"/>
+			<column name="duration_in_seconds" type="BIGINT" />
+			<column name="start_time_in_seconds" type="BIGINT" />
+			<column name="start_time_offset_in_seconds" type="BIGINT" />
+			<column name="activity_type" type="VARCHAR2(64)"/>
+			<column name="average_bike_cadence_in_rounds_per_minute" type="NUMERIC(12,2)" />
+			<column name="average_heart_rate_in_beats_per_minute" type="NUMERIC(12,2)" />
+			<column name="average_run_cadence_in_steps_per_minute" type="NUMERIC(12,2)" />
+			<column name="average_push_cadence_in_pushes_per_minute" type="NUMERIC(12,2)" />
+			<column name="average_speed_in_meters_per_second" type="NUMERIC(12,2)" />
+			<column name="average_swim_cadence_in_strokes_per_minute" type="NUMERIC(12,2)" />
+			<column name="average_pace_in_minutes_per_kilometer" type="NUMERIC(12,2)" />
+			<column name="active_kilo_calories" type="NUMERIC(12,2)" />
+			<column name="device_name" type="VARCHAR2(64)" />
+			<column name="distance_in_meters" type="NUMERIC(12,2)" />
+			<column name="max_bike_cadence_in_rounds_per_minute" type="NUMERIC(12,2)" />
+			<column name="max_heart_rate_in_beats_per_minute" type="BIGINT" />
+			<column name="max_pace_in_minutes_per_kilometer" type="NUMERIC(12,2)" />
+			<column name="max_run_cadence_in_steps_per_minute" type="NUMERIC(12,2)" />
+			<column name="max_push_cadence_in_pushes_per_minute" type="NUMERIC(12,2)" />
+			<column name="max_speed_in_meters_per_second" type="NUMERIC(12,2)" />
+			<column name="number_of_active_lengths" type="BIGINT" />
+			<column name="starting_latitude_in_degree" type="NUMERIC(12,8)" />
+			<column name="starting_longitude_in_degree" type="NUMERIC(12,8)" />
+			<column name="steps" type="BIGINT" />
+			<column name="pushes" type="BIGINT" />
+			<column name="total_elevation_gain_in_meters" type="BIGINT" />
+			<column name="total_elevation_loss_in_meters" type="BIGINT" />
+			<column name="manual" type="BOOLEAN" />
+			<column name="is_web_upload" type="BOOLEAN" />
+		</createTable>
+	</changeSet>
 </databaseChangeLog>
