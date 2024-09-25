@@ -1828,7 +1828,8 @@
 						JOIN notification_campaign_user_segment_condition usc ON usc.id = ususc.user_segment_condition_id
 						JOIN condition c ON c.id = usc.condition_id
 						JOIN condition_value cv ON cv.condition_id = c.id
-							WHERE c.name = 'App'
+						JOIN notification_campaign_user_segment_condition_value_map ncuscvm ON ncuscvm.notification_campaign_user_segment_condition_id = usc.id
+							WHERE c.name = 'App' AND ncuscvm.condition_value_id = cv.id
 								GROUP BY ta.id;
 		</createView>
 	</changeSet>
