@@ -1910,7 +1910,7 @@
 	
 	<changeSet id="1724163995-17" author="achri">
 		<createView schemaName="public"  
-	            viewName="notifiation_campaign_target_audience_view">
+	            viewName="notification_campaign_target_audience_view">
 			SELECT 
 				ta.*,
 				STRING_AGG(DISTINCT concat('{', cv.value, '}'), ', '::text) AS platforms
