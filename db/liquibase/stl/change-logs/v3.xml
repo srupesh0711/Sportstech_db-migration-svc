@@ -1441,396 +1441,96 @@
 	    </sql>
 	</changeSet>
 	
-	<!-- Notification planner changeset-->
-	<changeSet id="1724163995-1" author="achri">
-		<createSequence
-			dataType="BIGINT"
-			incrementBy="1"
-			maxValue="1000000000"
-			minValue="1"
-			sequenceName="condition_sequence"
-			startValue="1" />
-			
-		<createTable tableName="condition">
-			<column name="id" type="BIGINT"
-				defaultValueSequenceNext="condition_sequence">
-				<constraints nullable="false" primaryKey="true"
-					primaryKeyName="pk_condition_id" />
-			</column>
-			<column name="name" type="VARCHAR2(64)" />
-			<column name="created_by" type="VARCHAR2(128)" />
-			<column name="created_date" type="TIMESTAMP" />
-			<column name="last_modified_by" type="VARCHAR2(128)"/>
-			<column name="last_modified_date" type="TIMESTAMP" />
-			<column name="version" type="INTEGER" defaultValue="0">
-				<constraints nullable="false"/>
-			</column>
-		</createTable>
+	<changeSet id="1726563580-1" author="moupriya">
+		<addColumn tableName="equipment_subcategory">
+			<column name="priority" type="BIGINT" />
+		</addColumn>
 	</changeSet>
-	
-	<changeSet id="1724163995-2" author="achri">
-		<createSequence
-			dataType="BIGINT"
-			incrementBy="1"
-			maxValue="1000000000"
-			minValue="1"
-			sequenceName="condition_value_sequence"
-			startValue="1" />
-			
-		<createTable tableName="condition_value">
-			<column name="id" type="BIGINT"
-				defaultValueSequenceNext="condition_value_sequence">
-				<constraints nullable="false" primaryKey="true"
-					primaryKeyName="pk_condition_value_id" />
-			</column>
-			<column name="value" type="VARCHAR2(64)" />
-			<column name="condition_id" type="BIGINT" />
-			<column name="created_by" type="VARCHAR2(128)" />
-			<column name="created_date" type="TIMESTAMP" />
-			<column name="last_modified_by" type="VARCHAR2(128)"/>
-			<column name="last_modified_date" type="TIMESTAMP" />
-			<column name="version" type="INTEGER" defaultValue="0">
-				<constraints nullable="false"/>
-			</column>
-		</createTable>
-		
-		<addForeignKeyConstraint baseTableName="condition_value"
-			baseColumnNames="condition_id"
-			constraintName="fk_condition_condition_value"
-			referencedTableName="condition"
-			referencedColumnNames="id"
-			onDelete="CASCADE" />
-	</changeSet>
-	
-	<changeSet id="1724163995-3" author="achri">
-		<createSequence
-			dataType="BIGINT"
-			incrementBy="1"
-			maxValue="1000000000"
-			minValue="1"
-			sequenceName="notification_campaign_user_segment_condition_seq"
-			startValue="1" />
-			
-		<createTable tableName="notification_campaign_user_segment_condition">
-			<column name="id" type="BIGINT"
-				defaultValueSequenceNext="notification_campaign_user_segment_condition_seq">
-				<constraints nullable="false" primaryKey="true"
-					primaryKeyName="pk_notification_campaign_user_segment_condition_id" />
-			</column>
-			<column name="user_segment_condition_order" type="BIGINT" />
-			<column name="operation" type="VARCHAR2(64)" />
-			<column name="condition_id" type="BIGINT"/>
-			<column name="created_by" type="VARCHAR2(128)" />
-			<column name="created_date" type="TIMESTAMP" />
-			<column name="last_modified_by" type="VARCHAR2(128)"/>
-			<column name="last_modified_date" type="TIMESTAMP" />
-			<column name="version" type="INTEGER" defaultValue="0">
-				<constraints nullable="false"/>
-			</column>
-		</createTable>
-		
-		<addForeignKeyConstraint baseTableName="notification_campaign_user_segment_condition"
-			baseColumnNames="condition_id"
-			constraintName="fk_nc_us_c_condition"
-			referencedTableName="condition"
-			referencedColumnNames="id"
-			onDelete="CASCADE" />
-	</changeSet>
-	
-	<changeSet id="1724163995-4" author="achri">
-		<createTable tableName="notification_campaign_user_segment_condition_value_map">
-			<column name="notification_campaign_user_segment_condition_id" type="BIGINT" />
-			<column name="condition_value_id" type="BIGINT" />
-		</createTable>
-		
-		<addForeignKeyConstraint baseTableName="notification_campaign_user_segment_condition_value_map"
-			baseColumnNames="notification_campaign_user_segment_condition_id"
-			constraintName="fk_nc_us_cv_map_nc_us_c"
-			referencedTableName="notification_campaign_user_segment_condition"
-			referencedColumnNames="id"
-			onDelete="CASCADE" />
-			
-		<addForeignKeyConstraint baseTableName="notification_campaign_user_segment_condition_value_map"
-			baseColumnNames="condition_value_id"
-			constraintName="fk_nc_us_cv_map_cv"
-			referencedTableName="condition_value"
-			referencedColumnNames="id"
-			onDelete="CASCADE" />
-	</changeSet>
-	
-	<changeSet id="1724163995-5" author="achri">
-		<createSequence
-			dataType="BIGINT"
-			incrementBy="1"
-			maxValue="1000000000"
-			minValue="1"
-			sequenceName="notification_campaign_user_segment_seq"
-			startValue="1" />
-			
-		<createTable tableName="notification_campaign_user_segment">
-			<column name="id" type="BIGINT"
-				defaultValueSequenceNext="notification_campaign_user_segment_seq">
-				<constraints nullable="false" primaryKey="true"
-					primaryKeyName="pk_notification_campaign_user_segment_id" />
-			</column>
-			<column name="user_segment_order" type="BIGINT" />
-			<column name="created_by" type="VARCHAR2(128)" />
-			<column name="created_date" type="TIMESTAMP" />
-			<column name="last_modified_by" type="VARCHAR2(128)"/>
-			<column name="last_modified_date" type="TIMESTAMP" />
-			<column name="version" type="INTEGER" defaultValue="0">
-				<constraints nullable="false"/>
-			</column>
-		</createTable>
-	</changeSet>
-	
-	<changeSet id="1724163995-6" author="achri">
-		<createTable tableName="notification_campaign_user_segment_condition_map">
-			<column name="notification_campaign_user_segment_id" type="BIGINT" />
-			<column name="condition_id" type="BIGINT" />
-		</createTable>
-		
-		<addForeignKeyConstraint baseTableName="notification_campaign_user_segment_condition_map"
-			baseColumnNames="notification_campaign_user_segment_id"
-			constraintName="fk_nc_us_c_map_nc_us"
-			referencedTableName="notification_campaign_user_segment"
-			referencedColumnNames="id"
-			onDelete="CASCADE" />
-			
-		<addForeignKeyConstraint baseTableName="notification_campaign_user_segment_condition_map"
-			baseColumnNames="condition_id"
-			constraintName="fk_nc_us_c_map_c"
-			referencedTableName="condition"
-			referencedColumnNames="id"
-			onDelete="CASCADE" />
-	</changeSet>
-	
-	<changeSet id="1724163995-7" author="achri">
-		<createSequence
-			dataType="BIGINT"
-			incrementBy="1"
-			maxValue="1000000000"
-			minValue="1"
-			sequenceName="notification_campaign_target_audience_seq"
-			startValue="1" />
-			
-		<createTable tableName="notification_campaign_target_audience">
-			<column name="id" type="BIGINT"
-				defaultValueSequenceNext="notification_campaign_target_audience_seq">
-				<constraints nullable="false" primaryKey="true"
-					primaryKeyName="pk_notification_campaign_target_audience_id" />
-			</column>
-			<column name="name" type="VARCHAR2(64)" />
-			<column name="description" type="TEXT" />
-			<column name="platforms" type="VARCHAR2(128)" />
-			<column name="eligibility" type="VARCHAR2(64)" />
-			<column name="eligibility_percentage" type="VARCHAR2(64)" />
-			<column name="created_by_name" type="VARCHAR2(64)" />
-			<column name="created_by" type="VARCHAR2(128)" />
-			<column name="created_date" type="TIMESTAMP" />
-			<column name="last_modified_by" type="VARCHAR2(128)"/>
-			<column name="last_modified_date" type="TIMESTAMP" />
-			<column name="version" type="INTEGER" defaultValue="0">
-				<constraints nullable="false"/>
-			</column>
-		</createTable>
-	</changeSet>
-	
-	<changeSet id="1724163995-8" author="achri">
-		<createTable tableName="notification_campaign_target_audience_user_segment_map">
-			<column name="notification_campaign_target_audience_id" type="BIGINT" />
-			<column name="user_segment_id" type="BIGINT" />
-		</createTable>
-		
-		<addForeignKeyConstraint baseTableName="notification_campaign_target_audience_user_segment_map"
-			baseColumnNames="notification_campaign_target_audience_id"
-			constraintName="fk_nc_ta_us_map_nc_ta"
-			referencedTableName="notification_campaign_target_audience"
-			referencedColumnNames="id"
-			onDelete="CASCADE" />
-			
-		<addForeignKeyConstraint baseTableName="notification_campaign_target_audience_user_segment_map"
-			baseColumnNames="user_segment_id"
-			constraintName="fk_nc_ta_us_map_us"
-			referencedTableName="notification_campaign_user_segment"
-			referencedColumnNames="id"
-			onDelete="CASCADE" />
-	</changeSet>
- 
-	<changeSet id="1724163995-9" author="achri">
-		<createSequence
-			dataType="BIGINT"
-			incrementBy="1"
-			maxValue="1000000000"
-			minValue="1"
-			sequenceName="notification_planner_sequence"
-			startValue="1" />
-			
-	<createTable tableName="notification_campaign">
-		<column name="id" type="BIGINT"
-			defaultValueSequenceNext="notification_planner_sequence">
-			<constraints nullable="false" primaryKey="true"
-				primaryKeyName="pk_notification_planner_id" />
-		</column>
-		<column name="name" type="VARCHAR2(64)" />
-		<column name="type" type="VARCHAR2(64)" />
-		<column name="status" type="VARCHAR2(64)" />
-		<column name="sent_at" type="TIMESTAMP" />
-		<column name="approval_required" type="BOOLEAN" />
-		<column name="approval_comment" type="TEXT" />
-		<column name="impressions" type="VARCHAR2(64)" />
-		<column name="clicks" type="VARCHAR2(64)" />
-		<column name="ctr" type="VARCHAR2(64)" />
-		<column name="created_by_name" type="VARCHAR2(64)" />
-		<column name="target_audience_id" type="BIGINT" />
-		<column name="notification_details_id" type="BIGINT" />
-		<column name="scheduler_details_id" type="BIGINT" />
-		<column name="platforms" type="VARCHAR2(128)" />
-		<column name="created_by" type="VARCHAR2(128)" />
-		<column name="created_date" type="TIMESTAMP" />
-		<column name="last_modified_by" type="VARCHAR2(128)"/>
-		<column name="last_modified_date" type="TIMESTAMP" />
-		<column name="version" type="INTEGER" defaultValue="0">
-			<constraints nullable="false"/>
-		</column>
-		<column name="title" type="VARCHAR2(128)" />
-		<column name="message" type="TEXT" />
-		<column name="action" type="VARCHAR2(64)"/>
-		<column name="redirection_url" type="VARCHAR2(64)" />
-		<column name="start_time" type="BIGINT" />
-		<column name="end_time" type="BIGINT" />
-		<column name="repeat_time" type="BIGINT"/>
-		<column name="repeat_count" type="BIGINT" />
-		<column name="cron_job" type="BOOLEAN" />
-		<column name="cron_expression" type="VARCHAR2(128)" />
-	</createTable>
-	
-	<addForeignKeyConstraint baseTableName="notification_campaign"
-		baseColumnNames="target_audience_id"
-		constraintName="fk_notification_campaign_target_audience"
-		referencedTableName="notification_campaign_target_audience"
-		referencedColumnNames="id"
-		onDelete="CASCADE" />
-	</changeSet>
-	
-	<changeSet id="1724163995-10" author="achri">
-		<createSequence dataType="BIGINT"
-			incrementBy="1"
-			maxValue="1000000000"
-			minValue="1"
-			sequenceName="notification_campaign_image_id_seq"
-			startValue="1" />
-			
-		<createTable tableName="notification_campaign_image">
-			<column name="id" type="BIGINT" defaultValueSequenceNext="notification_campaign_image_id_seq">
-				<constraints nullable="false" primaryKey="true"
-					primaryKeyName="pk_notification_campaign_image_id" />
-			</column>
-			<column name="type" type="VARCHAR2(32)" />
-			<column name="notification_campaign_id" type="BIGINT" />
-			<column name="file_id" type="BIGINT"/>
-		</createTable>
-	
-		<addForeignKeyConstraint baseTableName="notification_campaign_image"
-			baseColumnNames="notification_campaign_id"
-			constraintName="fk-notification_campaign_notification_image"
-			referencedTableName="notification_campaign"
-			referencedColumnNames="id"
-			onDelete="CASCADE" />
+	<changeSet id="1726563580-2" author="moupriya">
+	    <addDefaultValue 
+	            columnDataType="BIGINT"
+	            columnName="priority"
+	            defaultValue="0"
+	            schemaName="public"
+	            tableName="equipment_subcategory"/>
+	  </changeSet>
+     <changeSet id="1726749325-1" author="moupriya">
+       <sql>
+        UPDATE equipment_subcategory
+        SET priority = 0
+        WHERE priority IS NULL;
+      </sql>
+     </changeSet>
+     <changeSet id="1726749325-2" author="moupriya">
+         <addNotNullConstraint tableName="equipment_subcategory" columnName="priority" />
+     </changeSet>
 
-		<addForeignKeyConstraint baseTableName="notification_campaign_image"
-			baseColumnNames="file_id"
-			constraintName="fk-notification_campaign_image_file"
-			referencedTableName="file"
-			referencedColumnNames="id"
-			onDelete="CASCADE" />
-	</changeSet>
-	
-	<changeSet id="1724163995-11" author="achri">
-		<dropColumn tableName="notification_campaign">
-			<column name="platforms" />
-		</dropColumn>
-		
-		<dropColumn tableName="notification_campaign_target_audience">
-			<column name="platforms" />
-			<column name="eligibility" />
-			<column name="eligibility_percentage" />
-		</dropColumn>
-	</changeSet>
-	
-	<changeSet id="1724163995-12" author="achri">
-		<sqlFile
-			path="../sql/country_code_details_lookup_insert.sql"
-			relativeToChangelogFile="true"
-			splitStatements="false" />
-	</changeSet>
-	
-	<changeSet id="1724163995-13" author="achri">
-		<renameColumn tableName="notification_campaign_user_segment_condition_map" 
-			oldColumnName="condition_id" 
-			newColumnName="user_segment_condition_id" />
-	</changeSet>
-	
-	<changeSet id="1724163995-14" author="achri">
-		<dropForeignKeyConstraint baseTableName="notification_campaign_user_segment_condition_map" 
-			constraintName="fk_nc_us_c_map_c"/>
-        
-		<addForeignKeyConstraint baseTableName="notification_campaign_user_segment_condition_map"
-			baseColumnNames="user_segment_condition_id"
-			constraintName="fk_nc_us_c_map_c"
-			referencedTableName="notification_campaign_user_segment_condition"
-			referencedColumnNames="id"
-			onDelete="CASCADE" />
-	</changeSet>
-	
-	<changeSet id="1724163995-15" author="achri">
-		<dropColumn tableName="notification_campaign">
-			<column name="notification_details_id" type="BIGINT" />
-			<column name="scheduler_details_id" type="BIGINT" />
-		</dropColumn>
-		
-		<addColumn tableName="notification_campaign">
-			<column name="published" type="BOOLEAN"/>
+	<changeSet id="1727084589-1" author="moupriya">
+		<addColumn tableName="health_file_data">
+			<column name="category_constant" type="VARCHAR2(128)" />
 		</addColumn>
 	</changeSet>
 	
-	<changeSet id="1724163995-16" author="achri">
-		<createView 
-	            schemaName="public"  
-	            viewName="notification_campaign_view">
-					SELECT 
-						nc.*,
-						STRING_AGG(DISTINCT concat('{', cv.value, '}'), ', '::text) AS platforms
-							FROM notification_campaign nc
-								JOIN notification_campaign_target_audience ta ON ta.id = nc.target_audience_id
-								JOIN notification_campaign_target_audience_user_segment_map taus ON taus.notification_campaign_target_audience_id = ta.id
-								JOIN notification_campaign_user_segment us ON us.id = taus.user_segment_id
-								JOIN notification_campaign_user_segment_condition_map ususc ON ususc.notification_campaign_user_segment_id = us.id
-								JOIN notification_campaign_user_segment_condition usc ON usc.id = ususc.user_segment_condition_id
-								JOIN condition c ON c.id = usc.condition_id
-								JOIN condition_value cv ON cv.condition_id = c.id
-								JOIN notification_campaign_user_segment_condition_value_map uscv ON uscv.notification_campaign_user_segment_condition_id = usc.id
-									WHERE c.name = 'App' AND cv.id = uscv.condition_value_id
-										GROUP BY nc.id
-		</createView>
-	</changeSet>
-	
-	<changeSet id="1724163995-17" author="achri">
-		<createView schemaName="public"  
-	            viewName="notifiation_campaign_target_audience_view">
-			SELECT 
-				ta.*,
-				STRING_AGG(DISTINCT concat('{', cv.value, '}'), ', '::text) AS platforms
-					FROM notification_campaign_target_audience ta
-						JOIN notification_campaign_target_audience_user_segment_map taus ON taus.notification_campaign_target_audience_id = ta.id
-						JOIN notification_campaign_user_segment us ON us.id = taus.user_segment_id
-						JOIN notification_campaign_user_segment_condition_map ususc ON ususc.notification_campaign_user_segment_id = us.id
-						JOIN notification_campaign_user_segment_condition usc ON usc.id = ususc.user_segment_condition_id
-						JOIN condition c ON c.id = usc.condition_id
-						JOIN condition_value cv ON cv.condition_id = c.id
-						JOIN notification_campaign_user_segment_condition_value_map ncuscvm ON ncuscvm.notification_campaign_user_segment_condition_id = usc.id
-							WHERE c.name = 'App' AND ncuscvm.condition_value_id = cv.id
-								GROUP BY ta.id;
-		</createView>
+	<changeSet id="1727237123-1" author="sanmitha">
+		<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="garmin_deleted_user_activity_log_id_seq"
+			startValue="1" />
+			
+		<createTable tableName="garmin_deleted_user_activity_log">
+			<column name="id" type="BIGINT"
+				defaultValueSequenceNext="garmin_deleted_user_activity_log_id_seq">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_garmin_deleted_user_activity_log_id" />
+			</column>
+			<column name="created_by" type="VARCHAR2(128)" />
+			<column name="created_date" type="TIMESTAMP" />
+			<column name="last_modified_by" type="VARCHAR2(128)"/>
+			<column name="last_modified_date" type="TIMESTAMP" />
+			<column name="version" type="INTEGER" defaultValue="0">
+				<constraints nullable="false"/>
+			</column>
+			<column name="user_id" type="BIGINT" />
+			<column name="garmin_user_id" type="VARCHAR2(64)"/>
+			<column name="user_access_token" type="VARCHAR2(320)"/>
+			<column name="summary_id" type="VARCHAR2(64)"/>
+			<column name="activity_id" type="VARCHAR2(64)"/>
+			<column name="activity_name" type="VARCHAR2(64)"/>
+			<column name="activity_description" type="TEXT"/>
+			<column name="is_parent" type="BOOLEAN" />
+			<column name="parent_summary_id" type="VARCHAR2(64)"/>
+			<column name="duration_in_seconds" type="BIGINT" />
+			<column name="start_time_in_seconds" type="BIGINT" />
+			<column name="start_time_offset_in_seconds" type="BIGINT" />
+			<column name="activity_type" type="VARCHAR2(64)"/>
+			<column name="average_bike_cadence_in_rounds_per_minute" type="NUMERIC(12,2)" />
+			<column name="average_heart_rate_in_beats_per_minute" type="NUMERIC(12,2)" />
+			<column name="average_run_cadence_in_steps_per_minute" type="NUMERIC(12,2)" />
+			<column name="average_push_cadence_in_pushes_per_minute" type="NUMERIC(12,2)" />
+			<column name="average_speed_in_meters_per_second" type="NUMERIC(12,2)" />
+			<column name="average_swim_cadence_in_strokes_per_minute" type="NUMERIC(12,2)" />
+			<column name="average_pace_in_minutes_per_kilometer" type="NUMERIC(12,2)" />
+			<column name="active_kilo_calories" type="NUMERIC(12,2)" />
+			<column name="device_name" type="VARCHAR2(64)" />
+			<column name="distance_in_meters" type="NUMERIC(12,2)" />
+			<column name="max_bike_cadence_in_rounds_per_minute" type="NUMERIC(12,2)" />
+			<column name="max_heart_rate_in_beats_per_minute" type="BIGINT" />
+			<column name="max_pace_in_minutes_per_kilometer" type="NUMERIC(12,2)" />
+			<column name="max_run_cadence_in_steps_per_minute" type="NUMERIC(12,2)" />
+			<column name="max_push_cadence_in_pushes_per_minute" type="NUMERIC(12,2)" />
+			<column name="max_speed_in_meters_per_second" type="NUMERIC(12,2)" />
+			<column name="number_of_active_lengths" type="BIGINT" />
+			<column name="starting_latitude_in_degree" type="NUMERIC(12,8)" />
+			<column name="starting_longitude_in_degree" type="NUMERIC(12,8)" />
+			<column name="steps" type="BIGINT" />
+			<column name="pushes" type="BIGINT" />
+			<column name="total_elevation_gain_in_meters" type="BIGINT" />
+			<column name="total_elevation_loss_in_meters" type="BIGINT" />
+			<column name="manual" type="BOOLEAN" />
+			<column name="is_web_upload" type="BOOLEAN" />
+		</createTable>
 	</changeSet>
 </databaseChangeLog>
