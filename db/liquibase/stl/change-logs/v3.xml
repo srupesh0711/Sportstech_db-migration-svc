@@ -1926,4 +1926,78 @@
 								GROUP BY ta.id;
 		</createView>
 	</changeSet>
+	
+	<changeSet id="1724163995-18" author="achri">
+		<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="message_variable_id_sequence"
+			startValue="1" />
+
+		<createTable tableName="notification_campaign_message_variable">
+			<column name="id" type="BIGINT"
+				defaultValueSequenceNext="message_variable_id_sequence">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_notification_campaign_message_variable_id" />
+			</column>
+			<column name="query" type="TEXT" />
+			<column name="value" type="VARCHAR2(64)" />
+			<column name="index" type="INTEGER" />
+		</createTable>
+
+		<addUniqueConstraint
+			columnNames="value"
+			constraintName="unique-message_variable_enum-value"
+			tableName="notification_campaign_message_variable" />
+	</changeSet>
+	
+	<changeSet id="1724163995-19" author="achri">
+		<createTable tableName="notification_campaign_message_variable_disp_trans">
+			<column name="notification_campaign_message_variable_id" type="BIGINT" />
+			<column name="translation_id" type="BIGINT" />
+		</createTable>
+
+		<addForeignKeyConstraint baseTableName="notification_campaign_message_variable_disp_trans"
+			baseColumnNames="notification_campaign_message_variable_id"
+			constraintName="fk_nc_message_variable_id_disp_trans"
+			referencedTableName="notification_campaign_message_variable"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+
+		<addForeignKeyConstraint baseTableName="notification_campaign_message_variable_disp_trans"
+			baseColumnNames="translation_id"
+			constraintName="fk_disp_trans_nc_message_variable_id"
+			referencedTableName="translation"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1724163995-20" author="achri">
+		<createTable tableName="notification_campaign_message_variable_desc_trans">
+			<column name="notification_campaign_message_variable_id" type="BIGINT" />
+			<column name="translation_id" type="BIGINT" />
+		</createTable>
+
+		<addForeignKeyConstraint baseTableName="notification_campaign_message_variable_desc_trans"
+			baseColumnNames="notification_campaign_message_variable_id"
+			constraintName="fk_nc_message_variable_id_desc_trans"
+			referencedTableName="notification_campaign_message_variable"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+
+		<addForeignKeyConstraint baseTableName="notification_campaign_message_variable_desc_trans"
+			baseColumnNames="translation_id"
+			constraintName="fk_desc_trans_nc_message_variable_id"
+			referencedTableName="translation"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1724163995-21" author="achri">
+		<sqlFile
+			path="../sql/message_variable_first_name.sql"
+			relativeToChangelogFile="true" splitStatements="false"/>
+	</changeSet>
 </databaseChangeLog>
