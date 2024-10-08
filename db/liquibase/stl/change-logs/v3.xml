@@ -2000,4 +2000,11 @@
 			path="../sql/message_variable_first_name.sql"
 			relativeToChangelogFile="true" splitStatements="false"/>
 	</changeSet>
+	
+	<changeSet id="1724163995-22" author="achri">
+		<addColumn tableName="notification_campaign">
+			<column name="subject_token" type="TEXT"/>
+			<column name="body_token" type="TEXT"/>
+		</addColumn>
+	</changeSet>
 </databaseChangeLog>
