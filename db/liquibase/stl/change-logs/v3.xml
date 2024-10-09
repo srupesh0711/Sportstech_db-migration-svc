@@ -2087,6 +2087,7 @@
 				        ON cv.condition_id = usc.condition_id
 				    WHERE 
 				        cv.condition_id = (SELECT id FROM condition WHERE name = 'App')
+				        AND cv.id = uscvm.condition_value_id
 				    GROUP BY 
 				        usc.id
 				) usc ON usc.id = uscm.user_segment_condition_id
