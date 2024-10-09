@@ -2048,7 +2048,7 @@
 	            viewName="notification_campaign_target_audience_view">
 			SELECT 
 			    ta.*, 
-			    STRING_AGG(DISTINCT platform, ', ') AS distinct_platforms
+			    STRING_AGG(DISTINCT platform, ', ') AS platforms
 				FROM 
 				    notification_campaign_target_audience ta
 				JOIN 
