@@ -2035,4 +2035,10 @@
 			<column name="last_edited_by_name" type="VARCHAR2(64)"/>
 		</addColumn>
 	</changeSet>
+	
+	<changeSet id="1724163995-25" author="achri">
+		<addColumn tableName="notification_campaign">
+			<column name="time_zone" type="VARCHAR2(64)"/>
+		</addColumn>
+	</changeSet>
 </databaseChangeLog>
