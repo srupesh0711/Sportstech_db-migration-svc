@@ -2029,4 +2029,10 @@
 										GROUP BY nc.id
 		</createView>
 	</changeSet>
+	
+	<changeSet id="1724163995-24" author="achri">
+		<addColumn tableName="notification_campaign">
+			<column name="last_edited_by_name" type="VARCHAR2(64)"/>
+		</addColumn>
+	</changeSet>
 </databaseChangeLog>
