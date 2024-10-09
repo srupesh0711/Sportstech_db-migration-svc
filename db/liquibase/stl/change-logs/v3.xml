@@ -2041,4 +2041,58 @@
 			<column name="time_zone" type="VARCHAR2(64)"/>
 		</addColumn>
 	</changeSet>
+	
+	<changeSet id="1724163995-26" author="achri">
+		<dropView ifExists="true" schemaName="public" viewName="notification_campaign_target_audience_view" />
+		<createView schemaName="public"  
+	            viewName="notification_campaign_target_audience_view">
+			SELECT 
+			    ta.*, 
+			    STRING_AGG(DISTINCT platform, ', ') AS distinct_platforms
+				FROM 
+				    notification_campaign_target_audience ta
+				JOIN 
+				    notification_campaign_target_audience_user_segment_map usm 
+				    ON usm.notification_campaign_target_audience_id = ta.id
+				JOIN 
+				    notification_campaign_user_segment_condition_map uscm 
+				    ON uscm.notification_campaign_user_segment_id = usm.user_segment_id
+				JOIN (
+				    SELECT 
+				        usc.*, 
+				        CASE 
+				            WHEN usc.operation = 'INCLUDE' THEN 
+				                ARRAY_AGG(DISTINCT concat('{', cv.value, '}')) 
+				            ELSE 
+				                (
+				                    SELECT ARRAY_AGG(DISTINCT concat('{', value, '}'))
+				                    FROM client_enum
+				                    WHERE value IN ('STLIOS', 'STLANDROID', 'STREAD', 'SBIKE', 'SROW') 
+				                    AND concat('{', value, '}') NOT IN (
+				                        SELECT DISTINCT concat('{', cv.value, '}')
+				                        FROM condition_value cv
+				                        JOIN notification_campaign_user_segment_condition_value_map uscvm 
+				                        ON cv.id = uscvm.condition_value_id
+				                        WHERE uscvm.notification_campaign_user_segment_condition_id = usc.id
+				                    )
+				                )
+				        END AS platforms
+				    FROM 
+				        notification_campaign_user_segment_condition usc 
+				    JOIN 
+				        notification_campaign_user_segment_condition_value_map uscvm 
+				        ON uscvm.notification_campaign_user_segment_condition_id = usc.id
+				    JOIN 
+				        condition_value cv 
+				        ON cv.condition_id = usc.condition_id
+				    WHERE 
+				        cv.condition_id = (SELECT id FROM condition WHERE name = 'App')
+				    GROUP BY 
+				        usc.id
+				) usc ON usc.id = uscm.user_segment_condition_id
+				CROSS JOIN UNNEST(usc.platforms) AS platform
+				GROUP BY 
+				    ta.id;
+		</createView>
+	</changeSet>
 </databaseChangeLog>
