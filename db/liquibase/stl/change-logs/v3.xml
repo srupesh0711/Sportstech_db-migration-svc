@@ -2096,4 +2096,26 @@
 				    ta.id;
 		</createView>
 	</changeSet>
+	
+	<changeSet id="1724163995-27" author="achri">
+		<dropView viewName="notification_campaign_view" />
+		<createView 
+	            schemaName="public"  
+	            viewName="notification_campaign_view">
+					SELECT 
+						nc.*,
+						STRING_AGG(DISTINCT concat('{', cv.value, '}'), ', '::text) AS platforms
+							FROM notification_campaign nc
+								JOIN notification_campaign_target_audience ta ON ta.id = nc.target_audience_id
+								JOIN notification_campaign_target_audience_user_segment_map taus ON taus.notification_campaign_target_audience_id = ta.id
+								JOIN notification_campaign_user_segment us ON us.id = taus.user_segment_id
+								JOIN notification_campaign_user_segment_condition_map ususc ON ususc.notification_campaign_user_segment_id = us.id
+								JOIN notification_campaign_user_segment_condition usc ON usc.id = ususc.user_segment_condition_id
+								JOIN condition c ON c.id = usc.condition_id
+								JOIN condition_value cv ON cv.condition_id = c.id
+								JOIN notification_campaign_user_segment_condition_value_map uscv ON uscv.notification_campaign_user_segment_condition_id = usc.id
+									WHERE c.name = 'App' AND cv.id = uscv.condition_value_id
+										GROUP BY nc.id
+		</createView>
+	</changeSet>
 </databaseChangeLog>
