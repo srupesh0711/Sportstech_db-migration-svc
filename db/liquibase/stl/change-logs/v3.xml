@@ -2118,4 +2118,12 @@
 										GROUP BY nc.id
 		</createView>
 	</changeSet>
+	
+	
+	<changeSet id="1724163995-28" author="achri">
+		<modifyDataType
+            columnName="type"
+            newDataType="VARCHAR2(64)"
+            tableName="notification_campaign_image"/>
+	</changeSet>
 </databaseChangeLog>
