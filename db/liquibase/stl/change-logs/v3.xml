@@ -2126,11 +2126,4 @@
             newDataType="VARCHAR2(64)"
             tableName="notification_campaign_image"/>
 	</changeSet>
-	
-	<changeSet id="1724163995-29" author="achri">
-		<modifyDataType
-            columnName="type"
-            newDataType="VARCHAR2(64)"
-            tableName="notification_image"/>
-	</changeSet>
 </databaseChangeLog>
