@@ -1533,4 +1533,189 @@
 			<column name="is_web_upload" type="BOOLEAN" />
 		</createTable>
 	</changeSet>
+
+	<changeSet id="1727242754-1" author="moupriya">
+    <!-- Create Sequence for activity_type -->
+    <createSequence
+        dataType="BIGINT"
+        incrementBy="1"
+        maxValue="1000000000"
+        minValue="1"
+        sequenceName="workout_activity_type_id_sequence"
+        startValue="1" />
+    
+    <!-- Create activity_type table -->
+    <createTable tableName="workout_activity_type">
+        <column name="id" type="BIGINT" defaultValueSequenceNext="workout_activity_type_id_sequence">
+            <constraints primaryKey="true" nullable="false" primaryKeyName="pk_activity_type_id" />
+        </column>
+        <column name="value" type="VARCHAR(64)">
+            <constraints nullable="false"/>
+        </column>
+        <column name="description" type="TEXT"/>
+        <column name="index" type="INTEGER"/>
+    </createTable>
+
+    <!-- Create display name translation table for activity_type -->
+    <createTable tableName="workout_activity_type_display_name_translation">
+        <column name="workout_activity_type_id" type="BIGINT">
+            <constraints nullable="false" />
+        </column>
+        <column name="translation_id" type="BIGINT">
+            <constraints nullable="false" />
+        </column>
+    </createTable>
+
+    <!-- Create description translation table for activity_type -->
+    <createTable tableName="workout_activity_type_description_translation">
+        <column name="workout_activity_type_id" type="BIGINT">
+            <constraints nullable="false" />
+        </column>
+        <column name="translation_id" type="BIGINT">
+            <constraints nullable="false" />
+        </column>
+    </createTable>
+    
+    <!-- Add Unique Constraint for value -->
+    <addUniqueConstraint
+        columnNames="value"
+        constraintName="uniq_workout_activity_type_value"
+        tableName="workout_activity_type" />
+	</changeSet>
+
+	<changeSet id="1727242754-2" author="moupriya">
+    <!-- Add foreign key constraints for activity_type translation tables -->
+    <addForeignKeyConstraint baseTableName="workout_activity_type_display_name_translation"
+        baseColumnNames="workout_activity_type_id"
+        constraintName="fk_workout_activity_type_display_name"
+        referencedTableName="workout_activity_type"
+        referencedColumnNames="id"
+        onDelete="CASCADE"/>
+
+    <addForeignKeyConstraint baseTableName="workout_activity_type_description_translation"
+        baseColumnNames="workout_activity_type_id"
+        constraintName="fk_workout_activity_type_description"
+        referencedTableName="workout_activity_type"
+        referencedColumnNames="id"
+        onDelete="CASCADE"/>
+
+    <!-- Add foreign key for translation_id linking to a translation table -->
+    <addForeignKeyConstraint baseTableName="workout_activity_type_display_name_translation"
+        baseColumnNames="translation_id"
+        constraintName="fk_translation_workout_activity_type_display_name"
+        referencedTableName="translation"
+        referencedColumnNames="id"
+        onDelete="CASCADE"/>
+
+    <addForeignKeyConstraint baseTableName="workout_activity_type_description_translation"
+        baseColumnNames="translation_id"
+        constraintName="fk_workout_translation_activity_type_description"
+        referencedTableName="translation"
+        referencedColumnNames="id"
+        onDelete="CASCADE"/>
+	</changeSet>
+
+	<changeSet id="1727242754-3" author="moupriya">
+	<!-- Create Mapping Table for workout activity type -->
+		<createTable tableName="supported_workout_activity_type">
+			<column name="workout_id" type="BIGINT" />
+			<column name="workout_activity_type_id" type="BIGINT" />
+		</createTable>
+		<!-- Foreign Key to workout Table-->
+		<addForeignKeyConstraint baseTableName="supported_workout_activity_type"
+			baseColumnNames="workout_id"
+			constraintName="fk_supported_workout_workout_activity_type_workout"
+			referencedTableName="workout"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+		<!-- Foreign Key to workout activity type Table-->
+		<addForeignKeyConstraint baseTableName="supported_workout_activity_type"
+			baseColumnNames="workout_activity_type_id"
+			constraintName="fk_supported_workout_workout_activity_type_workout_activity_type"
+			referencedTableName="workout_activity_type"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+</changeSet>
+<changeSet id="1727242754-4" author="moupriya">
+    <!-- Drop the old workout_view -->
+    <dropView ifExists="true" schemaName="public" viewName="workout_view" />
+    
+    <!-- Create the new workout_view -->
+    <createView schemaName="public" viewName="workout_view">
+        SELECT
+            w.*,
+            string_agg(DISTINCT t.text, ', ') AS titles, 
+            string_agg(DISTINCT CONCAT('{', sl.language, '}'), ', ') AS supported_languages, 
+            string_agg(DISTINCT CONCAT('{', sc.id::TEXT, '}'), ', ') AS supported_subcategories, 
+            string_agg(DISTINCT CONCAT('{', sc.equipment_category_id::TEXT, '}'), ', ') AS supported_categories, 
+            string_agg(DISTINCT CONCAT('{', trainer.id::TEXT, '}'), ', ') AS trainer_ids, 
+            string_agg(DISTINCT trainer.name, ', ') AS trainer_names,
+            string_agg(DISTINCT concat('{', wca.content_access_type::text, '}'), ', '::text) AS supported_content_access_type,
+            string_agg(DISTINCT CONCAT('{', wat.id::TEXT, '}'), ', ') AS supported_workout_activity_types
+        FROM workout w
+            LEFT JOIN workout_title_translation tt ON tt.workout_id = w.id
+            LEFT JOIN translation t ON tt.translation_id = t.id
+            LEFT JOIN workout_supported_language sl ON sl.workout_id = w.id
+            LEFT JOIN supported_workout_equipment_subcategory ssc ON ssc.workout_id = w.id
+            LEFT JOIN equipment_subcategory sc ON ssc.equipment_subcategory_id = sc.id
+            LEFT JOIN workout_trainer wt ON wt.workout_id = w.id
+            LEFT JOIN trainer ON wt.trainer_id = trainer.id
+            LEFT JOIN workout_supported_content_access_type wca ON wca.workout_id = w.id
+            LEFT JOIN supported_workout_activity_type swa ON swa.workout_id = w.id
+            LEFT JOIN workout_activity_type wat ON swa.workout_activity_type_id = wat.id
+        WHERE w.type != 'QUICKSTART' AND w.published = TRUE AND w.status = 'ACTIVE'
+        GROUP BY w.id;
+    </createView>
+</changeSet>
+<changeSet id="1727242754-5" author="moupriya">
+		<dropView  
+            ifExists="true"
+            schemaName="public"
+            viewName="workout_list_view"/>
+	    <createView 
+	            schemaName="public"  
+	            viewName="workout_list_view">
+				 SELECT w.id,
+				    w.created_by,
+				    w.created_date,
+				    w.last_modified_by,
+				    w.last_modified_date,
+				    w.version,
+				    w.duration,
+				    w.type,
+				    w.video_url,
+				    w.difficulty,
+				    w.equipment_type,
+				    w.published,
+				    w.start_date,
+				    w.status,
+				    w.count,
+				    w.content_access_level,
+				    string_agg(DISTINCT t.text, ', '::text) AS titles,
+				    string_agg(DISTINCT concat('{', sl.language, '}'), ', '::text) AS supported_languages,
+				    string_agg(DISTINCT concat('{', sc.id::text, '}'), ', '::text) AS supported_subcategories,
+				    string_agg(DISTINCT concat('{', sc.equipment_category_id::text, '}'), ', '::text) AS supported_categories,
+				    string_agg(DISTINCT concat('{', trainer.id::text, '}'), ', '::text) AS trainer_ids,
+				    string_agg(DISTINCT trainer.name::text, ', '::text) AS trainer_names,
+				    string_agg(DISTINCT concat('{', wca.content_access_type::text, '}'), ', '::text) AS supported_content_access_type,
+				    string_agg(DISTINCT CONCAT('{', wat.id::TEXT, '}'), ', ') AS supported_workout_activity_types
+				   FROM workout w
+				    LEFT JOIN workout_title_translation tt ON tt.workout_id = w.id
+				    LEFT JOIN translation t ON tt.translation_id = t.id
+				    LEFT JOIN workout_supported_language sl ON sl.workout_id = w.id
+				    LEFT JOIN supported_workout_equipment_subcategory ssc ON ssc.workout_id = w.id
+				    LEFT JOIN equipment_subcategory sc ON ssc.equipment_subcategory_id = sc.id
+				    LEFT JOIN workout_trainer wt ON wt.workout_id = w.id
+				    LEFT JOIN trainer ON wt.trainer_id = trainer.id
+				    LEFT JOIN workout_supported_content_access_type wca ON wca.workout_id = w.id
+				    LEFT JOIN supported_workout_activity_type swa ON swa.workout_id = w.id
+                    LEFT JOIN workout_activity_type wat ON swa.workout_activity_type_id = wat.id
+				  GROUP BY w.id;
+		</createView>
+	</changeSet>
+	<changeSet id="1727242754-6" author="moupriya">
+		<sqlFile
+			path="../sql/workout/workout_activity_type.sql"
+			relativeToChangelogFile="true" splitStatements="false"/>
+	</changeSet>
 </databaseChangeLog>
