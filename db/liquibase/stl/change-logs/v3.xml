@@ -1441,6 +1441,12 @@
 	    </sql>
 	</changeSet>
 	
+	<changeSet id="1726426494-1" author="sanmitha">
+		<addColumn tableName="workout_history_data">
+			<column name="workout_points" type="BIGINT"></column>
+		</addColumn>
+	</changeSet>
+	
 	<changeSet id="1726563580-1" author="moupriya">
 		<addColumn tableName="equipment_subcategory">
 			<column name="priority" type="BIGINT" />
@@ -1717,6 +1723,13 @@
 		<sqlFile
 			path="../sql/workout/workout_activity_type.sql"
 			relativeToChangelogFile="true" splitStatements="false"/>
+	</changeSet>
+	
+	<changeSet id="1729711105-1" author="sanmitha">
+		<addColumn tableName="workout_history">
+			<column name="finished" type="BOOLEAN" defaultValueBoolean="false"/>
+			<column name="competition_mode" type="BOOLEAN" defaultValueBoolean="false"/>
+		</addColumn>
 	</changeSet>
 	
 	<!-- changes for netflix integration -->
