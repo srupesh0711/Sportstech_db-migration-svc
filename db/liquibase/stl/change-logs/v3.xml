@@ -1441,6 +1441,12 @@
 	    </sql>
 	</changeSet>
 	
+	<changeSet id="1726426494-1" author="sanmitha">
+		<addColumn tableName="workout_history_data">
+			<column name="workout_points" type="BIGINT"></column>
+		</addColumn>
+	</changeSet>
+	
 	<changeSet id="1726563580-1" author="moupriya">
 		<addColumn tableName="equipment_subcategory">
 			<column name="priority" type="BIGINT" />
@@ -1718,4 +1724,46 @@
 			path="../sql/workout/workout_activity_type.sql"
 			relativeToChangelogFile="true" splitStatements="false"/>
 	</changeSet>
+	
+	<changeSet id="1729711105-1" author="sanmitha">
+		<addColumn tableName="workout_history">
+			<column name="finished" type="BOOLEAN" defaultValueBoolean="false"/>
+			<column name="competition_mode" type="BOOLEAN" defaultValueBoolean="false"/>
+		</addColumn>
+	</changeSet>
+	
+	<!-- changes for netflix integration -->
+	<changeSet id="1726769880-1" author="moupriya">
+		
+      <sql>
+        INSERT INTO app_build_type_enum (value, display_name, description, index)
+        VALUES ('NETFLIX', 'Netflix', 'Netflix for streaming services', 3);
+      </sql>
+      <addColumn tableName="workout">
+		  <column name="app_type" type="VARCHAR(64)"/>
+	  </addColumn>
+	
+	  <addForeignKeyConstraint baseTableName="workout"
+            baseColumnNames="app_type"
+            constraintName="fk_workout_app_build_type_enum"
+            referencedTableName="app_build_type_enum"
+            referencedColumnNames="value" />
+  	</changeSet>
+  	
+  	<changeSet id="1729711105-2" author="sanmitha">
+		<sql>
+			INSERT INTO system_messages (code,scope,body,language)
+			VALUES
+			('WORKOUT_SESSION_INACTIVE','workout','A session for this workout is already in progress. Only one user can participate at a time, so you cannot join this session.','en'),
+			('WORKOUT_SESSION_INACTIVE','workout','Eine Sitzung für dieses Training ist bereits im Gange. Es kann jeweils nur ein Benutzer teilnehmen, daher kannst du dieser Sitzung nicht beitreten.','de');
+		</sql>
+		
+		<sql>
+			INSERT INTO system_messages (code,scope,body,language)
+			VALUES
+			('WORKOUT_SESSION_TIMED_OUT','workout','Your session has timed out due to 15 minutes of inactivity. Please start a new session to continue.','en'),
+			('WORKOUT_SESSION_TIMED_OUT','workout','Deine Sitzung ist aufgrund von 15 Minuten Inaktivität abgelaufen. Bitte starte eine neue Sitzung, um fortzufahren.','de');
+		</sql>
+	</changeSet>
+
 </databaseChangeLog>

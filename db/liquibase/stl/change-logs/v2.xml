@@ -4722,7 +4722,7 @@
 			referencedTableName="chat"
 			referencedColumnNames="id"
 			onDelete="CASCADE" />
-		</changeSet>
+	</changeSet>
 	
 	<changeSet id="1716880754-1" author="asutosh">
 		<createSequence
@@ -6007,5 +6007,119 @@
 			WHERE w.type != 'QUICKSTART' AND w.published = TRUE AND w.status = 'ACTIVE'
 			GROUP BY w.id;
 	    </createView>
+	</changeSet>
+	
+	
+	<changeSet id="1717754641-1" author="asutosh">
+		<!-- Create Sequence-->
+		<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="workout_ranking_point_sequence"
+			startValue="1" />
+			
+		<!-- Create Table-->
+		<createTable tableName="workout_ranking_point">
+			<column name="id" type="BIGINT"
+					defaultValueSequenceNext="workout_ranking_point_sequence">
+					<constraints nullable="false" primaryKey="true"
+						primaryKeyName="pk_workout_ranking_point_id" />
+			</column>
+			<column name="user_id" type="BIGINT" />
+			<column name="workout_id" type="BIGINT" />
+			<column name="previous_point" type="BIGINT" />
+			<column name="current_point" type="BIGINT" />
+			<column name="current_rank" type="BIGINT" />
+			<column name="created_by" type="VARCHAR2(128)" />
+			<column name="created_date" type="TIMESTAMP" />
+			<column name="last_modified_by" type="VARCHAR2(128)"/>
+			<column name="last_modified_date" type="TIMESTAMP" />
+			<column name="version" type="INTEGER" defaultValue="0">
+				<constraints nullable="false"/>
+			</column>
+		</createTable>
+		<addForeignKeyConstraint baseTableName="workout_ranking_point"
+			baseColumnNames="user_id"
+			constraintName="fk-workout_ranking_point_user_id"
+			referencedTableName="users"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+
+
+	<changeSet id="1718097525-1" author="asutosh">
+		<!-- Create Sequence-->
+		<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="workout_point_sequence"
+			startValue="1" />
+			
+		<!-- Create Table-->
+		<createTable tableName="workout_point">
+			<column name="id" type="BIGINT"
+					defaultValueSequenceNext="workout_point_sequence">
+					<constraints nullable="false" primaryKey="true"
+						primaryKeyName="pk_workout_point_id" />
+			</column>
+			<column name="min" type="DOUBLE" />
+			<column name="max" type="DOUBLE" />
+			<column name="point" type="BIGINT" />
+			<column name="type" type="VARCHAR2(128)" />
+			<column name="created_by" type="VARCHAR2(128)" />
+			<column name="created_date" type="TIMESTAMP" />
+			<column name="last_modified_by" type="VARCHAR2(128)"/>
+			<column name="last_modified_date" type="TIMESTAMP" />
+			<column name="version" type="INTEGER" defaultValue="0">
+				<constraints nullable="false"/>
+			</column>
+		</createTable>
+		
+	</changeSet>
+	
+	<changeSet id="1721121751-1" author="asutosh">
+		<sql>
+			INSERT INTO workout_point (min, max, point, type)
+			VALUES
+			(0, 40, 0, 'MHR');
+			INSERT INTO workout_point (min, max, point, type)
+			VALUES
+			(40.1, 65, 1, 'MHR');
+			INSERT INTO workout_point (min, max, point, type)
+			VALUES
+			(65.1, 75, 2, 'MHR');
+			INSERT INTO workout_point (min, max, point, type)
+			VALUES
+			(75.1, 85, 4, 'MHR');
+			INSERT INTO workout_point (min, max, point, type)
+			VALUES
+			(85.1, 90, 6, 'MHR');
+			INSERT INTO workout_point (min, max, point, type)
+			VALUES
+			(90.1, null, 8, 'MHR');
+			
+			INSERT INTO workout_point (min, max, point, type)
+			VALUES
+			(0, 100, 0, 'SBIKE');
+			INSERT INTO workout_point (min, max, point, type)
+			VALUES
+			(101, 150, 1, 'SBIKE');
+			INSERT INTO workout_point (min, max, point, type)
+			VALUES
+			(151, 200, 2, 'SBIKE');
+			INSERT INTO workout_point (min, max, point, type)
+			VALUES
+			(201, 250, 4, 'SBIKE');
+			INSERT INTO workout_point (min, max, point, type)
+			VALUES
+			(251, 300, 6, 'SBIKE');
+			INSERT INTO workout_point (min, max, point, type)
+			VALUES
+			(301, null, 8, 'SBIKE');
+		</sql>
 	</changeSet>
 </databaseChangeLog>
