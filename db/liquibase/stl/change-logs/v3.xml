@@ -2418,4 +2418,10 @@
 				    ta.id;
 		</createView>
 	</changeSet>
+	
+	<changeSet id="1731667367-1" author="achri">
+		<sqlFile
+			path="../sql/UserChallengeIncompleteOrNotJoined.sql"
+			relativeToChangelogFile="true" splitStatements="false"/>
+	</changeSet>
 </databaseChangeLog>
