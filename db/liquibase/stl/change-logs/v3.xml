@@ -2424,4 +2424,11 @@
 			path="../sql/UserChallengeIncompleteOrNotJoined.sql"
 			relativeToChangelogFile="true" splitStatements="false"/>
 	</changeSet>
+	
+	<changeSet id="1731924594-1" author="sanmitha">
+		<sql>
+			DROP INDEX IF EXISTS idx_health_file_data_activity_id;
+			CREATE INDEX idx_health_file_data_activity_id ON health_file_data(activity_id);
+		</sql>
+	</changeSet>
 </databaseChangeLog>
