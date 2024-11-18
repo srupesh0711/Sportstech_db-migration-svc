@@ -2431,4 +2431,14 @@
 			CREATE INDEX idx_health_file_data_activity_id ON health_file_data(activity_id);
 		</sql>
 	</changeSet>
+	
+	<changeSet id="1731924594-2" author="sanmitha">
+		<sql>
+			DROP INDEX IF EXISTS idx_version_history_user_activity_id,idx_firebase_token_user_activity_id,idx_game_pb_ride_data_ride_id,idx_login_history_user_activity_id;
+			CREATE INDEX idx_version_history_user_activity_id ON version_history(user_activity_id);
+			CREATE INDEX idx_firebase_token_user_activity_id ON firebase_token(user_activity_id);
+			CREATE INDEX idx_game_pb_ride_data_ride_id ON game_pb_ride_data(ride_id);
+			CREATE INDEX idx_login_history_user_activity_id ON login_history(user_activity_id);
+		</sql>
+	</changeSet>
 </databaseChangeLog>
