@@ -49,6 +49,25 @@
 						s.billing_cycle,
 						u.gender;
 		</createView>
-	</changeSet>	
+	</changeSet>
+
+	<changeSet id="1725452873-3" author="banchan">
+		<sql>
+			DROP INDEX IF EXISTS idx_ecnt_translation_id, idx_ecnt_equipment_category_id, idx_esnt_translation_id, idx_esnt_equipment_subcategory_id, idx_equipment_subcategory_equipment_category_id, idx_swes_equipment_subcategory_id, idx_swes_workout_id, idx_workout_tt_translation_id, idx_workout_tt_workout_id, idx_workout_history_workout_summary_id, idx_workout_history_subscription_id, idx_workout_history_workout_id, idx_workout_history_user_id;
+			CREATE INDEX idx_workout_history_user_id ON workout_history(user_id);
+			CREATE INDEX idx_workout_history_workout_id ON workout_history(workout_id);
+			CREATE INDEX idx_workout_history_subscription_id ON workout_history(subscription_id);
+			CREATE INDEX idx_workout_history_workout_summary_id ON workout_history(workout_summary_id);
+			CREATE INDEX idx_workout_tt_workout_id ON workout_title_translation(workout_id);
+			CREATE INDEX idx_workout_tt_translation_id ON workout_title_translation(translation_id);
+			CREATE INDEX idx_swes_workout_id ON supported_workout_equipment_subcategory(workout_id);
+			CREATE INDEX idx_swes_equipment_subcategory_id ON supported_workout_equipment_subcategory(equipment_subcategory_id);
+			CREATE INDEX idx_equipment_subcategory_equipment_category_id ON equipment_subcategory(equipment_category_id);
+			CREATE INDEX idx_esnt_equipment_subcategory_id ON equipment_subcategory_name_translation(equipment_subcategory_id);
+			CREATE INDEX idx_esnt_translation_id ON equipment_subcategory_name_translation(translation_id);
+			CREATE INDEX idx_ecnt_equipment_category_id ON equipment_category_name_translation(equipment_category_id);
+			CREATE INDEX idx_ecnt_translation_id ON equipment_category_name_translation(translation_id);
+		</sql>
+	</changeSet>
 
 </databaseChangeLog>
