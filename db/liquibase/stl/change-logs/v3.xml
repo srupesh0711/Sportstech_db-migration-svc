@@ -2474,12 +2474,12 @@
 	        <column name="workout_ids" type="VARCHAR(255)"/>
 	    </createTable>
 	
-	    <sql>
+	   <!-- <sql>
 	        INSERT INTO user_workout_mapping (user_id, workout_ids)
 	        SELECT user_id, STRING_AGG(DISTINCT workout_id::TEXT, ',') AS workout_ids
 	        FROM workout_history
 	        GROUP BY user_id;
-	    </sql>
+	    </sql>-->
 	</changeSet>
 	
 	<changeSet id="1731067947-1" author="moupriya">
@@ -2616,5 +2616,10 @@
 	   VALUES ('icon-vibration', (SELECT id FROM workout_activity_type WHERE value = 'VIBRATION'), (SELECT id FROM file WHERE name = 'VIBRATION'));
 	    </sql>
 	</changeSet>
+	
+	<changeSet id="1732006535-1" author="moupriya">
+      <modifyDataType tableName="user_workout_mapping" columnName="workout_ids" newDataType="TEXT"/>
+    </changeSet>
+
 	
 </databaseChangeLog>
