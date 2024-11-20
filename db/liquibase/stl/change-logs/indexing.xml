@@ -21,5 +21,12 @@
 			CREATE INDEX idx_groups_account_id ON groups(account_id);
 		</sql>
 	</changeSet>
+	
+	<changeSet id="1732005705-3" author="sanmitha">
+		<sql>
+			DROP INDEX IF EXISTS idx_workout_history_data_workout_hostory_id_elapsed_time;
+			CREATE INDEX idx_workout_history_data_workout_hostory_id_elapsed_time ON workout_history_data(workout_hostory_id,elapsed_time);
+		</sql>
+	</changeSet>
 
 </databaseChangeLog>
