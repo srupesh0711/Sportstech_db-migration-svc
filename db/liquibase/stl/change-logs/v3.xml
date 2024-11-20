@@ -2620,6 +2620,85 @@
 	<changeSet id="1732006535-1" author="moupriya">
       <modifyDataType tableName="user_workout_mapping" columnName="workout_ids" newDataType="TEXT"/>
     </changeSet>
+    
+    <changeSet id="1732009805-1" author="moupriya">
+		<modifyDataType tableName="user_workout_mapping" columnName="workout_ids" newDataType="BIGINT"/>
+	    <renameColumn tableName="user_workout_mapping" oldColumnName="workout_ids" newColumnName="workout_id" columnDataType="BIGINT"/>
+	
+	    <!-- Add foreign key constraint for 'user_id' -->
+	    <addForeignKeyConstraint
+	        baseTableName="user_workout_mapping"
+	        baseColumnNames="user_id"
+	        referencedTableName="users"
+	        referencedColumnNames="id"
+	        constraintName="fk_user_workout_mapping_user"
+	        onDelete="CASCADE"/>
+	
+	    <!-- Add foreign key constraint for 'workout_id' -->
+	    <addForeignKeyConstraint
+	        baseTableName="user_workout_mapping"
+	        baseColumnNames="workout_id"
+	        referencedTableName="workout"
+	        referencedColumnNames="id"
+	        constraintName="fk_user_workout_mapping_workout"
+	        onDelete="CASCADE"/>
+  	</changeSet>
+  	
+	<changeSet id="1730046835-2" author="moupriya">
+	    <!-- Remove the primary key constraint -->
+	    <dropPrimaryKey tableName="user_workout_mapping" constraintName="pk_user_workout_id"/>
+    </changeSet>
+    
+    <changeSet id="1730046835-3" author="moupriya">
+       <addUniqueConstraint
+        tableName="user_workout_mapping" 
+        columnNames="user_id, workout_id" 
+        constraintName="uq_user_workout_mapping_user_workout"/>
+    </changeSet>
+    
+    <changeSet id="1730046835-4" author="moupriya">
+		<sql>
+			INSERT INTO user_workout_mapping (user_id, workout_id) SELECT DISTINCT user_id, workout_id FROM workout_history;
+		</sql>
+	</changeSet>
+	
+	 <changeSet id="1730046835-5" author="moupriya">
+	    <sql>
+	        UPDATE translation
+	        SET text = 'ROWING'
+	        WHERE id IN (
+	            SELECT translation_id
+	            FROM workout_activity_type_display_name_translation
+	            WHERE workout_activity_type_id IN (
+	                SELECT id
+	                FROM workout_activity_type
+	                WHERE value = 'ROWING'
+	            )
+	        )
+	        AND language = 'en';
+	    </sql>
+	</changeSet>
+	
+	<changeSet id="1732099044-1" author="moupriya">
+	    <createSequence
+	            sequenceName="user_workout_mapping_id_sequence"
+	            dataType="BIGINT"
+	            incrementBy="1"
+	            minValue="1"
+	            maxValue="1000000000"
+	            startValue="1" />
+	    
+	    <addColumn tableName="user_workout_mapping">
+	        <column name="id" type="BIGINT" defaultValueSequenceNext="user_workout_mapping_id_sequence">
+	            <constraints nullable="false" primaryKey="true" primaryKeyName="pk_user_workout_mapping_id" />
+	        </column>
+	    </addColumn>
+	</changeSet>
 
+
+	
+	
+
+		  
 	
 </databaseChangeLog>
