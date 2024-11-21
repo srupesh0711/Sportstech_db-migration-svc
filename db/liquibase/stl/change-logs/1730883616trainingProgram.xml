@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+	xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+	xmlns:pro="http://www.liquibase.org/xml/ns/pro"
+	xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd
+						http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd
+						http://www.liquibase.org/xml/ns/pro http://www.liquibase.org/xml/ns/pro/liquibase-pro-latest.xsd">
+						
+	<changeSet author="asutosh" id="1730883616-1">
+		<addColumn tableName="training_programme">
+			<column name="user_id" type="BIGINT" />
+			<column name="status" type="VARCHAR2(50)" />
+			<column name="type" type="VARCHAR2(50)" />
+		</addColumn>
+		<addForeignKeyConstraint baseTableName="training_programme"
+			baseColumnNames="user_id"
+			constraintName="fk_user_id_user_ai_training_programme_data"
+			referencedTableName="users"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1730883616-2" author="asutosh">
+		<sql>
+			CREATE INDEX idx_training_programme_user_id ON training_programme(user_id);
+		</sql>
+	</changeSet>
+	
+</databaseChangeLog>
