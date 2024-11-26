@@ -2695,10 +2695,47 @@
 	    </addColumn>
 	</changeSet>
 
+	<changeSet id="1732187352-1" author="banchan">
+		<createTable tableName="banner_supported_content_access_sub_type">
+			<column name="banner_id" type="BIGINT" />
+			<column name="content_access_sub_type" type="VARCHAR2(64)" />
+		</createTable>
 
-	
-	
+		<addForeignKeyConstraint baseTableName="banner_supported_content_access_sub_type"
+								 baseColumnNames="banner_id"
+								 constraintName="fk_banner_id_banner_supported_content_access_sub_type"
+								 referencedTableName="banner"
+								 referencedColumnNames="id"
+								 onDelete="CASCADE" />
+	</changeSet>
 
-		  
-	
+	<changeSet id="1732187352-2" author="banchan">
+		<createTable tableName="banner_supported_client">
+			<column name="banner_id" type="BIGINT" />
+			<column name="client" type="VARCHAR2(64)" />
+		</createTable>
+
+		<addForeignKeyConstraint baseTableName="banner_supported_client"
+								 baseColumnNames="banner_id"
+								 constraintName="fk_banner_id_banner_supported_client"
+								 referencedTableName="banner"
+								 referencedColumnNames="id"
+								 onDelete="CASCADE" />
+
+		<addForeignKeyConstraint baseTableName="banner_supported_client"
+								 baseColumnNames="client"
+								 constraintName="fk_client_enum_banner_supported_client"
+								 referencedTableName="client_enum"
+								 referencedColumnNames="value"
+								 onDelete="SET NULL"
+								 onUpdate="CASCADE" />
+	</changeSet>
+
+	<changeSet id="1732187352-3" author="banchan">
+		<addColumn tableName="banner">
+			<column name="content_access_sub_type_search" type="TEXT" />
+			<column name="supported_client_search" type="TEXT" />
+		</addColumn>
+	</changeSet>
+
 </databaseChangeLog>
