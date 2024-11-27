@@ -28,5 +28,12 @@
 			CREATE INDEX idx_workout_history_data_workout_hostory_id_elapsed_time ON workout_history_data(workout_hostory_id,elapsed_time);
 		</sql>
 	</changeSet>
+	
+	<changeSet id="1732005705-4" author="sanmitha">
+		<sql>
+			DROP INDEX IF EXISTS idx_system_messages_code_scope_language;
+			CREATE INDEX idx_system_messages_code_scope_language ON system_messages(code,scope,language);
+		</sql>
+	</changeSet>
 
 </databaseChangeLog>
