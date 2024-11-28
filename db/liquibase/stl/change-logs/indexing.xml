@@ -36,4 +36,12 @@
 		</sql>
 	</changeSet>
 
+	<changeSet id="1732785914-1" author="banchan">
+		<sql>
+			DROP INDEX IF EXISTS idx_auto_config_workout_id, idx_auto_config_value_config_id;
+			CREATE INDEX idx_auto_config_workout_id ON workout_auto_adjust_config(workout_id);
+			CREATE INDEX idx_auto_config_value_config_id ON workout_auto_adjust_config_value(config_id);
+		</sql>
+	</changeSet>
+
 </databaseChangeLog>
