@@ -44,4 +44,12 @@
 		</sql>
 	</changeSet>
 
+	<changeSet id="1732785914-2" author="banchan">
+		<sql>
+			DROP INDEX IF EXISTS idx_eci_category_id, idx_esci_subcategory_id;
+			CREATE INDEX idx_eci_category_id ON equipment_category_image(equipment_category_id);
+			CREATE INDEX idx_esci_subcategory_id ON equipment_subcategory_image(equipment_subcategory_id);
+		</sql>
+	</changeSet>
+
 </databaseChangeLog>
