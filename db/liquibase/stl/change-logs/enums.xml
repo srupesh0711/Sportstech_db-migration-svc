@@ -16,5 +16,33 @@
 			path="../sql/client_enum_6.sql"
 			relativeToChangelogFile="true" splitStatements="false"/>
 	</changeSet>
+	
+	<changeSet id="1733210924-1" author="sanmitha">
+		  <sql>
+			UPDATE app_build_type_enum 
+			SET index = 5 
+			WHERE value = 'NETFLIX';
+	      </sql>
+	      <sql>
+	        INSERT INTO app_build_type_enum (value, display_name, description, index)
+	        VALUES ('PRIME_VIDEO', 'PrimeVideo', 'Prime video for streaming service', 6);
+	      </sql>
+	      <sql>
+	        INSERT INTO app_build_type_enum (value, display_name, description, index)
+	        VALUES ('DISNEY_PLUS', 'DisneyPlus', 'Disney Plus for streaming service', 6);
+	      </sql>
+	</changeSet>
+	
+	<changeSet id="1733210924-2" author="sanmitha">
+		  <sql>
+			UPDATE app_build_type_enum 
+			SET index = 7 
+			WHERE value = 'DISNEY_PLUS';
+	      </sql>
+	      <sql>
+	        INSERT INTO app_build_type_enum (value, display_name, description, index)
+	        VALUES ('AQUALITE', 'Aqualite', 'Water rower', 8);
+	      </sql>
+	</changeSet>
 
 </databaseChangeLog>
