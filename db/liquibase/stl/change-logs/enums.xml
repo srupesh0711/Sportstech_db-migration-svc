@@ -41,7 +41,7 @@
 	      </sql>
 	      <sql>
 	        INSERT INTO app_build_type_enum (value, display_name, description, index)
-	        VALUES ('AQUALITE', 'Aqualite', 'Water rower', 8);
+	        VALUES ('AQUAELITE', 'AquaElite', 'Water rower', 8);
 	      </sql>
 	</changeSet>
 
