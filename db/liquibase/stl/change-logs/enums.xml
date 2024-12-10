@@ -44,5 +44,12 @@
 	        VALUES ('AQUAELITE', 'AquaElite', 'Water rower', 8);
 	      </sql>
 	</changeSet>
+	
+	<changeSet id="1733820969-1" author="banchan">
+	      <sql>
+	        INSERT INTO app_build_type_enum (value, display_name, description, index)
+	        VALUES ('STL_FLAGSHIP', 'STL Flagship', 'STL for flagship devices', 9);
+	      </sql>
+	</changeSet>
 
 </databaseChangeLog>
