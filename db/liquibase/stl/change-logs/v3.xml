@@ -2738,4 +2738,15 @@
 		</addColumn>
 	</changeSet>
 
+	<changeSet id="1734002077-1" author="achri">
+		<addColumn tableName="workout_summary">
+			<column name="avg_oscillation" type="NUMERIC(12, 2)" />
+			<column name="avg_vibration" type="NUMERIC(12, 2)" />
+		</addColumn>
+		
+		<addColumn tableName="workout_history_data">
+			<column name="oscillation" type="BIGINT" />
+			<column name="vibration" type="BIGINT" />
+		</addColumn>
+	</changeSet>
 </databaseChangeLog>
