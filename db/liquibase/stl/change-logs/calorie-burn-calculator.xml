@@ -1,0 +1,203 @@
+<databaseChangeLog
+	xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+	xmlns:pro="http://www.liquibase.org/xml/ns/pro"
+	xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd
+						http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd
+						http://www.liquibase.org/xml/ns/pro http://www.liquibase.org/xml/ns/pro/liquibase-pro-latest.xsd">
+	
+	<changeSet id="1736319949-1" author="achri">
+		<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="met_value_lookup_running_sequence"
+			startValue="1" />
+
+		<createTable tableName="met_value_lookup_running">
+			<column name="id" type="BIGINT"
+					defaultValueSequenceNext="met_value_lookup_running_sequence">
+					<constraints nullable="false" primaryKey="true"
+						primaryKeyName="pk_met_value_lookup_running_id" />
+			</column>
+			<column name="incline" type="VARCHAR2(64)" />
+			<column name="met_3_km_per_hour" type="NUMERIC(12,2)" />
+			<column name="met_5_km_per_hour" type="NUMERIC(12,2)"/>
+			<column name="met_6_km_per_hour" type="NUMERIC(12,2)" />
+			<column name="equipment_category_id" type="BIGINT" />
+			
+			<column name="created_by" type="VARCHAR2(128)" />
+			<column name="created_date" type="TIMESTAMP" />
+			<column name="last_modified_by" type="VARCHAR2(128)"/>
+			<column name="last_modified_date" type="TIMESTAMP" />
+			<column name="version" type="INTEGER" defaultValue="0">
+				<constraints nullable="false"/>
+			</column>
+		</createTable>
+
+		<addForeignKeyConstraint baseTableName="met_value_lookup_running"
+			baseColumnNames="equipment_category_id"
+			constraintName="fk-met_value_lookup_running_eq_category"
+			referencedTableName="equipment_category"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1736319949-2" author="achri">
+		<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="met_value_lookup_walking_sequence"
+			startValue="1" />
+
+		<createTable tableName="met_value_lookup_walking">
+			<column name="id" type="BIGINT"
+					defaultValueSequenceNext="met_value_lookup_walking_sequence">
+					<constraints nullable="false" primaryKey="true"
+						primaryKeyName="pk_met_value_lookup_walking_id" />
+			</column>
+			<column name="incline" type="VARCHAR2(64)" />
+			<column name="met_3_km_per_hour" type="NUMERIC(12,2)" />
+			<column name="met_5_km_per_hour" type="NUMERIC(12,2)"/>
+			<column name="met_6_km_per_hour" type="NUMERIC(12,2)" />
+			<column name="equipment_category_id" type="BIGINT" />
+			
+			<column name="created_by" type="VARCHAR2(128)" />
+			<column name="created_date" type="TIMESTAMP" />
+			<column name="last_modified_by" type="VARCHAR2(128)"/>
+			<column name="last_modified_date" type="TIMESTAMP" />
+			<column name="version" type="INTEGER" defaultValue="0">
+				<constraints nullable="false"/>
+			</column>
+		</createTable>
+
+		<addForeignKeyConstraint baseTableName="met_value_lookup_walking"
+			baseColumnNames="equipment_category_id"
+			constraintName="fk-met_value_lookup_walking_eq_category"
+			referencedTableName="equipment_category"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1736319949-3" author="achri">
+		<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="met_value_lookup_cycling_sequence"
+			startValue="1" />
+
+		<createTable tableName="met_value_lookup_cycling">
+			<column name="id" type="BIGINT"
+					defaultValueSequenceNext="met_value_lookup_cycling_sequence">
+					<constraints nullable="false" primaryKey="true"
+						primaryKeyName="pk_met_value_lookup_cycling_id" />
+			</column>
+			<column name="resistance_level" type="VARCHAR2(64)" />
+			<column name="speed_in_km_per_hour" type="VARCHAR2(64)" />
+			<column name="light_effort" type="NUMERIC(12,2)" />
+			<column name="moderate_effort" type="NUMERIC(12,2)" />
+			<column name="high_effort" type="NUMERIC(12,2)"/>
+			<column name="intense_effort" type="NUMERIC(12,2)" />
+			<column name="equipment_category_id" type="BIGINT" />
+			
+			<column name="created_by" type="VARCHAR2(128)" />
+			<column name="created_date" type="TIMESTAMP" />
+			<column name="last_modified_by" type="VARCHAR2(128)"/>
+			<column name="last_modified_date" type="TIMESTAMP" />
+			<column name="version" type="INTEGER" defaultValue="0">
+				<constraints nullable="false"/>
+			</column>
+		</createTable>
+
+		<addForeignKeyConstraint baseTableName="met_value_lookup_cycling"
+			baseColumnNames="equipment_category_id"
+			constraintName="fk-met_value_lookup_cycling_eq_category"
+			referencedTableName="equipment_category"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1736319949-4" author="achri">
+		<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="met_value_lookup_rowing_sequence"
+			startValue="1" />
+
+		<createTable tableName="met_value_lookup_rowing">
+			<column name="id" type="BIGINT"
+					defaultValueSequenceNext="met_value_lookup_rowing_sequence">
+					<constraints nullable="false" primaryKey="true"
+						primaryKeyName="pk_met_value_lookup_rowing_id" />
+			</column>
+			<column name="resistance_level" type="VARCHAR2(64)" />
+			<column name="speed_in_km_per_hour" type="VARCHAR2(64)" />
+			<column name="light_effort" type="NUMERIC(12,2)" />
+			<column name="moderate_effort" type="NUMERIC(12,2)" />
+			<column name="high_effort" type="NUMERIC(12,2)"/>
+			<column name="intense_effort" type="NUMERIC(12,2)" />
+			<column name="equipment_category_id" type="BIGINT" />
+			
+			<column name="created_by" type="VARCHAR2(128)" />
+			<column name="created_date" type="TIMESTAMP" />
+			<column name="last_modified_by" type="VARCHAR2(128)"/>
+			<column name="last_modified_date" type="TIMESTAMP" />
+			<column name="version" type="INTEGER" defaultValue="0">
+				<constraints nullable="false"/>
+			</column>
+		</createTable>
+
+		<addForeignKeyConstraint baseTableName="met_value_lookup_rowing"
+			baseColumnNames="equipment_category_id"
+			constraintName="fk-met_value_lookup_rowing_eq_category"
+			referencedTableName="equipment_category"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1736319949-5" author="achri">
+		<renameColumn  
+            newColumnName="met_8_km_per_hour"  
+            oldColumnName="met_3_km_per_hour"   
+            schemaName="public"  
+            tableName="met_value_lookup_running"/>
+            
+        <renameColumn  
+            newColumnName="met_10_km_per_hour"  
+            oldColumnName="met_5_km_per_hour"   
+            schemaName="public"  
+            tableName="met_value_lookup_running"/>
+            
+        <renameColumn  
+            newColumnName="met_12_km_per_hour"  
+            oldColumnName="met_6_km_per_hour"   
+            schemaName="public"  
+            tableName="met_value_lookup_running"/>  
+	</changeSet>
+	
+	<changeSet id="1736319949-6" author="achri">
+		<dropColumn tableName="met_value_lookup_running">
+			<column name="equipment_category_id"></column>
+		</dropColumn>
+		
+		<dropColumn tableName="met_value_lookup_walking">
+			<column name="equipment_category_id"></column>
+		</dropColumn>
+		
+		<dropColumn tableName="met_value_lookup_cycling">
+			<column name="equipment_category_id"></column>
+		</dropColumn>
+		
+		<dropColumn tableName="met_value_lookup_rowing">
+			<column name="equipment_category_id"></column>
+		</dropColumn>
+	</changeSet>
+</databaseChangeLog>
