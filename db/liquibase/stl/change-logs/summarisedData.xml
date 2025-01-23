@@ -1,0 +1,1856 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+	xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+	xmlns:pro="http://www.liquibase.org/xml/ns/pro"
+	xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd
+						http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd
+						http://www.liquibase.org/xml/ns/pro http://www.liquibase.org/xml/ns/pro/liquibase-pro-latest.xsd">
+
+	<changeSet id="1733383635-1" author="sanmitha">
+		<!-- Create Sequence-->
+		<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="hourly_summarised_health_file_data_sequence"
+			startValue="1" />
+
+		<!-- Create Table-->
+		<createTable tableName="hourly_summarised_health_file_data">
+			<column name="id" type="BIGINT"
+					defaultValueSequenceNext="hourly_summarised_health_file_data_sequence">
+					<constraints nullable="false" primaryKey="true"
+						primaryKeyName="pk_hourly_summarised_health_file_data_id" />
+			</column>
+			<column name="created_by" type="VARCHAR2(128)" />
+			<column name="created_date" type="TIMESTAMP" />
+			<column name="last_modified_by" type="VARCHAR2(128)"/>
+			<column name="last_modified_date" type="TIMESTAMP" />
+			<column name="version" type="INTEGER" defaultValue="0">
+				<constraints nullable="false"/>
+			</column>
+			<column name="user_id" type="BIGINT"/>
+			<column name="local_date_time" type="TIMESTAMP WITHOUT TIME ZONE"/>
+			<column name="duration" type="BIGINT" />
+			<column name="steps" type="BIGINT" />
+			<column name="calories" type="BIGINT" />
+			<column name="distance" type="NUMERIC(12,2)" />
+			<column name="heart_rate" type="BIGINT" />
+			<column name="heart_rate_variability" type="BIGINT" />
+			<column name="resting_heart_rate" type="BIGINT" />
+			<column name="sleep" type="NUMERIC(12,2)" />
+			<column name="BMI" type="NUMERIC(12,2)" />
+			<column name="weight" type="NUMERIC(12,2)" />
+		</createTable>
+
+		<!-- Link to user-->
+		<addForeignKeyConstraint baseTableName="hourly_summarised_health_file_data"
+			baseColumnNames="user_id"
+			constraintName="fk-hourly_summarised_health_file_data-user_id"
+			referencedTableName="users"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1733383635-2" author="sanmitha">
+		<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="daily_summarised_health_file_data_sequence"
+			startValue="1" />
+
+		<createTable tableName="daily_summarised_health_file_data">
+			<column name="id" type="BIGINT"
+					defaultValueSequenceNext="daily_summarised_health_file_data_sequence">
+					<constraints nullable="false" primaryKey="true"
+						primaryKeyName="pk_daily_summarised_health_file_data_id" />
+			</column>
+			<column name="created_by" type="VARCHAR2(128)" />
+			<column name="created_date" type="TIMESTAMP" />
+			<column name="last_modified_by" type="VARCHAR2(128)"/>
+			<column name="last_modified_date" type="TIMESTAMP" />
+			<column name="version" type="INTEGER" defaultValue="0">
+				<constraints nullable="false"/>
+			</column>
+			<column name="user_id" type="BIGINT"/>
+			<column name="local_date_time" type="TIMESTAMP WITHOUT TIME ZONE"/>
+			<column name="duration" type="BIGINT" />
+			<column name="steps" type="BIGINT" />
+			<column name="calories" type="BIGINT" />
+			<column name="distance" type="NUMERIC(12,2)" />
+			<column name="heart_rate" type="BIGINT" />
+			<column name="heart_rate_variability" type="BIGINT" />
+			<column name="resting_heart_rate" type="BIGINT" />
+			<column name="sleep" type="NUMERIC(12,2)" />
+			<column name="BMI" type="NUMERIC(12,2)" />
+			<column name="weight" type="NUMERIC(12,2)" />
+		</createTable>
+
+		<!-- Link to user-->
+		<addForeignKeyConstraint baseTableName="daily_summarised_health_file_data"
+			baseColumnNames="user_id"
+			constraintName="fk-daily_summarised_health_file_data-user_id"
+			referencedTableName="users"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1733422900-1" author="sanmitha">
+		<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="minutely_summarised_health_file_data_sequence"
+			startValue="1" />
+ 
+		<createTable tableName="minutely_summarised_health_file_data">
+			<column name="id" type="BIGINT"
+					defaultValueSequenceNext="minutely_summarised_health_file_data_sequence">
+					<constraints nullable="false" primaryKey="true"
+						primaryKeyName="pk_minutely_summarised_health_file_data_id" />
+			</column>
+			<column name="created_by" type="VARCHAR2(128)" />
+			<column name="created_date" type="TIMESTAMP" />
+			<column name="last_modified_by" type="VARCHAR2(128)"/>
+			<column name="last_modified_date" type="TIMESTAMP" />
+			<column name="version" type="INTEGER" defaultValue="0">
+				<constraints nullable="false"/>
+			</column>
+			<column name="user_id" type="BIGINT"/>
+			<column name="local_date_time" type="TIMESTAMP WITHOUT TIME ZONE"/>
+			<column name="duration" type="BIGINT" />
+			<column name="steps" type="BIGINT" />
+			<column name="calories" type="BIGINT" />
+			<column name="distance" type="NUMERIC(12,2)" />
+			<column name="heart_rate" type="BIGINT" />
+			<column name="heart_rate_variability" type="BIGINT" />
+			<column name="resting_heart_rate" type="BIGINT" />
+			<column name="sleep" type="NUMERIC(12,2)" />
+			<column name="BMI" type="NUMERIC(12,2)" />
+			<column name="weight" type="NUMERIC(12,2)" />
+		</createTable>
+ 
+		<!-- Link to user-->
+		<addForeignKeyConstraint baseTableName="minutely_summarised_health_file_data"
+			baseColumnNames="user_id"
+			constraintName="fk-minutely_summarised_health_file_data-user_id"
+			referencedTableName="users"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	<changeSet id="1733422900-2" author="sanmitha">
+		<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="daily_health_app_data_sequence"
+			startValue="1" />
+ 
+		<createTable tableName="daily_health_app_data">
+			<column name="id" type="BIGINT"
+					defaultValueSequenceNext="daily_health_app_data_sequence">
+					<constraints nullable="false" primaryKey="true"
+						primaryKeyName="pk_daily_health_app_data_id" />
+			</column>
+			<column name="created_by" type="VARCHAR2(128)" />
+			<column name="created_date" type="TIMESTAMP" />
+			<column name="last_modified_by" type="VARCHAR2(128)"/>
+			<column name="last_modified_date" type="TIMESTAMP" />
+			<column name="version" type="INTEGER" defaultValue="0">
+				<constraints nullable="false"/>
+			</column>
+			<column name="user_id" type="BIGINT"/>
+			<column name="local_date_time" type="TIMESTAMP WITHOUT TIME ZONE"/>
+			<column name="duration" type="BIGINT" />
+			<column name="steps" type="BIGINT" />
+			<column name="calories" type="BIGINT" />
+			<column name="distance" type="NUMERIC(12,2)" />
+			<column name="heart_rate" type="BIGINT" />
+			<column name="heart_rate_variability" type="BIGINT" />
+			<column name="resting_heart_rate" type="BIGINT" />
+			<column name="sleep" type="NUMERIC(12,2)" />
+			<column name="BMI" type="NUMERIC(12,2)" />
+			<column name="weight" type="NUMERIC(12,2)" />
+		</createTable>
+ 
+		<!-- Link to user-->
+		<addForeignKeyConstraint baseTableName="daily_health_app_data"
+			baseColumnNames="user_id"
+			constraintName="fk-daily_health_app_data-user_id"
+			referencedTableName="users"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1733422900-3" author="sanmitha">
+		<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="daily_internal_data_sequence"
+			startValue="1" />
+ 
+		<createTable tableName="daily_internal_data">
+			<column name="id" type="BIGINT"
+					defaultValueSequenceNext="daily_internal_data_sequence">
+					<constraints nullable="false" primaryKey="true"
+						primaryKeyName="pk_daily_internal_data_id" />
+			</column>
+			<column name="created_by" type="VARCHAR2(128)" />
+			<column name="created_date" type="TIMESTAMP" />
+			<column name="last_modified_by" type="VARCHAR2(128)"/>
+			<column name="last_modified_date" type="TIMESTAMP" />
+			<column name="version" type="INTEGER" defaultValue="0">
+				<constraints nullable="false"/>
+			</column>
+			<column name="user_id" type="BIGINT"/>
+			<column name="local_date_time" type="TIMESTAMP WITHOUT TIME ZONE"/>
+			<column name="duration" type="BIGINT" />
+			<column name="steps" type="BIGINT" />
+			<column name="calories" type="BIGINT" />
+			<column name="distance" type="NUMERIC(12,2)" />
+			<column name="heart_rate" type="BIGINT" />
+			<column name="heart_rate_variability" type="BIGINT" />
+			<column name="resting_heart_rate" type="BIGINT" />
+			<column name="sleep" type="NUMERIC(12,2)" />
+			<column name="BMI" type="NUMERIC(12,2)" />
+			<column name="weight" type="NUMERIC(12,2)" />
+		</createTable>
+ 
+		<!-- Link to user-->
+		<addForeignKeyConstraint baseTableName="daily_internal_data"
+			baseColumnNames="user_id"
+			constraintName="fk-daily_internal_data-user_id"
+			referencedTableName="users"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	<changeSet id="1733422900-4" author="sanmitha">
+		<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="daily_wearables_data_sequence"
+			startValue="1" />
+ 
+		<createTable tableName="daily_wearables_data">
+			<column name="id" type="BIGINT"
+					defaultValueSequenceNext="daily_wearables_data_sequence">
+					<constraints nullable="false" primaryKey="true"
+						primaryKeyName="pk_daily_wearables_data_id" />
+			</column>
+			<column name="created_by" type="VARCHAR2(128)" />
+			<column name="created_date" type="TIMESTAMP" />
+			<column name="last_modified_by" type="VARCHAR2(128)"/>
+			<column name="last_modified_date" type="TIMESTAMP" />
+			<column name="version" type="INTEGER" defaultValue="0">
+				<constraints nullable="false"/>
+			</column>
+			<column name="user_id" type="BIGINT"/>
+			<column name="local_date_time" type="TIMESTAMP WITHOUT TIME ZONE"/>
+			<column name="duration" type="BIGINT" />
+			<column name="steps" type="BIGINT" />
+			<column name="calories" type="BIGINT" />
+			<column name="distance" type="NUMERIC(12,2)" />
+			<column name="heart_rate" type="BIGINT" />
+			<column name="heart_rate_variability" type="BIGINT" />
+			<column name="resting_heart_rate" type="BIGINT" />
+			<column name="sleep" type="NUMERIC(12,2)" />
+			<column name="BMI" type="NUMERIC(12,2)" />
+			<column name="weight" type="NUMERIC(12,2)" />
+		</createTable>
+ 
+		<!-- Link to user-->
+		<addForeignKeyConstraint baseTableName="daily_wearables_data"
+			baseColumnNames="user_id"
+			constraintName="fk-daily_wearables_data-user_id"
+			referencedTableName="users"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	    <changeSet id="1733422900-5" author="sanmitha">
+		<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="hourly_health_app_data_sequence"
+			startValue="1" />
+ 
+		<createTable tableName="hourly_health_app_data">
+			<column name="id" type="BIGINT"
+					defaultValueSequenceNext="hourly_health_app_data_sequence">
+					<constraints nullable="false" primaryKey="true"
+						primaryKeyName="pk_hourly_health_app_data_id" />
+			</column>
+			<column name="created_by" type="VARCHAR2(128)" />
+			<column name="created_date" type="TIMESTAMP" />
+			<column name="last_modified_by" type="VARCHAR2(128)"/>
+			<column name="last_modified_date" type="TIMESTAMP" />
+			<column name="version" type="INTEGER" defaultValue="0">
+				<constraints nullable="false"/>
+			</column>
+			<column name="user_id" type="BIGINT"/>
+			<column name="local_date_time" type="TIMESTAMP WITHOUT TIME ZONE"/>
+			<column name="duration" type="BIGINT" />
+			<column name="steps" type="BIGINT" />
+			<column name="calories" type="BIGINT" />
+			<column name="distance" type="NUMERIC(12,2)" />
+			<column name="heart_rate" type="BIGINT" />
+			<column name="heart_rate_variability" type="BIGINT" />
+			<column name="resting_heart_rate" type="BIGINT" />
+			<column name="sleep" type="NUMERIC(12,2)" />
+			<column name="BMI" type="NUMERIC(12,2)" />
+			<column name="weight" type="NUMERIC(12,2)" />
+		</createTable>
+ 
+		<!-- Link to user-->
+		<addForeignKeyConstraint baseTableName="hourly_health_app_data"
+			baseColumnNames="user_id"
+			constraintName="fk-hourly_health_app_data-user_id"
+			referencedTableName="users"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1733422900-6" author="sanmitha">
+		<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="hourly_internal_data_sequence"
+			startValue="1" />
+ 
+		<createTable tableName="hourly_internal_data">
+			<column name="id" type="BIGINT"
+					defaultValueSequenceNext="hourly_internal_data_sequence">
+					<constraints nullable="false" primaryKey="true"
+						primaryKeyName="pk_hourly_internal_data_id" />
+			</column>
+			<column name="created_by" type="VARCHAR2(128)" />
+			<column name="created_date" type="TIMESTAMP" />
+			<column name="last_modified_by" type="VARCHAR2(128)"/>
+			<column name="last_modified_date" type="TIMESTAMP" />
+			<column name="version" type="INTEGER" defaultValue="0">
+				<constraints nullable="false"/>
+			</column>
+			<column name="user_id" type="BIGINT"/>
+			<column name="local_date_time" type="TIMESTAMP WITHOUT TIME ZONE"/>
+			<column name="duration" type="BIGINT" />
+			<column name="steps" type="BIGINT" />
+			<column name="calories" type="BIGINT" />
+			<column name="distance" type="NUMERIC(12,2)" />
+			<column name="heart_rate" type="BIGINT" />
+			<column name="heart_rate_variability" type="BIGINT" />
+			<column name="resting_heart_rate" type="BIGINT" />
+			<column name="sleep" type="NUMERIC(12,2)" />
+			<column name="BMI" type="NUMERIC(12,2)" />
+			<column name="weight" type="NUMERIC(12,2)" />
+		</createTable>
+ 
+		<!-- Link to user-->
+		<addForeignKeyConstraint baseTableName="hourly_internal_data"
+			baseColumnNames="user_id"
+			constraintName="fk-hourly_internal_data-user_id"
+			referencedTableName="users"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	    <changeSet id="1733422900-7" author="sanmitha">
+		<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="hourly_wearables_data_sequence"
+			startValue="1" />
+ 
+		<createTable tableName="hourly_wearables_data">
+			<column name="id" type="BIGINT"
+					defaultValueSequenceNext="hourly_wearables_data_sequence">
+					<constraints nullable="false" primaryKey="true"
+						primaryKeyName="pk_hourly_wearables_data_id" />
+			</column>
+			<column name="created_by" type="VARCHAR2(128)" />
+			<column name="created_date" type="TIMESTAMP" />
+			<column name="last_modified_by" type="VARCHAR2(128)"/>
+			<column name="last_modified_date" type="TIMESTAMP" />
+			<column name="version" type="INTEGER" defaultValue="0">
+				<constraints nullable="false"/>
+			</column>
+			<column name="user_id" type="BIGINT"/>
+			<column name="local_date_time" type="TIMESTAMP WITHOUT TIME ZONE"/>
+			<column name="duration" type="BIGINT" />
+			<column name="steps" type="BIGINT" />
+			<column name="calories" type="BIGINT" />
+			<column name="distance" type="NUMERIC(12,2)" />
+			<column name="heart_rate" type="BIGINT" />
+			<column name="heart_rate_variability" type="BIGINT" />
+			<column name="resting_heart_rate" type="BIGINT" />
+			<column name="sleep" type="NUMERIC(12,2)" />
+			<column name="BMI" type="NUMERIC(12,2)" />
+			<column name="weight" type="NUMERIC(12,2)" />
+		</createTable>
+ 
+		<!-- Link to user-->
+		<addForeignKeyConstraint baseTableName="hourly_wearables_data"
+			baseColumnNames="user_id"
+			constraintName="fk-hourly_wearables_data-user_id"
+			referencedTableName="users"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1733422900-8" author="sanmitha">
+		<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="minutely_health_app_data_sequence"
+			startValue="1" />
+ 
+		<createTable tableName="minutely_health_app_data">
+			<column name="id" type="BIGINT"
+					defaultValueSequenceNext="minutely_health_app_data_sequence">
+					<constraints nullable="false" primaryKey="true"
+						primaryKeyName="pk_minutely_health_app_data_id" />
+			</column>
+			<column name="created_by" type="VARCHAR2(128)" />
+			<column name="created_date" type="TIMESTAMP" />
+			<column name="last_modified_by" type="VARCHAR2(128)"/>
+			<column name="last_modified_date" type="TIMESTAMP" />
+			<column name="version" type="INTEGER" defaultValue="0">
+				<constraints nullable="false"/>
+			</column>
+			<column name="user_id" type="BIGINT"/>
+			<column name="local_date_time" type="TIMESTAMP WITHOUT TIME ZONE"/>
+			<column name="duration" type="BIGINT" />
+			<column name="steps" type="BIGINT" />
+			<column name="calories" type="BIGINT" />
+			<column name="distance" type="NUMERIC(12,2)" />
+			<column name="heart_rate" type="BIGINT" />
+			<column name="heart_rate_variability" type="BIGINT" />
+			<column name="resting_heart_rate" type="BIGINT" />
+			<column name="sleep" type="NUMERIC(12,2)" />
+			<column name="BMI" type="NUMERIC(12,2)" />
+			<column name="weight" type="NUMERIC(12,2)" />
+		</createTable>
+ 
+		<!-- Link to user-->
+		<addForeignKeyConstraint baseTableName="minutely_health_app_data"
+			baseColumnNames="user_id"
+			constraintName="fk-minutely_health_app_data-user_id"
+			referencedTableName="users"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1733422900-9" author="sanmitha">
+		<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="minutely_internal_data_sequence"
+			startValue="1" />
+ 
+		<createTable tableName="minutely_internal_data">
+			<column name="id" type="BIGINT"
+					defaultValueSequenceNext="minutely_internal_data_sequence">
+					<constraints nullable="false" primaryKey="true"
+						primaryKeyName="pk_minutely_internal_data_id" />
+			</column>
+			<column name="created_by" type="VARCHAR2(128)" />
+			<column name="created_date" type="TIMESTAMP" />
+			<column name="last_modified_by" type="VARCHAR2(128)"/>
+			<column name="last_modified_date" type="TIMESTAMP" />
+			<column name="version" type="INTEGER" defaultValue="0">
+				<constraints nullable="false"/>
+			</column>
+			<column name="user_id" type="BIGINT"/>
+			<column name="local_date_time" type="TIMESTAMP WITHOUT TIME ZONE"/>
+			<column name="duration" type="BIGINT" />
+			<column name="steps" type="BIGINT" />
+			<column name="calories" type="BIGINT" />
+			<column name="distance" type="NUMERIC(12,2)" />
+			<column name="heart_rate" type="BIGINT" />
+			<column name="heart_rate_variability" type="BIGINT" />
+			<column name="resting_heart_rate" type="BIGINT" />
+			<column name="sleep" type="NUMERIC(12,2)" />
+			<column name="BMI" type="NUMERIC(12,2)" />
+			<column name="weight" type="NUMERIC(12,2)" />
+		</createTable>
+ 
+		<!-- Link to user-->
+		<addForeignKeyConstraint baseTableName="minutely_internal_data"
+			baseColumnNames="user_id"
+			constraintName="fk-minutely_internal_data-user_id"
+			referencedTableName="users"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+ 
+<changeSet id="1733422900-10" author="sanmitha">
+		<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="minutely_wearables_data_sequence"
+			startValue="1" />
+ 
+		<createTable tableName="minutely_wearables_data">
+			<column name="id" type="BIGINT"
+					defaultValueSequenceNext="minutely_wearables_data_sequence">
+					<constraints nullable="false" primaryKey="true"
+						primaryKeyName="pk_minutely_wearables_data_id" />
+			</column>
+			<column name="created_by" type="VARCHAR2(128)" />
+			<column name="created_date" type="TIMESTAMP" />
+			<column name="last_modified_by" type="VARCHAR2(128)"/>
+			<column name="last_modified_date" type="TIMESTAMP" />
+			<column name="version" type="INTEGER" defaultValue="0">
+				<constraints nullable="false"/>
+			</column>
+			<column name="user_id" type="BIGINT"/>
+			<column name="local_date_time" type="TIMESTAMP WITHOUT TIME ZONE"/>
+			<column name="duration" type="BIGINT" />
+			<column name="steps" type="BIGINT" />
+			<column name="calories" type="BIGINT" />
+			<column name="distance" type="NUMERIC(12,2)" />
+			<column name="heart_rate" type="BIGINT" />
+			<column name="heart_rate_variability" type="BIGINT" />
+			<column name="resting_heart_rate" type="BIGINT" />
+			<column name="sleep" type="NUMERIC(12,2)" />
+			<column name="BMI" type="NUMERIC(12,2)" />
+			<column name="weight" type="NUMERIC(12,2)" />
+		</createTable>
+ 
+		<!-- Link to user-->
+		<addForeignKeyConstraint baseTableName="minutely_wearables_data"
+			baseColumnNames="user_id"
+			constraintName="fk-minutely_wearables_data-user_id"
+			referencedTableName="users"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+ 
+	
+	<changeSet id="1733834167-1" author="moupriya">
+		<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="weekly_health_app_data_sequence"
+			startValue="1" />
+
+		<createTable tableName="weekly_health_app_data">
+			<column name="id" type="BIGINT"
+					defaultValueSequenceNext="weekly_health_app_data_sequence">
+					<constraints nullable="false" primaryKey="true"
+						primaryKeyName="pk_weekly_health_app_data_id" />
+			</column>
+			<column name="created_by" type="VARCHAR2(128)" />
+			<column name="created_date" type="TIMESTAMP" />
+			<column name="last_modified_by" type="VARCHAR2(128)"/>
+			<column name="last_modified_date" type="TIMESTAMP" />
+			<column name="version" type="INTEGER" defaultValue="0">
+				<constraints nullable="false"/>
+			</column>
+			<column name="user_id" type="BIGINT"/>
+			<column name="local_date_time" type="TIMESTAMP WITHOUT TIME ZONE"/>
+			<column name="duration" type="BIGINT" />
+			<column name="steps" type="BIGINT" />
+			<column name="calories" type="BIGINT" />
+			<column name="distance" type="NUMERIC(12,2)" />
+			<column name="heart_rate" type="BIGINT" />
+			<column name="heart_rate_variability" type="BIGINT" />
+			<column name="resting_heart_rate" type="BIGINT" />
+			<column name="sleep" type="NUMERIC(12,2)" />
+			<column name="BMI" type="NUMERIC(12,2)" />
+			<column name="weight" type="NUMERIC(12,2)" />
+		</createTable>
+
+		<!-- Link to user-->
+		<addForeignKeyConstraint baseTableName="weekly_health_app_data"
+			baseColumnNames="user_id"
+			constraintName="fk-weekly_health_app_data-user_id"
+			referencedTableName="users"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1733834167-2" author="moupriya">
+		<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="weekly_internal_data_sequence"
+			startValue="1" />
+
+		<createTable tableName="weekly_internal_data">
+			<column name="id" type="BIGINT"
+					defaultValueSequenceNext="weekly_internal_data_sequence">
+					<constraints nullable="false" primaryKey="true"
+						primaryKeyName="pk_weekly_internal_data_id" />
+			</column>
+			<column name="created_by" type="VARCHAR2(128)" />
+			<column name="created_date" type="TIMESTAMP" />
+			<column name="last_modified_by" type="VARCHAR2(128)"/>
+			<column name="last_modified_date" type="TIMESTAMP" />
+			<column name="version" type="INTEGER" defaultValue="0">
+				<constraints nullable="false"/>
+			</column>
+			<column name="user_id" type="BIGINT"/>
+			<column name="local_date_time" type="TIMESTAMP WITHOUT TIME ZONE"/>
+			<column name="duration" type="BIGINT" />
+			<column name="steps" type="BIGINT" />
+			<column name="calories" type="BIGINT" />
+			<column name="distance" type="NUMERIC(12,2)" />
+			<column name="heart_rate" type="BIGINT" />
+			<column name="heart_rate_variability" type="BIGINT" />
+			<column name="resting_heart_rate" type="BIGINT" />
+			<column name="sleep" type="NUMERIC(12,2)" />
+			<column name="BMI" type="NUMERIC(12,2)" />
+			<column name="weight" type="NUMERIC(12,2)" />
+		</createTable>
+
+		<!-- Link to user-->
+		<addForeignKeyConstraint baseTableName="weekly_internal_data"
+			baseColumnNames="user_id"
+			constraintName="fk-weekly_internal_data-user_id"
+			referencedTableName="users"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	    <changeSet id="1733834167-3" author="moupriya">
+		<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="weekly_wearables_data_sequence"
+			startValue="1" />
+
+		<createTable tableName="weekly_wearables_data">
+			<column name="id" type="BIGINT"
+					defaultValueSequenceNext="weekly_wearables_data_sequence">
+					<constraints nullable="false" primaryKey="true"
+						primaryKeyName="pk_weekly_wearables_data_id" />
+			</column>
+			<column name="created_by" type="VARCHAR2(128)" />
+			<column name="created_date" type="TIMESTAMP" />
+			<column name="last_modified_by" type="VARCHAR2(128)"/>
+			<column name="last_modified_date" type="TIMESTAMP" />
+			<column name="version" type="INTEGER" defaultValue="0">
+				<constraints nullable="false"/>
+			</column>
+			<column name="user_id" type="BIGINT"/>
+			<column name="local_date_time" type="TIMESTAMP WITHOUT TIME ZONE"/>
+			<column name="duration" type="BIGINT" />
+			<column name="steps" type="BIGINT" />
+			<column name="calories" type="BIGINT" />
+			<column name="distance" type="NUMERIC(12,2)" />
+			<column name="heart_rate" type="BIGINT" />
+			<column name="heart_rate_variability" type="BIGINT" />
+			<column name="resting_heart_rate" type="BIGINT" />
+			<column name="sleep" type="NUMERIC(12,2)" />
+			<column name="BMI" type="NUMERIC(12,2)" />
+			<column name="weight" type="NUMERIC(12,2)" />
+		</createTable>
+
+		<!-- Link to user-->
+		<addForeignKeyConstraint baseTableName="weekly_wearables_data"
+			baseColumnNames="user_id"
+			constraintName="fk-weekly_wearables_data-user_id"
+			referencedTableName="users"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1733835378-1" author="moupriya">
+		<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="monthly_health_app_data_sequence"
+			startValue="1" />
+
+		<createTable tableName="monthly_health_app_data">
+			<column name="id" type="BIGINT"
+					defaultValueSequenceNext="monthly_health_app_data_sequence">
+					<constraints nullable="false" primaryKey="true"
+						primaryKeyName="pk_monthly_health_app_data_id" />
+			</column>
+			<column name="created_by" type="VARCHAR2(128)" />
+			<column name="created_date" type="TIMESTAMP" />
+			<column name="last_modified_by" type="VARCHAR2(128)"/>
+			<column name="last_modified_date" type="TIMESTAMP" />
+			<column name="version" type="INTEGER" defaultValue="0">
+				<constraints nullable="false"/>
+			</column>
+			<column name="user_id" type="BIGINT"/>
+			<column name="local_date_time" type="TIMESTAMP WITHOUT TIME ZONE"/>
+			<column name="duration" type="BIGINT" />
+			<column name="steps" type="BIGINT" />
+			<column name="calories" type="BIGINT" />
+			<column name="distance" type="NUMERIC(12,2)" />
+			<column name="heart_rate" type="BIGINT" />
+			<column name="heart_rate_variability" type="BIGINT" />
+			<column name="resting_heart_rate" type="BIGINT" />
+			<column name="sleep" type="NUMERIC(12,2)" />
+			<column name="BMI" type="NUMERIC(12,2)" />
+			<column name="weight" type="NUMERIC(12,2)" />
+		</createTable>
+
+		<!-- Link to user-->
+		<addForeignKeyConstraint baseTableName="monthly_health_app_data"
+			baseColumnNames="user_id"
+			constraintName="fk-monthly_health_app_data-user_id"
+			referencedTableName="users"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1733835378-2" author="moupriya">
+		<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="monthly_internal_data_sequence"
+			startValue="1" />
+
+		<createTable tableName="monthly_internal_data">
+			<column name="id" type="BIGINT"
+					defaultValueSequenceNext="monthly_internal_data_sequence">
+					<constraints nullable="false" primaryKey="true"
+						primaryKeyName="pk_monthly_internal_data_id" />
+			</column>
+			<column name="created_by" type="VARCHAR2(128)" />
+			<column name="created_date" type="TIMESTAMP" />
+			<column name="last_modified_by" type="VARCHAR2(128)"/>
+			<column name="last_modified_date" type="TIMESTAMP" />
+			<column name="version" type="INTEGER" defaultValue="0">
+				<constraints nullable="false"/>
+			</column>
+			<column name="user_id" type="BIGINT"/>
+			<column name="local_date_time" type="TIMESTAMP WITHOUT TIME ZONE"/>
+			<column name="duration" type="BIGINT" />
+			<column name="steps" type="BIGINT" />
+			<column name="calories" type="BIGINT" />
+			<column name="distance" type="NUMERIC(12,2)" />
+			<column name="heart_rate" type="BIGINT" />
+			<column name="heart_rate_variability" type="BIGINT" />
+			<column name="resting_heart_rate" type="BIGINT" />
+			<column name="sleep" type="NUMERIC(12,2)" />
+			<column name="BMI" type="NUMERIC(12,2)" />
+			<column name="weight" type="NUMERIC(12,2)" />
+		</createTable>
+
+		<!-- Link to user-->
+		<addForeignKeyConstraint baseTableName="monthly_internal_data"
+			baseColumnNames="user_id"
+			constraintName="fk-monthly_internal_data-user_id"
+			referencedTableName="users"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	    <changeSet id="1733835378-3" author="moupriya">
+		<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="monthly_wearables_data_sequence"
+			startValue="1" />
+
+		<createTable tableName="monthly_wearables_data">
+			<column name="id" type="BIGINT"
+					defaultValueSequenceNext="monthly_wearables_data_sequence">
+					<constraints nullable="false" primaryKey="true"
+						primaryKeyName="pk_monthly_wearables_data_id" />
+			</column>
+			<column name="created_by" type="VARCHAR2(128)" />
+			<column name="created_date" type="TIMESTAMP" />
+			<column name="last_modified_by" type="VARCHAR2(128)"/>
+			<column name="last_modified_date" type="TIMESTAMP" />
+			<column name="version" type="INTEGER" defaultValue="0">
+				<constraints nullable="false"/>
+			</column>
+			<column name="user_id" type="BIGINT"/>
+			<column name="local_date_time" type="TIMESTAMP WITHOUT TIME ZONE"/>
+			<column name="duration" type="BIGINT" />
+			<column name="steps" type="BIGINT" />
+			<column name="calories" type="BIGINT" />
+			<column name="distance" type="NUMERIC(12,2)" />
+			<column name="heart_rate" type="BIGINT" />
+			<column name="heart_rate_variability" type="BIGINT" />
+			<column name="resting_heart_rate" type="BIGINT" />
+			<column name="sleep" type="NUMERIC(12,2)" />
+			<column name="BMI" type="NUMERIC(12,2)" />
+			<column name="weight" type="NUMERIC(12,2)" />
+		</createTable>
+
+		<!-- Link to user-->
+		<addForeignKeyConstraint baseTableName="monthly_wearables_data"
+			baseColumnNames="user_id"
+			constraintName="fk-monthly_wearables_data-user_id"
+			referencedTableName="users"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1733838279-1" author="moupriya">
+		<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="monthly_summarised_health_file_data_sequence"
+			startValue="1" />
+
+		<createTable tableName="monthly_summarised_health_file_data">
+			<column name="id" type="BIGINT"
+					defaultValueSequenceNext="monthly_summarised_health_file_data_sequence">
+					<constraints nullable="false" primaryKey="true"
+						primaryKeyName="pk_monthly_summarised_health_file_data_id" />
+			</column>
+			<column name="created_by" type="VARCHAR2(128)" />
+			<column name="created_date" type="TIMESTAMP" />
+			<column name="last_modified_by" type="VARCHAR2(128)"/>
+			<column name="last_modified_date" type="TIMESTAMP" />
+			<column name="version" type="INTEGER" defaultValue="0">
+				<constraints nullable="false"/>
+			</column>
+			<column name="user_id" type="BIGINT"/>
+			<column name="local_date_time" type="TIMESTAMP WITHOUT TIME ZONE"/>
+			<column name="duration" type="BIGINT" />
+			<column name="steps" type="BIGINT" />
+			<column name="calories" type="BIGINT" />
+			<column name="distance" type="NUMERIC(12,2)" />
+			<column name="heart_rate" type="BIGINT" />
+			<column name="heart_rate_variability" type="BIGINT" />
+			<column name="resting_heart_rate" type="BIGINT" />
+			<column name="sleep" type="NUMERIC(12,2)" />
+			<column name="BMI" type="NUMERIC(12,2)" />
+			<column name="weight" type="NUMERIC(12,2)" />
+		</createTable>
+
+		<!-- Link to user-->
+		<addForeignKeyConstraint baseTableName="monthly_summarised_health_file_data"
+			baseColumnNames="user_id"
+			constraintName="fk-monthly_summarised_health_file_data-user_id"
+			referencedTableName="users"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1733838279-2" author="moupriya">
+		<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="weekly_summarised_health_file_data_sequence"
+			startValue="1" />
+
+		<createTable tableName="weekly_summarised_health_file_data">
+			<column name="id" type="BIGINT"
+					defaultValueSequenceNext="weekly_summarised_health_file_data_sequence">
+					<constraints nullable="false" primaryKey="true"
+						primaryKeyName="pk_weekly_summarised_health_file_data_id" />
+			</column>
+			<column name="created_by" type="VARCHAR2(128)" />
+			<column name="created_date" type="TIMESTAMP" />
+			<column name="last_modified_by" type="VARCHAR2(128)"/>
+			<column name="last_modified_date" type="TIMESTAMP" />
+			<column name="version" type="INTEGER" defaultValue="0">
+				<constraints nullable="false"/>
+			</column>
+			<column name="user_id" type="BIGINT"/>
+			<column name="local_date_time" type="TIMESTAMP WITHOUT TIME ZONE"/>
+			<column name="duration" type="BIGINT" />
+			<column name="steps" type="BIGINT" />
+			<column name="calories" type="BIGINT" />
+			<column name="distance" type="NUMERIC(12,2)" />
+			<column name="heart_rate" type="BIGINT" />
+			<column name="heart_rate_variability" type="BIGINT" />
+			<column name="resting_heart_rate" type="BIGINT" />
+			<column name="sleep" type="NUMERIC(12,2)" />
+			<column name="BMI" type="NUMERIC(12,2)" />
+			<column name="weight" type="NUMERIC(12,2)" />
+		</createTable>
+
+		<!-- Link to user-->
+		<addForeignKeyConstraint baseTableName="weekly_summarised_health_file_data"
+			baseColumnNames="user_id"
+			constraintName="fk-weekly_summarised_health_file_data-user_id"
+			referencedTableName="users"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1732539699-15" author="achri">
+		<addUniqueConstraint
+			columnNames="user_id,local_date_time"
+			constraintName="unique-daily_wearables_data-type"
+			tableName="daily_wearables_data" />
+		
+		<addUniqueConstraint
+			columnNames="user_id,local_date_time"
+			constraintName="unique-hourly_wearables_data-type"
+			tableName="hourly_wearables_data" />
+		
+		<addUniqueConstraint
+			columnNames="user_id,local_date_time"
+			constraintName="unique-minutely_wearables_data-type"
+			tableName="minutely_wearables_data"/>
+	</changeSet>
+	
+	<changeSet id="1732539699-16" author="achri">
+		<addUniqueConstraint
+			columnNames="user_id,local_date_time"
+			constraintName="unique-daily_internal_data-type"
+			tableName="daily_internal_data" />
+		
+		<addUniqueConstraint
+			columnNames="user_id,local_date_time"
+			constraintName="unique-hourly_internal_data-type"
+			tableName="hourly_internal_data" />
+		
+		<addUniqueConstraint
+			columnNames="user_id,local_date_time"
+			constraintName="unique-minutely_internal_data-type"
+			tableName="minutely_internal_data"/>
+	</changeSet>
+	
+	<changeSet id="1732539699-17" author="achri">
+		<addUniqueConstraint
+			columnNames="user_id,local_date_time"
+			constraintName="unique-daily_summarised_health_file_data-type"
+			tableName="daily_summarised_health_file_data" />
+		
+		<addUniqueConstraint
+			columnNames="user_id,local_date_time"
+			constraintName="unique-hourly_summarised_health_file_data-type"
+			tableName="hourly_summarised_health_file_data" />
+		
+		<addUniqueConstraint
+			columnNames="user_id,local_date_time"
+			constraintName="unique-minutely_summarised_health_file_data-type"
+			tableName="minutely_summarised_health_file_data"/>
+	</changeSet>
+	
+	
+	<changeSet id="1732539699-18" author="achri">
+		<addUniqueConstraint
+			columnNames="user_id,local_date_time"
+			constraintName="unique-daily_health_app_data-type"
+			tableName="daily_health_app_data" />
+		<addUniqueConstraint
+			columnNames="user_id,local_date_time"
+			constraintName="unique-hourly_health_app_data-type"
+			tableName="hourly_health_app_data" />
+		
+		<addUniqueConstraint
+			columnNames="user_id,local_date_time"
+			constraintName="unique-minutely_health_app_data-type"
+			tableName="minutely_health_app_data"/>
+	</changeSet>
+	
+	<changeSet id="1732539699-19" author="achri">
+		<addUniqueConstraint
+			columnNames="user_id,local_date_time"
+			constraintName="unique-weekly_wearables_data-type"
+			tableName="weekly_wearables_data" />
+		
+		<addUniqueConstraint
+			columnNames="user_id,local_date_time"
+			constraintName="unique-monthly_wearables_data-type"
+			tableName="monthly_wearables_data"/>
+			
+		<addUniqueConstraint
+			columnNames="user_id,local_date_time"
+			constraintName="unique-weekly_internal_data-type"
+			tableName="weekly_internal_data" />
+		
+		<addUniqueConstraint
+			columnNames="user_id,local_date_time"
+			constraintName="unique-monthly_internal_data-type"
+			tableName="monthly_internal_data"/>
+		
+		<addUniqueConstraint
+			columnNames="user_id,local_date_time"
+			constraintName="unique-weekly_summarised_health_file_data-type"
+			tableName="weekly_summarised_health_file_data" />
+		
+		<addUniqueConstraint
+			columnNames="user_id,local_date_time"
+			constraintName="unique-monthly_summarised_health_file_data-type"
+			tableName="monthly_summarised_health_file_data"/>
+			
+		<addUniqueConstraint
+			columnNames="user_id,local_date_time"
+			constraintName="unique-weekly_health_app_data-type"
+			tableName="weekly_health_app_data" />
+		
+		<addUniqueConstraint
+			columnNames="user_id,local_date_time"
+			constraintName="unique-monthly_health_app_data-type"
+			tableName="monthly_health_app_data"/>
+	</changeSet>
+	
+	<changeSet id="1734007844-1" author="moupriya">
+	    <addColumn tableName="daily_health_app_data">
+	        <column name="heart_rate_count" type="BIGINT"/>
+	        <column name="heart_rate_variability_count" type="BIGINT"/>
+	        <column name="resting_heart_rate_count" type="BIGINT"/>
+	        <column name="heart_rate_compensation" type="NUMERIC(12,2)"/>
+	        <column name="heart_rate_variability_compensation" type="NUMERIC(12,2)"/>
+	        <column name="resting_heart_rate_compensation" type="NUMERIC(12,2)"/>
+	    </addColumn>
+	</changeSet>
+	
+	<changeSet id="1734007844-2" author="moupriya">
+	    <addColumn tableName="daily_internal_data">
+	        <column name="heart_rate_count" type="BIGINT"/>
+	        <column name="heart_rate_variability_count" type="BIGINT"/>
+	        <column name="resting_heart_rate_count" type="BIGINT"/>
+	        <column name="heart_rate_compensation" type="NUMERIC(12,2)"/>
+	        <column name="heart_rate_variability_compensation" type="NUMERIC(12,2)"/>
+	        <column name="resting_heart_rate_compensation" type="NUMERIC(12,2)"/>
+	    </addColumn>
+	</changeSet>
+	
+	<changeSet id="1734007844-3" author="moupriya">
+	    <addColumn tableName="daily_summarised_health_file_data">
+	        <column name="heart_rate_count" type="BIGINT"/>
+	        <column name="heart_rate_variability_count" type="BIGINT"/>
+	        <column name="resting_heart_rate_count" type="BIGINT"/>
+	        <column name="heart_rate_compensation" type="NUMERIC(12,2)"/>
+	        <column name="heart_rate_variability_compensation" type="NUMERIC(12,2)"/>
+	        <column name="resting_heart_rate_compensation" type="NUMERIC(12,2)"/>
+	    </addColumn>
+	</changeSet>
+	
+	<changeSet id="1734007844-4" author="moupriya">
+	    <addColumn tableName="daily_wearables_data">
+	        <column name="heart_rate_count" type="BIGINT"/>
+	        <column name="heart_rate_variability_count" type="BIGINT"/>
+	        <column name="resting_heart_rate_count" type="BIGINT"/>
+	        <column name="heart_rate_compensation" type="NUMERIC(12,2)"/>
+	        <column name="heart_rate_variability_compensation" type="NUMERIC(12,2)"/>
+	        <column name="resting_heart_rate_compensation" type="NUMERIC(12,2)"/>
+	    </addColumn>
+	</changeSet>
+	
+	<changeSet id="1734007844-5" author="moupriya">
+	    <addColumn tableName="minutely_summarised_health_file_data">
+	        <column name="heart_rate_count" type="BIGINT"/>
+	        <column name="heart_rate_variability_count" type="BIGINT"/>
+	        <column name="resting_heart_rate_count" type="BIGINT"/>
+	        <column name="heart_rate_compensation" type="DOUBLE"/>
+	        <column name="heart_rate_variability_compensation" type="NUMERIC(12,2)"/>
+	        <column name="resting_heart_rate_compensation" type="NUMERIC(12,2)"/>
+	    </addColumn>
+	</changeSet>
+	
+	<changeSet id="1734007844-6" author="moupriya">
+	    <addColumn tableName="minutely_health_app_data">
+	        <column name="heart_rate_count" type="BIGINT"/>
+	        <column name="heart_rate_variability_count" type="BIGINT"/>
+	        <column name="resting_heart_rate_count" type="BIGINT"/>
+	        <column name="heart_rate_compensation" type="NUMERIC(12,2)"/>
+	        <column name="heart_rate_variability_compensation" type="NUMERIC(12,2)"/>
+	        <column name="resting_heart_rate_compensation" type="NUMERIC(12,2)"/>
+	    </addColumn>
+	</changeSet>
+	
+	<changeSet id="1734007844-7" author="moupriya">
+	    <addColumn tableName="minutely_internal_data">
+	        <column name="heart_rate_count" type="BIGINT"/>
+	        <column name="heart_rate_variability_count" type="BIGINT"/>
+	        <column name="resting_heart_rate_count" type="BIGINT"/>
+	        <column name="heart_rate_compensation" type="NUMERIC(12,2)"/>
+	        <column name="heart_rate_variability_compensation" type="NUMERIC(12,2)"/>
+	        <column name="resting_heart_rate_compensation" type="NUMERIC(12,2)"/>
+	    </addColumn>
+	</changeSet>
+	
+	<changeSet id="1734007844-8" author="moupriya">
+	    <addColumn tableName="minutely_wearables_data">
+	        <column name="heart_rate_count" type="BIGINT"/>
+	        <column name="heart_rate_variability_count" type="BIGINT"/>
+	        <column name="resting_heart_rate_count" type="BIGINT"/>
+	        <column name="heart_rate_compensation" type="NUMERIC(12,2)"/>
+	        <column name="heart_rate_variability_compensation" type="NUMERIC(12,2)"/>
+	        <column name="resting_heart_rate_compensation" type="NUMERIC(12,2)"/>
+	    </addColumn>
+	</changeSet>
+	
+	
+   <changeSet id="1734007844-9" author="moupriya">
+	    <addColumn tableName="hourly_summarised_health_file_data">
+	        <column name="heart_rate_count" type="BIGINT"/>
+	        <column name="heart_rate_variability_count" type="BIGINT"/>
+	        <column name="resting_heart_rate_count" type="BIGINT"/>
+	        <column name="heart_rate_compensation" type="NUMERIC(12,2)"/>
+	        <column name="heart_rate_variability_compensation" type="NUMERIC(12,2)"/>
+	        <column name="resting_heart_rate_compensation" type="NUMERIC(12,2)"/>
+	    </addColumn>
+	</changeSet>
+	
+	<changeSet id="1734007844-10" author="moupriya">
+	    <addColumn tableName="hourly_health_app_data">
+	        <column name="heart_rate_count" type="BIGINT"/>
+	        <column name="heart_rate_variability_count" type="BIGINT"/>
+	        <column name="resting_heart_rate_count" type="BIGINT"/>
+	        <column name="heart_rate_compensation" type="NUMERIC(12,2)"/>
+	        <column name="heart_rate_variability_compensation" type="NUMERIC(12,2)"/>
+	        <column name="resting_heart_rate_compensation" type="NUMERIC(12,2)"/>
+	    </addColumn>
+	</changeSet>
+	
+	<changeSet id="1734007844-11" author="moupriya">
+	    <addColumn tableName="hourly_internal_data">
+	        <column name="heart_rate_count" type="BIGINT"/>
+	        <column name="heart_rate_variability_count" type="BIGINT"/>
+	        <column name="resting_heart_rate_count" type="BIGINT"/>
+	        <column name="heart_rate_compensation" type="NUMERIC(12,2)"/>
+	        <column name="heart_rate_variability_compensation" type="NUMERIC(12,2)"/>
+	        <column name="resting_heart_rate_compensation" type="NUMERIC(12,2)"/>
+	    </addColumn>
+	</changeSet>
+	
+	<changeSet id="1734007844-12" author="moupriya">
+	    <addColumn tableName="hourly_wearables_data">
+	        <column name="heart_rate_count" type="BIGINT"/>
+	        <column name="heart_rate_variability_count" type="BIGINT"/>
+	        <column name="resting_heart_rate_count" type="BIGINT"/>
+	        <column name="heart_rate_compensation" type="NUMERIC(12,2)"/>
+	        <column name="heart_rate_variability_compensation" type="NUMERIC(12,2)"/>
+	        <column name="resting_heart_rate_compensation" type="NUMERIC(12,2)"/>
+	    </addColumn>
+	</changeSet>
+	
+	<changeSet id="1734007844-13" author="moupriya">
+	    <addColumn tableName="monthly_summarised_health_file_data">
+	        <column name="heart_rate_count" type="BIGINT"/>
+	        <column name="heart_rate_variability_count" type="BIGINT"/>
+	        <column name="resting_heart_rate_count" type="BIGINT"/>
+	        <column name="heart_rate_compensation" type="NUMERIC(12,2)"/>
+	        <column name="heart_rate_variability_compensation" type="NUMERIC(12,2)"/>
+	        <column name="resting_heart_rate_compensation" type="NUMERIC(12,2)"/>
+	    </addColumn>
+	</changeSet>
+	
+	<changeSet id="1734007844-14" author="moupriya">
+	    <addColumn tableName="monthly_health_app_data">
+	        <column name="heart_rate_count" type="BIGINT"/>
+	        <column name="heart_rate_variability_count" type="BIGINT"/>
+	        <column name="resting_heart_rate_count" type="BIGINT"/>
+	        <column name="heart_rate_compensation" type="NUMERIC(12,2)"/>
+	        <column name="heart_rate_variability_compensation" type="NUMERIC(12,2)"/>
+	        <column name="resting_heart_rate_compensation" type="NUMERIC(12,2)"/>
+	    </addColumn>
+	</changeSet>
+	
+	<changeSet id="1734007844-15" author="moupriya">
+	    <addColumn tableName="monthly_internal_data">
+	        <column name="heart_rate_count" type="BIGINT"/>
+	        <column name="heart_rate_variability_count" type="BIGINT"/>
+	        <column name="resting_heart_rate_count" type="BIGINT"/>
+	        <column name="heart_rate_compensation" type="NUMERIC(12,2)"/>
+	        <column name="heart_rate_variability_compensation" type="NUMERIC(12,2)"/>
+	        <column name="resting_heart_rate_compensation" type="NUMERIC(12,2)"/>
+	    </addColumn>
+	</changeSet>
+	
+	<changeSet id="1734007844-16" author="moupriya">
+	    <addColumn tableName="monthly_wearables_data">
+	        <column name="heart_rate_count" type="BIGINT"/>
+	        <column name="heart_rate_variability_count" type="BIGINT"/>
+	        <column name="resting_heart_rate_count" type="BIGINT"/>
+	        <column name="heart_rate_compensation" type="NUMERIC(12,2)"/>
+	        <column name="heart_rate_variability_compensation" type="NUMERIC(12,2)"/>
+	        <column name="resting_heart_rate_compensation" type="NUMERIC(12,2)"/>
+	    </addColumn>
+	</changeSet>
+	
+	<changeSet id="1734007844-17" author="moupriya">
+	    <addColumn tableName="weekly_summarised_health_file_data">
+	        <column name="heart_rate_count" type="BIGINT"/>
+	        <column name="heart_rate_variability_count" type="BIGINT"/>
+	        <column name="resting_heart_rate_count" type="BIGINT"/>
+	        <column name="heart_rate_compensation" type="NUMERIC(12,2)"/>
+	        <column name="heart_rate_variability_compensation" type="NUMERIC(12,2)"/>
+	        <column name="resting_heart_rate_compensation" type="NUMERIC(12,2)"/>
+	    </addColumn>
+	</changeSet>
+	
+	<changeSet id="1734007844-18" author="moupriya">
+	    <addColumn tableName="weekly_health_app_data">
+	        <column name="heart_rate_count" type="BIGINT"/>
+	        <column name="heart_rate_variability_count" type="BIGINT"/>
+	        <column name="resting_heart_rate_count" type="BIGINT"/>
+	        <column name="heart_rate_compensation" type="NUMERIC(12,2)"/>
+	        <column name="heart_rate_variability_compensation" type="NUMERIC(12,2)"/>
+	        <column name="resting_heart_rate_compensation" type="NUMERIC(12,2)"/>
+	    </addColumn>
+	</changeSet>
+	
+	<changeSet id="1734007844-19" author="moupriya">
+	    <addColumn tableName="weekly_internal_data">
+	        <column name="heart_rate_count" type="BIGINT"/>
+	        <column name="heart_rate_variability_count" type="BIGINT"/>
+	        <column name="resting_heart_rate_count" type="BIGINT"/>
+	        <column name="heart_rate_compensation" type="NUMERIC(12,2)"/>
+	        <column name="heart_rate_variability_compensation" type="NUMERIC(12,2)"/>
+	        <column name="resting_heart_rate_compensation" type="NUMERIC(12,2)"/>
+	    </addColumn>
+	</changeSet>
+	
+	<changeSet id="1734007844-20" author="moupriya">
+	    <addColumn tableName="weekly_wearables_data">
+	        <column name="heart_rate_count" type="BIGINT"/>
+	        <column name="heart_rate_variability_count" type="BIGINT"/>
+	        <column name="resting_heart_rate_count" type="BIGINT"/>
+	        <column name="heart_rate_compensation" type="NUMERIC(12,2)"/>
+	        <column name="heart_rate_variability_compensation" type="NUMERIC(12,2)"/>
+	        <column name="resting_heart_rate_compensation" type="NUMERIC(12,2)"/>
+	    </addColumn>
+	</changeSet>
+	
+
+		<changeSet id="1734342488-0" author="achri">
+		<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="daily_health_app_sleep_data_sequence"
+			startValue="1" />
+
+		<createTable tableName="daily_health_app_sleep_data">
+			<column name="id" type="BIGINT"
+					defaultValueSequenceNext="daily_health_app_sleep_data_sequence">
+					<constraints nullable="false" primaryKey="true"
+						primaryKeyName="pk_daily_health_app_sleep_data_id" />
+			</column>
+			<column name="daily_health_app_data_id" type="BIGINT"/>
+			<column name="start_time" type="TIMESTAMP WITHOUT TIME ZONE"/>
+			<column name="end_time" type="TIMESTAMP WITHOUT TIME ZONE"/>
+			
+			<column name="created_by" type="VARCHAR2(128)" />
+			<column name="created_date" type="TIMESTAMP" />
+			<column name="last_modified_by" type="VARCHAR2(128)"/>
+			<column name="last_modified_date" type="TIMESTAMP" />
+			<column name="version" type="INTEGER" defaultValue="0">
+				<constraints nullable="false"/>
+			</column>
+		</createTable>
+		
+		<addForeignKeyConstraint baseTableName="daily_health_app_sleep_data"
+			baseColumnNames="daily_health_app_data_id"
+			constraintName="fk-daily_health_app_data_sleep_data"
+			referencedTableName="daily_health_app_data"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1734342488-1" author="achri">
+		<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="daily_summarised_health_file_sleep_data_sequence"
+			startValue="1" />
+
+		<createTable tableName="daily_summarised_health_file_sleep_data">
+			<column name="id" type="BIGINT"
+					defaultValueSequenceNext="daily_summarised_health_file_sleep_data_sequence">
+					<constraints nullable="false" primaryKey="true"
+						primaryKeyName="pk_daily_summarised_health_file_sleep_data_id" />
+			</column>
+			<column name="daily_summarised_health_file_data_id" type="BIGINT"/>
+			<column name="start_time" type="TIMESTAMP WITHOUT TIME ZONE"/>
+			<column name="end_time" type="TIMESTAMP WITHOUT TIME ZONE"/>
+			
+			<column name="created_by" type="VARCHAR2(128)" />
+			<column name="created_date" type="TIMESTAMP" />
+			<column name="last_modified_by" type="VARCHAR2(128)"/>
+			<column name="last_modified_date" type="TIMESTAMP" />
+			<column name="version" type="INTEGER" defaultValue="0">
+				<constraints nullable="false"/>
+			</column>
+		</createTable>
+		
+		<addForeignKeyConstraint baseTableName="daily_summarised_health_file_sleep_data"
+			baseColumnNames="daily_summarised_health_file_data_id"
+			constraintName="fk-daily_summarised_health_file_data_sleep"
+			referencedTableName="daily_summarised_health_file_data"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1734342488-2" author="achri">
+		<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="daily_wearables_sleep_data_sequence"
+			startValue="1" />
+
+		<createTable tableName="daily_wearables_sleep_data">
+			<column name="id" type="BIGINT"
+					defaultValueSequenceNext="daily_wearables_sleep_data_sequence">
+					<constraints nullable="false" primaryKey="true"
+						primaryKeyName="pk_daily_wearables_sleep_data_id" />
+			</column>
+			<column name="daily_wearables_sleep_data_id" type="BIGINT"/>
+			<column name="start_time" type="TIMESTAMP WITHOUT TIME ZONE"/>
+			<column name="end_time" type="TIMESTAMP WITHOUT TIME ZONE"/>
+			
+			<column name="created_by" type="VARCHAR2(128)" />
+			<column name="created_date" type="TIMESTAMP" />
+			<column name="last_modified_by" type="VARCHAR2(128)"/>
+			<column name="last_modified_date" type="TIMESTAMP" />
+			<column name="version" type="INTEGER" defaultValue="0">
+				<constraints nullable="false"/>
+			</column>
+		</createTable>
+		
+		<addForeignKeyConstraint baseTableName="daily_wearables_sleep_data"
+			baseColumnNames="daily_wearables_sleep_data_id"
+			constraintName="fk-daily_wearables_data_sleep"
+			referencedTableName="daily_wearables_data"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1734342488-3" author="achri">
+		<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="monthly_health_app_sleep_data_sequence"
+			startValue="1" />
+
+		<createTable tableName="monthly_health_app_sleep_data">
+			<column name="id" type="BIGINT"
+					defaultValueSequenceNext="monthly_health_app_sleep_data_sequence">
+					<constraints nullable="false" primaryKey="true"
+						primaryKeyName="pk_monthly_health_app_sleep_data_id" />
+			</column>
+			<column name="monthly_health_app_data_id" type="BIGINT"/>
+			<column name="start_time" type="TIMESTAMP WITHOUT TIME ZONE"/>
+			<column name="end_time" type="TIMESTAMP WITHOUT TIME ZONE"/>
+			
+			<column name="created_by" type="VARCHAR2(128)" />
+			<column name="created_date" type="TIMESTAMP" />
+			<column name="last_modified_by" type="VARCHAR2(128)"/>
+			<column name="last_modified_date" type="TIMESTAMP" />
+			<column name="version" type="INTEGER" defaultValue="0">
+				<constraints nullable="false"/>
+			</column>
+		</createTable>
+		
+		<addForeignKeyConstraint baseTableName="monthly_health_app_sleep_data"
+			baseColumnNames="monthly_health_app_data_id"
+			constraintName="fk-monthly_health_app_data_sleep"
+			referencedTableName="monthly_health_app_data"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1734342488-4" author="achri">
+		<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="monthly_summarised_health_file_sleep_data_sequence"
+			startValue="1" />
+
+		<createTable tableName="monthly_summarised_health_file_sleep_data">
+			<column name="id" type="BIGINT"
+					defaultValueSequenceNext="monthly_summarised_health_file_sleep_data_sequence">
+					<constraints nullable="false" primaryKey="true"
+						primaryKeyName="pk_monthly_summarised_health_file_sleep_data_id" />
+			</column>
+			<column name="monthly_summarised_health_file_data_id" type="BIGINT"/>
+			<column name="start_time" type="TIMESTAMP WITHOUT TIME ZONE"/>
+			<column name="end_time" type="TIMESTAMP WITHOUT TIME ZONE"/>
+			
+			<column name="created_by" type="VARCHAR2(128)" />
+			<column name="created_date" type="TIMESTAMP" />
+			<column name="last_modified_by" type="VARCHAR2(128)"/>
+			<column name="last_modified_date" type="TIMESTAMP" />
+			<column name="version" type="INTEGER" defaultValue="0">
+				<constraints nullable="false"/>
+			</column>
+		</createTable>
+		
+		<addForeignKeyConstraint baseTableName="monthly_summarised_health_file_sleep_data"
+			baseColumnNames="monthly_summarised_health_file_data_id"
+			constraintName="fk-monthly_summarised_health_file_data_sleep"
+			referencedTableName="monthly_summarised_health_file_data"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1734342488-5" author="achri">
+		<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="monthly_wearables_sleep_data_sequence"
+			startValue="1" />
+
+		<createTable tableName="monthly_wearables_sleep_data">
+			<column name="id" type="BIGINT"
+					defaultValueSequenceNext="monthly_wearables_sleep_data_sequence">
+					<constraints nullable="false" primaryKey="true"
+						primaryKeyName="pk_monthly_wearables_sleep_data_id" />
+			</column>
+			<column name="monthly_wearables_data_id" type="BIGINT"/>
+			<column name="start_time" type="TIMESTAMP WITHOUT TIME ZONE"/>
+			<column name="end_time" type="TIMESTAMP WITHOUT TIME ZONE"/>
+			
+			<column name="created_by" type="VARCHAR2(128)" />
+			<column name="created_date" type="TIMESTAMP" />
+			<column name="last_modified_by" type="VARCHAR2(128)"/>
+			<column name="last_modified_date" type="TIMESTAMP" />
+			<column name="version" type="INTEGER" defaultValue="0">
+				<constraints nullable="false"/>
+			</column>
+		</createTable>
+		
+		<addForeignKeyConstraint baseTableName="monthly_wearables_sleep_data"
+			baseColumnNames="monthly_wearables_data_id"
+			constraintName="fk-monthly_summarised_health_file_data_sleep"
+			referencedTableName="monthly_wearables_data"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1734350480-1" author="sanmitha">
+		<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="user_health_file_sync_sequence"
+			startValue="1" />
+ 
+		<createTable tableName="user_health_file_sync">
+			<column name="id" type="BIGINT"
+					defaultValueSequenceNext="user_health_file_sync_sequence">
+					<constraints nullable="false" primaryKey="true"
+						primaryKeyName="pk_user_health_file_sync_id" />
+			</column>
+			<column name="created_by" type="VARCHAR2(128)" />
+			<column name="created_date" type="TIMESTAMP" />
+			<column name="last_modified_by" type="VARCHAR2(128)"/>
+			<column name="last_modified_date" type="TIMESTAMP" />
+			<column name="version" type="INTEGER" defaultValue="0">
+				<constraints nullable="false"/>
+			</column>
+			<column name="user_id" type="BIGINT"/>
+			<column name="status" type="VARCHAR2(128)" />
+			<column name="last_synced_time" type="TIMESTAMP" />
+		</createTable>
+ 
+		<!-- Link to user-->
+		<addForeignKeyConstraint baseTableName="user_health_file_sync"
+			baseColumnNames="user_id"
+			constraintName="fk-user_health_file_sync-user_id"
+			referencedTableName="users"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1734084487-1" author="moupriya">
+		<sql>
+			DROP INDEX IF EXISTS idx_daily_wearables_data_user_id_local_date_time;
+			CREATE INDEX idx_daily_wearables_data_user_id_local_date_time ON daily_wearables_data(user_id,local_date_time);
+		</sql>
+	</changeSet>
+	
+	<changeSet id="1734084487-2" author="moupriya">
+		<sql>
+			DROP INDEX IF EXISTS idx_hourly_wearables_data_user_id_local_date_time;
+			CREATE INDEX idx_hourly_wearables_data_user_id_local_date_time ON hourly_wearables_data(user_id,local_date_time);
+		</sql>
+		
+	</changeSet>
+	
+	<changeSet id="1734084487-3" author="moupriya">
+		<sql>
+			DROP INDEX IF EXISTS idx_minutely_wearables_data_user_id_local_date_time;
+			CREATE INDEX idx_minutely_wearables_data_user_id_local_date_time ON minutely_wearables_data(user_id,local_date_time);
+		</sql>
+	</changeSet>
+	<changeSet id="1734084487-4" author="moupriya">
+		<sql>
+			DROP INDEX IF EXISTS idx_weekly_wearables_data_user_id_local_date_time;
+			CREATE INDEX idx_weekly_wearables_data_user_id_local_date_time ON weekly_wearables_data(user_id,local_date_time);
+		</sql>
+	</changeSet>
+	
+	<changeSet id="1734084487-5" author="moupriya">
+		<sql>
+			DROP INDEX IF EXISTS idx_monthly_wearables_data_user_id_local_date_time;
+			CREATE INDEX idx_monthly_wearables_data_user_id_local_date_time ON monthly_wearables_data(user_id,local_date_time);
+		</sql>
+	</changeSet>
+	
+	<changeSet id="1734084487-6" author="moupriya">
+		<sql>
+			DROP INDEX IF EXISTS idx_daily_internal_data_user_id_local_date_time;
+			CREATE INDEX idx_daily_internal_data_user_id_local_date_time ON daily_internal_data(user_id,local_date_time);
+		</sql>
+	</changeSet>
+	
+	<changeSet id="1734084487-7" author="moupriya">
+		<sql>
+			DROP INDEX IF EXISTS idx_hourly_internal_data_user_id_local_date_time;
+			CREATE INDEX idx_hourly_internal_data_user_id_local_date_time ON hourly_internal_data(user_id,local_date_time);
+		</sql>
+	</changeSet>
+	
+	<changeSet id="1734084487-8" author="moupriya">
+		<sql>
+			DROP INDEX IF EXISTS idx_minutely_internal_data_user_id_local_date_time;
+			CREATE INDEX idx_minutely_internal_data_user_id_local_date_time ON minutely_internal_data(user_id,local_date_time);
+		</sql>
+	</changeSet>
+	
+	<changeSet id="1734084487-9" author="moupriya">
+		<sql>
+			DROP INDEX IF EXISTS idx_weekly_internal_data_user_id_local_date_time;
+			CREATE INDEX idx_weekly_internal_data_user_id_local_date_time ON weekly_internal_data(user_id,local_date_time);
+		</sql>
+	</changeSet>
+	
+	<changeSet id="1734084487-10" author="moupriya">
+		<sql>
+			DROP INDEX IF EXISTS idx_monthly_internal_data_user_id_local_date_time;
+			CREATE INDEX idx_monthly_internal_data_user_id_local_date_time ON monthly_internal_data(user_id,local_date_time);
+		</sql>
+	</changeSet>
+	
+	<changeSet id="1734084487-11" author="moupriya">
+		<sql>
+			DROP INDEX IF EXISTS idx_daily_summarised_health_file_data_user_id_local_date_time;
+			CREATE INDEX idx_daily_summarised_health_file_data_user_id_local_date_time ON daily_summarised_health_file_data(user_id,local_date_time);
+		</sql>
+	</changeSet>
+	
+	<changeSet id="1734084487-12" author="moupriya">
+		<sql>
+			DROP INDEX IF EXISTS idx_hourly_summarised_health_file_data_user_id_local_date_time;
+			CREATE INDEX idx_hourly_summarised_health_file_data_user_id_local_date_time ON hourly_summarised_health_file_data(user_id,local_date_time);
+		</sql>
+	</changeSet>
+	<changeSet id="1734084487-13" author="moupriya">
+		<sql>
+			DROP INDEX IF EXISTS idx_minutely_summarised_health_file_data_user_id_local_date_time;
+			CREATE INDEX idx_minutely_summarised_health_file_data_user_id_local_date_time ON minutely_summarised_health_file_data(user_id,local_date_time);
+		</sql>
+	</changeSet>
+	
+	<changeSet id="1734084487-14" author="moupriya">
+		<sql>
+			DROP INDEX IF EXISTS idx_weekly_summarised_health_file_data_user_id_local_date_time;
+			CREATE INDEX idx_weekly_summarised_health_file_data_user_id_local_date_time ON weekly_summarised_health_file_data(user_id,local_date_time);
+		</sql>
+	</changeSet>
+	
+	<changeSet id="1734084487-15" author="moupriya">
+		<sql>
+			DROP INDEX IF EXISTS idx_monthly_summarised_health_file_data_user_id_local_date_time;
+			CREATE INDEX idx_monthly_summarised_health_file_data_user_id_local_date_time ON monthly_summarised_health_file_data(user_id,local_date_time);
+		</sql>
+	</changeSet>
+	
+	<changeSet id="1734084487-17" author="moupriya">
+		<sql>
+			DROP INDEX IF EXISTS idx_daily_health_app_data_user_id_local_date_time;
+			CREATE INDEX idx_daily_health_app_data_user_id_local_date_time ON daily_health_app_data(user_id,local_date_time);
+		</sql>
+	</changeSet>
+	
+	<changeSet id="1734084487-18" author="moupriya">
+		<sql>
+			DROP INDEX IF EXISTS idx_hourly_health_app_data_user_id_local_date_time;
+			CREATE INDEX idx_hourly_health_app_data_user_id_local_date_time ON hourly_health_app_data(user_id,local_date_time);
+		</sql>
+	</changeSet>
+	
+	<changeSet id="1734084487-19" author="moupriya">
+		<sql>
+			DROP INDEX IF EXISTS idx_minutely_health_app_data_user_id_local_date_time;
+			CREATE INDEX idx_minutely_health_app_data_user_id_local_date_time ON minutely_health_app_data(user_id,local_date_time);
+		</sql>
+	</changeSet>
+	
+	<changeSet id="1734084487-20" author="moupriya">
+		<sql>
+			DROP INDEX IF EXISTS idx_weekly_health_app_data_user_id_local_date_time;
+			CREATE INDEX idx_weekly_health_app_data_user_id_local_date_time ON weekly_health_app_data(user_id,local_date_time);
+		</sql>
+	</changeSet>
+	
+	<changeSet id="1734084487-21" author="moupriya">
+		<sql>
+			DROP INDEX IF EXISTS idx_monthly_health_app_data_user_id_local_date_time;
+			CREATE INDEX idx_monthly_health_app_data_user_id_local_date_time ON monthly_health_app_data(user_id,local_date_time);
+		</sql>
+	</changeSet>
+
+	<changeSet id="1734342488-6" author="achri">
+		<addColumn tableName="monthly_wearables_sleep_data">
+            <column name="received_data_count" type="INTEGER"/>
+            <column name="total_start_time_in_min" type="INTEGER"/>
+            <column name="total_end_time_in_min" type="INTEGER"/>
+            <column name="average_start_time_in_min" type="NUMERIC(12,2)"/>
+            <column name="average_end_time_in_min" type="NUMERIC(12,2)"/>
+        </addColumn>
+        
+        <addColumn tableName="monthly_health_app_sleep_data">
+            <column name="received_data_count" type="INTEGER"/>
+            <column name="total_start_time_in_min" type="INTEGER"/>
+            <column name="total_end_time_in_min" type="INTEGER"/>
+            <column name="average_start_time_in_min" type="NUMERIC(12,2)"/>
+            <column name="average_end_time_in_min" type="NUMERIC(12,2)"/>
+        </addColumn>
+	</changeSet>
+	
+	<changeSet id="1734342488-7" author="achri">
+		<addColumn tableName="monthly_health_app_data">
+            <column name="avg_sleep_start_time" type="NUMERIC(12,2)"/>
+            <column name="avg_sleep_end_time" type="NUMERIC(12,2)"/>
+        </addColumn>
+        
+        <addColumn tableName="monthly_wearables_data">
+            <column name="avg_sleep_start_time" type="NUMERIC(12,2)"/>
+            <column name="avg_sleep_end_time" type="NUMERIC(12,2)"/>
+        </addColumn>
+        
+        <addColumn tableName="monthly_summarised_health_file_data">
+            <column name="avg_sleep_start_time" type="NUMERIC(12,2)"/>
+            <column name="avg_sleep_end_time" type="NUMERIC(12,2)"/>
+        </addColumn>
+        
+        <addColumn tableName="daily_health_app_data">
+            <column name="avg_sleep_start_time" type="NUMERIC(12,2)"/>
+            <column name="avg_sleep_end_time" type="NUMERIC(12,2)"/>
+        </addColumn>
+        
+        <addColumn tableName="daily_wearables_data">
+            <column name="avg_sleep_start_time" type="NUMERIC(12,2)"/>
+            <column name="avg_sleep_end_time" type="NUMERIC(12,2)"/>
+        </addColumn>
+        
+        <addColumn tableName="daily_summarised_health_file_data">
+            <column name="avg_sleep_start_time" type="NUMERIC(12,2)"/>
+            <column name="avg_sleep_end_time" type="NUMERIC(12,2)"/>
+        </addColumn>
+	</changeSet>
+	
+	<changeSet id="1734537451-1" author="moupriya">
+	    <modifyDataType tableName="daily_health_app_data" columnName="calories" newDataType="NUMERIC(12,2)"/>
+	    <modifyDataType tableName="daily_health_app_data" columnName="heart_rate" newDataType="NUMERIC(12,2)"/>
+	    <modifyDataType tableName="daily_health_app_data" columnName="heart_rate_variability" newDataType="NUMERIC(12,2)"/>
+	    <modifyDataType tableName="daily_health_app_data" columnName="resting_heart_rate" newDataType="NUMERIC(12,2)"/>
+	</changeSet>
+	
+	<changeSet id="1734537451-2" author="moupriya">
+	    <modifyDataType tableName="daily_wearables_data" columnName="calories" newDataType="NUMERIC(12,2)"/>
+	    <modifyDataType tableName="daily_wearables_data" columnName="heart_rate" newDataType="NUMERIC(12,2)"/>
+	    <modifyDataType tableName="daily_wearables_data" columnName="heart_rate_variability" newDataType="NUMERIC(12,2)"/>
+	    <modifyDataType tableName="daily_wearables_data" columnName="resting_heart_rate" newDataType="NUMERIC(12,2)"/>
+	</changeSet>
+	
+	<changeSet id="1734537451-3" author="moupriya">
+	    <modifyDataType tableName="daily_summarised_health_file_data" columnName="calories" newDataType="NUMERIC(12,2)"/>
+	    <modifyDataType tableName="daily_summarised_health_file_data" columnName="heart_rate" newDataType="NUMERIC(12,2)"/>
+	    <modifyDataType tableName="daily_summarised_health_file_data" columnName="heart_rate_variability" newDataType="NUMERIC(12,2)"/>
+	    <modifyDataType tableName="daily_summarised_health_file_data" columnName="resting_heart_rate" newDataType="NUMERIC(12,2)"/>
+	</changeSet>
+	
+	<changeSet id="1734537451-4" author="moupriya">
+	    <modifyDataType tableName="daily_internal_data" columnName="calories" newDataType="NUMERIC(12,2)"/>
+	    <modifyDataType tableName="daily_internal_data" columnName="heart_rate" newDataType="NUMERIC(12,2)"/>
+	    <modifyDataType tableName="daily_internal_data" columnName="heart_rate_variability" newDataType="NUMERIC(12,2)"/>
+	    <modifyDataType tableName="daily_internal_data" columnName="resting_heart_rate" newDataType="NUMERIC(12,2)"/>
+	</changeSet>
+	
+	<changeSet id="1734537451-5" author="moupriya">
+	    <modifyDataType tableName="hourly_health_app_data" columnName="calories" newDataType="NUMERIC(12,2)"/>
+	    <modifyDataType tableName="hourly_health_app_data" columnName="heart_rate" newDataType="NUMERIC(12,2)"/>
+	    <modifyDataType tableName="hourly_health_app_data" columnName="heart_rate_variability" newDataType="NUMERIC(12,2)"/>
+	    <modifyDataType tableName="hourly_health_app_data" columnName="resting_heart_rate" newDataType="NUMERIC(12,2)"/>
+	</changeSet>
+	
+	<changeSet id="1734537451-6" author="moupriya">
+	    <modifyDataType tableName="hourly_internal_data" columnName="calories" newDataType="NUMERIC(12,2)"/>
+	    <modifyDataType tableName="hourly_internal_data" columnName="heart_rate" newDataType="NUMERIC(12,2)"/>
+	    <modifyDataType tableName="hourly_internal_data" columnName="heart_rate_variability" newDataType="NUMERIC(12,2)"/>
+	    <modifyDataType tableName="hourly_internal_data" columnName="resting_heart_rate" newDataType="NUMERIC(12,2)"/>
+	</changeSet>
+	
+	<changeSet id="1734537451-7" author="moupriya">
+	    <modifyDataType tableName="hourly_summarised_health_file_data" columnName="calories" newDataType="NUMERIC(12,2)"/>
+	    <modifyDataType tableName="hourly_summarised_health_file_data" columnName="heart_rate" newDataType="NUMERIC(12,2)"/>
+	    <modifyDataType tableName="hourly_summarised_health_file_data" columnName="heart_rate_variability" newDataType="NUMERIC(12,2)"/>
+	    <modifyDataType tableName="hourly_summarised_health_file_data" columnName="resting_heart_rate" newDataType="NUMERIC(12,2)"/>
+	</changeSet>
+	
+	<changeSet id="1734537451-8" author="moupriya">
+	    <modifyDataType tableName="hourly_wearables_data" columnName="calories" newDataType="NUMERIC(12,2)"/>
+	    <modifyDataType tableName="hourly_wearables_data" columnName="heart_rate" newDataType="NUMERIC(12,2)"/>
+	    <modifyDataType tableName="hourly_wearables_data" columnName="heart_rate_variability" newDataType="NUMERIC(12,2)"/>
+	    <modifyDataType tableName="hourly_wearables_data" columnName="resting_heart_rate" newDataType="NUMERIC(12,2)"/>
+	</changeSet>
+	
+	<changeSet id="1734537451-9" author="moupriya">
+	    <modifyDataType tableName="weekly_health_app_data" columnName="calories" newDataType="NUMERIC(12,2)"/>
+	    <modifyDataType tableName="weekly_health_app_data" columnName="heart_rate" newDataType="NUMERIC(12,2)"/>
+	    <modifyDataType tableName="weekly_health_app_data" columnName="heart_rate_variability" newDataType="NUMERIC(12,2)"/>
+	    <modifyDataType tableName="weekly_health_app_data" columnName="resting_heart_rate" newDataType="NUMERIC(12,2)"/>
+	</changeSet>
+	
+	<changeSet id="1734537451-10" author="moupriya">
+	    <modifyDataType tableName="weekly_internal_data" columnName="calories" newDataType="NUMERIC(12,2)"/>
+	    <modifyDataType tableName="weekly_internal_data" columnName="heart_rate" newDataType="NUMERIC(12,2)"/>
+	    <modifyDataType tableName="weekly_internal_data" columnName="heart_rate_variability" newDataType="NUMERIC(12,2)"/>
+	    <modifyDataType tableName="weekly_internal_data" columnName="resting_heart_rate" newDataType="NUMERIC(12,2)"/>
+	</changeSet>
+	
+	<changeSet id="1734537451-11" author="moupriya">
+	    <modifyDataType tableName="weekly_summarised_health_file_data" columnName="calories" newDataType="NUMERIC(12,2)"/>
+	    <modifyDataType tableName="weekly_summarised_health_file_data" columnName="heart_rate" newDataType="NUMERIC(12,2)"/>
+	    <modifyDataType tableName="weekly_summarised_health_file_data" columnName="heart_rate_variability" newDataType="NUMERIC(12,2)"/>
+	    <modifyDataType tableName="weekly_summarised_health_file_data" columnName="resting_heart_rate" newDataType="NUMERIC(12,2)"/>
+	</changeSet>
+	
+	<changeSet id="1734537451-12" author="moupriya">
+	    <modifyDataType tableName="weekly_wearables_data" columnName="calories" newDataType="NUMERIC(12,2)"/>
+	    <modifyDataType tableName="weekly_wearables_data" columnName="heart_rate" newDataType="NUMERIC(12,2)"/>
+	    <modifyDataType tableName="weekly_wearables_data" columnName="heart_rate_variability" newDataType="NUMERIC(12,2)"/>
+	    <modifyDataType tableName="weekly_wearables_data" columnName="resting_heart_rate" newDataType="NUMERIC(12,2)"/>
+	</changeSet>
+	
+	<changeSet id="1734537451-13" author="moupriya">
+	    <modifyDataType tableName="minutely_health_app_data" columnName="calories" newDataType="NUMERIC(12,2)"/>
+	    <modifyDataType tableName="minutely_health_app_data" columnName="heart_rate" newDataType="NUMERIC(12,2)"/>
+	    <modifyDataType tableName="minutely_health_app_data" columnName="heart_rate_variability" newDataType="NUMERIC(12,2)"/>
+	    <modifyDataType tableName="minutely_health_app_data" columnName="resting_heart_rate" newDataType="NUMERIC(12,2)"/>
+	</changeSet>
+	
+	<changeSet id="1734537451-14" author="moupriya">
+	    <modifyDataType tableName="minutely_internal_data" columnName="calories" newDataType="NUMERIC(12,2)"/>
+	    <modifyDataType tableName="minutely_internal_data" columnName="heart_rate" newDataType="NUMERIC(12,2)"/>
+	    <modifyDataType tableName="minutely_internal_data" columnName="heart_rate_variability" newDataType="NUMERIC(12,2)"/>
+	    <modifyDataType tableName="minutely_internal_data" columnName="resting_heart_rate" newDataType="NUMERIC(12,2)"/>
+	</changeSet>
+	
+	<changeSet id="1734537451-15" author="moupriya">
+	    <modifyDataType tableName="minutely_summarised_health_file_data" columnName="calories" newDataType="NUMERIC(12,2)"/>
+	    <modifyDataType tableName="minutely_summarised_health_file_data" columnName="heart_rate" newDataType="NUMERIC(12,2)"/>
+	    <modifyDataType tableName="minutely_summarised_health_file_data" columnName="heart_rate_variability" newDataType="NUMERIC(12,2)"/>
+	    <modifyDataType tableName="minutely_summarised_health_file_data" columnName="resting_heart_rate" newDataType="NUMERIC(12,2)"/>
+	</changeSet>
+	
+	<changeSet id="1734537451-16" author="moupriya">
+	    <modifyDataType tableName="minutely_wearables_data" columnName="calories" newDataType="NUMERIC(12,2)"/>
+	    <modifyDataType tableName="minutely_wearables_data" columnName="heart_rate" newDataType="NUMERIC(12,2)"/>
+	    <modifyDataType tableName="minutely_wearables_data" columnName="heart_rate_variability" newDataType="NUMERIC(12,2)"/>
+	    <modifyDataType tableName="minutely_wearables_data" columnName="resting_heart_rate" newDataType="NUMERIC(12,2)"/>
+	</changeSet>
+	
+	<changeSet id="1734537451-17" author="moupriya">
+	    <modifyDataType tableName="monthly_health_app_data" columnName="calories" newDataType="NUMERIC(12,2)"/>
+	    <modifyDataType tableName="monthly_health_app_data" columnName="heart_rate" newDataType="NUMERIC(12,2)"/>
+	    <modifyDataType tableName="monthly_health_app_data" columnName="heart_rate_variability" newDataType="NUMERIC(12,2)"/>
+	    <modifyDataType tableName="monthly_health_app_data" columnName="resting_heart_rate" newDataType="NUMERIC(12,2)"/>
+	</changeSet>
+	
+	<changeSet id="1734537451-18" author="moupriya">
+	    <modifyDataType tableName="monthly_internal_data" columnName="calories" newDataType="NUMERIC(12,2)"/>
+	    <modifyDataType tableName="monthly_internal_data" columnName="heart_rate" newDataType="NUMERIC(12,2)"/>
+	    <modifyDataType tableName="monthly_internal_data" columnName="heart_rate_variability" newDataType="NUMERIC(12,2)"/>
+	    <modifyDataType tableName="monthly_internal_data" columnName="resting_heart_rate" newDataType="NUMERIC(12,2)"/>
+	</changeSet>
+	
+	<changeSet id="1734537451-19" author="moupriya">
+	    <modifyDataType tableName="monthly_summarised_health_file_data" columnName="calories" newDataType="NUMERIC(12,2)"/>
+	    <modifyDataType tableName="monthly_summarised_health_file_data" columnName="heart_rate" newDataType="NUMERIC(12,2)"/>
+	    <modifyDataType tableName="monthly_summarised_health_file_data" columnName="heart_rate_variability" newDataType="NUMERIC(12,2)"/>
+	    <modifyDataType tableName="monthly_summarised_health_file_data" columnName="resting_heart_rate" newDataType="NUMERIC(12,2)"/>
+	</changeSet>
+	
+	<changeSet id="1734537451-20" author="moupriya">
+	    <modifyDataType tableName="monthly_wearables_data" columnName="calories" newDataType="NUMERIC(12,2)"/>
+	    <modifyDataType tableName="monthly_wearables_data" columnName="heart_rate" newDataType="NUMERIC(12,2)"/>
+	    <modifyDataType tableName="monthly_wearables_data" columnName="heart_rate_variability" newDataType="NUMERIC(12,2)"/>
+	    <modifyDataType tableName="monthly_wearables_data" columnName="resting_heart_rate" newDataType="NUMERIC(12,2)"/>
+	</changeSet>
+	
+	
+	<changeSet id="1734342488-8" author="achri">
+		<renameColumn  
+            columnDataType="BIGINT"  
+            newColumnName="daily_wearables_data_id"  
+            oldColumnName="daily_wearables_sleep_data_id"   
+            schemaName="public"  
+            tableName="daily_wearables_sleep_data"/>  
+	</changeSet>
+	
+	<changeSet id="1734642006-1" author="sanmitha">
+		<sql>
+			INSERT INTO user_health_file_sync (user_id, status, last_synced_time, version)
+			SELECT 
+			    user_id, 
+			    'COMPLETED' AS status, 
+			    connection_time AS last_synced_time,
+			    0 AS version
+			FROM 
+			    apple_health_app
+			WHERE 
+			    status = 'ACTIVE';
+		</sql>
+	</changeSet>
+	
+	<changeSet id="1736254623-1" author="sanmitha">
+		<addColumn tableName="user_health_file_sync">
+            <column name="reset_last_synced_time" type="BOOLEAN" defaultValue="true"/>
+        </addColumn>
+	</changeSet>
+</databaseChangeLog>
