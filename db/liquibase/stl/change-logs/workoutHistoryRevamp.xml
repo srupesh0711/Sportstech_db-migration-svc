@@ -1,0 +1,1802 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+	xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+	xmlns:pro="http://www.liquibase.org/xml/ns/pro"
+	xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd
+						http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd
+						http://www.liquibase.org/xml/ns/pro http://www.liquibase.org/xml/ns/pro/liquibase-pro-latest.xsd">
+	
+
+	<changeSet id="1732174463-1" author="moupriya">
+		<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="goals_enum_sequence"
+			startValue="1" />
+			
+		<createTable tableName="goals_enum">
+			<column name="id" type="BIGINT"
+				defaultValueSequenceNext="goals_enum_sequence">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_goals_enum_id" />
+			</column>
+			<column name="value" type="VARCHAR2(128)" />
+			<column name="colour" type="VARCHAR2(128)" />
+			<column name="index" type="INTEGER" />
+		</createTable>
+		
+		<addUniqueConstraint
+			columnNames="value"
+			constraintName="unique-goals_enum-value"
+			tableName="goals_enum" />
+	</changeSet>
+	
+	<changeSet id="1732174463-2" author="moupriya">
+		<createTable tableName="goals_enum_display_name_translation">
+			<column name="goals_enum_id" type="BIGINT" />
+			<column name="translation_id" type="BIGINT" />
+		</createTable>
+	
+		<addForeignKeyConstraint baseTableName="goals_enum_display_name_translation"
+			baseColumnNames="goals_enum_id"
+			constraintName="fk_goals_enum_display_name_translation"
+			referencedTableName="goals_enum"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+		
+		<addForeignKeyConstraint baseTableName="goals_enum_display_name_translation"
+			baseColumnNames="translation_id"
+			constraintName="fk_translation_goals_enum_display_name_translation"
+			referencedTableName="translation"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1732174463-3" author="moupriya">
+		<createTable tableName="goals_enum_description_name_translation">
+			<column name="goals_enum_id" type="BIGINT" />
+			<column name="translation_id" type="BIGINT" />
+		</createTable>
+	
+		<addForeignKeyConstraint baseTableName="goals_enum_description_name_translation"
+			baseColumnNames="goals_enum_id"
+			constraintName="fk_goals_enum_description_name_translation"
+			referencedTableName="goals_enum"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+		
+		<addForeignKeyConstraint baseTableName="goals_enum_description_name_translation"
+			baseColumnNames="translation_id"
+			constraintName="fk_translation_goals_enum_description_name_translation"
+			referencedTableName="translation"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+		
+	</changeSet>
+	
+	<changeSet id="1732174463-4" author="moupriya">
+		<createSequence dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="goals_image_id_seq"
+			startValue="1" />
+		<createTable tableName="goals_image">
+			<column name="id" type="BIGINT" defaultValueSequenceNext="goals_image_id_seq">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_goals_image_id" />
+			</column>
+			<column name="type" type="VARCHAR2(40)" />
+			<column name="goals_enum_id" type="BIGINT" />
+			<column name="file_id" type="BIGINT"/>
+		</createTable>
+	
+		<addForeignKeyConstraint baseTableName="goals_image"
+			baseColumnNames="goals_enum_id"
+			constraintName="fk-goals_image-goals_enum"
+			referencedTableName="goals_enum"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+
+		<addForeignKeyConstraint baseTableName="goals_image"
+			baseColumnNames="file_id"
+			constraintName="fk-goals_image-file"
+				referencedTableName="file"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	<changeSet id="1732174463-5" author="moupriya">
+		<createSequence dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="user_goals_id_seq"
+			startValue="1" />
+		<createTable tableName="user_goals">
+			<column name="id" type="BIGINT"
+				defaultValueSequenceNext="user_goals_id_seq">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_user_goals_id" />
+			</column>
+			<column name="user_id" type="INTEGER" />
+			<column name="value" type="VARCHAR2(128)"/>
+			<column name="goals_enum_id" type="INTEGER"/>
+		</createTable>
+		<addForeignKeyConstraint baseTableName="user_goals"
+			baseColumnNames="user_id"
+			constraintName="fk_user_goals_user_id"
+			referencedTableName="users" referencedColumnNames="id"
+			onDelete="CASCADE" />
+		<addForeignKeyConstraint baseTableName="user_goals"
+			baseColumnNames="goals_enum_id"
+			constraintName="fk_user_goals_enum_id"
+			referencedTableName="goals_enum" referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	<changeSet id="1732174463-6" author="moupriya">
+		<addColumn tableName="user_goals">
+            <column name="ACTIVE" type="BOOLEAN" defaultValue="true"/>
+        </addColumn>
+	</changeSet>
+	
+	<changeSet id="1732174463-7" author="moupriya">
+		<addColumn tableName="user_goals">
+			<column name="created_by" type="VARCHAR2(128)" />
+			<column name="created_date" type="TIMESTAMP" />
+			<column name="last_modified_by" type="VARCHAR2(128)"/>
+			<column name="last_modified_date" type="TIMESTAMP" />
+			<column name="version" type="INTEGER" />
+		</addColumn>
+	</changeSet>
+	
+	<changeSet id="1732697709-1" author="moupriya">
+	    <addUniqueConstraint
+	        columnNames="value"
+	        constraintName="unique-unit_of_measurement-value" 
+	        tableName="unit_of_measurement" />
+	    
+	    <addColumn tableName="goals_enum">
+	        <column name="unit_of_measurement_value" type="VARCHAR2(64)">
+	        </column>
+	    </addColumn>
+	
+	    <addForeignKeyConstraint
+	        baseColumnNames="unit_of_measurement_value"
+	        baseTableName="goals_enum"
+	        constraintName="fk_goals_enum_unit_of_measurement"
+	        referencedColumnNames="value"
+	        referencedTableName="unit_of_measurement" />
+	</changeSet>
+	
+	<changeSet id="1732707780-1" author="moupriya">
+		<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="other_metrics_sequence"
+			startValue="1" />
+			
+		<createTable tableName="other_metrics">
+			<column name="id" type="BIGINT"
+				defaultValueSequenceNext="other_metrics_sequence">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_other_metrics_id" />
+			</column>
+			<column name="value" type="VARCHAR2(128)" />
+			<column name="colour" type="VARCHAR2(128)" />
+			<column name="index" type="INTEGER" />
+			<column name="unit_of_measurement_value" type="VARCHAR2(128)"/>
+		</createTable>
+		
+		<addUniqueConstraint
+			columnNames="value"
+			constraintName="unique-other_metrics-value"
+			tableName="other_metrics" />
+			
+		<addForeignKeyConstraint
+	        baseColumnNames="unit_of_measurement_value"
+	        baseTableName="other_metrics"
+	        constraintName="fk_other_metrics_unit_of_measurement"
+	        referencedColumnNames="value"
+	        referencedTableName="unit_of_measurement" />
+	</changeSet>
+	
+	<changeSet id="1732707780-2" author="moupriya">
+		<createTable tableName="other_metrics_display_name_translation">
+			<column name="other_metrics_id" type="BIGINT" />
+			<column name="translation_id" type="BIGINT" />
+		</createTable>
+	
+		<addForeignKeyConstraint baseTableName="other_metrics_display_name_translation"
+			baseColumnNames="other_metrics_id"
+			constraintName="fk_other_metrics_display_name_translation"
+			referencedTableName="other_metrics"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+		
+		<addForeignKeyConstraint baseTableName="other_metrics_display_name_translation"
+			baseColumnNames="translation_id"
+			constraintName="fk_translation_other_metrics_display_name_translation"
+			referencedTableName="translation"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1732707780-3" author="moupriya">
+		<createTable tableName="other_metrics_description_name_translation">
+			<column name="other_metrics_id" type="BIGINT" />
+			<column name="translation_id" type="BIGINT" />
+		</createTable>
+	
+		<addForeignKeyConstraint baseTableName="other_metrics_description_name_translation"
+			baseColumnNames="other_metrics_id"
+			constraintName="fk_other_metrics_description_name_translation"
+			referencedTableName="other_metrics"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+		
+		<addForeignKeyConstraint baseTableName="other_metrics_description_name_translation"
+			baseColumnNames="translation_id"
+			constraintName="fk_translation_other_metrics_description_name_translation"
+			referencedTableName="translation"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1732707780-4" author="moupriya">
+		<createSequence dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="other_metrics_image_id_seq"
+			startValue="1" />
+		<createTable tableName="other_metrics_image">
+			<column name="id" type="BIGINT" defaultValueSequenceNext="other_metrics_image_id_seq">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_other_metrics_image_id" />
+			</column>
+			<column name="type" type="VARCHAR2(40)" />
+			<column name="other_metrics_id" type="BIGINT" />
+			<column name="file_id" type="BIGINT"/>
+		</createTable>
+	
+		<addForeignKeyConstraint baseTableName="other_metrics_image"
+			baseColumnNames="other_metrics_id"
+			constraintName="fk-other_metrics_image-other_metrics_enum"
+			referencedTableName="other_metrics"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+
+		<addForeignKeyConstraint baseTableName="other_metrics_image"
+			baseColumnNames="file_id"
+			constraintName="fk-other_metrics_image-file"
+				referencedTableName="file"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	<!--<changeSet id="1732707780-5" author="moupriya">
+		<sql>
+	        INSERT INTO other_metrics (value, index) VALUES ('BMI', 1);
+	        INSERT INTO other_metrics (value, index) VALUES ('WEIGHT', 2);
+	    </sql>
+	</changeSet>-->
+	
+	<changeSet id="1732787442-1" author="moupriya">
+		<createTable tableName="unit_of_measurement_display_name_translation">
+			<column name="unit_of_measurement_id" type="BIGINT" />
+			<column name="translation_id" type="BIGINT" />
+		</createTable>
+	
+		<addForeignKeyConstraint baseTableName="unit_of_measurement_display_name_translation"
+			baseColumnNames="unit_of_measurement_id"
+			constraintName="fk_unit_of_measurement_display_name_translation"
+			referencedTableName="unit_of_measurement"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+		
+		<addForeignKeyConstraint baseTableName="unit_of_measurement_display_name_translation"
+			baseColumnNames="translation_id"
+			constraintName="fk_translation_unit_of_measurement_display_name_translation"
+			referencedTableName="translation"
+			referencedColumnNames="id"
+			onDelete="CASCADE"/>
+	</changeSet>
+	
+	<changeSet id="1732793789-1" author="moupriya">
+        <createTable tableName="bmi">
+            <column name="id" type="BIGINT" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="user_id" type="BIGINT"> 
+                <constraints nullable="false"/>
+            </column>
+            <column name="other_metrics_id" type="BIGINT"/>
+            <column name="last_updated_date" type="TIMESTAMP"/>
+            <column name="gender" type="BIGINT"/>
+            <column name="age" type="BIGINT"/>
+            <column name="weight" type="BIGINT"/>
+            <column name="height" type="BIGINT"/>
+            <column name="bmi" type="NUMERIC(12,2)"/>
+            <column name="height_unit" type="VARCHAR2(64)"/>
+            <column name="weight_unit" type="VARCHAR2(64)"/>
+            
+            
+            <!--audit enitity entries-->
+            <column name="created_by" type="VARCHAR2(128)" />
+			<column name="created_date" type="TIMESTAMP" />
+			<column name="last_modified_by" type="VARCHAR2(128)" />
+			<column name="last_modified_date" type="TIMESTAMP" />
+			<column name="version" type="INTEGER" />
+        </createTable>
+
+        <!-- Add Foreign Keys -->
+        <addForeignKeyConstraint 
+            baseTableName="bmi" 
+            baseColumnNames="user_id" 
+            referencedTableName="users" 
+            referencedColumnNames="id" 
+            constraintName="fk_bmi_user"/>
+        <addForeignKeyConstraint 
+            baseTableName="bmi" 
+            baseColumnNames="other_metrics_id" 
+            referencedTableName="other_metrics" 
+            referencedColumnNames="id" 
+            constraintName="fk_bmi_other_metrics"/>
+    </changeSet>
+    
+    <changeSet id="1732793789-2" author="moupriya">
+    <createTable tableName="weight">
+        <column name="id" type="BIGINT" autoIncrement="true">
+            <constraints primaryKey="true" nullable="false"/>
+        </column>
+        <column name="user_id" type="BIGINT">
+            <constraints nullable="false"/>
+        </column>
+        <column name="other_metrics_id" type="BIGINT"/>
+        <column name="last_updated_date" type="TIMESTAMP"/>
+        <column name="weight" type="BIGINT"/>
+        <column name="weight_unit" type="VARCHAR(64)"/>
+        <column name="body_fat" type="NUMERIC(12,2)"/>
+
+        <!-- AuditEntity fields -->
+        <column name="created_by" type="VARCHAR(128)"/>
+        <column name="created_date" type="TIMESTAMP"/>
+        <column name="last_modified_by" type="VARCHAR(128)"/>
+        <column name="last_modified_date" type="TIMESTAMP"/>
+        <column name="version" type="INTEGER"/>
+    </createTable>
+
+    <!-- Add Foreign Keys -->
+    <addForeignKeyConstraint 
+        baseTableName="weight" 
+        baseColumnNames="user_id" 
+        referencedTableName="users" 
+        referencedColumnNames="id" 
+        constraintName="fk_weight_user"/>
+    <addForeignKeyConstraint 
+        baseTableName="weight" 
+        baseColumnNames="other_metrics_id" 
+        referencedTableName="other_metrics" 
+        referencedColumnNames="id" 
+        constraintName="fk_weight_other_metrics"/>
+</changeSet>
+
+	<changeSet id="1733123916-1" author="moupriya">
+	    <!-- Alter the gender column to change its data type from BIGINT to VARCHAR -->
+	    <modifyDataType tableName="bmi" columnName="gender" newDataType="VARCHAR(64)" />
+	 </changeSet>
+
+	 <changeSet id="1732539699-1" author="achri">
+		<createSequence dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="garmin_daily_metrics_id_sequence"
+			startValue="1" />
+			
+		<createTable tableName="garmin_daily_metrics">
+			<column name="id" type="BIGINT"
+				defaultValueSequenceNext="garmin_daily_metrics_id_sequence">
+				<constraints nullable="false" primaryKey="true" primaryKeyName="pk_garmin_daily_metrics" />
+			</column>
+			<column name="user_id" type="BIGINT" />
+			<column name="garmin_user_id" type="VARCHAR2(64)" />
+			<column name="user_access_token" type="VARCHAR2(64)" />
+		    <column name="summary_id" type="VARCHAR2(64)" />
+		    <column name="calendar_date" type="TIMESTAMP" />
+		    <column name="activity_type" type="VARCHAR2(32)" />
+		    <column name="active_kilo_calories" type="INTEGER" />
+		    <column name="bmr_kilo_calories" type="INTEGER" />
+		    <column name="steps" type="INTEGER" />
+		    <column name="distance_in_meters" type="NUMERIC(12,2)" />
+		    <column name="duration_in_seconds" type="BIGINT" />
+		    <column name="active_time_in_seconds" type="BIGINT" />
+		    <column name="start_time_in_seconds" type="BIGINT" />
+		    <column name="start_time_offset_in_seconds" type="BIGINT" />
+		    <column name="moderate_intensity_duration_in_seconds" type="BIGINT" />
+		    <column name="vigorous_intensity_duration_in_seconds" type="BIGINT" />
+		    <column name="floors_climbed" type="INTEGER" />
+		    <column name="min_heart_rate_in_bpm" type="INTEGER" />
+		    <column name="max_heart_rate_in_bpm" type="INTEGER" />
+			<column name="avg_heart_rate_in_bpm" type="INTEGER" />	
+			<column name="resting_heart_rate_in_bpm" type="INTEGER" />	
+			<column name="time_offset_heart_rate_samples" type="TEXT" /> 
+			<column name="steps_goal" type="INTEGER" /> 
+			<column name="intensity_duration_goal_in_sec" type="INTEGER" /> 
+			<column name="floors_climbed_goal" type="INTEGER" />    
+			<column name="avg_stress_level" type="INTEGER" />
+			<column name="max_stress_level" type="INTEGER" />
+			<column name="stress_duration_in_sec" type="INTEGER" />
+			<column name="rest_stress_duration_in_sec" type="INTEGER" />
+			<column name="activity_stress_duration_in_sec" type="INTEGER" />
+			<column name="low_stress_duration_in_sec" type="INTEGER" />
+			<column name="medium_stress_duration_in_sec" type="INTEGER" />
+			<column name="highest_stress_duration_in_sec" type="INTEGER" />
+			<column name="stress_qualifier" type="VARCHAR2(16)" />
+		</createTable>
+	</changeSet>
+	
+	<changeSet id="1734342488-9" author="achri">
+		<addColumn tableName="garmin_daily_metrics">
+            <column name="received_data_count" type="INTEGER"/>
+        </addColumn>
+	</changeSet>
+
+	 <changeSet id="1732539699-2" author="achri">
+		<addForeignKeyConstraint baseTableName="garmin_daily_metrics"
+			baseColumnNames="user_id"
+			constraintName="fk_garmin_daily_metrics_user_id"
+			referencedTableName="users" referencedColumnNames="id"
+			onDelete="CASCADE" />
+			
+		<createSequence dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="fitbit_daily_metrics_id_seq"
+			startValue="1" />
+			
+		<createTable tableName="fitbit_daily_metrics">
+			<column name="id" type="BIGINT"
+				defaultValueSequenceNext="fitbit_daily_metrics_id_seq">
+				<constraints nullable="false" primaryKey="true" primaryKeyName="pk_fitbit_daily_metrics" />
+			</column>
+			<column name="user_id" type="BIGINT" />
+			<column name="fitbit_user_id" type="VARCHAR2(64)" />
+		    <column name="calendar_date" type="TIMESTAMP" />
+		    <column name="activity_type" type="VARCHAR2(32)" />
+		    <column name="total_steps" type="VARCHAR2(128)" />
+		    <column name="total_floors" type="VARCHAR2(128)" />
+		    <column name="total_elevation" type="VARCHAR2(128)" />
+		    <column name="total_distance" type="VARCHAR2(128)" />
+		    <column name="total_calories" type="VARCHAR2(128)" />
+		    <column name="heart_rate" type="VARCHAR2(128)" />
+		    <column name="custom_heart_rate_zones" type="TEXT" />
+		    <column name="heart_rate_zones" type="TEXT" />
+			<column name="created_by" type="VARCHAR2(128)" />
+			<column name="created_date" type="TIMESTAMP" />
+			<column name="last_modified_by" type="VARCHAR2(128)"/>
+			<column name="last_modified_date" type="TIMESTAMP" />
+			<column name="version" type="INTEGER" />
+		</createTable>
+		
+		<addForeignKeyConstraint baseTableName="fitbit_daily_metrics"
+			baseColumnNames="user_id"
+			constraintName="fk_fitbit_daily_metrics_user_id"
+			referencedTableName="users" referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1732539699-3" author="achri">
+		<createSequence dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="fitbit_activities_steps_id_seq"
+			startValue="1" />
+			
+		<createTable tableName="fitbit_activities_intraday_steps">
+			<column name="id" type="BIGINT"
+				defaultValueSequenceNext="fitbit_activities_steps_id_seq">
+				<constraints nullable="false" primaryKey="true" primaryKeyName="pk_fitbit_activities_steps" />
+			</column>
+			<column name="fitbit_daily_metrics_id" type="BIGINT" />
+			<column name="time" type="VARCHAR2(64)" />
+		    <column name="value" type="INTEGER" />
+		    
+			<column name="created_by" type="VARCHAR2(128)" />
+			<column name="created_date" type="TIMESTAMP" />
+			<column name="last_modified_by" type="VARCHAR2(128)"/>
+			<column name="last_modified_date" type="TIMESTAMP" />
+			<column name="version" type="INTEGER" />
+		</createTable>
+		
+		<addForeignKeyConstraint baseTableName="fitbit_activities_intraday_steps"
+			baseColumnNames="fitbit_daily_metrics_id"
+			constraintName="fk_fitbit_daily_metrics_id_steps"
+			referencedTableName="fitbit_daily_metrics" 
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1732539699-4" author="achri">
+		<createSequence dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="fitbit_activities_floors_id_seq"
+			startValue="1" />
+			
+		<createTable tableName="fitbit_activities_intraday_floors">
+			<column name="id" type="BIGINT"
+				defaultValueSequenceNext="fitbit_activities_floors_id_seq">
+				<constraints nullable="false" primaryKey="true" primaryKeyName="pk_fitbit_activities_floors" />
+			</column>
+			<column name="fitbit_daily_metrics_id" type="BIGINT" />
+			<column name="time" type="VARCHAR2(64)" />
+		    <column name="value" type="INTEGER" />
+		    
+			<column name="created_by" type="VARCHAR2(128)" />
+			<column name="created_date" type="TIMESTAMP" />
+			<column name="last_modified_by" type="VARCHAR2(128)"/>
+			<column name="last_modified_date" type="TIMESTAMP" />
+			<column name="version" type="INTEGER" />
+		</createTable>
+		
+		<addForeignKeyConstraint baseTableName="fitbit_activities_intraday_floors"
+			baseColumnNames="fitbit_daily_metrics_id"
+			constraintName="fk_fitbit_daily_metrics_id_floors"
+			referencedTableName="fitbit_daily_metrics" 
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1732539699-5" author="achri">
+		<createSequence dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="fitbit_activities_elevation_id_seq"
+			startValue="1" />
+			
+		<createTable tableName="fitbit_activities_intraday_elevation">
+			<column name="id" type="BIGINT"
+				defaultValueSequenceNext="fitbit_activities_elevation_id_seq">
+				<constraints nullable="false" primaryKey="true" primaryKeyName="pk_fitbit_activities_elevation" />
+			</column>
+			<column name="fitbit_daily_metrics_id" type="BIGINT" />
+			<column name="time" type="VARCHAR2(64)" />
+		    <column name="value" type="INTEGER" />
+		    
+			<column name="created_by" type="VARCHAR2(128)" />
+			<column name="created_date" type="TIMESTAMP" />
+			<column name="last_modified_by" type="VARCHAR2(128)"/>
+			<column name="last_modified_date" type="TIMESTAMP" />
+			<column name="version" type="INTEGER" />
+		</createTable>
+		
+		<addForeignKeyConstraint baseTableName="fitbit_activities_intraday_elevation"
+			baseColumnNames="fitbit_daily_metrics_id"
+			constraintName="fk_fitbit_daily_metrics_id_elevation"
+			referencedTableName="fitbit_daily_metrics" 
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1732539699-6" author="achri">
+		<createSequence dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="fitbit_activities_distance_id_seq"
+			startValue="1" />
+			
+		<createTable tableName="fitbit_activities_intraday_distance">
+			<column name="id" type="BIGINT"
+				defaultValueSequenceNext="fitbit_activities_distance_id_seq">
+				<constraints nullable="false" primaryKey="true" primaryKeyName="pk_fitbit_activities_distance" />
+			</column>
+			<column name="fitbit_daily_metrics_id" type="BIGINT" />
+			<column name="time" type="VARCHAR2(64)" />
+		    <column name="value" type="NUMERIC(12, 2)" />
+		    
+			<column name="created_by" type="VARCHAR2(128)" />
+			<column name="created_date" type="TIMESTAMP" />
+			<column name="last_modified_by" type="VARCHAR2(128)"/>
+			<column name="last_modified_date" type="TIMESTAMP" />
+			<column name="version" type="INTEGER" />
+		</createTable>
+		
+		<addForeignKeyConstraint baseTableName="fitbit_activities_intraday_distance"
+			baseColumnNames="fitbit_daily_metrics_id"
+			constraintName="fk_fitbit_daily_metrics_id_distance"
+			referencedTableName="fitbit_daily_metrics" 
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1732539699-7" author="achri">
+		<createSequence dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="fitbit_activities_calories_id_seq"
+			startValue="1" />
+			
+		<createTable tableName="fitbit_activities_intraday_calories">
+			<column name="id" type="BIGINT"
+				defaultValueSequenceNext="fitbit_activities_calories_id_seq">
+				<constraints nullable="false" primaryKey="true" primaryKeyName="pk_fitbit_activities_calories" />
+			</column>
+			<column name="fitbit_daily_metrics_id" type="BIGINT" />
+			<column name="time" type="VARCHAR2(64)" />
+		    <column name="value" type="NUMERIC(12, 2)" />
+		    <column name="level" type="INTEGER" />
+		    <column name="mets" type="INTEGER" />
+		    
+		    
+			<column name="created_by" type="VARCHAR2(128)" />
+			<column name="created_date" type="TIMESTAMP" />
+			<column name="last_modified_by" type="VARCHAR2(128)"/>
+			<column name="last_modified_date" type="TIMESTAMP" />
+			<column name="version" type="INTEGER" />
+		</createTable>
+		
+		<addForeignKeyConstraint baseTableName="fitbit_activities_intraday_calories"
+			baseColumnNames="fitbit_daily_metrics_id"
+			constraintName="fk_fitbit_daily_metrics_id_calories"
+			referencedTableName="fitbit_daily_metrics" 
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1732539699-8" author="achri">
+		<createSequence dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="fitbit_activities_heart_id_seq"
+			startValue="1" />
+			
+		<createTable tableName="fitbit_activities_intraday_heart">
+			<column name="id" type="BIGINT"
+				defaultValueSequenceNext="fitbit_activities_heart_id_seq">
+				<constraints nullable="false" primaryKey="true" primaryKeyName="pk_fitbit_activities_heart" />
+			</column>
+			<column name="fitbit_daily_metrics_id" type="BIGINT" />
+			<column name="time" type="VARCHAR2(64)" />
+		    <column name="value" type="INTEGER" />
+		    
+			<column name="created_by" type="VARCHAR2(128)" />
+			<column name="created_date" type="TIMESTAMP" />
+			<column name="last_modified_by" type="VARCHAR2(128)"/>
+			<column name="last_modified_date" type="TIMESTAMP" />
+			<column name="version" type="INTEGER" />
+		</createTable>
+		
+		<addForeignKeyConstraint baseTableName="fitbit_activities_intraday_heart"
+			baseColumnNames="fitbit_daily_metrics_id"
+			constraintName="fk_fitbit_daily_metrics_id_heart"
+			referencedTableName="fitbit_daily_metrics" 
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1732539699-9" author="achri">
+		<addUniqueConstraint
+            columnNames="fitbit_user_id, calendar_date"
+            constraintName="unique_user_date_fitbit_daily_metrics"
+            schemaName="public"
+            tableName="fitbit_daily_metrics"/>
+            
+		<addUniqueConstraint
+            columnNames="fitbit_daily_metrics_id, time"
+            constraintName="unique_intra_day_data_id_time_steps"
+            schemaName="public"
+            tableName="fitbit_activities_intraday_steps"/>
+            
+        <addUniqueConstraint
+            columnNames="fitbit_daily_metrics_id, time"
+            constraintName="unique_intra_day_data_id_time_floors"
+            schemaName="public"
+            tableName="fitbit_activities_intraday_floors"/>
+       
+        <addUniqueConstraint
+            columnNames="fitbit_daily_metrics_id, time"
+            constraintName="unique_intra_day_data_id_time_elevation"
+            schemaName="public"
+            tableName="fitbit_activities_intraday_elevation"/>
+            
+        <addUniqueConstraint
+            columnNames="fitbit_daily_metrics_id, time"
+            constraintName="unique_intra_day_data_id_time_distance"
+            schemaName="public"
+            tableName="fitbit_activities_intraday_distance"/>
+                
+        <addUniqueConstraint
+            columnNames="fitbit_daily_metrics_id, time"
+            constraintName="unique_intra_day_data_id_time_calories"
+            schemaName="public"
+            tableName="fitbit_activities_intraday_calories"/>
+        
+        <addUniqueConstraint
+            columnNames="fitbit_daily_metrics_id, time"
+            constraintName="unique_intra_day_data_id_time_heart"
+            schemaName="public"
+            tableName="fitbit_activities_intraday_heart"/>
+	</changeSet>
+	
+	<changeSet id="1733223373-1" author="moupriya">
+	    <renameColumn tableName="goals_enum" oldColumnName="value" newColumnName="default_value" columnDataType="NUMERIC(12,2)" />
+	    <dropUniqueConstraint constraintName="unique-goals_enum-value" tableName="goals_enum" />
+	    <addUniqueConstraint columnNames="default_value" constraintName="unique-goals_enum-default_value" tableName="goals_enum" />
+   </changeSet>
+   <changeSet id="1733223373-2" author="moupriya">
+	   <modifyDataType tableName="goals_enum" columnName="default_value" newDataType="NUMERIC(10,2)" />
+   </changeSet>
+
+
+
+	<changeSet id="1733161591-1" author="sanmitha">
+		<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="activity_metrics_enum_sequence"
+			startValue="1" />
+
+		<!-- Create Table-->
+		<createTable tableName="activity_metrics_enum">
+			<column name="id" type="BIGINT"
+					defaultValueSequenceNext="activity_metrics_enum_sequence">
+					<constraints nullable="false" primaryKey="true"
+						primaryKeyName="pk_activity_metrics_enum_id" />
+			</column>
+			<column name="created_by" type="VARCHAR2(128)" />
+			<column name="created_date" type="TIMESTAMP" />
+			<column name="last_modified_by" type="VARCHAR2(128)"/>
+			<column name="last_modified_date" type="TIMESTAMP" />
+			<column name="version" type="INTEGER" defaultValue="0">
+				<constraints nullable="false"/>
+			</column>
+			<column name="value" type="VARCHAR2(64)" />
+			<column name="index" type="INTEGER" />
+			<column name="unit_of_measurement_value" type="VARCHAR2(128)" />
+		</createTable>
+
+		<addUniqueConstraint
+			columnNames="value"
+			constraintName="unique-activity_metrics_enum-value"
+			tableName="activity_metrics_enum" />
+			
+		<addForeignKeyConstraint baseTableName="activity_metrics_enum"
+			baseColumnNames="unit_of_measurement_value"
+			constraintName="fk-activity_metrics_enum-unit_of_measurement_value"
+			referencedTableName="unit_of_measurement"
+			referencedColumnNames="value"
+			onDelete="SET NULL" />
+	</changeSet>
+		
+	<changeSet id="1733161591-3" author="sanmitha">
+		<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="user_activity_metrics_sequence"
+			startValue="1" />
+
+		<!-- Create Table-->
+		<createTable tableName="user_activity_metrics">
+			<column name="id" type="BIGINT"
+					defaultValueSequenceNext="user_activity_metrics_sequence">
+					<constraints nullable="false" primaryKey="true"
+						primaryKeyName="pk_user_activity_metrics_id" />
+			</column>
+			<column name="created_by" type="VARCHAR2(128)" />
+			<column name="created_date" type="TIMESTAMP" />
+			<column name="last_modified_by" type="VARCHAR2(128)"/>
+			<column name="last_modified_date" type="TIMESTAMP" />
+			<column name="version" type="INTEGER" defaultValue="0">
+				<constraints nullable="false"/>
+			</column>
+			<column name="user_id" type="BIGINT"/>
+			<column name="active" type="BOOLEAN" />
+		    <column name="status" type="VARCHAR2(128)" />
+		    <column name="activity_metrics_enum_id" type="BIGINT" />
+		</createTable>
+
+		<!-- Link to user-->
+		<addForeignKeyConstraint baseTableName="user_activity_metrics"
+			baseColumnNames="user_id"
+			constraintName="fk-user_activity_metrics-user_id"
+			referencedTableName="users"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+		<addForeignKeyConstraint baseTableName="user_activity_metrics"
+			baseColumnNames="activity_metrics_enum_id"
+			constraintName="fk-user_activity_metrics-activity_metrics_enum_id"
+			referencedTableName="activity_metrics_enum"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1733248161-1" author="moupriya">
+		<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="health_metrics_enum_sequence"
+			startValue="1" />
+
+		<!-- Create Table-->
+		<createTable tableName="health_metrics_enum">
+			<column name="id" type="BIGINT"
+					defaultValueSequenceNext="health_metrics_enum_sequence">
+					<constraints nullable="false" primaryKey="true"
+						primaryKeyName="pk_health_metrics_enum_id" />
+			</column>
+			<column name="created_by" type="VARCHAR2(128)" />
+			<column name="created_date" type="TIMESTAMP" />
+			<column name="last_modified_by" type="VARCHAR2(128)"/>
+			<column name="last_modified_date" type="TIMESTAMP" />
+			<column name="version" type="INTEGER" defaultValue="0">
+				<constraints nullable="false"/>
+			</column>
+			<column name="value" type="VARCHAR2(64)" />
+			<column name="index" type="INTEGER" />
+			<column name="unit_of_measurement_value" type="VARCHAR2(128)" />
+		</createTable>
+
+		<addUniqueConstraint
+			columnNames="value"
+			constraintName="unique-health_metrics_enum-value"
+			tableName="health_metrics_enum" />
+			
+		<addForeignKeyConstraint baseTableName="health_metrics_enum"
+			baseColumnNames="unit_of_measurement_value"
+			constraintName="fk-health_metrics_enum-unit_of_measurement_value"
+			referencedTableName="unit_of_measurement"
+			referencedColumnNames="value"
+			onDelete="SET NULL" />
+	</changeSet>
+	
+
+	<changeSet id="1733321923-1" author="moupriya">
+		<createTable tableName="health_metrics_enum_display_name_translation">
+			<column name="health_metrics_enum_id" type="BIGINT" />
+			<column name="translation_id" type="BIGINT" />
+		</createTable>
+	
+		<addForeignKeyConstraint baseTableName="health_metrics_enum_display_name_translation"
+			baseColumnNames="health_metrics_enum_id"
+			constraintName="fk_health_metrics_enum_display_name_translation"
+			referencedTableName="health_metrics_enum"
+			referencedColumnNames="id"
+			onDelete="SET NULL" />
+		
+		<addForeignKeyConstraint baseTableName="health_metrics_enum_display_name_translation"
+			baseColumnNames="translation_id"
+			constraintName="fk_translation_health_metrics_enum_display_name_translation"
+			referencedTableName="translation"
+			referencedColumnNames="id"
+			onDelete="CASCADE"/>
+	</changeSet>
+	<changeSet id="1733326331-1" author="moupriya">
+		<createTable tableName="health_metrics_enum_description_translation">
+			<column name="health_metrics_enum_id" type="BIGINT" />
+			<column name="translation_id" type="BIGINT" />
+		</createTable>
+	
+		<addForeignKeyConstraint baseTableName="health_metrics_enum_description_translation"
+			baseColumnNames="health_metrics_enum_id"
+			constraintName="fk_health_metrics_enum_description_name_translation"
+			referencedTableName="health_metrics_enum"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+		
+		<addForeignKeyConstraint baseTableName="health_metrics_enum_description_translation"
+			baseColumnNames="translation_id"
+			constraintName="fk_translation_health_metrics_enum_description_translation"
+			referencedTableName="translation"
+			referencedColumnNames="id"
+			onDelete="CASCADE"/>
+	</changeSet>
+	<changeSet id="1733296440-1" author="moupriya">
+		<createTable tableName="activity_metrics_enum_display_name_translation">
+			<column name="activity_metrics_enum_id" type="BIGINT" />
+			<column name="translation_id" type="BIGINT" />
+		</createTable>
+	
+		<addForeignKeyConstraint baseTableName="activity_metrics_enum_display_name_translation"
+			baseColumnNames="activity_metrics_enum_id"
+			constraintName="fk_activity_metrics_enum_display_name_translation"
+			referencedTableName="activity_metrics_enum"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+		
+		<addForeignKeyConstraint baseTableName="activity_metrics_enum_display_name_translation"
+			baseColumnNames="translation_id"
+			constraintName="fk_translation_activity_metrics_enum_display_name_translation"
+			referencedTableName="translation"
+			referencedColumnNames="id"
+			onDelete="CASCADE"/>
+	</changeSet>
+	<changeSet id="1733296440-2" author="moupriya">
+		<createTable tableName="activity_metrics_enum_description_translation">
+			<column name="activity_metrics_enum_id" type="BIGINT" />
+			<column name="translation_id" type="BIGINT" />
+		</createTable>
+	
+		<addForeignKeyConstraint baseTableName="activity_metrics_enum_description_translation"
+			baseColumnNames="activity_metrics_enum_id"
+			constraintName="fk_activity_metrics_enum_description_translation"
+			referencedTableName="activity_metrics_enum"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+		
+		<addForeignKeyConstraint baseTableName="activity_metrics_enum_description_translation"
+			baseColumnNames="translation_id"
+			constraintName="fk_translation_activity_metrics_enum_description_translation"
+			referencedTableName="translation"
+			referencedColumnNames="id"
+			onDelete="CASCADE"/>
+	</changeSet>
+	
+	<changeSet id="1733309230-1" author="moupriya">
+		<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="activity_metrics_enum_image_sequence"
+			startValue="1" />
+			
+		<createTable tableName="activity_metrics_enum_image">
+			<column name="id" type="BIGINT"
+				defaultValueSequenceNext="activity_metrics_enum_image_sequence">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_activity_metrics_enum_image_id" />
+			</column>
+			<column name="type" type="VARCHAR2(40)" />
+			<column name="activity_metrics_enum_id" type="BIGINT" />
+			<column name="file_id" type="BIGINT"/>
+		</createTable>
+			
+		<!-- Foreign Key to Table 1-->
+		<addForeignKeyConstraint baseTableName="activity_metrics_enum_image"
+			baseColumnNames="activity_metrics_enum_id"
+			constraintName="fk-activity_metrics_enum_image-activity_metrics_enum"
+			referencedTableName="activity_metrics_enum"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+		<!-- Foreign Key to Table 2-->
+		<addForeignKeyConstraint baseTableName="activity_metrics_enum_image"
+			baseColumnNames="file_id"
+			constraintName="fk-activity_metrics_enum_image-file"
+			referencedTableName="file"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1733309230-2" author="moupriya">
+		<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="health_metrics_enum_image_sequence"
+			startValue="1" />
+			
+		<createTable tableName="health_metrics_enum_image">
+			<column name="id" type="BIGINT"
+				defaultValueSequenceNext="health_metrics_enum_image_sequence">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_health_metrics_enum_image_id" />
+			</column>
+			<column name="type" type="VARCHAR2(40)" />
+			<column name="health_metrics_enum_id" type="BIGINT" />
+			<column name="file_id" type="BIGINT"/>
+		</createTable>
+			
+		<!-- Foreign Key to Table 1-->
+		<addForeignKeyConstraint baseTableName="health_metrics_enum_image"
+			baseColumnNames="health_metrics_enum_id"
+			constraintName="fk-health_metrics_enum_image-health_metrics_enum"
+			referencedTableName="health_metrics_enum"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+		<!-- Foreign Key to Table 2-->
+		<addForeignKeyConstraint baseTableName="health_metrics_enum_image"
+			baseColumnNames="file_id"
+			constraintName="fk-health_metrics_enum_image-file"
+			referencedTableName="file"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1733323267-1" author="moupriya">
+		<addColumn tableName="activity_metrics_enum">
+        	<column name="unit_of_measurement_id" type="BIGINT"/>
+    	</addColumn>
+	</changeSet>
+	
+	<changeSet id="1733323267-2" author="moupriya">
+		<dropAllForeignKeyConstraints baseTableName="activity_metrics_enum"/>
+		<addForeignKeyConstraint baseTableName="activity_metrics_enum"
+			baseColumnNames="unit_of_measurement_id"
+			constraintName="fk-activity_metrics_enum-unit_of_measurement_id"
+			referencedTableName="unit_of_measurement"
+			referencedColumnNames="id"
+			onDelete="SET NULL" />
+	</changeSet>
+	
+	<changeSet id="1733323267-3" author="moupriya">
+		<addColumn tableName="health_metrics_enum">
+        	<column name="unit_of_measurement_id" type="BIGINT"/>
+    	</addColumn>
+	</changeSet>
+	
+	<changeSet id="1733323267-4" author="moupriya">
+		<dropAllForeignKeyConstraints baseTableName="health_metrics_enum"/>
+		<addForeignKeyConstraint baseTableName="health_metrics_enum"
+			baseColumnNames="unit_of_measurement_id"
+			constraintName="fk-health_metrics_enum-unit_of_measurement_id"
+			referencedTableName="unit_of_measurement"
+			referencedColumnNames="id"
+			onDelete="SET NULL" />
+	</changeSet>
+	<changeSet id="1733323267-5" author="moupriya">
+		<addColumn tableName="other_metrics">
+        	<column name="unit_of_measurement_id" type="BIGINT"/>
+    	</addColumn>
+	</changeSet>
+	<changeSet id="1733323267-6" author="moupriya">
+		<dropAllForeignKeyConstraints baseTableName="other_metrics"/>
+		<addForeignKeyConstraint baseTableName="other_metrics"
+			baseColumnNames="unit_of_measurement_id"
+			constraintName="fk-other_metrics-unit_of_measurement_id"
+			referencedTableName="unit_of_measurement"
+			referencedColumnNames="id"
+			onDelete="SET NULL" />
+	</changeSet>
+	
+	<changeSet id="1733323267-7" author="moupriya">
+    	<dropColumn tableName="other_metrics" columnName="unit_of_measurement_value" />
+	</changeSet>
+	
+	<changeSet id="1733323267-8" author="moupriya">
+    	<dropColumn tableName="health_metrics_enum" columnName="unit_of_measurement_value" />
+	</changeSet>
+	
+	<changeSet id="1733323267-9" author="moupriya">
+    	<dropColumn tableName="activity_metrics_enum" columnName="unit_of_measurement_value" />
+	</changeSet>
+	
+	<changeSet id="1733372758-1" author="moupriya">
+		<addColumn tableName="goals_enum">
+        	<column name="unit_of_measurement_id" type="BIGINT"/>
+    	</addColumn>
+	</changeSet>
+	
+	<changeSet id="1733372758-2" author="moupriya">
+		<dropAllForeignKeyConstraints baseTableName="goals_enum"/>
+		<addForeignKeyConstraint baseTableName="goals_enum"
+			baseColumnNames="unit_of_measurement_id"
+			constraintName="fk-goals_enum-unit_of_measurement_id"
+			referencedTableName="unit_of_measurement"
+			referencedColumnNames="id"
+			onDelete="SET NULL" />
+	</changeSet>
+	
+	<changeSet id="1733372758-3" author="moupriya">
+    	<dropColumn tableName="goals_enum" columnName="unit_of_measurement_value" />
+	</changeSet>
+	
+	<changeSet id="1733372758-4" author="moupriya">
+	    <renameTable oldTableName="goals_enum" newTableName="goal_enum"/>
+	    <addColumn tableName="goal_enum">
+	        <column name="value" type="VARCHAR2(128)"/>
+	    </addColumn>
+	    <renameTable oldTableName="goals_enum_description_name_translation" newTableName="goals_enum_description_translation"/>
+	</changeSet>
+	
+	<changeSet id="1733372758-5" author="moupriya">
+	    <renameTable oldTableName="other_metrics" newTableName="other_metrics_enum"/>
+	    <renameTable oldTableName="other_metrics_description_name_translation" newTableName="other_metrics_description_translation"/>
+	</changeSet>
+	<changeSet id="1733372758-6" author="moupriya">
+	   	<renameTable oldTableName="goals_enum_description_translation" newTableName="goal_enum_description_translation"/>
+	   	<renameTable oldTableName="goals_enum_display_name_translation" newTableName="goal_enum_display_name_translation"/>
+	</changeSet>
+	<changeSet id="1733372758-7" author="moupriya">
+	   	<renameTable oldTableName="other_metrics_description_translation" newTableName="other_metrics_enum_description_translation"/>
+	   	<renameTable oldTableName="other_metrics_display_name_translation" newTableName="other_metrics_enum_display_name_translation"/>
+	</changeSet>
+
+	
+	<changeSet id="1732539699-10" author="achri">
+		<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="user_health_metrics_sequence"
+			startValue="1" />
+
+		<!-- Create Table-->
+		<createTable tableName="user_health_metrics">
+			<column name="id" type="BIGINT"
+					defaultValueSequenceNext="user_health_metrics_sequence">
+					<constraints nullable="false" primaryKey="true"
+						primaryKeyName="pk_user_health_metrics_id" />
+			</column>
+			<column name="created_by" type="VARCHAR2(128)" />
+			<column name="created_date" type="TIMESTAMP" />
+			<column name="last_modified_by" type="VARCHAR2(128)"/>
+			<column name="last_modified_date" type="TIMESTAMP" />
+			<column name="version" type="INTEGER" defaultValue="0">
+				<constraints nullable="false"/>
+			</column>
+			<column name="user_id" type="BIGINT"/>
+			<column name="active" type="BOOLEAN" />
+		    <column name="status" type="VARCHAR2(128)" />
+		    <column name="health_metrics_enum_id" type="BIGINT" />
+		</createTable>
+
+		<!-- Link to user-->
+		<addForeignKeyConstraint baseTableName="user_health_metrics"
+			baseColumnNames="user_id"
+			constraintName="fk-user_health_metrics-user_id"
+			referencedTableName="users"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+		<addForeignKeyConstraint baseTableName="user_health_metrics"
+			baseColumnNames="health_metrics_enum_id"
+			constraintName="fk-user_health_metrics-health_metrics_enum_id"
+			referencedTableName="health_metrics_enum"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1732539699-11" author="achri">
+		<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="user_other_metrics_sequence"
+			startValue="1" />
+
+		<!-- Create Table-->
+		<createTable tableName="user_other_metrics">
+			<column name="id" type="BIGINT"
+					defaultValueSequenceNext="user_other_metrics_sequence">
+					<constraints nullable="false" primaryKey="true"
+						primaryKeyName="pk_user_other_metrics_id" />
+			</column>
+			<column name="created_by" type="VARCHAR2(128)" />
+			<column name="created_date" type="TIMESTAMP" />
+			<column name="last_modified_by" type="VARCHAR2(128)"/>
+			<column name="last_modified_date" type="TIMESTAMP" />
+			<column name="version" type="INTEGER" defaultValue="0">
+				<constraints nullable="false"/>
+			</column>
+			<column name="user_id" type="BIGINT"/>
+			<column name="active" type="BOOLEAN" />
+		    <column name="status" type="VARCHAR2(128)" />
+		    <column name="other_metrics_enum_id" type="BIGINT" />
+		</createTable>
+
+		<!-- Link to user-->
+		<addForeignKeyConstraint baseTableName="user_other_metrics"
+			baseColumnNames="user_id"
+			constraintName="fk-user_other_metrics-user_id"
+			referencedTableName="users"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+		<addForeignKeyConstraint baseTableName="user_other_metrics"
+			baseColumnNames="other_metrics_enum_id"
+			constraintName="fk-user_other_metrics-other_metrics_enum_id"
+			referencedTableName="other_metrics_enum"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1732539699-12" author="achri">
+		<addColumn tableName="garmin_daily_metrics">
+			<column name="created_by" type="VARCHAR(128)"/>
+	        <column name="created_date" type="TIMESTAMP"/>
+	        <column name="last_modified_by" type="VARCHAR(128)"/>
+	        <column name="last_modified_date" type="TIMESTAMP"/>
+	        <column name="version" type="INTEGER"/>
+		</addColumn>
+	</changeSet>
+	<changeSet id="1733406607-1" author="moupriya">
+	   	<renameTable oldTableName="goals_image" newTableName="goal_enum_image"/>
+	   	<renameTable oldTableName="other_metrics_image" newTableName="other_metrics_enum_image"/>
+	</changeSet>
+	<changeSet id="1733406607-2" author="moupriya">
+	    <renameColumn tableName="goal_enum_image" 
+	                  oldColumnName="goals_enum_id" 
+	                  newColumnName="goal_enum_id" 
+	                  columnDataType="BIGINT"/>
+	    <renameColumn tableName="other_metrics_enum_image" 
+	                  oldColumnName="other_metrics_id" 
+	                  newColumnName="other_metrics_enum_id" 
+	                  columnDataType="BIGINT"/>
+	</changeSet>
+	<changeSet id="1733406607-3" author="moupriya">
+	    <renameColumn tableName="goal_enum_description_translation" 
+	                  oldColumnName="goals_enum_id" 
+	                  newColumnName="goal_enum_id" 
+	                  columnDataType="BIGINT"/>
+	    <renameColumn tableName="goal_enum_display_name_translation" 
+	                  oldColumnName="goals_enum_id" 
+	                  newColumnName="goal_enum_id" 
+	                  columnDataType="BIGINT"/>
+	</changeSet>
+	
+	<changeSet id="1733406607-4" author="moupriya">
+	    <renameColumn tableName="user_goals" 
+	                  oldColumnName="goals_enum_id" 
+	                  newColumnName="goal_enum_id" 
+	                  columnDataType="BIGINT"/>
+	    
+	</changeSet>
+	
+	<changeSet id="1733431512-1" author="moupriya">
+		<renameColumn tableName="other_metrics_enum_description_translation" 
+			oldColumnName="other_metrics_id" 
+			newColumnName="other_metrics_enum_id" />
+		<renameColumn tableName="other_metrics_enum_display_name_translation" 
+			oldColumnName="other_metrics_id" 
+			newColumnName="other_metrics_enum_id" />
+		<renameColumn tableName="weight" 
+			oldColumnName="other_metrics_id" 
+			newColumnName="other_metrics_enum_id" />
+		<renameColumn tableName="bmi" 
+			oldColumnName="other_metrics_id" 
+			newColumnName="other_metrics_enum_id" />
+	</changeSet>
+	
+	<changeSet id="1733492436-1" author="moupriya">
+    	<modifyDataType tableName="goal_enum" columnName="default_value" newDataType="VARCHAR2(128)"/>
+	</changeSet>
+	
+	<changeSet id="1733751630-1" author="moupriya">
+    <addDefaultValue tableName="user_goals" columnName="version" defaultValueNumeric="0"/>
+</changeSet>
+	
+		<changeSet id="1733915249-1" author="sanmitha">
+		<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="bmi_classification_sequence"
+			startValue="1" />
+			
+		<createTable tableName="bmi_classification">
+			<column name="id" type="BIGINT"
+				defaultValueSequenceNext="bmi_classification_sequence">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_bmi_classification_id" />
+			</column>
+			<column name="value" type="VARCHAR2(128)" />
+			<column name="index" type="INTEGER" />
+			<column name="min" type="NUMERIC(12,2)" />
+			<column name="max" type="NUMERIC(12,2)" />
+		</createTable>
+		
+		<addUniqueConstraint
+			columnNames="value"
+			constraintName="unique-bmi_classification-value"
+			tableName="bmi_classification" />
+	</changeSet>
+	
+	<changeSet id="1733915249-2" author="sanmitha">
+		<createTable tableName="bmi_classification_display_name_translation">
+			<column name="bmi_classification_id" type="BIGINT" />
+			<column name="translation_id" type="BIGINT" />
+		</createTable>
+	
+		<addForeignKeyConstraint baseTableName="bmi_classification_display_name_translation"
+			baseColumnNames="bmi_classification_id"
+			constraintName="fk_bmi_classification_display_name_translation"
+			referencedTableName="bmi_classification"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+		
+		<addForeignKeyConstraint baseTableName="bmi_classification_display_name_translation"
+			baseColumnNames="translation_id"
+			constraintName="fk_translation_bmi_classification_display_name_translation"
+			referencedTableName="translation"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1733915249-3" author="sanmitha">
+		<createTable tableName="bmi_classification_description_name_translation">
+			<column name="bmi_classification_id" type="BIGINT" />
+			<column name="translation_id" type="BIGINT" />
+		</createTable>
+		
+		<addForeignKeyConstraint baseTableName="bmi_classification_description_name_translation"
+			baseColumnNames="bmi_classification_id"
+			constraintName="fk_bmi_classification_description_name_translation"
+			referencedTableName="bmi_classification"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+		
+		<addForeignKeyConstraint baseTableName="bmi_classification_description_name_translation"
+			baseColumnNames="translation_id"
+			constraintName="fk_translation_bmi_classification_description_name_translation"
+			referencedTableName="translation"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+		
+	</changeSet>
+	
+	<changeSet id="1733936891-1" author="moupriya">
+		<sqlFile
+			path="../sql/bmi_classification_data.sql"
+			relativeToChangelogFile="true" splitStatements="false"/>
+	</changeSet>
+	
+		<changeSet id="1732539699-20" author="achri">
+		<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="fitbit_sleep_data_sequence"
+			startValue="1" />
+
+		<createTable tableName="fitbit_sleep_data">
+			<column name="id" type="BIGINT"
+					defaultValueSequenceNext="fitbit_sleep_data_sequence">
+					<constraints nullable="false" primaryKey="true"
+						primaryKeyName="pk_fitbit_sleep_data_id" />
+			</column>
+			<column name="fitbit_daily_metrics_id" type="BIGINT"/>
+			<column name="duration_in_seconds" type="BIGINT" />
+			<column name="start_time" type="TIMESTAMP"/>
+			<column name="end_time" type="TIMESTAMP"/>
+			
+			<column name="created_by" type="VARCHAR2(128)" />
+			<column name="created_date" type="TIMESTAMP" />
+			<column name="last_modified_by" type="VARCHAR2(128)"/>
+			<column name="last_modified_date" type="TIMESTAMP" />
+			<column name="version" type="INTEGER" defaultValue="0">
+				<constraints nullable="false"/>
+			</column>
+		</createTable>
+		
+		<addForeignKeyConstraint baseTableName="fitbit_sleep_data"
+			baseColumnNames="fitbit_daily_metrics_id"
+			constraintName="fk_fitbit_daily_metrics_sleep_data"
+			referencedTableName="fitbit_daily_metrics"
+			referencedColumnNames="id"
+			onDelete="CASCADE"/>
+	</changeSet>
+	
+	<changeSet id="1732539699-21" author="achri">
+		<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="garmin_sleep_data_sequence"
+			startValue="1" />
+
+		<createTable tableName="garmin_sleep_data">
+			<column name="id" type="BIGINT"
+					defaultValueSequenceNext="garmin_sleep_data_sequence">
+					<constraints nullable="false" primaryKey="true"
+						primaryKeyName="pk_garmin_sleep_data_id" />
+			</column>
+			<column name="user_id" type="BIGINT"/>
+			<column name="garmin_daily_metrics_id" type="BIGINT" />
+			<column name="garmin_user_id" type="VARCHAR2(64)" />
+			<column name="summary_id" type="VARCHAR2(64)" />
+			<column name="calendar_date" type="TIMESTAMP" />
+			<column name="duration_in_seconds" type="BIGINT" />
+			<column name="total_nap_duration_in_seconds" type="BIGINT" />
+			<column name="start_time_in_seconds" type="BIGINT" />
+			<column name="start_time_offset_in_seconds" type="BIGINT" />
+			<column name="unmeasurable_sleep_in_seconds" type="BIGINT" />
+			<column name="deep_sleep_duration_in_seconds" type="BIGINT" />
+			<column name="light_sleep_duration_in_seconds" type="BIGINT" />
+			<column name="rem_sleep_in_seconds" type="BIGINT" />
+			<column name="awake_duration_in_seconds" type="BIGINT" />
+			<column name="sleep_levels_map" type="TEXT"/>
+			<column name="validation" type="TEXT"/>
+			<column name="time_offset_sleep_spo2" type="TEXT"/>
+			<column name="time_offset_sleep_respiration" type="TEXT"/>
+			<column name="overall_sleep_score" type="TEXT"/>
+			<column name="sleep_scores" type="TEXT"/>
+			<column name="naps" type="TEXT"/>
+			
+			<column name="created_by" type="VARCHAR2(128)" />
+			<column name="created_date" type="TIMESTAMP" />
+			<column name="last_modified_by" type="VARCHAR2(128)"/>
+			<column name="last_modified_date" type="TIMESTAMP" />
+			<column name="version" type="INTEGER" defaultValue="0">
+				<constraints nullable="false"/>
+			</column>
+		</createTable>
+		
+		<addForeignKeyConstraint baseTableName="garmin_sleep_data"
+			baseColumnNames="user_id"
+			constraintName="fk_user_garmin_sleep_data"
+			referencedTableName="users"
+			referencedColumnNames="id"
+			onDelete="CASCADE"/>
+			
+		<addForeignKeyConstraint baseTableName="garmin_sleep_data"
+			baseColumnNames="garmin_daily_metrics_id"
+			constraintName="fk_daily_metrics_garmin_sleep_data"
+			referencedTableName="garmin_daily_metrics"
+			referencedColumnNames="id"
+			onDelete="CASCADE"/>
+	</changeSet>
+	
+	<changeSet id="1734089808-1" author="moupriya">
+	    <modifyDataType tableName="bmi" columnName="height" newDataType="NUMERIC(12,2)" />
+	    <modifyDataType tableName="bmi" columnName="weight" newDataType="NUMERIC(12,2)" />
+	 </changeSet>
+	 
+	 <changeSet id="1734089808-2" author="moupriya">
+	    <modifyDataType tableName="weight" columnName="weight" newDataType="NUMERIC(12,2)" />
+	 </changeSet>
+	 
+	 <changeSet id="1734429011-1" author="moupriya">
+		<sql>
+			DROP INDEX IF EXISTS idx_user_goals_user_id_value;
+			CREATE INDEX idx_user_goals_user_id_value ON user_goals(user_id,value);
+		</sql>
+	</changeSet>
+	
+	<changeSet id="1734429011-2" author="moupriya">
+		<sql>
+			DROP INDEX IF EXISTS idx_user_activity_metrics_user_id_activity_metrics_enum_id;
+			CREATE INDEX idx_user_activity_metrics_user_id_activity_metrics_enum_id ON user_activity_metrics(user_id,activity_metrics_enum_id);
+		</sql>
+	</changeSet>
+	
+	<changeSet id="1734429011-3" author="moupriya">
+		<sql>
+			DROP INDEX IF EXISTS idx_user_health_metrics_user_id_health_metrics_enum_id;
+			CREATE INDEX idx_user_health_metrics_user_id_health_metrics_enum_id ON user_health_metrics(user_id,health_metrics_enum_id);
+		</sql>
+	</changeSet>
+	
+	<changeSet id="1734429011-4" author="moupriya">
+		<sql>
+			DROP INDEX IF EXISTS idx_user_other_metrics_user_id_other_metrics_enum_id;
+			CREATE INDEX idx_user_other_metrics_user_id_other_metrics_enum_id ON user_other_metrics(user_id,other_metrics_enum_id);
+		</sql>
+	</changeSet>
+	
+	<changeSet id="1734433983-1" author="moupriya">
+		<sqlFile
+			path="../sql/unit_of_measurement.sql"
+			relativeToChangelogFile="true" splitStatements="false"/>
+	</changeSet>
+
+	<changeSet id="1734438831-1" author="banchan">
+		<addColumn tableName="workout_history">
+			<column name="synced" type="BOOLEAN" defaultValue="false"/>
+		</addColumn>
+		<addColumn tableName="workout_history_data">
+			<column name="synced" type="BOOLEAN" defaultValue="false"/>
+		</addColumn>
+	</changeSet>
+	
+	<changeSet id="1734534935-1" author="moupriya">
+    <addColumn tableName="user_other_metrics">
+        <column name="preferred_unit" type="VARCHAR2(128)" defaultValue="kg"/>
+    </addColumn>
+</changeSet>
+
+	<changeSet id="1734541596-1" author="moupriya">
+    	<renameColumn tableName="bmi" oldColumnName="last_updated_date" newColumnName="recorded_date"/>
+	</changeSet>
+
+	<changeSet id="1734541596-2" author="moupriya">
+    	<renameColumn tableName="weight" oldColumnName="last_updated_date" newColumnName="recorded_date"/>
+	</changeSet>
+	
+	<changeSet id="1734543656-1" author="moupriya">
+	    <modifyDataType tableName="bmi" columnName="gender" newDataType="VARCHAR2(128)"/>
+	</changeSet>
+	
+	<changeSet id="1734618657-1" author="moupriya">
+	    <addColumn tableName="user_goals">
+	        <column name="local_date_time" type="TIMESTAMP"/>
+	    </addColumn>
+	</changeSet>
+	
+	<changeSet id="1734630094-1" author="moupriya">
+   <createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="health_app_apple_daily_data_sequence"
+			startValue="1" />
+    <createTable tableName="health_app_apple_daily_data">
+        <column name="id" type="BIGINT" defaultValueSequenceNext="health_app_apple_daily_data_sequence">
+            <constraints primaryKey="true" nullable="false" />
+        </column>
+        <column name="user_id" type="BIGINT"/>
+        <column name="date" type="TIMESTAMP"/>
+        <column name="local_date_time" type="TIMESTAMP"/>
+        <column name="source" type="VARCHAR2(128)"/>
+        <column name="source_type" type="VARCHAR2(128)"/>
+        <column name="activity_name" type="VARCHAR2(128)"/>
+        <column name="heart_rate_variability" type="NUMERIC(12,2)"/>
+        <column name="heart_rate" type="NUMERIC(12,2)"/>
+        <column name="resting_heart_rate" type="NUMERIC(12,2)"/>
+        <column name="steps" type="BIGINT"/>
+        <column name="distance" type="NUMERIC(12,2)"/>
+        <column name="calories" type="NUMERIC(12,2)"/>
+        <column name="start_interval" type="VARCHAR2(128)"/>
+        <column name="end_interval" type="VARCHAR2(128)"/>
+    
+        <column name="created_by" type="VARCHAR2(128)" />
+		<column name="created_date" type="TIMESTAMP" />
+		<column name="last_modified_by" type="VARCHAR2(128)"/>
+		<column name="last_modified_date" type="TIMESTAMP" />
+		<column name="version" type="INTEGER" defaultValue="0">
+			<constraints nullable="false"/>
+		</column>
+    </createTable>
+    
+    <addForeignKeyConstraint 
+        baseTableName="health_app_apple_daily_data" 
+        baseColumnNames="user_id" 
+        referencedTableName="users" 
+        referencedColumnNames="id" 
+        constraintName="fk_health_app_apple_daily_data_user" />
+</changeSet>
+
+<changeSet id="1734630094-2" author="moupriya">
+   <createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="health_app_garmin_daily_data_sequence"
+			startValue="1" />
+    <createTable tableName="health_app_garmin_daily_data">
+        <column name="id" type="BIGINT" defaultValueSequenceNext="health_app_garmin_daily_data_sequence">
+            <constraints primaryKey="true" nullable="false" />
+        </column>
+        <column name="user_id" type="BIGINT"/>
+        <column name="date" type="TIMESTAMP"/>
+        <column name="local_date_time" type="TIMESTAMP"/>
+        <column name="source" type="VARCHAR2(128)"/>
+        <column name="source_type" type="VARCHAR2(128)"/>
+        <column name="activity_name" type="VARCHAR2(128)"/>
+        <column name="heart_rate_variability" type="NUMERIC(12,2)"/>
+        <column name="heart_rate" type="NUMERIC(12,2)"/>
+        <column name="resting_heart_rate" type="NUMERIC(12,2)"/>
+        <column name="steps" type="BIGINT"/>
+        <column name="distance" type="NUMERIC(12,2)"/>
+        <column name="calories" type="NUMERIC(12,2)"/>
+        <column name="start_interval" type="VARCHAR2(128)"/>
+        <column name="end_interval" type="VARCHAR2(128)"/>
+    
+        <column name="created_by" type="VARCHAR2(128)" />
+		<column name="created_date" type="TIMESTAMP" />
+		<column name="last_modified_by" type="VARCHAR2(128)"/>
+		<column name="last_modified_date" type="TIMESTAMP" />
+		<column name="version" type="INTEGER" defaultValue="0">
+			<constraints nullable="false"/>
+		</column>
+    </createTable>
+    
+    <addForeignKeyConstraint 
+        baseTableName="health_app_garmin_daily_data" 
+        baseColumnNames="user_id" 
+        referencedTableName="users" 
+        referencedColumnNames="id" 
+        constraintName="fk_health_app_garmin_daily_data_user" />
+</changeSet>
+
+<changeSet id="1734630094-3" author="moupriya">
+   <createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="health_app_apple_watch_daily_data_sequence"
+			startValue="1" />
+    <createTable tableName="health_app_apple_watch_daily_data">
+        <column name="id" type="BIGINT" defaultValueSequenceNext="health_app_apple_watch_daily_data_sequence">
+            <constraints primaryKey="true" nullable="false" />
+        </column>
+        <column name="user_id" type="BIGINT"/>
+        <column name="date" type="TIMESTAMP"/>
+        <column name="local_date_time" type="TIMESTAMP"/>
+        <column name="source" type="VARCHAR2(128)"/>
+        <column name="source_type" type="VARCHAR2(128)"/>
+        <column name="activity_name" type="VARCHAR2(128)"/>
+        <column name="heart_rate_variability" type="NUMERIC(12,2)"/>
+        <column name="heart_rate" type="NUMERIC(12,2)"/>
+        <column name="resting_heart_rate" type="NUMERIC(12,2)"/>
+        <column name="steps" type="BIGINT"/>
+        <column name="distance" type="NUMERIC(12,2)"/>
+        <column name="calories" type="NUMERIC(12,2)"/>
+        <column name="start_interval" type="VARCHAR2(128)"/>
+        <column name="end_interval" type="VARCHAR2(128)"/>
+    
+        <column name="created_by" type="VARCHAR2(128)" />
+		<column name="created_date" type="TIMESTAMP" />
+		<column name="last_modified_by" type="VARCHAR2(128)"/>
+		<column name="last_modified_date" type="TIMESTAMP" />
+		<column name="version" type="INTEGER" defaultValue="0">
+			<constraints nullable="false"/>
+		</column>
+    </createTable>
+    
+    <addForeignKeyConstraint 
+        baseTableName="health_app_apple_watch_daily_data" 
+        baseColumnNames="user_id" 
+        referencedTableName="users" 
+        referencedColumnNames="id" 
+        constraintName="fk_health_app_apple_watch_daily_data_user" />
+</changeSet>
+
+<changeSet id="1734630094-4" author="moupriya">
+   <createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="health_app_fitbit_daily_data_sequence"
+			startValue="1" />
+    <createTable tableName="health_app_fitbit_daily_data">
+        <column name="id" type="BIGINT" defaultValueSequenceNext="health_app_fitbit_daily_data_sequence">
+            <constraints primaryKey="true" nullable="false" />
+        </column>
+        <column name="user_id" type="BIGINT"/>
+        <column name="date" type="TIMESTAMP"/>
+        <column name="local_date_time" type="TIMESTAMP"/>
+        <column name="source" type="VARCHAR2(128)"/>
+        <column name="source_type" type="VARCHAR2(128)"/>
+        <column name="activity_name" type="VARCHAR2(128)"/>
+        <column name="heart_rate_variability" type="NUMERIC(12,2)"/>
+        <column name="heart_rate" type="NUMERIC(12,2)"/>
+        <column name="resting_heart_rate" type="NUMERIC(12,2)"/>
+        <column name="steps" type="BIGINT"/>
+        <column name="distance" type="NUMERIC(12,2)"/>
+        <column name="calories" type="NUMERIC(12,2)"/>
+        <column name="start_interval" type="VARCHAR2(128)"/>
+        <column name="end_interval" type="VARCHAR2(128)"/>
+    
+        <column name="created_by" type="VARCHAR2(128)" />
+		<column name="created_date" type="TIMESTAMP" />
+		<column name="last_modified_by" type="VARCHAR2(128)"/>
+		<column name="last_modified_date" type="TIMESTAMP" />
+		<column name="version" type="INTEGER" defaultValue="0">
+			<constraints nullable="false"/>
+		</column>
+    </createTable>
+    
+    <addForeignKeyConstraint 
+        baseTableName="health_app_fitbit_daily_data" 
+        baseColumnNames="user_id" 
+        referencedTableName="users" 
+        referencedColumnNames="id" 
+        constraintName="fk_health_app_fitbit_daily_data_user" />
+</changeSet>
+
+<changeSet id="1734630094-5" author="moupriya">
+   <createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="health_app_others_daily_data_sequence"
+			startValue="1" />
+    <createTable tableName="health_app_others_daily_data">
+        <column name="id" type="BIGINT" defaultValueSequenceNext="health_app_others_daily_data_sequence">
+            <constraints primaryKey="true" nullable="false" />
+        </column>
+        <column name="user_id" type="BIGINT"/>
+        <column name="date" type="TIMESTAMP"/>
+        <column name="local_date_time" type="TIMESTAMP"/>
+        <column name="source" type="VARCHAR2(128)"/>
+        <column name="source_type" type="VARCHAR2(128)"/>
+        <column name="activity_name" type="VARCHAR2(128)"/>
+        <column name="heart_rate_variability" type="NUMERIC(12,2)"/>
+        <column name="heart_rate" type="NUMERIC(12,2)"/>
+        <column name="resting_heart_rate" type="NUMERIC(12,2)"/>
+        <column name="steps" type="BIGINT"/>
+        <column name="distance" type="NUMERIC(12,2)"/>
+        <column name="calories" type="NUMERIC(12,2)"/>
+        <column name="start_interval" type="VARCHAR2(128)"/>
+        <column name="end_interval" type="VARCHAR2(128)"/>
+    
+        <column name="created_by" type="VARCHAR2(128)" />
+		<column name="created_date" type="TIMESTAMP" />
+		<column name="last_modified_by" type="VARCHAR2(128)"/>
+		<column name="last_modified_date" type="TIMESTAMP" />
+		<column name="version" type="INTEGER" defaultValue="0">
+			<constraints nullable="false"/>
+		</column>
+    </createTable>
+    
+    <addForeignKeyConstraint 
+        baseTableName="health_app_others_daily_data" 
+        baseColumnNames="user_id" 
+        referencedTableName="users" 
+        referencedColumnNames="id" 
+        constraintName="fk_health_app_others_daily_data_user" />
+</changeSet>
+
+	<changeSet id="1736147123-1" author="achri">
+		<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="apple_sleep_data_sequence"
+			startValue="1" />
+
+		<createTable tableName="apple_sleep_data">
+			<column name="id" type="BIGINT"
+					defaultValueSequenceNext="apple_sleep_data_sequence">
+					<constraints nullable="false" primaryKey="true"
+						primaryKeyName="pk_apple_sleep_data_id" />
+			</column>
+			<column name="apple_watch_daily_metrics_id" type="BIGINT"/>
+			<column name="duration_in_seconds" type="BIGINT" />
+			<column name="start_time" type="TIMESTAMP"/>
+			<column name="end_time" type="TIMESTAMP"/>
+			
+			<column name="created_by" type="VARCHAR2(128)" />
+			<column name="created_date" type="TIMESTAMP" />
+			<column name="last_modified_by" type="VARCHAR2(128)"/>
+			<column name="last_modified_date" type="TIMESTAMP" />
+			<column name="version" type="INTEGER" defaultValue="0">
+				<constraints nullable="false"/>
+			</column>
+		</createTable>
+		
+		<addForeignKeyConstraint baseTableName="apple_sleep_data"
+			baseColumnNames="apple_watch_daily_metrics_id"
+			constraintName="fk_apple_watch_daily_metrics_sleep_data"
+			referencedTableName="apple_watch_daily_metrics"
+			referencedColumnNames="id"
+			onDelete="CASCADE"/>
+	</changeSet>
+	
+	<changeSet id="1736415478-1" author="sanmitha">
+		<sql>
+			UPDATE bmi_classification
+            SET max = 18.49
+            WHERE value = 'UNDERWEIGHT';		
+        </sql>
+        <sql>
+			UPDATE bmi_classification
+            SET max = 24.99
+            WHERE value = 'NORMAL';		
+        </sql>
+        <sql>
+			UPDATE bmi_classification
+            SET max = 29.99
+            WHERE value = 'OVERWEIGHT';		
+        </sql>
+	</changeSet>
+</databaseChangeLog>
