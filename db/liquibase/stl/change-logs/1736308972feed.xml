@@ -1,0 +1,577 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+	xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+	xmlns:pro="http://www.liquibase.org/xml/ns/pro"
+	xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd
+						http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd
+						http://www.liquibase.org/xml/ns/pro http://www.liquibase.org/xml/ns/pro/liquibase-pro-latest.xsd">
+	
+	<changeSet id="1736315218-1" author="asutosh">
+		<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="create_feed_sequence"
+			startValue="1" />
+			<createTable tableName="stl_feed_post">
+			<column name="id" type="BIGINT"
+				defaultValueSequenceNext="create_feed_sequence">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_post_id" />
+			</column>
+			<column name="title" type="VARCHAR2(250)" />
+			<column name="description" type="TEXT" />
+			<column name="body" type="TEXT" />
+			<column name="type" type="VARCHAR2(20)" />
+			<column name="author" type="BIGINT" />
+			<column name="applicable_for_search" type="VARCHAR2(250)" />
+			<column name="language" type="VARCHAR2(250)" />
+			<column name="external_link" type="TEXT" />
+			<column name="published" type="BOOLEAN" />
+			<column name="view_count" type="INTEGER" defaultValue="0" /> 
+			<column name="comment_count" type="INTEGER" defaultValue="0" /> 
+			<column name="reaction_count" type="INTEGER" defaultValue="0" /> 
+			<column name="reaction_summary" type="TEXT" />
+			<column name="created_by" type="VARCHAR2(128)" />
+			<column name="created_date" type="TIMESTAMP" />
+			<column name="last_modified_by" type="VARCHAR2(128)"/>
+			<column name="last_modified_date" type="TIMESTAMP" />
+			<column name="version" type="INTEGER" />
+		</createTable>
+		
+		<!-- Link to user-->
+		<addForeignKeyConstraint baseTableName="stl_feed_post"
+			baseColumnNames="author"
+			constraintName="fk-stl_feed_author"
+			referencedTableName="users"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+		
+		<addForeignKeyConstraint baseTableName="stl_feed_post"
+			baseColumnNames="language"
+			constraintName="fk_language_feed_post"
+			referencedTableName="language" referencedColumnNames="value"
+			onDelete="CASCADE" />
+		
+	</changeSet>
+	
+	<changeSet id="1736315218-2" author="asutosh">	
+		<createTable tableName="stl_feed_post_supported_content_access_type">
+			<column name="post_id" type="BIGINT" />
+			<column name="content_access_type" type="VARCHAR2(64)" />
+		</createTable>
+
+		<addForeignKeyConstraint baseTableName="stl_feed_post_supported_content_access_type"
+			baseColumnNames="post_id"
+			constraintName="fk_feed_id_feed_supported_content_access_type"
+			referencedTableName="stl_feed_post"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+
+		<addForeignKeyConstraint baseTableName="stl_feed_post_supported_content_access_type"
+			baseColumnNames="content_access_type"
+			constraintName="fk_subsctiption_type_feed_supported_content_access_type"
+			referencedTableName="subscription_type_enum"
+			referencedColumnNames="value"
+			onDelete="SET NULL" 
+			onUpdate="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1736315218-3" author="autosh">
+		<!-- Create Sequence-->
+		<createSequence dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="stl_feed_post_type_id_seq"
+			startValue="1" />
+			
+		<!-- Create Table-->
+		<createTable tableName="stl_feed_post_type">
+			<column name="id" type="BIGINT" defaultValueSequenceNext="stl_feed_post_type_id_seq">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_feed_post_type_id" />
+			</column>
+			<column name="value" type="VARCHAR2(64)" />
+			<column name="display_name" type="VARCHAR2(64)" />
+			<column name="description" type="TEXT" />
+			<column name="index" type="BIGINT" />
+		</createTable>
+
+		<sql>
+			INSERT INTO stl_feed_post_type (value, display_name, description, index)
+			VALUES
+			('NORMAL', 'Normal', 'Normal', 0),
+			('IMAGE', 'Image', 'Image', 1),
+			('VIDEO', 'Video', 'Video', 2),
+			('EXTERNAL_LINK', 'External Link', 'External Link', 3),
+			('POLL', 'Poll', 'Poll', 4)
+		</sql>
+		
+		<!-- Add Unique Constraint-->
+		<addUniqueConstraint
+			columnNames="value"
+			constraintName="unique-feed_type-value"
+			tableName="stl_feed_post_type" />
+		
+		<!-- Foreign Key to Table workout-->
+		<addForeignKeyConstraint baseTableName="stl_feed_post"
+			baseColumnNames="type"
+			constraintName="fk-feed-feed_type"
+			referencedTableName="stl_feed_post_type"
+			referencedColumnNames="value"
+			onDelete="SET NULL" />
+			
+		<!-- Create Sequence-->
+		<createSequence dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="feed_image_id_seq"
+			startValue="1" />
+			
+		<!-- Create Table-->
+		<createTable tableName="stl_feed_post_image">
+			<column name="id" type="BIGINT" defaultValueSequenceNext="feed_image_id_seq">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_feed_image_id" />
+			</column>
+			<column name="type" type="VARCHAR2(40)" />
+			<column name="post_id" type="BIGINT" />
+			<column name="file_id" type="BIGINT"/>
+		</createTable>
+			
+		<!-- Foreign Key to Table workout-->
+		<addForeignKeyConstraint baseTableName="stl_feed_post_image"
+			baseColumnNames="post_id"
+			constraintName="fk-post_image-post"
+			referencedTableName="stl_feed_post"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+			
+		<!-- Foreign Key to Table file-->
+		<addForeignKeyConstraint baseTableName="stl_feed_post_image"
+			baseColumnNames="file_id"
+			constraintName="fk-post_image-file"
+			referencedTableName="file"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+		
+		<!-- Create Sequence-->
+		<createSequence dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="feed_video_id_seq"
+			startValue="1" />
+			
+		<!-- Create Table-->
+		<createTable tableName="stl_feed_post_video">
+			<column name="id" type="BIGINT" defaultValueSequenceNext="feed_video_id_seq">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_feed_video_id" />
+			</column>
+			<column name="type" type="VARCHAR2(40)" />
+			<column name="post_id" type="BIGINT" />
+			<column name="file_id" type="BIGINT"/>
+		</createTable>
+			
+		<!-- Foreign Key to Table workout-->
+		<addForeignKeyConstraint baseTableName="stl_feed_post_video"
+			baseColumnNames="post_id"
+			constraintName="fk-post_image-video"
+			referencedTableName="stl_feed_post"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+			
+		<!-- Foreign Key to Table file-->
+		<addForeignKeyConstraint baseTableName="stl_feed_post_video"
+			baseColumnNames="file_id"
+			constraintName="fk-post_video-file"
+			referencedTableName="file"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1736315218-4" author="asutosh">
+		<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="create_feed_post_comment_sequence"
+			startValue="1" />
+			<createTable tableName="stl_feed_post_comment">
+			<column name="id" type="BIGINT"
+				defaultValueSequenceNext="create_feed_post_comment_sequence">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_post_comment_id" />
+			</column>
+			<column name="user_id" type="BIGINT" />
+			<column name="post_id" type="BIGINT" />
+			<column name="comment" type="TEXT" />
+			<column name="reaction_summary" type="TEXT" />
+			<column name="total_reactions" type="BIGINT" />
+			<column name="removed" type="BOOLEAN" />
+			<column name="created_by" type="VARCHAR2(128)" />
+			<column name="created_date" type="TIMESTAMP" />
+			<column name="last_modified_by" type="VARCHAR2(128)"/>
+			<column name="last_modified_date" type="TIMESTAMP" />
+			<column name="version" type="INTEGER" />
+		</createTable>
+		
+		<!-- Link to user-->
+		<addForeignKeyConstraint baseTableName="stl_feed_post_comment"
+			baseColumnNames="user_id"
+			constraintName="fk-stl_feed_user_id"
+			referencedTableName="users"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+			
+		<!-- Link to post-->
+		<addForeignKeyConstraint baseTableName="stl_feed_post_comment"
+			baseColumnNames="post_id"
+			constraintName="fk-stl_feed_post_id"
+			referencedTableName="stl_feed_post"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1736315218-5" author="asutosh">
+		<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="create_feed_post_comment_reaction_sequence"
+			startValue="1" />
+			<createTable tableName="stl_feed_post_comment_reaction">
+			<column name="id" type="BIGINT"
+				defaultValueSequenceNext="create_feed_post_comment_reaction_sequence">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_post_comment_reaction_id" />
+			</column>
+			<column name="reaction" type="VARCHAR2(40)" />
+			<column name="user_id" type="BIGINT" />
+			<column name="post_id" type="BIGINT" />
+			<column name="comment_id" type="BIGINT" />
+			<column name="created_by" type="VARCHAR2(128)" />
+			<column name="created_date" type="TIMESTAMP" />
+			<column name="last_modified_by" type="VARCHAR2(128)"/>
+			<column name="last_modified_date" type="TIMESTAMP" />
+			<column name="version" type="INTEGER" />
+		</createTable>
+		
+		<!-- Link to user-->
+		<addForeignKeyConstraint baseTableName="stl_feed_post_comment_reaction"
+			baseColumnNames="user_id"
+			constraintName="fk-stl_feed_user_id"
+			referencedTableName="users"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+			
+		<!-- Link to post-->
+		<addForeignKeyConstraint baseTableName="stl_feed_post_comment_reaction"
+			baseColumnNames="post_id"
+			constraintName="fk-stl_feed_post_id"
+			referencedTableName="stl_feed_post"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+			
+		<!-- Link to comment-->
+		<addForeignKeyConstraint baseTableName="stl_feed_post_comment_reaction"
+			baseColumnNames="comment_id"
+			constraintName="fk-stl_feed_comment_id"
+			referencedTableName="stl_feed_post_comment"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1736315218-6" author="asutosh">
+		<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="create_feed_post_reaction_sequence"
+			startValue="1" />
+			<createTable tableName="stl_feed_post_reaction">
+			<column name="id" type="BIGINT"
+				defaultValueSequenceNext="create_feed_post_reaction_sequence">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_post_reaction_id" />
+			</column>
+			<column name="reaction" type="VARCHAR2(40)" />
+			<column name="user_id" type="BIGINT" />
+			<column name="post_id" type="BIGINT" />
+			<column name="created_by" type="VARCHAR2(128)" />
+			<column name="created_date" type="TIMESTAMP" />
+			<column name="last_modified_by" type="VARCHAR2(128)"/>
+			<column name="last_modified_date" type="TIMESTAMP" />
+			<column name="version" type="INTEGER" />
+		</createTable>
+		
+		<!-- Link to user-->
+		<addForeignKeyConstraint baseTableName="stl_feed_post_reaction"
+			baseColumnNames="user_id"
+			constraintName="fk-stl_feed_post_reaction_user_id"
+			referencedTableName="users"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+			
+		<!-- Link to post-->
+		<addForeignKeyConstraint baseTableName="stl_feed_post_reaction"
+			baseColumnNames="post_id"
+			constraintName="fk-stl_feed_post_reaction_id"
+			referencedTableName="stl_feed_post"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+			
+	</changeSet>
+		
+		<changeSet id="1736750749-1" author="moupriya">
+		<!-- Create Sequence-->
+		<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="stl_feed_post_comment_report_sequence"
+			startValue="1" />
+			
+		<!-- Create Table-->
+		<createTable tableName="stl_feed_post_comment_report">
+			<column name="id" type="BIGINT"
+					defaultValueSequenceNext="stl_feed_post_comment_report_sequence">
+					<constraints nullable="false" primaryKey="true"
+						primaryKeyName="pk_stl_feed_post_comment_report_id" />
+			</column>
+			<column name="post_comment_id" type="BIGINT" />
+			<column name="reported_user" type="BIGINT" />
+			<column name="reporting_user" type="BIGINT" />
+			<column name="status" type="VARCHAR2(128)" />
+			<column name="reason" type="TEXT" />
+			<column name="review" type="TEXT" />
+			<column name="created_by" type="VARCHAR2(128)" />
+			<column name="created_date" type="TIMESTAMP" />
+			<column name="last_modified_by" type="VARCHAR2(128)"/>
+			<column name="last_modified_date" type="TIMESTAMP" />
+			<column name="version" type="INTEGER" defaultValue="0">
+				<constraints nullable="false"/>
+			</column>
+		</createTable>
+		<addForeignKeyConstraint baseTableName="stl_feed_post_comment_report"
+			baseColumnNames="reported_user"
+			constraintName="fk-stl_feed_post_comment_report_reported_user"
+			referencedTableName="users"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+		<addForeignKeyConstraint baseTableName="stl_feed_post_comment_report"
+			baseColumnNames="reporting_user"
+			constraintName="fk-stl_feed_post_comment_report_reporting_user"
+			referencedTableName="users"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+		<addForeignKeyConstraint baseTableName="stl_feed_post_comment_report"
+			baseColumnNames="post_comment_id"
+			constraintName="fk-stl_feed_post_comment_report_id"
+			referencedTableName="stl_feed_post_comment"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1736750749-2" author="moupriya">
+		<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="create_stl_feed_post_comment_report_reason_sequence"
+			startValue="1" />
+			<createTable tableName="stl_feed_post_comment_report_reason">
+			<column name="id" type="BIGINT"
+				defaultValueSequenceNext="create_stl_feed_post_comment_report_reason_sequence">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_stl_feed_post_comment_report_reason_id" />
+			</column>
+			<column name="value" type="TEXT" />
+			<column name="index" type="INTEGER" />
+		</createTable>
+	</changeSet>
+	<changeSet id="1736750749-3" author="moupriya">
+		<!-- Create Mapping Table-->
+		<createTable tableName="stl_feed_post_comment_report_reason_display_name_translation">
+			<column name="post_comment_report_reason_id" type="BIGINT" />
+			<column name="translation_id" type="BIGINT" />
+		</createTable>
+		<!-- Foreign Key to Table 1-->
+		<addForeignKeyConstraint baseTableName="stl_feed_post_comment_report_reason_display_name_translation"
+			baseColumnNames="post_comment_report_reason_id"
+			constraintName="fk_post_comment_report_reason_display_name_translation"
+			referencedTableName="stl_feed_post_comment_report_reason"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+		<!-- Foreign Key to Table 2-->
+		<addForeignKeyConstraint baseTableName="stl_feed_post_comment_report_reason_display_name_translation"
+			baseColumnNames="translation_id"
+			constraintName="fk_translation_stl_feed_post_comment_report_reason_display_name_translation"
+			referencedTableName="translation"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1736961187-1" author="moupriya">
+    <!-- Sequence Creation -->
+    <createSequence
+        sequenceName="stl_feed_post_view_history_seq"
+        startValue="1"
+        incrementBy="1"
+        minValue="1"
+        maxValue="1000000000"
+        dataType="BIGINT" />
+
+    <!-- Table Creation -->
+    <createTable tableName="stl_feed_post_view_history">
+        <column name="id" type="BIGINT" defaultValueSequenceNext="stl_feed_post_view_history_seq">
+            <constraints nullable="false" primaryKey="true" primaryKeyName="pk_post_view_history_id" />
+        </column>
+        <column name="user_id" type="BIGINT">
+            <constraints nullable="false" />
+        </column>
+        <column name="post_id" type="BIGINT">
+            <constraints nullable="false" />
+        </column>
+        <column name="created_by" type="VARCHAR2(128)" />
+        <column name="created_date" type="TIMESTAMP" />
+        <column name="last_modified_by" type="VARCHAR2(128)" />
+        <column name="last_modified_date" type="TIMESTAMP" />
+        <column name="version" type="INTEGER" />
+    </createTable>
+
+    <!-- Foreign Key Constraints -->
+    <addForeignKeyConstraint 
+        baseTableName="stl_feed_post_view_history"
+        baseColumnNames="user_id"
+        constraintName="fk_stl_feed_post_view_history_user_id"
+        referencedTableName="users"
+        referencedColumnNames="id"
+        onDelete="CASCADE" />
+
+    <addForeignKeyConstraint 
+        baseTableName="stl_feed_post_view_history"
+        baseColumnNames="post_id"
+        constraintName="fk_stl_feed_post_view_history_post_id"
+        referencedTableName="stl_feed_post"
+        referencedColumnNames="id"
+        onDelete="CASCADE" />
+    </changeSet>
+
+    <changeSet id="1737381942-1" author="asutosh">
+		<addColumn tableName="stl_feed_post">
+            <column name="published_by" type="BIGINT"/>
+        </addColumn>
+		
+		<!-- Link to user-->
+		<addForeignKeyConstraint baseTableName="stl_feed_post"
+			baseColumnNames="published_by"
+			constraintName="fk-stl_feed_published_by"
+			referencedTableName="users"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+			
+		<sql>
+			ALTER TABLE stl_feed_post
+			DROP COLUMN reaction_summary
+		</sql>
+		
+	</changeSet>
+	
+	<changeSet id="1737381942-2" author="asutosh">
+		<addColumn tableName="stl_feed_post">
+            <column name="unique_view_count" type="BIGINT"/>
+        </addColumn>
+		
+	</changeSet>
+	
+	<changeSet id="1737381942-3" author="asutosh">
+		<addColumn tableName="stl_feed_post">
+            <column name="published_date" type="TIMESTAMP"/>
+        </addColumn>
+		
+	</changeSet>
+	
+	<changeSet id="1737381942-4" author="asutosh">
+		<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="create_feed_post_latest_reaction_sequence"
+			startValue="1" />
+			<createTable tableName="stl_feed_post_latest_reaction">
+			<column name="id" type="BIGINT"
+				defaultValueSequenceNext="create_feed_post_latest_reaction_sequence">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_post_latest_reaction_id" />
+			</column>
+			<column name="reaction" type="VARCHAR2(40)" />
+			<column name="user_id" type="BIGINT" />
+			<column name="post_id" type="BIGINT" />
+		</createTable>
+		
+		<!-- Link to user-->
+		<addForeignKeyConstraint baseTableName="stl_feed_post_latest_reaction"
+			baseColumnNames="user_id"
+			constraintName="fk-stl_feed_post_latest_reaction_user_id"
+			referencedTableName="users"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+			
+		<!-- Link to post-->
+		<addForeignKeyConstraint baseTableName="stl_feed_post_latest_reaction"
+			baseColumnNames="post_id"
+			constraintName="fk-stl_feed_post_latest_reaction_id"
+			referencedTableName="stl_feed_post"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+			
+	</changeSet>
+
+    <changeSet id="1737636373-1" author="asutosh">
+        <createView schemaName="public" viewName="stl_feed_post_details_view">
+            SELECT 
+                p.id,
+                u.id AS user_id,
+                p.title AS title,
+                p.description,
+                p.body,
+                p.author,
+                p.type,
+                p.applicable_for_search,
+                p.language,
+                p.external_link,
+                p.published,
+                p.view_count,
+                p.comment_count,
+                p.reaction_count,
+                p.unique_view_count,
+                p.published_date,
+                r.reaction AS user_reaction
+            FROM 
+                users u
+            CROSS JOIN 
+                stl_feed_post p
+            LEFT JOIN 
+                stl_feed_post_reaction r
+            ON 
+                u.id = r.user_id AND p.id = r.post_id
+            WHERE 
+                p.published = TRUE;
+        </createView>
+   </changeSet>
+
+	
+</databaseChangeLog>
