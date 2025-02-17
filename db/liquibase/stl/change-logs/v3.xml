@@ -2777,4 +2777,10 @@
 			<column name="device_data" type="TEXT" />
 		</createTable>
 	</changeSet>
+
+	<changeSet id="1739452566-1" author="banchan">
+		<addColumn tableName="cms_user">
+			<column name="access" type="VARCHAR(16)" defaultValue="WRITE"/>
+		</addColumn>
+	</changeSet>
 </databaseChangeLog>
