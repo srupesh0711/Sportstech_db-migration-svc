@@ -2783,4 +2783,10 @@
 			<column name="access" type="VARCHAR(16)" defaultValue="WRITE"/>
 		</addColumn>
 	</changeSet>
+	
+	<changeSet id="1739886603-1" author="achri">
+		<addColumn tableName="otp_history">
+			<column name="ip_address" type="VARCHAR(64)"/>
+		</addColumn>
+	</changeSet>
 </databaseChangeLog>
