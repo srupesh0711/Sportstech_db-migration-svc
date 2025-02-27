@@ -884,4 +884,221 @@
             <column name="latest_remarks" type="VARCHAR(250)"/>
         </addColumn>
 	</changeSet>
+	
+	<changeSet id="1739952692-1" author="asutosh">
+        <addColumn tableName="stl_feed_post">
+            <column name="post_author_id" type="BIGINT"/>
+            <column name="user_vote_count" type="BIGINT" defaultValue="0"/>
+        </addColumn>
+        
+        <!-- Link to user-->
+		<addForeignKeyConstraint baseTableName="stl_feed_post"
+			baseColumnNames="post_author_id"
+			constraintName="fk-stl_feed_post_author_id"
+			referencedTableName="users"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1739952692-2" author="asutosh">
+        <addColumn tableName="stl_feed_post_comment">
+			<column name="edited" type="BOOLEAN" />
+        </addColumn>
+        <addColumn tableName="stl_feed_post">
+            <column name="poll_start_date" type="TIMESTAMP"/>
+            <column name="poll_vote_type" type="VARCHAR(64)"/>
+        </addColumn>
+        <sql>
+			ALTER TABLE stl_feed_post DROP COLUMN poll_type;        
+        </sql>
+        
+	</changeSet>
+    
+    <changeSet id="1740034258-1" author="asutosh">
+		
+		<sql>
+			DROP TABLE stl_feed_post_poll_option CASCADE;
+		</sql>
+		
+        <!-- Create the sequence before using it -->
+        <createSequence
+            sequenceName="create_feed_post_poll_vote_option_sequence"
+            dataType="BIGINT"
+            incrementBy="1"
+            maxValue="1000000000"
+            minValue="1"
+            startValue="1" />
+    
+        <!-- Create the table -->
+        <createTable tableName="stl_feed_post_poll_option">
+			<column name="id" type="BIGINT"
+            defaultValueSequenceNext="create_feed_post_poll_vote_option_sequence">
+            <constraints nullable="false" primaryKey="true"
+                primaryKeyName="pk_feed_post_poll_option_id" />
+            </column>
+            <column name="option" type="VARCHAR(64)" />
+            <column name="post_id" type="BIGINT" />
+            <column name="vote_count" type="BIGINT" defaultValue="0"/>
+            <column name="created_by" type="VARCHAR(128)" />
+            <column name="created_date" type="TIMESTAMP" />
+            <column name="last_modified_by" type="VARCHAR(128)"/>
+            <column name="last_modified_date" type="TIMESTAMP" />
+            <column name="version" type="INTEGER" defaultValue="0">
+				<constraints nullable="false"/>
+            </column>
+        </createTable>
+
+        <!-- Link to post -->
+        <addForeignKeyConstraint baseTableName="stl_feed_post_poll_option"
+            baseColumnNames="post_id"
+            constraintName="fk-stl_feed_post_poll_option_post_id"
+            referencedTableName="stl_feed_post"
+            referencedColumnNames="id"
+            onDelete="CASCADE" />
+
+    </changeSet>
+    
+    <changeSet id="1740034258-2" author="asutosh">
+		<sql>
+			DROP TABLE stl_feed_post_poll_vote CASCADE;
+		</sql>
+        <!-- Create the sequence before using it -->
+        <createSequence
+            sequenceName="create_feed_post_poll_vote_sequence"
+            dataType="BIGINT"
+            incrementBy="1"
+            maxValue="1000000000"
+            minValue="1"
+            startValue="1" />
+
+        <!-- Create the table -->
+        <createTable tableName="stl_feed_post_poll_vote">
+			<column name="id" type="BIGINT"
+			defaultValueSequenceNext="create_feed_post_poll_vote_sequence">
+            <constraints nullable="false" primaryKey="true"
+                primaryKeyName="pk_feed_post_poll_vote_id" />
+            </column>
+            <column name="option_id" type="BIGINT" />
+            <column name="user_id" type="BIGINT" />
+            <column name="post_id" type="BIGINT" />
+            <column name="created_by" type="VARCHAR(128)" />
+            <column name="created_date" type="TIMESTAMP" />
+            <column name="last_modified_by" type="VARCHAR(128)"/>
+            <column name="last_modified_date" type="TIMESTAMP" />
+            <column name="version" type="INTEGER" defaultValue="0">
+				<constraints nullable="false"/>
+            </column>
+        </createTable>
+
+        <!-- Link to option -->
+        <addForeignKeyConstraint baseTableName="stl_feed_post_poll_vote"
+            baseColumnNames="option_id"
+            constraintName="fk-stl_feed_post_poll_vote_option_id"
+            referencedTableName="stl_feed_post_poll_option"
+            referencedColumnNames="id"
+            onDelete="CASCADE" />
+
+        <!-- Link to user -->
+        <addForeignKeyConstraint baseTableName="stl_feed_post_poll_vote"
+            baseColumnNames="user_id"
+            constraintName="fk-stl_feed_post_poll_vote_user_id"
+            referencedTableName="users"
+            referencedColumnNames="id"
+            onDelete="CASCADE" />
+
+        <!-- Link to post -->
+        <addForeignKeyConstraint baseTableName="stl_feed_post_poll_vote"
+            baseColumnNames="post_id"
+            constraintName="fk-stl_feed_post_poll_vote_post_id"
+            referencedTableName="stl_feed_post"
+            referencedColumnNames="id"
+            onDelete="CASCADE" />
+
+    </changeSet>
+	
+    <changeSet id="1740034258-3" author="asutosh">
+		<dropView ifExists="true" schemaName="public" viewName="stl_feed_post_details_view"/>
+		<createView schemaName="public" viewName="stl_feed_post_details_view">
+			SELECT 
+                p.id,
+                u.id AS user_id,
+                p.title,
+                p.description,
+                p.body,
+                p.author,
+                p.post_author_id AS post_author_id,
+                p.type,
+                p.applicable_for_search,
+                p.language,
+                p.external_link,
+                p.published,
+                p.view_count,
+                p.comment_count,
+                p.reaction_count,
+                p.unique_view_count,
+                p.published_date,
+                p.poll_end_date,
+                p.poll_start_date,
+                p.user_vote_count,
+                r.reaction AS user_reaction,
+                p.poll_vote_type,
+                COALESCE(
+                    (
+                        SELECT STRING_AGG(CAST(option_id AS TEXT), ', ')
+                        FROM stl_feed_post_poll_vote pv
+                        WHERE pv.post_id = p.id 
+                        AND pv.user_id = u.id
+                    ), 
+                    ''
+                ) AS user_poll_vote
+            FROM 
+                users u
+            JOIN 
+                stl_feed_post p 
+                ON (
+                   p.post_author_id = u.id
+                   OR p.post_author_id IS NULL        
+                   OR EXISTS (
+                       SELECT 1 
+                       FROM friend_list_view flv_post_author 
+                       WHERE flv_post_author.user_id = p.post_author_id
+                       AND flv_post_author.id = u.id
+                   )
+                )
+            LEFT JOIN 
+                stl_feed_post_reaction r
+                ON u.id = r.user_id 
+                AND p.id = r.post_id
+            LEFT JOIN (
+                SELECT 
+                    pv.post_id,
+                    pv.user_id,
+                    STRING_AGG(DISTINCT CONCAT('{', pv.option_id, '}'), ', ') AS user_poll_vote
+                FROM 
+                    stl_feed_post_poll_vote pv
+                GROUP BY 
+                    pv.post_id,
+                    pv.user_id
+            ) AS upv 
+                ON upv.post_id = p.id 
+                AND upv.user_id = u.id
+            LEFT JOIN 
+                stl_feed_post_poll_option po
+                ON po.post_id = p.id
+            WHERE 
+                p.published = TRUE
+            GROUP BY 
+                p.id, 
+                u.id, 
+                r.reaction, 
+                upv.user_poll_vote;
+          </createView>
+    </changeSet>
+    
+	<changeSet id="1740034258-4" author="asutosh">
+        <addColumn tableName="stl_feed_post">
+            <column name="publish_type" type="VARCHAR(64)"/>
+        </addColumn>
+	</changeSet>
+	
 </databaseChangeLog>

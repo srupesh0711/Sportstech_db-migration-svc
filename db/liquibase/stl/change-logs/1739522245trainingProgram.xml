@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+	xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+	xmlns:pro="http://www.liquibase.org/xml/ns/pro"
+	xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd
+						http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd
+						http://www.liquibase.org/xml/ns/pro http://www.liquibase.org/xml/ns/pro/liquibase-pro-latest.xsd">
+							
+	<changeSet id="1739522245-1" author="asutosh">
+        <sql>
+			INSERT INTO training_programme_supported_content_access_type (training_programme_id, content_access_type)
+            SELECT id, 'STLPLUS'
+            FROM training_programme tp
+            WHERE type = 'AI-RECOMMENDED'
+            AND NOT EXISTS (
+               SELECT 1 FROM training_programme_supported_content_access_type
+               WHERE training_programme_id = tp.id AND content_access_type = 'STLPLUS'
+            );        
+        </sql>
+        <sql>
+            UPDATE training_programme
+            SET content_access_level = 1
+            WHERE type = 'AI-RECOMMENDED' AND content_access_level = 0;
+        </sql>
+	</changeSet>
+	
+</databaseChangeLog>
