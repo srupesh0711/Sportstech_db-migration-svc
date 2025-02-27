@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+	xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+	xmlns:pro="http://www.liquibase.org/xml/ns/pro"
+	xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd
+						http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd
+						http://www.liquibase.org/xml/ns/pro http://www.liquibase.org/xml/ns/pro/liquibase-pro-latest.xsd">
+
+
+    <changeSet id="1738754746-1" author="achri">
+		<addColumn tableName="subscription">
+			<column name="status_updated_date" type="TIMESTAMP" />
+			<column name="country_code" type="VARCHAR2(32)" />
+			<column name="purchase_token" type="TEXT" />
+			<column name="is_manual_entry" type="BOOLEAN" />
+			<column name="re_purchase" type="BOOLEAN" />
+			<column name="last_purchase_date" type="TIMESTAMP" />
+			<column name="free_extension_in_days" type="INTEGER" />
+		</addColumn>
+	</changeSet>
+	
+	<changeSet id="1738754746-2" author="achri">
+		<addColumn tableName="subscription">
+			<column name="free_extension" type="BOOLEAN" />
+			<column name="free_extension_created_date" type="TIMESTAMP" />
+			<column name="original_expiration_date" type="TIMESTAMP" />
+		</addColumn>
+	</changeSet>                    
+	
+	<changeSet id="1738754746-3" author="moupriya">
+		<addColumn tableName="subscription">
+			<column name="free_extension_reason_category_id" type="BIGINT" />
+    	</addColumn>
+        <createSequence
+            dataType="BIGINT"
+            incrementBy="1"
+            maxValue="1000000000"
+            minValue="1"
+            sequenceName="free_extension_reason_category_sequence"
+            startValue="1" />
+            <createTable tableName="free_extension_reason_category">
+            <column name="id" type="BIGINT"
+                defaultValueSequenceNext="free_extension_reason_category_sequence">
+                <constraints nullable="false" primaryKey="true"
+                    primaryKeyName="pk_free_extension_reason_category_id" />
+            </column>
+            <column name="value" type="VARCHAR2(64)">
+				<constraints unique="true" nullable="false" />
+        	</column>
+            <column name="description" type="TEXT" />
+            <column name="index" type="INTEGER" />
+        </createTable>
+        <addForeignKeyConstraint baseTableName="subscription"
+    baseColumnNames="free_extension_reason_category_id"
+    constraintName="fk_subscription_free_extension_reason_category"
+    referencedTableName="free_extension_reason_category"
+    referencedColumnNames="id"
+    onDelete="SET NULL" />
+    </changeSet>
+    
+    <changeSet id="1738754746-4" author="moupriya">
+        <createTable tableName="free_extension_reason_category_display_name_translation">
+            <column name="free_extension_reason_category_id" type="BIGINT" />
+            <column name="translation_id" type="BIGINT" />
+        </createTable>
+        <addForeignKeyConstraint baseTableName="free_extension_reason_category_display_name_translation"
+            baseColumnNames="free_extension_reason_category_id"
+            constraintName="fk_free_extension_reason_category_display_name_translation"
+            referencedTableName="free_extension_reason_category"
+            referencedColumnNames="id"
+            onDelete="CASCADE" />
+        <addForeignKeyConstraint baseTableName="free_extension_reason_category_display_name_translation"
+            baseColumnNames="translation_id"
+            constraintName="fk_translation_free_extension_reason_category_display_name_translation"
+            referencedTableName="translation"
+            referencedColumnNames="id"
+            onDelete="CASCADE" />
+    </changeSet>
+	
+	 <changeSet id="1738754746-5" author="moupriya">
+        <createTable tableName="free_extension_reason_category_description_translation">
+            <column name="free_extension_reason_category_id" type="BIGINT" />
+            <column name="translation_id" type="BIGINT" />
+        </createTable>
+        <addForeignKeyConstraint baseTableName="free_extension_reason_category_description_translation"
+            baseColumnNames="free_extension_reason_category_id"
+            constraintName="fk_free_extension_reason_category_description_translation"
+            referencedTableName="free_extension_reason_category"
+            referencedColumnNames="id"
+            onDelete="CASCADE" />
+        <addForeignKeyConstraint baseTableName="free_extension_reason_category_description_translation"
+            baseColumnNames="translation_id"
+            constraintName="fk_translation_free_extension_reason_category_description_translation"
+            referencedTableName="translation"
+            referencedColumnNames="id"
+            onDelete="CASCADE" />
+    </changeSet>
+
+    <changeSet id="1739870073-1" author="moupriya">
+        <!-- Insert Data-->
+        <sqlFile
+            path="../sql/free_reason_category.sql"
+            relativeToChangelogFile="true" splitStatements="false"/>
+    </changeSet>
+    
+    <changeSet id="1739880453-1" author="moupriya">
+		<addColumn tableName="subscription">
+			<column name="free_extension_given_by" type="BIGINT" />
+    	</addColumn>
+    </changeSet>
+    
+    <changeSet id="1739880453-2" author="moupriya">
+			<addForeignKeyConstraint baseTableName="subscription"
+			baseColumnNames="free_extension_given_by"
+			constraintName="fk_subscription_free_extension_given_by"
+			referencedTableName="users"
+			referencedColumnNames="id"
+			onDelete="SET NULL" />		
+	</changeSet>
+	
+	<changeSet id="1740405338-1" author="moupriya">
+		<dropColumn tableName="subscription">
+			<column name="is_manual_entry"/>
+		</dropColumn>
+	</changeSet>
+	
+	<changeSet id="1740405338-2" author="moupriya">
+		<addColumn tableName="subscription">
+			<column name="is_manual_entry" type="BOOLEAN" />
+    	</addColumn>
+	</changeSet>
+    
+</databaseChangeLog>
