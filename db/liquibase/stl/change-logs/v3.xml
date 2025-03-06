@@ -2784,6 +2784,55 @@
 		</addColumn>
 	</changeSet>
 	
+	<changeSet id="1739956436-1" author="sanmitha">
+		<!-- Create Sequence-->
+		<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="intensity_multiplier_id_sequence"
+			startValue="1" />
+
+		<!-- Create Table-->
+		<createTable tableName="intensity_multiplier">
+			<column name="id" type="BIGINT"
+					defaultValueSequenceNext="intensity_multiplier_id_sequence">
+					<constraints nullable="false" primaryKey="true"
+						primaryKeyName="intensity_multiplier_id" />
+			</column>
+			<column name="created_by" type="VARCHAR2(128)" />
+			<column name="created_date" type="TIMESTAMP" />
+			<column name="last_modified_by" type="VARCHAR2(128)"/>
+			<column name="last_modified_date" type="TIMESTAMP" />
+			<column name="version" type="INTEGER" defaultValue="0">
+				<constraints nullable="false"/>
+			</column>
+			<column name="value" type="NUMERIC(12, 2)" />
+			<column name="activity" type="VARCHAR2(64)" />
+		</createTable>
+		
+		<addForeignKeyConstraint baseTableName="intensity_multiplier"
+						 baseColumnNames="activity"
+						 constraintName="fk_workout_activity_type_intensity_multiplier"
+						 referencedTableName="workout_activity_type"
+						 referencedColumnNames="value"
+						 onDelete="SET NULL"
+						 onUpdate="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1739956436-2" author="sanmitha">
+	    <sql>
+	        INSERT INTO intensity_multiplier (created_date, last_modified_date, value, activity)
+	        VALUES 
+	           (CURRENT_TIMESTAMP, CURRENT_TIMESTAMP, 1, 'WALKING'),
+	           (CURRENT_TIMESTAMP, CURRENT_TIMESTAMP, 1.2, 'RUNNING'),
+	           (CURRENT_TIMESTAMP, CURRENT_TIMESTAMP, 1.3, 'CYCLING'),
+	           (CURRENT_TIMESTAMP, CURRENT_TIMESTAMP, 1.4, 'ROWING')
+	    </sql>
+	</changeSet>
+	
+	
 	<changeSet id="1739886603-1" author="achri">
 		<addColumn tableName="otp_history">
 			<column name="ip_address" type="VARCHAR(64)"/>

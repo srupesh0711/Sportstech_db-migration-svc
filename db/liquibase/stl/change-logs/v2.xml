@@ -6122,4 +6122,36 @@
 			(301, null, 8, 'SBIKE');
 		</sql>
 	</changeSet>
+	
+	<changeSet id="1739957135-1" author="sanmitha">
+		<sql>
+			INSERT INTO workout_point (min, max, point, type)
+			VALUES
+			(0.01, 6, 1, 'WALKING');
+			INSERT INTO workout_point (min, max, point, type)
+			VALUES
+			(6.01, 10, 4, 'RUNNING');
+			INSERT INTO workout_point (min, max, point, type)
+			VALUES
+			(10.01, 15, 6, 'RUNNING');
+			INSERT INTO workout_point (min, max, point, type)
+			VALUES
+			(15.01, 20, 8, 'RUNNING');
+			INSERT INTO workout_point (min, max, point, type)
+			VALUES
+			(20.01, null, 8, 'RUNNING');
+			INSERT INTO workout_point (min, max, point, type)
+			VALUES
+			(0.01, 150, 2, 'CYCLING');
+			INSERT INTO workout_point (min, max, point, type)
+			VALUES
+			(150.01, null, 4, 'CYCLING');
+			INSERT INTO workout_point (min, max, point, type)
+			VALUES
+			(0.01, 25, 1, 'ROWING');
+			INSERT INTO workout_point (min, max, point, type)
+			VALUES
+			(25.01, null, 2, 'ROWING');
+		</sql>
+	</changeSet>
 </databaseChangeLog>
