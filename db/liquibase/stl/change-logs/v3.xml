@@ -2563,11 +2563,13 @@
 			WHERE value = 'OTHERS';
 		</sql>
 	</changeSet>
+	
 	<changeSet id="1731498308-2" author="moupriya">
 		<sqlFile
 			path="../sql/workout/workout_activity_type_update.sql"
 			relativeToChangelogFile="true" splitStatements="false"/>
 	</changeSet>
+	
 	<changeSet id="1731498308-3" author="moupriya">
 		<sql>
 			UPDATE workout_activity_type 
@@ -2575,6 +2577,7 @@
 			WHERE value = 'OTHERS';
 		</sql>
 	</changeSet>
+	
 	<changeSet id="1731498308-4" author="moupriya">
 		<sqlFile
 			path="../sql/workout/workout_activity_type_vibration.sql"

@@ -1,0 +1,41 @@
+<databaseChangeLog
+	xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+	xmlns:pro="http://www.liquibase.org/xml/ns/pro"
+	xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd
+						http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd
+						http://www.liquibase.org/xml/ns/pro http://www.liquibase.org/xml/ns/pro/liquibase-pro-latest.xsd">
+						
+						
+						
+	<changeSet id="1742820136-1" author="moupriya">
+		<sql>
+			UPDATE workout_activity_type 
+			SET index = 13 
+			WHERE value = 'OTHERS';
+		</sql>
+	</changeSet>
+	<changeSet id="1742820136-2" author="moupriya">
+		<sqlFile
+			path="../sql/workout/workout_activity_type_postnatal.sql"
+			relativeToChangelogFile="true" splitStatements="false"/>
+	</changeSet>
+	<!-- insert icon image for postnatal-->
+	
+	<changeSet id="1742820136-3" author="moupriya">
+	    <sql>
+	        INSERT INTO file (name, description, url, version, secured)
+	        VALUES 
+	            ('POSTNATAL', 'POSTNATAL', 'https://d1m4wo00y9ipwm.cloudfront.net//workout/95ebd4e9-b9c1-4de3-9d0d-9672e055432b_postnatal.png', 0, FALSE)
+	    </sql>
+	</changeSet>
+	
+	<changeSet id="1742820136-4" author="moupriya">
+	    <sql>
+	   INSERT INTO workout_activity_type_icon_image (type, workout_activity_type_id, file_id)
+	   VALUES ('icon-postnatal', (SELECT id FROM workout_activity_type WHERE value = 'POSTNATAL'), (SELECT id FROM file WHERE name = 'POSTNATAL'));
+	    </sql>
+	</changeSet>
+						
+</databaseChangeLog>
