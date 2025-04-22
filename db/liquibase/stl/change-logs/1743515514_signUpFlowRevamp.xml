@@ -1,0 +1,199 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+	xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+	xmlns:pro="http://www.liquibase.org/xml/ns/pro"
+	xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd
+						http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd
+						http://www.liquibase.org/xml/ns/pro http://www.liquibase.org/xml/ns/pro/liquibase-pro-latest.xsd">
+						
+	<changeSet id="1743577154-1" author="sanmitha">
+		<createSequence dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="user_onboarding_info_id_seq"
+			startValue="1" />
+		<createTable tableName="user_onboarding_info">
+			<column name="id" type="BIGINT"
+				defaultValueSequenceNext="user_onboarding_info_id_seq">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_user_onboarding_info_id" />
+			</column>
+			<column name="user_id" type="INTEGER" />
+			<column name="sign_up_type" type="VARCHAR2(64)"/>
+			<column name="social_id" type="VARCHAR2(256)" />
+			<column name="registration_date" type="TIMESTAMP"/>
+			<column name="is_primary" type="BOOLEAN" defaultValueBoolean="false"/>
+			<column name="onboarded_email" type="VARCHAR2(64)" />
+			<column name="onboarded_profile_pic" type="VARCHAR2(256)" />
+			<column name="onboarded_method" type="VARCHAR2(32)" />
+			<column name="app_version" type="VARCHAR2(128)"/>
+			<column name="ip_address" type="VARCHAR2(128)"/>
+			<column name="country_code" type="VARCHAR2(128)"/>
+			<column name="platform" type="VARCHAR2(128)"/>
+			
+		</createTable>
+		
+		<addForeignKeyConstraint baseTableName="user_onboarding_info"
+			baseColumnNames="user_id"
+			constraintName="fk_user_onboarding_info_user_id"
+			referencedTableName="users" referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1743577154-2" author="sanmitha">
+		<addColumn tableName="users">
+			<column name="profile_page" type="BOOLEAN" defaultValueBoolean="false"/>
+			<column name="user_name" type="VARCHAR2(64)" />
+		</addColumn>
+	</changeSet>
+	
+	<changeSet id="1743577154-3" author="sanmitha">
+		<addColumn tableName="customer">
+			<column name="news_letter_page" type="BOOLEAN" defaultValueBoolean="false"/>
+			<column name="subscription_page" type="BOOLEAN" defaultValueBoolean="false"/>
+		</addColumn>
+	</changeSet>	
+	
+	
+	<changeSet id="1743577154-4" author="sanmitha">
+	  <sqlFile
+			path="../sql/registrationWelcomeEmailTemplate.sql"
+			relativeToChangelogFile="true" splitStatements="false" />
+	</changeSet>
+	
+	<changeSet id="1743577154-5" author="sanmitha">    
+    <sql>
+        INSERT INTO user_onboarding_info (user_id, sign_up_type, social_id, registration_date, is_primary, onboarded_email, onboarded_profile_pic, onboarded_method, app_version, ip_address, country_code, platform)
+        SELECT id, 'EMAIL', '', onboarded_date, true, email, profile_pic, 'REGISTRATION', null, null, null, onboarding_platform FROM "users";
+    </sql>
+	</changeSet>
+	
+	<changeSet id="1743577154-6" author="sanmitha">    
+    <sql>
+        UPDATE "users" u
+		SET user_name = c.user_name
+		FROM user_persona up
+		JOIN customer c ON up.customer = c.id
+		WHERE u.user_persona_id = up.id
+		  AND up.customer IS NOT NULL;
+    </sql>
+    <sql>
+        UPDATE "users" u
+		SET profile_page = true;
+    </sql>
+    <sql>
+        UPDATE customer 
+		SET news_letter_page = true, subscription_page=true;
+    </sql>
+	</changeSet>
+		
+	<changeSet id="1743577154-7" author="sanmitha">
+		<sql>
+			WITH ct AS
+			(INSERT INTO communication_template (message_template,
+			communication_type, description, status, language, subject, html, template_key)
+			VALUES ('Welcome to SPORTSTECH Live!
+ 
+To confirm your email address, please enter the verification code provided below.
+ 
+Your code is ${otp}.
+Code expires in 10 Minutes.
+ 
+If you didn''t request this code, please disregard this email. Should you have any concerns or questions, our customer service team is here to help.
+ 
+We look forward to seeing you!
+ 
+Your SPORTSTECH Live Team',
+			'EMAIL', 'send registration otp', 'VERIFIED', 'en', 'Confirm Your Email Address', 'f', '51c4819b-4a00-4559-a8ef-fa308c69a48a')
+			RETURNING communication_template.id)
+			INSERT INTO otp_info (status, template_id, otp_type, language,
+			communication_type, variable_count)
+			VALUES
+			('ACTIVE',
+			(SELECT * FROM ct),
+			'REGISTRATION',
+			'en',
+			'EMAIL',
+			1);
+
+
+			WITH ct AS
+			(INSERT INTO communication_template (message_template,
+			communication_type, description, status, language, subject, html, template_key)
+			VALUES ('Willkommen bei Sportstech Live! 
+
+gib den nachfolgenden Verifizierungscode ein, um deine E-Mail-Adresse zu bestätigen.
+
+Dein Code ist ${otp}.
+Der Code läuft in 10 Minuten ab.
+
+Wenn du diesen Code nicht angefordert hast, kannst du diese Nachricht einfach ignorieren oder dich bei Fragen direkt an unseren Kundenservice wenden.
+
+Wir freuen uns auf dich!
+Dein SPORTSTECH Live Team',
+			'EMAIL', 'send registration otp, german', 'VERIFIED', 'de', 'Bitte bestätige Deine E-Mail-Adresse','f', 'cc602ff8-656d-459e-a813-0e47526ced79')
+			RETURNING communication_template.id)
+			INSERT INTO otp_info (status, template_id, otp_type, language,
+			communication_type, variable_count)
+			VALUES
+			('ACTIVE',
+			(SELECT * FROM ct),
+			'REGISTRATION',
+			'de',
+			'EMAIL',
+			1);
+
+		</sql>
+	</changeSet>
+	
+	 <changeSet id="1743577154-8" author="sanmitha">
+		<sql>
+			INSERT INTO system_messages (code,scope,body,language)
+			VALUES
+			('PHONE_NUMBER_EXISTS','user','An account with this mobile number already exists. Please sign in to continue.','en'),
+			('PHONE_NUMBER_EXISTS','user','Ein Konto mit dieser Handynummer existiert bereits. Bitte melde dich an, um fortzufahren.','de');
+		</sql>
+		
+		<sql>
+			INSERT INTO system_messages (code,scope,body,language)
+			VALUES
+			('EMAIL_EXISTS','user','An account with this email already exists. Please sign in to continue.','en'),
+			('EMAIL_EXISTS','user','Ein Konto mit dieser E-mail existiert bereits. Bitte melde dich an, um fortzufahren.','de');
+		</sql>
+		
+		<sql>
+			UPDATE system_messages
+	        SET body = 'Please enter a valid OTP'
+	        WHERE code='INVALID_OTP' AND scope='verification' AND language='en';
+		</sql>
+		
+		<sql>
+			UPDATE system_messages
+	        SET body = 'Bitte gib ein gültiges OTP ein.'
+	        WHERE code='INVALID_OTP' AND scope='verification' AND language='de';
+		</sql>
+		
+		<sql>
+			INSERT INTO system_messages (code,scope,body,language)
+			VALUES
+			('ACCOUNT_LINKED','user','Welcome back! Your %s account is linked successfully','en'),
+			('ACCOUNT_LINKED','user','Willkommen zurück! Dein %s-Konto wurde erfolgreich verknüpft.','de');
+		</sql>
+		
+
+	</changeSet>
+	
+	<changeSet id="1743577154-9" author="sanmitha">
+		<sql>
+			INSERT INTO system_messages (code,scope,body,language)
+			VALUES
+			('DIFF_LOGIN_METHOD','user','You tried signing in using a different login method. Please try again using your original method.','en'),
+			('DIFF_LOGIN_METHOD','user','You tried signing in using a different login method. Please try again using your original method.','de');
+		</sql>		
+	</changeSet>
+						
+						
+</databaseChangeLog>
