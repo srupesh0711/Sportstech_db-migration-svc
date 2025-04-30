@@ -194,6 +194,63 @@ Dein SPORTSTECH Live Team',
 			('DIFF_LOGIN_METHOD','user','You tried signing in using a different login method. Please try again using your original method.','de');
 		</sql>		
 	</changeSet>
+	
+	<changeSet id="1743577154-10" author="sanmitha">    
+    <sql>
+       DELETE FROM user_onboarding_info 
+	   WHERE user_id IN (
+	    SELECT id 
+	    FROM users 
+	    WHERE account_id IS NULL
+		);
+    </sql>
+	</changeSet>
+	
+	<changeSet id="1743577154-11" author="sanmitha">    
+    <sql>
+		INSERT INTO user_onboarding_info (
+		    user_id, sign_up_type, social_id, registration_date, is_primary, 
+		    onboarded_email, onboarded_profile_pic, onboarded_method, 
+		    app_version, ip_address, country_code, platform
+		)
+		SELECT 
+		    id, 'PHONE', '', onboarded_date, false, 
+		    null, profile_pic, 'REGISTRATION', 
+		    null, null, null, onboarding_platform
+		FROM users
+		WHERE account_id IS NOT NULL AND phone IS NOT NULL;
+    </sql>
+	</changeSet>
+	
+	<changeSet id="1743577154-12" author="sanmitha">
+		<sql>
+			INSERT INTO system_messages (code,scope,body,language)
+			VALUES
+			('INVALID_PHONE_NUMBER','user','Please enter a valid mobile number','en'),
+			('INVALID_PHONE_NUMBER','user','Bitte gib eine gültige Handynummer ein','de');
+		</sql>
+	</changeSet>
+	
+	<changeSet id="1743577154-13" author="sanmitha">
+		<sql>
+			INSERT INTO system_messages (code,scope,body,language)
+			VALUES
+			('EMAIL_NOT_EXISTS','user','Email does not exist','en'),
+			('EMAIL_NOT_EXISTS','user','E-Mail-Adresse existiert nicht','de');
+		</sql>
+	</changeSet>
+	
+	<changeSet id="1743577154-14" author="sanmitha">
+	<sql>			
+			UPDATE system_messages
+            SET body = 'OTP sent successfully'
+            WHERE code = 'OTP_SENT' AND scope='verification' AND language='en';
+            
+            UPDATE system_messages
+            SET body = 'OTP wurde erfolgreich gesendet.'
+            WHERE code = 'OTP_SENT' AND scope='verification' AND language='de';
+	</sql>
+	</changeSet>
 						
 						
 </databaseChangeLog>
