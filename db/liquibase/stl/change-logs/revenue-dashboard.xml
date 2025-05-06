@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+	xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+	xmlns:pro="http://www.liquibase.org/xml/ns/pro"
+	xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd
+						http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd
+						http://www.liquibase.org/xml/ns/pro http://www.liquibase.org/xml/ns/pro/liquibase-pro-latest.xsd">
+
+	<changeSet id="1745305259-1" author="achri">
+		<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="google_play_console_monthly_revenue_sequence"
+			startValue="1" />
+
+		<createTable tableName="google_play_console_monthly_revenue">
+			<column name="id" type="BIGINT"
+					defaultValueSequenceNext="google_play_console_monthly_revenue_sequence">
+					<constraints nullable="false" primaryKey="true"
+						primaryKeyName="pk_google_play_console_monthly_revenue_id" />
+			</column>
+			<column name="created_by" type="VARCHAR2(64)" />
+			<column name="created_date" type="TIMESTAMP" />
+			<column name="last_modified_by" type="VARCHAR2(64)"/>
+			<column name="last_modified_date" type="TIMESTAMP" />
+			<column name="version" type="INTEGER" defaultValue="0">
+				<constraints nullable="false"/>
+			</column>
+			<column name="year" type="INTEGER"/>
+			<column name="month" type="INTEGER"/>
+			<column name="revenue" type="NUMERIC(12,2)"/>
+			<column name="revenue_percentage" type="NUMERIC(12,2)"/>
+		</createTable>
+	</changeSet>
+	
+	<changeSet id="1745305259-2" author="achri">
+		<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="app_store_monthly_revenue_sequence"
+			startValue="1" />
+
+		<createTable tableName="app_store_monthly_revenue">
+			<column name="id" type="BIGINT"
+					defaultValueSequenceNext="app_store_monthly_revenue_sequence">
+					<constraints nullable="false" primaryKey="true"
+						primaryKeyName="pk_app_store_monthly_revenue_id" />
+			</column>
+			<column name="created_by" type="VARCHAR2(64)" />
+			<column name="created_date" type="TIMESTAMP" />
+			<column name="last_modified_by" type="VARCHAR2(64)"/>
+			<column name="last_modified_date" type="TIMESTAMP" />
+			<column name="version" type="INTEGER" defaultValue="0">
+				<constraints nullable="false"/>
+			</column>
+			<column name="year" type="INTEGER"/>
+			<column name="month" type="INTEGER"/>
+			<column name="revenue" type="NUMERIC(12,2)"/>
+			<column name="revenue_percentage" type="NUMERIC(12,2)"/>
+		</createTable>
+	</changeSet>
+	
+	<changeSet id="1745305259-3" author="achri">
+		<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="stripe_monthly_revenue_sequence"
+			startValue="1" />
+
+		<createTable tableName="stripe_monthly_revenue">
+			<column name="id" type="BIGINT"
+					defaultValueSequenceNext="stripe_monthly_revenue_sequence">
+					<constraints nullable="false" primaryKey="true"
+						primaryKeyName="pk_stripe_monthly_revenue_id" />
+			</column>
+			<column name="created_by" type="VARCHAR2(64)" />
+			<column name="created_date" type="TIMESTAMP" />
+			<column name="last_modified_by" type="VARCHAR2(64)"/>
+			<column name="last_modified_date" type="TIMESTAMP" />
+			<column name="version" type="INTEGER" defaultValue="0">
+				<constraints nullable="false"/>
+			</column>
+			<column name="year" type="INTEGER"/>
+			<column name="month" type="INTEGER"/>
+			<column name="revenue" type="NUMERIC(12,2)"/>
+			<column name="revenue_percentage" type="NUMERIC(12,2)"/>
+		</createTable>
+	</changeSet>
+	
+	<changeSet id="1745305259-4" author="achri">
+		<renameColumn  
+            newColumnName="revenue_yearly"  
+            oldColumnName="revenue"   
+            schemaName="public"  
+            tableName="google_play_console_monthly_revenue"/>
+            
+       <renameColumn  
+            newColumnName="revenue_yearly"  
+            oldColumnName="revenue"   
+            schemaName="public"  
+            tableName="app_store_monthly_revenue"/>
+            
+       <renameColumn  
+            newColumnName="revenue_yearly"  
+            oldColumnName="revenue"   
+            schemaName="public"  
+            tableName="stripe_monthly_revenue"/>
+       
+       <addColumn tableName="google_play_console_monthly_revenue">
+            <column name="revenue_monthly" type="NUMERIC(12,2)"/>
+       </addColumn>
+       
+        <addColumn tableName="app_store_monthly_revenue">
+            <column name="revenue_monthly" type="NUMERIC(12,2)"/>
+            
+       </addColumn> <addColumn tableName="stripe_monthly_revenue">
+            <column name="revenue_monthly" type="NUMERIC(12,2)"/>
+       </addColumn>
+	</changeSet>
+</databaseChangeLog>
