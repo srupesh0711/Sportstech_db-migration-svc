@@ -1,0 +1,111 @@
+<databaseChangeLog
+	xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+	xmlns:pro="http://www.liquibase.org/xml/ns/pro"
+	xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd
+						http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd
+						http://www.liquibase.org/xml/ns/pro http://www.liquibase.org/xml/ns/pro/liquibase-pro-latest.xsd">
+
+	<changeSet id="1747829788-1" author="sanmitha">
+		
+		<createSequence dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="privacy_policy_id_seq"
+			startValue="1" />
+			
+		<createTable tableName="privacy_policy">
+			<column name="id" type="BIGINT"
+				defaultValueSequenceNext="privacy_policy_id_seq">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_privacy_policy_id" />
+			</column>
+			<column name="description" type="VARCHAR2(256)"/>
+			<column name="published" type="BOOLEAN" defaultValue="false"/>
+			<column name="published_date" type="TIMESTAMP" />
+			<column name="published_by" type="BIGINT" />
+			<column name="created_by" type="VARCHAR2(128)" />
+			<column name="created_date" type="TIMESTAMP" />
+			<column name="last_modified_by" type="VARCHAR2(128)"/>
+			<column name="last_modified_date" type="TIMESTAMP" />
+			<column name="version" type="INTEGER" defaultValue="0">
+				<constraints nullable="false"/>
+			</column>
+			
+		</createTable>
+	</changeSet>
+	
+	<changeSet id="1747829788-2" author="sanmitha">
+	
+		<createSequence dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="privacy_policy_pdf_id_seq"
+			startValue="1" />
+			
+		<createTable tableName="privacy_policy_pdf">
+			<column name="id" type="BIGINT" defaultValueSequenceNext="privacy_policy_pdf_id_seq">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_privacy_policy_pdf_id" />
+			</column>
+			<column name="type" type="VARCHAR2(40)" />
+			<column name="privacy_policy_id" type="BIGINT" />
+			<column name="file_id" type="BIGINT"/>
+		</createTable>
+	
+		<addForeignKeyConstraint baseTableName="privacy_policy_pdf"
+			baseColumnNames="privacy_policy_id"
+			constraintName="fk-privacy_policy_pdf-privacy_policy_id"
+			referencedTableName="privacy_policy"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+
+		<addForeignKeyConstraint baseTableName="privacy_policy_pdf"
+			baseColumnNames="file_id"
+			constraintName="fk-privacy_policy_pdf-file"
+				referencedTableName="file"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	
+	<changeSet id="1747829788-3" author="sanmitha">
+	
+		<createSequence dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="user_policy_acceptance_id_seq"
+			startValue="1" />
+			
+		<createTable tableName="user_policy_acceptance">
+			<column name="id" type="BIGINT" defaultValueSequenceNext="user_policy_acceptance_id_seq">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_user_policy_acceptancef_id" />
+			</column>
+			<column name="policy_id" type="BIGINT" />
+			<column name="user_id" type="BIGINT"/>
+			<column name="acceptance_date" type="TIMESTAMP" />
+			<column name="client" type="VARCHAR2(64)" />
+		</createTable>
+	
+		<addForeignKeyConstraint baseTableName="user_policy_acceptance"
+			baseColumnNames="policy_id"
+			constraintName="fk-user_policy_acceptance-policy_id"
+			referencedTableName="privacy_policy"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+
+		<addForeignKeyConstraint baseTableName="user_policy_acceptance"
+			baseColumnNames="user_id"
+			constraintName="fk-user_policy_acceptance-users"
+				referencedTableName="users"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+
+
+</databaseChangeLog>
