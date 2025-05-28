@@ -125,4 +125,79 @@
             <column name="revenue_monthly" type="NUMERIC(12,2)"/>
        </addColumn>
 	</changeSet>
+	
+	<changeSet id="1747807202-1" author="achri">
+		<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="google_play_console_report_naming_convention_seq"
+			startValue="1" />
+
+		<createTable tableName="google_play_console_report_naming_convention">
+			<column name="id" type="BIGINT"
+					defaultValueSequenceNext="google_play_console_report_naming_convention_seq">
+					<constraints nullable="false" primaryKey="true"
+						primaryKeyName="pk_google_play_console_report_naming_convention_id" />
+			</column>
+			<column name="bucket_name" type="VARCHAR2(64)"/>
+			<column name="report_type" type="VARCHAR2(64)"/>
+			<column name="report_storage_directory" type="VARCHAR2(64)"/>
+			<column name="year" type="VARCHAR2(64)"/>
+			<column name="month" type="VARCHAR2(64)"/>
+			<column name="report_id" type="VARCHAR2(64)"/>
+			<column name="report_sequence" type="INTEGER"/>
+			<column name ="file_extension" type="VARCHAR2(64)"/>
+			<column name="report_data_recorded" type="BOOLEAN"/>
+			<column name="created_date" type="TIMESTAMP" />
+		</createTable>
+	</changeSet>
+	
+	<changeSet id="1747807202-2" author="achri">
+		<sqlFile
+			path="../sql/google_play_console_report_naming_convention.sql"
+			relativeToChangelogFile="true" splitStatements="false"/>
+	</changeSet>
+	
+	<changeSet id="1747807202-3" author="achri">
+		<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="app_store_exchange_rate_lookup_seq"
+			startValue="1" />
+
+		<createTable tableName="app_store_exchange_rate_lookup">
+			<column name="id" type="BIGINT"
+					defaultValueSequenceNext="app_store_exchange_rate_lookup_seq">
+					<constraints nullable="false" primaryKey="true"
+						primaryKeyName="pk_app_store_exchange_rate_lookup_id" />
+			</column>
+			<column name="year" type="VARCHAR2(64)"/>
+			<column name="month" type="VARCHAR2(64)"/>
+			<column name="date" type="VARCHAR2(64)"/>
+			<column name="source" type="VARCHAR2(64)"/>
+			<column name="quote" type="VARCHAR2(64)"/>
+			<column name="exchange_rate" type="NUMERIC(12,2)"/>
+			<column name="created_date" type="TIMESTAMP" />
+		</createTable>
+	</changeSet>
+	
+	<changeSet id="1747807202-4" author="achri">
+		<addUniqueConstraint
+			columnNames="month,year,report_sequence"
+			constraintName="unique_google_play_console_report_name"
+			tableName="google_play_console_report_naming_convention" />
+			
+		<addUniqueConstraint
+			columnNames="month,year,exchange_rate"
+			constraintName="unique_app_store_exchange_rate"
+			tableName="app_store_exchange_rate_lookup" />
+	</changeSet>
+	
+	<changeSet id="1747807202-5" author="achri">
+		<modifyDataType tableName="app_store_exchange_rate_lookup" columnName="exchange_rate" newDataType="NUMERIC(12,5)"/>
+	</changeSet>
 </databaseChangeLog>
