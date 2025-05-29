@@ -69,5 +69,33 @@
 			CREATE INDEX idx_ecnt_translation_id ON equipment_category_name_translation(translation_id);
 		</sql>
 	</changeSet>
+	
+	<changeSet id="1748546171-1" author="moupriya">
+	    <dropForeignKeyConstraint
+	        baseTableName="workout_history"
+	        constraintName="fk_workout_history_subscription"/>
+		        
+		<addForeignKeyConstraint
+		    baseTableName="workout_history"
+		    baseColumnNames="subscription_id"
+		    constraintName="fk_workout_history_subscription"
+		    referencedTableName="subscription"
+		    referencedColumnNames="id"
+		    onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1748559177-1" author="moupriya">
+	    <dropForeignKeyConstraint
+	        baseTableName="workout_history"
+	        constraintName="fk_workout_history_subscription"/>
+		        
+		<addForeignKeyConstraint
+		    baseTableName="workout_history"
+		    baseColumnNames="subscription_id"
+		    constraintName="fk_workout_history_subscription"
+		    referencedTableName="subscription"
+		    referencedColumnNames="id"
+		    onDelete="SET NULL" />
+	</changeSet>
 
 </databaseChangeLog>
