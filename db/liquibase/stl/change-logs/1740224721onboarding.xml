@@ -1,0 +1,643 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+	xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+	xmlns:pro="http://www.liquibase.org/xml/ns/pro"
+	xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd
+						http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd
+						http://www.liquibase.org/xml/ns/pro http://www.liquibase.org/xml/ns/pro/liquibase-pro-latest.xsd">
+
+	<changeSet id="1740225593-1" author="asutosh">
+		<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="create_medical_condition_sequence"
+			startValue="1" />
+			<createTable tableName="medical_condition_enum">
+			<column name="id" type="BIGINT"
+				defaultValueSequenceNext="create_medical_condition_sequence">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_medical_condition_id" />
+			</column>
+			<column name="value" type="TEXT" />
+			<column name="index" type="INTEGER" />
+		</createTable>
+	</changeSet>
+	
+	<changeSet id="1740225593-2" author="asutosh">
+		<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="create_user_medical_condition_sequence"
+			startValue="1" />
+			<createTable tableName="user_medical_condition">
+			<column name="id" type="BIGINT"
+				defaultValueSequenceNext="create_user_medical_condition_sequence">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_user_medical_condition_id" />
+			</column>
+			<column name="medical_condition" type="VARCHAR2(250)" />
+			<column name="other_medical_condition" type="TEXT" />
+			<column name="user_id" type="BIGINT" />
+			<column name="created_by" type="VARCHAR2(128)" />
+			<column name="created_date" type="TIMESTAMP" />
+			<column name="last_modified_by" type="VARCHAR2(128)"/>
+			<column name="last_modified_date" type="TIMESTAMP" />
+			<column name="version" type="INTEGER" />
+	    </createTable>
+		
+		<!-- Link to user-->
+		<addForeignKeyConstraint baseTableName="user_medical_condition"
+			baseColumnNames="user_id"
+			constraintName="fk-user_medical_condition-userId"
+			referencedTableName="users"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1740225593-3" author="asutosh">
+		<!-- Create Mapping Table-->
+		<createTable tableName="medical_condition_display_name_translation">
+			<column name="medical_condition_id" type="BIGINT" />
+			<column name="translation_id" type="BIGINT" />
+		</createTable>
+		<!-- Foreign Key to Table 1-->
+		<addForeignKeyConstraint baseTableName="medical_condition_display_name_translation"
+			baseColumnNames="medical_condition_id"
+			constraintName="fk_medical_condition_display_name_translation"
+			referencedTableName="medical_condition_enum"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+		<!-- Foreign Key to Table 2-->
+		<addForeignKeyConstraint baseTableName="medical_condition_display_name_translation"
+			baseColumnNames="translation_id"
+			constraintName="fk_translation_medical_condition_display_name_translation"
+			referencedTableName="translation"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1745825416-3" author="asutosh">
+		<!-- Create Mapping Table-->
+		<createTable tableName="medical_condition_description_translation">
+			<column name="medical_condition_id" type="BIGINT" />
+			<column name="translation_id" type="BIGINT" />
+		</createTable>
+		<!-- Foreign Key to Table 1-->
+		<addForeignKeyConstraint baseTableName="medical_condition_description_translation"
+			baseColumnNames="medical_condition_id"
+			constraintName="fk_medical_condition_description_translation"
+			referencedTableName="medical_condition_enum"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+		<!-- Foreign Key to Table 2-->
+		<addForeignKeyConstraint baseTableName="medical_condition_description_translation"
+			baseColumnNames="translation_id"
+			constraintName="fk_translation_medical_condition_description_translation"
+			referencedTableName="translation"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+   
+    <changeSet id="1740225593-4" author="asutosh">
+	    <sqlFile
+			path="../sql/onboarding/medical_condition.sql"
+			relativeToChangelogFile="true" splitStatements="false" />
+    </changeSet>
+	
+	<changeSet id="1741001658-1" author="asutosh">
+		<addColumn tableName="customer_preference">
+            <column name="specific_days" type="VARCHAR(32)"/>
+        </addColumn>
+	</changeSet>
+	
+	<changeSet id="1741003136-1" author="moupriya">
+        <!-- Create Mapping Table-->
+        <createTable tableName="user_preference_selected_equipment_subcategories">
+            <column name="user_preference_id" type="BIGINT" />
+            <column name="equipment_subcategory_id" type="BIGINT" />
+        </createTable>
+        <!-- Foreign Key to Table 1-->
+        <addForeignKeyConstraint baseTableName="user_preference_selected_equipment_subcategories"
+            baseColumnNames="user_preference_id"
+            constraintName="fk_user_preference_selected_equipment_subcategories_user_preference"
+            referencedTableName="user_preference"
+            referencedColumnNames="id"
+            onDelete="CASCADE" />
+        <!-- Foreign Key to Table 2-->
+        <addForeignKeyConstraint baseTableName="user_preference_selected_equipment_subcategories"
+            baseColumnNames="equipment_subcategory_id"
+            constraintName="fk_user_preference_selected_equipment_subcategories_equipment_subcategory"
+            referencedTableName="equipment_subcategory"
+            referencedColumnNames="id"
+            onDelete="CASCADE" />
+    </changeSet>
+    
+    <changeSet id="1741159326-1" author="moupriya">
+		<addColumn tableName="equipment_subcategory">
+			<column name="s_line" type="BOOLEAN"/>
+		</addColumn>
+	</changeSet>
+	
+	<changeSet id="1741239896-1" author="moupriya">
+		<addColumn tableName="equipment_subcategory">
+			<column name="user_preference_equipment_priority" type="BIGINT"/>
+		</addColumn>
+	</changeSet>
+	
+	<changeSet id="1741244901-1" author="asutosh">
+		<createView schemaName="public" viewName="equipment_category_workout_video_count_view">
+            SELECT 
+                ec.id AS equipment_category_id,
+                COUNT(w.id) AS workout_video_count
+            FROM workout w
+            JOIN supported_workout_equipment_subcategory swes ON w.id = swes.workout_id
+            JOIN equipment_subcategory es ON swes.equipment_subcategory_id = es.id
+            JOIN equipment_category ec ON es.equipment_category_id = ec.id
+            WHERE w.status = 'ACTIVE'
+            GROUP BY ec.id;
+		</createView>
+	</changeSet>
+	
+	<changeSet id="1742293207-1" author="asutosh">	
+		<addColumn tableName="fitness_goal_enum">
+			<column name="active" type="BOOLEAN" />
+		</addColumn>
+		<addColumn tableName="user_activity_level_enum">
+			<column name="active" type="BOOLEAN" />
+		</addColumn>
+		
+		<sql>
+			UPDATE fitness_goal_enum SET active = false;
+		</sql>
+		<sql>
+			UPDATE user_activity_level_enum SET active = false;
+		</sql>
+
+	</changeSet>
+	
+	<changeSet id="1741689849-1" author="moupriya">
+		<addColumn tableName="equipment_subcategory">
+		<column name="platform" type="VARCHAR(32)" defaultValue="SPORTSTECH"/>
+		</addColumn>
+		</changeSet>
+		<changeSet id="1741691503-1" author="moupriya">
+		<createSequence
+					dataType="BIGINT"
+					incrementBy="1"
+					maxValue="1000000000"
+					minValue="1"
+					sequenceName="custom_device_id_seq"
+					startValue="1" />
+		<!-- Create custom_device Table-->
+		<createTable tableName="custom_device">
+		<column name="id" type="BIGINT" defaultValueSequenceNext="custom_device_id_seq">
+		<constraints nullable="false" primaryKey="true"
+							primaryKeyName="pk_custom_device_id" />
+		</column>
+		<column name="custom_device_name" type="TEXT" />
+		<column name="equipment_category_id" type="BIGINT" />
+		</createTable>
+		<!-- Foreign Key to Table 1-->
+		<addForeignKeyConstraint baseTableName="custom_device"
+					baseColumnNames="equipment_category_id"
+					constraintName="fk-custom_device-equipment_category"
+					referencedTableName="equipment_category"
+					referencedColumnNames="id"
+					onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1741720812-1" author="moupriya">
+		<!-- Create Mapping Table for custom device-->
+		<createTable tableName="user_preference_custom_device">
+		<column name="user_preference_id" type="BIGINT" />
+		<column name="custom_device_id" type="BIGINT" />
+		</createTable>
+		<!-- Foreign Key to Table 1-->
+		<addForeignKeyConstraint baseTableName="user_preference_custom_device"
+					baseColumnNames="user_preference_id"
+					constraintName="fk_user_preference_custom_device_user_preference"
+					referencedTableName="user_preference"
+					referencedColumnNames="id"
+					onDelete="CASCADE" />
+		<!-- Foreign Key to Table 2-->
+		<addForeignKeyConstraint baseTableName="user_preference_custom_device"
+					baseColumnNames="custom_device_id"
+					constraintName="fk_user_preference_custom_device_custom_device"
+					referencedTableName="custom_device"
+					referencedColumnNames="id"
+					onDelete="CASCADE" />
+		</changeSet>
+		<changeSet id="1742279643-1" author="moupriya">
+		<addColumn tableName="user_preference_selected_equipment_subcategories">
+		<column name="equipment_category_id" type="BIGINT"/>
+		</addColumn>
+		<addForeignKeyConstraint baseTableName="user_preference_selected_equipment_subcategories"
+		            baseColumnNames="equipment_category_id"
+		            constraintName="fk_user_preference_selected_equipment_subcategories_equipment_category"
+		            referencedTableName="equipment_category"
+		            referencedColumnNames="id"
+		            onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1742369765-1" author="moupriya">
+		<addColumn tableName="custom_device">
+			<column name="created_by" type="VARCHAR2(128)" />
+			<column name="created_date" type="TIMESTAMP" />
+			<column name="last_modified_by" type="VARCHAR2(128)"/>
+			<column name="last_modified_date" type="TIMESTAMP" />
+			<column name="version" type="INTEGER" />
+		</addColumn>
+	</changeSet>
+	
+	<changeSet id="1742380880-1" author="moupriya">
+		<addColumn tableName="custom_device">
+			<column name="user_preference_id" type="BIGINT"/>
+		</addColumn>
+		<addForeignKeyConstraint baseTableName="custom_device"
+			baseColumnNames="user_preference_id"
+			constraintName="fk_user_preference_custom_device_id"
+			referencedTableName="user_preference" referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+		<changeSet id="1742449462-1" author="moupriya">
+			<addColumn tableName="user_preference">
+				<column name="selected_custom_device_id" type="BIGINT" />
+				<column name="selected_equipment_subcategory_id" type="BIGINT" />
+			</addColumn>
+			<!--foreign key with custom device-->
+			<addForeignKeyConstraint baseTableName="user_preference"
+			baseColumnNames="selected_custom_device_id"
+			constraintName="fk_user_preference_selected_custom_device_id"
+			referencedTableName="custom_device" referencedColumnNames="id"
+			onDelete="SET NULL" />
+			<!--foreign key with equipment subcategory-->
+			<addForeignKeyConstraint baseTableName="user_preference"
+			baseColumnNames="selected_equipment_subcategory_id"
+			constraintName="fk_user_preference_selected_equipment_subcategory_id"
+			referencedTableName="equipment_subcategory" referencedColumnNames="id"
+			onDelete="SET NULL" />
+		</changeSet>
+		
+		<changeSet id="1742450452-1" author="moupriya">
+			<addColumn tableName="custom_device">
+				<column name="image" type="TEXT" />
+			</addColumn>
+		</changeSet>
+		
+	<changeSet id="1742711397-1" author="moupriya">
+    	<dropTable tableName="user_preference_selected_equipment_subcategories"/>
+	</changeSet>
+	
+	<changeSet id="1742711397-2" author="moupriya">
+    	<dropColumn tableName="custom_device" columnName="image"/>
+    </changeSet>
+    
+    <changeSet id="1743079123-1" author="moupriya">
+		<sqlFile
+			path="../sql/update_equipment_priority.sql"
+			relativeToChangelogFile="true" splitStatements="false"/>
+	</changeSet>
+	
+	<changeSet id="1743079123-2" author="moupriya">
+		<sql>
+			UPDATE equipment_subcategory SET s_line = true WHERE equipment_subcategory_key IN ('39bd95be-06bf-4fe0-8f6f-c42f9b01af6a','9efa01d3-dcae-40a6-bce9-b8465aaa67df','9e42d10d-2949-437c-b38e-caa5acbb2f6f','8e81b6a4-f9c7-44ea-b073-150957a1d397','3d41586b-3c83-475e-8734-43e5e3a5d565','338d1303-58af-49c1-9073-f7bf7dbe4c1d','4f1dc2a0-c112-4177-b9f0-05d6a33e668a');
+		</sql>
+	</changeSet>
+	
+	<changeSet id="1743511478-1" author="moupriya">
+		<addColumn tableName="equipment_category">
+				<column name="display_priority" type="BIGINT" defaultValueNumeric="0">
+					<constraints nullable="false" />
+				</column>
+		</addColumn>
+	</changeSet>
+	
+	<changeSet id="1743511478-2" author="moupriya">
+		<sqlFile
+			path="../sql/update_equipment_category_priority.sql"
+			relativeToChangelogFile="true" splitStatements="false"/>
+	</changeSet>
+	
+    <changeSet id="1745825416-1" author="asutosh">	
+		<addColumn tableName="user_workout_per_week_enum">
+			<column name="active" type="BOOLEAN" />
+		</addColumn>
+		
+		<sql>
+			UPDATE user_workout_per_week_enum SET active = false;
+		</sql>
+	</changeSet>
+
+    <changeSet id="1745825416-2" author="asutosh">
+	    <sqlFile
+			path="../sql/onboarding/fitness_goal.sql"
+			relativeToChangelogFile="true" splitStatements="false" />
+			
+	    <sqlFile
+			path="../sql/onboarding/user_activity_level.sql"
+			relativeToChangelogFile="true" splitStatements="false" />
+		
+		<sqlFile
+			path="../sql/onboarding/user_workout_per_week.sql"
+			relativeToChangelogFile="true" splitStatements="false" />
+    </changeSet>
+	
+	<changeSet id="1745825416-4" author="asutosh">	
+		<sql>
+			UPDATE fitness_goal_enum SET active = true WHERE index = 0;
+		</sql>
+		<sql>
+			UPDATE user_workout_per_week_enum SET active = true WHERE index = 0;
+		</sql>
+
+		<addColumn tableName="workout_duration_enum">
+			<column name="active" type="BOOLEAN" />
+		</addColumn>
+		
+		<sql>
+			UPDATE workout_duration_enum SET active = false;
+		</sql>
+
+        <sqlFile
+			path="../sql/onboarding/workout_duration.sql"
+			relativeToChangelogFile="true" splitStatements="false" />
+	</changeSet>
+	
+	<!-- Changeset for Sequence and Table Creation -->
+    <changeSet id="1745825416-5" author="asutosh">
+        <createSequence
+            dataType="BIGINT"
+            incrementBy="1"
+            maxValue="1000000000"
+            minValue="1"
+            sequenceName="create_user_workout_specific_days_enum_sequence"
+            startValue="1" />
+        <createTable tableName="user_workout_specific_days_enum">
+            <column name="id" type="BIGINT"
+                defaultValueSequenceNext="create_user_workout_specific_days_enum_sequence">
+                <constraints nullable="false" primaryKey="true"
+                    primaryKeyName="pk_user_workout_specific_days_enum_id" />
+            </column>
+            <column name="value" type="TEXT" />
+            <column name="index" type="INTEGER" />
+            <column name="active" type="BOOLEAN" />
+        </createTable>
+    </changeSet>
+
+    <!-- Changeset for Display Name Translation Mapping Table and Foreign Keys -->
+    <changeSet id="1745825416-6" author="asutosh">
+        <!-- Create Mapping Table for Display Name Translation -->
+        <createTable tableName="user_workout_specific_days_enum_display_name_translation">
+            <column name="user_workout_specific_days_enum_id" type="BIGINT" />
+            <column name="translation_id" type="BIGINT" />
+        </createTable>
+        <!-- Foreign Key to user_workout_specific_days_enum Table -->
+        <addForeignKeyConstraint baseTableName="user_workout_specific_days_enum_display_name_translation"
+            baseColumnNames="user_workout_specific_days_enum_id"
+            constraintName="fk_user_workout_specific_days_enum_display_name_translation"
+            referencedTableName="user_workout_specific_days_enum"
+            referencedColumnNames="id"
+            onDelete="CASCADE" />
+        <!-- Foreign Key to Translation Table -->
+        <addForeignKeyConstraint baseTableName="user_workout_specific_days_enum_display_name_translation"
+            baseColumnNames="translation_id"
+            constraintName="fk_translation_user_workout_specific_days_enum_display_name_translation"
+            referencedTableName="translation"
+            referencedColumnNames="id"
+            onDelete="CASCADE" />
+    </changeSet>
+
+    <!-- Changeset for Description Translation Mapping Table and Foreign Keys -->
+    <changeSet id="1745825416-7" author="asutosh">
+        <!-- Create Mapping Table for Description Translation -->
+        <createTable tableName="user_workout_specific_days_enum_description_translation">
+            <column name="user_workout_specific_days_enum_id" type="BIGINT" />
+            <column name="translation_id" type="BIGINT" />
+        </createTable>
+        <!-- Foreign Key to user_workout_specific_days_enum Table -->
+        <addForeignKeyConstraint baseTableName="user_workout_specific_days_enum_description_translation"
+            baseColumnNames="user_workout_specific_days_enum_id"
+            constraintName="fk_user_workout_specific_days_enum_description_translation"
+            referencedTableName="user_workout_specific_days_enum"
+            referencedColumnNames="id"
+            onDelete="CASCADE" />
+        <!-- Foreign Key to Translation Table -->
+        <addForeignKeyConstraint baseTableName="user_workout_specific_days_enum_description_translation"
+            baseColumnNames="translation_id"
+            constraintName="fk_translation_user_workout_specific_days_enum_description_translation"
+            referencedTableName="translation"
+            referencedColumnNames="id"
+            onDelete="CASCADE" />
+    </changeSet>
+	
+	<changeSet id="1746016519-1" author="asutosh">
+		<sql>
+			INSERT INTO goal_enum (index, default_value, value, unit_of_measurement_id)SELECT 5, 0, 'WEIGHT', id FROM unit_of_measurement WHERE value = 'KG' LIMIT 1;
+		</sql> 
+	</changeSet>
+	
+	<changeSet id="1746617612-1" author="moupriya">
+		<renameColumn
+    columnDataType="VARCHAR(32)"
+    newColumnName="workout_specific_days"
+    oldColumnName="specific_days"
+    tableName="customer_preference"/>
+    <modifyDataType
+        tableName="customer_preference"
+        columnName="workout_specific_days"
+        newDataType="VARCHAR2(50)"/>
+	</changeSet>
+
+    <changeSet id="1747052447-1" author="asutosh">	
+		
+		<modifyDataType
+        tableName="customer_preference"
+        columnName="user_activity_level"
+        newDataType="VARCHAR2(70)"/>
+        
+		<sql>
+			UPDATE user_activity_level_enum SET index = 4 WHERE value = 'SEDENTARY';
+			UPDATE user_activity_level_enum SET index = 5 WHERE value = 'LIGHT_PHYSICAL_ACTIVITY';
+			UPDATE user_activity_level_enum SET index = 6 WHERE value = 'MODERATE_PHYSICAL_ACTIVITY';
+			UPDATE user_activity_level_enum SET index = 7 WHERE value = 'HIGHLY_ACTIVE';
+		</sql>
+		<sql>
+			UPDATE user_workout_per_week_enum SET index = 3 WHERE value = '3_4_DAYS';
+			UPDATE user_workout_per_week_enum SET index = 4 WHERE value = '5_6_DAYS';
+			UPDATE user_workout_per_week_enum SET index = 5 WHERE value = 'DAILY';
+		</sql>
+		<sql>
+			UPDATE workout_duration_enum SET active = true WHERE value = '45_MINUTES_OR_MORE';
+			UPDATE workout_duration_enum SET index = 3 WHERE value = '10_15_MINUTES';
+			UPDATE workout_duration_enum SET index = 4 WHERE value = '20_30_MINUTES';
+			UPDATE workout_duration_enum SET index = 5 WHERE value = '30_45_MINUTES';
+		</sql>
+
+        <sqlFile
+			path="../sql/onboarding/user_workout_specific_days.sql"
+			relativeToChangelogFile="true" splitStatements="false" />
+	</changeSet>
+	
+	<changeSet id="1747052447-2" author="asutosh">	
+		<sql>
+			UPDATE fitness_goal_enum SET index = 5 WHERE value = 'BUILD_MUSCLE_STRENGTH';
+			UPDATE fitness_goal_enum SET index = 6 WHERE value = 'INCREASE_FLEXIBILITY_MOBILITY';
+			UPDATE fitness_goal_enum SET index = 7 WHERE value = 'BOOST_STAMINA_ENDURANCE';
+			UPDATE fitness_goal_enum SET index = 8 WHERE value = 'IMPROVE_OVERALL_HEALTH';
+		</sql>
+	</changeSet>
+	
+	<changeSet id="1747304838-1" author="moupriya">
+			<addColumn tableName="custom_device">
+				<column name="selected" type="BOOLEAN" />
+			</addColumn>
+	</changeSet>
+	
+	<changeSet id="1747307007-1" author="asutosh">
+		<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="create_user_measurement_history_sequence"
+			startValue="1" />
+			<createTable tableName="user_measurement_history">
+			<column name="id" type="BIGINT"
+				defaultValueSequenceNext="create_user_measurement_history_sequence">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_user_measurement_history_id" />
+			</column>
+			<column name="height_unit" type="VARCHAR2(20)" />
+			<column name="weight_unit" type="VARCHAR2(20)" />
+			<column name="user_id" type="BIGINT" />
+			<column name="height" type="DOUBLE" />
+			<column name="weight" type="DOUBLE" />
+			<column name="created_by" type="VARCHAR2(128)" />
+			<column name="created_date" type="TIMESTAMP" />
+			<column name="last_modified_by" type="VARCHAR2(128)"/>
+			<column name="last_modified_date" type="TIMESTAMP" />
+			<column name="version" type="INTEGER" />
+	    </createTable>
+		
+		<!-- Link to user-->
+		<addForeignKeyConstraint baseTableName="user_measurement_history"
+			baseColumnNames="user_id"
+			constraintName="fk-user_measurement_history-userId"
+			referencedTableName="users"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1747894294-1" author="asutosh">
+    <modifyDataType
+        tableName="customer_preference"
+        columnName="workout_specific_days"
+        newDataType="VARCHAR2(100)"/>
+	</changeSet>
+	
+	<changeSet id="1747894294-2" author="asutosh">
+		<addColumn tableName="customer">
+			<column name="onboarding_page" type="BOOLEAN" defaultValueBoolean="false"/>
+		</addColumn>
+	</changeSet>	
+	
+	<changeSet id="1747894294-3" author="asutosh">
+    <sql>
+        UPDATE customer 
+		SET onboarding_page = true;
+    </sql>
+	</changeSet>
+	
+	<changeSet id="1747894294-4" author="asutosh">
+    <sql>
+        UPDATE user_preference up
+        SET selected_equipment_subcategory_id = upes.equipment_subcategory_id
+        FROM (
+        SELECT DISTINCT ON (user_preference_id) user_preference_id, equipment_subcategory_id
+        FROM user_preference_equipment_subcategory
+        WHERE equipment_subcategory_id IS NOT NULL
+        ) upes
+        WHERE up.id = upes.user_preference_id
+        AND up.selected_equipment_subcategory_id IS NULL;
+    </sql>
+	</changeSet>
+	
+	<changeSet id="1748433450-1" author="moupriya">
+	    <preConditions onFail="MARK_RAN">
+	        <tableExists tableName="user_preference_custom_device"/>
+	    </preConditions>
+	    <dropTable tableName="user_preference_custom_device"/>
+	</changeSet>
+	
+	<changeSet id="1748516555-1" author="moupriya">
+    <sql>
+        INSERT INTO system_messages (code, scope, body, language)
+        VALUES
+        ('CUSTOM_DEVICE_EMPTY', 'customDevice', 'Please enter your device model.', 'en'),
+        ('CUSTOM_DEVICE_EMPTY', 'customDevice', 'Bitte gib die Bezeichnung deines Geräts ein.', 'de')
+    </sql>
+
+    <sql>
+        INSERT INTO system_messages (code, scope, body, language)
+        VALUES
+        ('CUSTOM_DEVICE_NAME_INVALID', 'customDevice', 'The model name should include both letters and numbers.', 'en'),
+        ('CUSTOM_DEVICE_NAME_INVALID', 'customDevice', 'Die Bezeichnung sollte Buchstaben und Zahlen enthalten.', 'de')
+    </sql>
+
+    <sql>
+        INSERT INTO system_messages (code, scope, body, language)
+        VALUES
+        ('CUSTOM_DEVICE_EXISTS', 'customDevice', 'This device is already registered in this category. Please check your entry or use a different one.', 'en'),
+        ('CUSTOM_DEVICE_EXISTS', 'customDevice', 'Dieses Modell wurde in dieser Kategorie bereits hinzugefügt. Bitte überprüfe deine Eingabe oder wähle ein anderes Gerät.', 'de')
+    </sql>
+    </changeSet>
+    
+    <changeSet id="1747894294-5" author="asutosh">
+    <sql>
+        UPDATE customer_preference
+        SET fitness_goal = CASE fitness_goal
+            WHEN 'BUILD_MUSCLE' THEN 'BUILD_MUSCLE_STRENGTH'
+            WHEN 'STAY_FIT' THEN 'IMPROVE_OVERALL_HEALTH'
+            WHEN 'IMPROVE_FLEXIBILITY' THEN 'INCREASE_FLEXIBILITY_MOBILITY'
+            WHEN 'IMPROVE_ENDURANCE' THEN 'BOOST_STAMINA_ENDURANCE'
+            ELSE fitness_goal
+        END;
+        
+        UPDATE customer_preference
+        SET user_activity_level = CASE user_activity_level
+            WHEN 'SITTING' THEN 'SEDENTARY'
+            WHEN 'SITTING_WALKING_STANDING' THEN 'LIGHT_PHYSICAL_ACTIVITY'
+            WHEN 'STANDING_WALKING' THEN 'MODERATE_PHYSICAL_ACTIVITY'
+            WHEN 'PHYSICALLY_DEMANDING_WORK' THEN 'HIGHLY_ACTIVE'
+            ELSE user_activity_level
+        END;
+        
+        UPDATE customer_preference
+        SET workout_duration = CASE workout_duration
+            WHEN '15_MINUTES' THEN '10_15_MINUTES'
+            WHEN '30_MINUTES' THEN '20_30_MINUTES'
+            WHEN '30_45_MINUTES' THEN '30_45_MINUTES'
+            WHEN '45_MINUTES_OR_MORE' THEN '45_MINUTES_OR_MORE'
+            ELSE workout_duration
+        END;
+        
+        UPDATE customer_preference
+        SET workout_per_week = CASE workout_per_week
+            WHEN '1-2_DAYS' THEN '1-2_DAYS'
+            WHEN '2-4_DAYS' THEN '3-4_DAYS'
+            WHEN '4-7_DAYS' THEN '5-6_DAYS'
+            WHEN 'DAILY' THEN 'DAILY'
+            ELSE workout_per_week
+        END;
+        
+    </sql>
+    </changeSet>
+
+</databaseChangeLog>
