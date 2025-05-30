@@ -644,5 +644,11 @@
 		UPDATE equipment_category SET display_priority = 8 WHERE equipment_category_key = 'ea5ce449-35e7-43fa-b95f-8f500799a9ce';
 		</sql>
 	</changeSet>
+	
+	<changeSet id="1748568517-1" author="moupriya">
+		<sqlFile
+			path="../sql/onboarding/update_category_display_priority.sql"
+			relativeToChangelogFile="true" splitStatements="false"/>
+	</changeSet>
 
 </databaseChangeLog>
