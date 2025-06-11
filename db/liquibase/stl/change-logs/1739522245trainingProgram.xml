@@ -26,4 +26,12 @@
         </sql>
 	</changeSet>
 	
+	<changeSet id="1749623670-1" author="asutosh">
+        <sql>
+			UPDATE training_programme 
+			SET type = 'NORMAL' 
+			WHERE user_id IS NULL AND type IS NULL;
+        </sql>
+	</changeSet>
+	
 </databaseChangeLog>
