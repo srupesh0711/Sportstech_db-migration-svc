@@ -1,0 +1,191 @@
+<databaseChangeLog
+	xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+	xmlns:pro="http://www.liquibase.org/xml/ns/pro"
+	xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd
+						http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd
+						http://www.liquibase.org/xml/ns/pro http://www.liquibase.org/xml/ns/pro/liquibase-pro-latest.xsd">
+						
+						
+	<changeSet id="1749197928-1" author="sanmitha">
+		<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="control_flag_id_seq"
+			startValue="1" />
+			
+			<createTable tableName="control_flag">
+			<column name="id" type="BIGINT"
+				defaultValueSequenceNext="control_flag_id_seq">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_control_flag_id" />
+			</column>
+			<column name="value" type="VARCHAR2(128)" />
+			<column name="index" type="INTEGER" />
+		</createTable>
+		
+		<addUniqueConstraint
+			columnNames="value"
+			constraintName="unique-control_flag-value"
+			tableName="control_flag" />
+	</changeSet>
+	
+	<changeSet id="1749197928-2" author="sanmitha">
+		<createTable tableName="control_flag_display_name_translation">
+			<column name="control_flag_id" type="BIGINT" />
+			<column name="translation_id" type="BIGINT" />
+		</createTable>
+
+		<addForeignKeyConstraint baseTableName="control_flag_display_name_translation"
+			baseColumnNames="control_flag_id"
+			constraintName="fk_control_flag_display_name_translation"
+			referencedTableName="control_flag"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+
+		<addForeignKeyConstraint baseTableName="control_flag_display_name_translation"
+			baseColumnNames="translation_id"
+			constraintName="fk_translation_control_flag_display_name_translation"
+			referencedTableName="translation"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1749197928-3" author="sanmitha">
+		<createTable tableName="control_flag_description_translation">
+			<column name="control_flag_id" type="BIGINT" />
+			<column name="translation_id" type="BIGINT" />
+		</createTable>
+
+		<addForeignKeyConstraint baseTableName="control_flag_description_translation"
+			baseColumnNames="control_flag_id"
+			constraintName="fk_control_flag_description_translation"
+			referencedTableName="control_flag"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+
+		<addForeignKeyConstraint baseTableName="control_flag_description_translation"
+			baseColumnNames="translation_id"
+			constraintName="fk_translation_control_flag_description_translation"
+			referencedTableName="translation"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1749197928-4" author="sanmitha">
+		<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="video_source_id_seq"
+			startValue="1" />
+			
+			<createTable tableName="video_source">
+			<column name="id" type="BIGINT"
+				defaultValueSequenceNext="video_source_id_seq">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_video_source_id" />
+			</column>
+			<column name="value" type="VARCHAR2(128)" />
+			<column name="index" type="INTEGER" />
+		</createTable>
+		
+		<addUniqueConstraint
+			columnNames="value"
+			constraintName="unique-video_source-value"
+			tableName="video_source" />
+	</changeSet>
+	
+	<changeSet id="1749197928-5" author="sanmitha">
+		<createTable tableName="video_source_display_name_translation">
+			<column name="video_source_id" type="BIGINT" />
+			<column name="translation_id" type="BIGINT" />
+		</createTable>
+
+		<addForeignKeyConstraint baseTableName="video_source_display_name_translation"
+			baseColumnNames="video_source_id"
+			constraintName="fk_video_source_display_name_translation"
+			referencedTableName="video_source"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+
+		<addForeignKeyConstraint baseTableName="video_source_display_name_translation"
+			baseColumnNames="translation_id"
+			constraintName="fk_translation_video_source_display_name_translation"
+			referencedTableName="translation"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1749197928-6" author="sanmitha">
+		<createTable tableName="video_source_description_translation">
+			<column name="video_source_id" type="BIGINT" />
+			<column name="translation_id" type="BIGINT" />
+		</createTable>
+
+		<addForeignKeyConstraint baseTableName="video_source_description_translation"
+			baseColumnNames="video_source_id"
+			constraintName="fk_video_source_description_translation"
+			referencedTableName="video_source"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+
+		<addForeignKeyConstraint baseTableName="video_source_description_translation"
+			baseColumnNames="translation_id"
+			constraintName="fk_translation_video_source_description_translation"
+			referencedTableName="translation"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1749197928-7" author="sanmitha">
+		<createTable tableName="workout_control_flag">
+			<column name="workout_id" type="BIGINT" />
+			<column name="control_flag" type="VARCHAR2(64)" />
+		</createTable>
+
+		<addForeignKeyConstraint baseTableName="workout_control_flag"
+			baseColumnNames="workout_id"
+			constraintName="fk_workout_workout_control_flag"
+			referencedTableName="workout"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+
+		<addForeignKeyConstraint baseTableName="workout_control_flag"
+			baseColumnNames="control_flag"
+			constraintName="fk_control_flag_value_workout_control_flag"
+			referencedTableName="control_flag"
+			referencedColumnNames="value"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1749197928-8" author="sanmitha">
+		<addColumn tableName="workout">
+			<column name="video_source" type="VARCHAR2(128)" />
+		</addColumn>
+		
+		<addForeignKeyConstraint baseTableName="workout"
+			baseColumnNames="video_source"
+			constraintName="fk_video_source_value_workout"
+			referencedTableName="video_source"
+			referencedColumnNames="value"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1749197928-9" author="sanmitha">
+		<sqlFile
+			path="../sql/workout/video_source.sql"
+			relativeToChangelogFile="true" splitStatements="false"/>
+	</changeSet>
+	
+	<changeSet id="1749197928-10" author="sanmitha">
+		<sqlFile
+			path="../sql/control_flag.sql"
+			relativeToChangelogFile="true" splitStatements="false"/>
+	</changeSet>
+						
+</databaseChangeLog>
