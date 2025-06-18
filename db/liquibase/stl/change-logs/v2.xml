@@ -6154,4 +6154,11 @@
 			(25.01, null, 2, 'ROWING');
 		</sql>
 	</changeSet>
+	
+	<changeSet id="1750247081-1" author="sanmitha">
+		<sql>
+			DROP TABLE IF EXISTS system_activity;
+			DROP TABLE IF EXISTS system_activity_log;
+		</sql>
+	</changeSet>
 </databaseChangeLog>
