@@ -6161,4 +6161,26 @@
 			DROP TABLE IF EXISTS system_activity_log;
 		</sql>
 	</changeSet>
+
+	<changeSet id="1749564819-1" author="sanmitha">
+    	<dropNotNullConstraint tableName="workout_auto_adjust_config" columnName="equipment_category_const" columnDataType="VARCHAR2"/>
+	</changeSet>
+	
+	<changeSet id="1749564819-2" author="sanmitha">
+		<addColumn tableName="workout_auto_adjust_config">
+			<column name="option_vibration" type="BOOLEAN" />
+			<column name="option_oscillation" type="BOOLEAN" />
+		</addColumn>
+	</changeSet>
+	
+	<changeSet id="1749564819-3" author="sanmitha">		
+		<addColumn tableName="workout_auto_adjust_config_value">
+			<column name="vibration" type="NUMERIC(12,2)" />
+			<column name="oscillation" type="NUMERIC(12,2)" />
+			<column name="vibration_min" type="NUMERIC(12,2)" />
+			<column name="vibration_max" type="NUMERIC(12,2)" />
+			<column name="oscillation_min" type="NUMERIC(12,2)" />
+			<column name="oscillation_max" type="NUMERIC(12,2)" />
+		</addColumn>
+	</changeSet>
 </databaseChangeLog>
