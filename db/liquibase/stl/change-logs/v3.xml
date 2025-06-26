@@ -2841,4 +2841,21 @@
 			<column name="ip_address" type="VARCHAR(64)"/>
 		</addColumn>
 	</changeSet>
+	
+	<changeSet id="1750672664-1" author="achri">
+		<addColumn tableName="user_preference">
+			<column name="ai_popup_accepted" type="BOOLEAN"/>
+		</addColumn>
+		
+		<sql>
+	        UPDATE user_preference SET ai_popup_accepted = FALSE;
+	    </sql>
+	</changeSet>
+	
+	<changeSet id="1750672664-2" author="achri">
+		<addDefaultValue
+        tableName="user_preference"
+        columnName="ai_popup_accepted"
+        defaultValueBoolean="false"/>
+	</changeSet>
 </databaseChangeLog>
