@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+	xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+	xmlns:pro="http://www.liquibase.org/xml/ns/pro"
+	xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd
+						http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd
+						http://www.liquibase.org/xml/ns/pro http://www.liquibase.org/xml/ns/pro/liquibase-pro-latest.xsd">
+						
+	<changeSet id="1750671078-1" author="sanmitha">
+		<addColumn tableName="user_onboarding_info">
+			<column name="phone_code" type="VARCHAR2(16)" />
+			<column name="phone" type="VARCHAR2(16)" />
+			<column name="password" type="VARCHAR2(156)" />
+		</addColumn>
+	</changeSet>
+	
+	<changeSet id="1750671078-2" author="sanmitha">
+		<addColumn tableName="customer">
+			<column name="communication_email" type="VARCHAR2(64)" />
+		</addColumn>
+	</changeSet>
+	
+	<changeSet id="1750671078-3" author="sanmitha">
+	    <sql>
+	        INSERT INTO system_messages (code, scope, body, language)
+	        VALUES
+	        ('PHONE_ALREADY_LINKED', 'user', 'The phone number is already linked to an account.', 'en'),
+	        ('PHONE_ALREADY_LINKED', 'user', 'Diese Handynummer ist bereits mit einem anderen Account verknüpft.', 'de')
+	    </sql>
+	
+	    <sql>
+	        INSERT INTO system_messages (code, scope, body, language)
+	        VALUES
+	        ('EMAIL_ALREADY_LINKED', 'user', 'The email address is already linked to an account.', 'en'),
+	        ('EMAIL_ALREADY_LINKED', 'user', 'Diese E-Mail-Adresse ist bereits mit einem anderen Account verknüpft.', 'de')
+	    </sql>
+	
+	    <sql>
+	        INSERT INTO system_messages (code, scope, body, language)
+	        VALUES
+	        ('FACEBOOK_ALREADY_LINKED', 'user', 'The Facebook account is already linked to an account.', 'en'),
+	        ('FACEBOOK_ALREADY_LINKED', 'user', 'Dieses Facebook-Konto ist bereits mit einem anderen Account verknüpft.', 'de')
+	    </sql>
+	    <sql>
+	        INSERT INTO system_messages (code, scope, body, language)
+	        VALUES
+	        ('GMAIL_ALREADY_LINKED', 'user', 'The Google account is already linked to an account.', 'en'),
+	        ('GMAIL_ALREADY_LINKED', 'user', 'Dieses Google-Konto ist bereits mit einem anderen Account verknüpft.', 'de')
+	    </sql>
+	    <sql>
+	        INSERT INTO system_messages (code, scope, body, language)
+	        VALUES
+	        ('APPLE_ID_ALREADY_LINKED', 'user', 'The Apple ID is already linked to an account.', 'en'),
+	        ('APPLE_ID_ALREADY_LINKED', 'user', 'Diese Apple-ID ist bereits mit einem anderen Account verknüpft.', 'de')
+	    </sql>
+    </changeSet>
+    
+    <changeSet id="1750671078-4" author="sanmitha">
+	    <sql>
+	        INSERT INTO system_messages (code, scope, body, language)
+	        VALUES
+	        ('PHONE_LINKED_SUCCESS', 'user', 'Phone number linked to this account.', 'en'),
+	        ('PHONE_LINKED_SUCCESS', 'user', 'Handynummer ist verknüpft..', 'de')
+	    </sql>
+	
+	    <sql>
+	        INSERT INTO system_messages (code, scope, body, language)
+	        VALUES
+	        ('EMAIL_LINKED_SUCCESS', 'user', 'Email ID linked to this account', 'en'),
+	        ('EMAIL_LINKED_SUCCESS', 'user', 'E-Mail-Adresse ist verknüpft. ', 'de')
+	    </sql>
+	
+	    <sql>
+	        INSERT INTO system_messages (code, scope, body, language)
+	        VALUES
+	        ('FACEBOOK_LINKED_SUCCESS', 'user', 'Facebook linked to this account', 'en'),
+	        ('FACEBOOK_LINKED_SUCCESS', 'user', 'Facebook ist verknüpft.', 'de')
+	    </sql>
+	    <sql>
+	        INSERT INTO system_messages (code, scope, body, language)
+	        VALUES
+	        ('GMAIL_LINKED_SUCCESS', 'user', 'Google account connected.', 'en'),
+	        ('GMAIL_LINKED_SUCCESS', 'user', 'Google Account ist verknüpft.', 'de')
+	    </sql>
+	    <sql>
+	        INSERT INTO system_messages (code, scope, body, language)
+	        VALUES
+	        ('APPLE_ID_LINKED_SUCCESS', 'user', 'Apple ID linked to this account', 'en'),
+	        ('APPLE_ID_LINKED_SUCCESS', 'user', 'Apple-ID ist verknüpft.', 'de')
+	    </sql>
+    </changeSet>
+    
+    <changeSet id="1750671078-5" author="sanmitha">
+		<addColumn tableName="user_onboarding_info">
+			<column name="status" type="VARCHAR2(16)" defaultValue="ACTIVE"/>
+		</addColumn>
+	</changeSet>
+	
+	<changeSet id="1750671078-6" author="sanmitha">
+	    <sql>
+	        UPDATE user_onboarding_info
+			SET
+				status = 'ACTIVE'
+	    </sql>
+	</changeSet>
+						
+</databaseChangeLog>
