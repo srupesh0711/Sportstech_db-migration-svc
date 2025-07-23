@@ -1,0 +1,373 @@
+<databaseChangeLog
+	xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+	xmlns:pro="http://www.liquibase.org/xml/ns/pro"
+	xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd
+						http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd
+						http://www.liquibase.org/xml/ns/pro http://www.liquibase.org/xml/ns/pro/liquibase-pro-latest.xsd">
+						
+				
+	<changeSet id="1744104345-1" author="moupriya">
+		<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="create_url_registry_sequence"
+			startValue="1" />
+	</changeSet>
+
+	<changeSet id="1744104345-2" author="moupriya">
+		<createTable tableName="url_registry">
+			<column name="id" type="BIGINT"
+				defaultValueSequenceNext="create_url_registry_sequence">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_url_id" />
+			</column>
+			<column name="url_pattern" type="TEXT" />
+			<column name="method" type="TEXT" />
+			<column name="service" type="TEXT" />
+			<column name="created_by" type="VARCHAR2(128)" />
+			<column name="created_date" type="TIMESTAMP" />
+			<column name="last_modified_by" type="VARCHAR2(128)"/>
+			<column name="last_modified_date" type="TIMESTAMP" />
+			<column name="version" type="INTEGER" />
+		</createTable>
+	</changeSet>	
+	
+	<changeSet id="1744280357-1" author="moupriya">
+		<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="create_access_info_log_sequence"
+			startValue="1" />
+	</changeSet>
+
+	<changeSet id="1744280357-2" author="moupriya">
+		<createTable tableName="access_info_log">
+			<column name="id" type="BIGINT"
+				defaultValueSequenceNext="create_access_info_log_sequence">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_access_info_log_id" />
+			</column>
+			<column name="hash_key" type="TEXT" />
+			<column name="message" type="TEXT" />
+		</createTable>
+	</changeSet>	
+	
+	<changeSet id="1744282527-1" author="moupriya">
+		<addColumn tableName="access_info_log">
+			<column name="created_by" type="VARCHAR2(128)" />
+			<column name="created_date" type="TIMESTAMP" />
+			<column name="last_modified_by" type="VARCHAR2(128)"/>
+			<column name="last_modified_date" type="TIMESTAMP" />
+			<column name="version" type="INTEGER" />
+		</addColumn>
+	</changeSet>
+	
+	<changeSet id="1744364216-1" author="moupriya">
+		<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="create_permission_sequence"
+			startValue="1" />
+	</changeSet>
+
+	<changeSet id="1744364216-2" author="moupriya">
+		<createTable tableName="permission">
+			<column name="id" type="BIGINT"
+				defaultValueSequenceNext="create_permission_sequence">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_permission_id" />
+			</column>
+			<column name="value" type="TEXT" />
+			<column name="description" type="TEXT" />
+			<column name="created_by" type="VARCHAR2(128)" />
+			<column name="created_date" type="TIMESTAMP" />
+			<column name="last_modified_by" type="VARCHAR2(128)"/>
+			<column name="last_modified_date" type="TIMESTAMP" />
+			<column name="version" type="INTEGER" />
+		</createTable>
+	</changeSet>
+	
+	<changeSet id="1744367219-1" author="moupriya">
+		<!-- Create Mapping Table-->
+		<createTable tableName="url_registry_permission_mapping">
+			<column name="url_id" type="BIGINT" />
+			<column name="permission_id" type="BIGINT" />
+		</createTable>
+		<!-- Foreign Key to Table 1-->
+		<addForeignKeyConstraint baseTableName="url_registry_permission_mapping"
+			baseColumnNames="url_id"
+			constraintName="fk_url_registry_permission_url_registry"
+			referencedTableName="url_registry"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+		<!-- Foreign Key to Table 2-->
+		<addForeignKeyConstraint baseTableName="url_registry_permission_mapping"
+			baseColumnNames="permission_id"
+			constraintName="fk_url_registry_permission_permission"
+			referencedTableName="permission"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1746436505-1" author="moupriya">
+		<createTable tableName="access_info_change_log">
+			<column name="id" type="BIGINT" />
+			<column name="service_name" type="TEXT" />
+			<column name="description" type="TEXT" />
+		</createTable>
+	</changeSet>
+	
+	<changeSet id="1746436505-2" author="moupriya">
+    <addColumn tableName="access_info_change_log">
+        <column name="hash_key" type="TEXT">
+            <constraints unique="true" nullable="true"/>
+        </column>
+    </addColumn>
+</changeSet>
+
+<changeSet id="1746436505-3" author="moupriya">
+	<addColumn tableName="access_info_change_log">
+			<column name="created_by" type="VARCHAR2(128)" />
+			<column name="created_date" type="TIMESTAMP" />
+			<column name="last_modified_by" type="VARCHAR2(128)"/>
+			<column name="last_modified_date" type="TIMESTAMP" />
+			<column name="version" type="INTEGER" defaultValue="0">
+				<constraints nullable="false"/>
+			</column>
+	</addColumn>
+</changeSet>
+
+<changeSet id="1746702792-1" author="moupriya">
+    <createSequence
+        dataType="BIGINT"
+        incrementBy="1"
+        maxValue="1000000000"
+        minValue="1"
+        sequenceName="access_info_change_log_seq"
+        startValue="1" />
+</changeSet>
+
+<changeSet id="1746702792-2" author="moupriya">
+    <modifyDataType 
+        tableName="access_info_change_log"
+        columnName="id"
+        newDataType="BIGINT" />
+    <addDefaultValue
+        tableName="access_info_change_log"
+        columnName="id"
+        defaultValueSequenceNext="access_info_change_log_seq" />
+</changeSet>
+    
+    <changeSet id="1749544836-1" author="moupriya">
+        <createSequence
+            sequenceName="create_role_sequence"
+            dataType="BIGINT"
+            startValue="1"
+            incrementBy="1"
+            minValue="1"
+            maxValue="1000000000"/>
+    </changeSet>
+
+    <changeSet id="1749544836-2" author="moupriya">
+        <createTable tableName="role">
+            <column name="id" type="BIGINT"
+                    defaultValueSequenceNext="create_role_sequence">
+                <constraints primaryKey="true" nullable="false"
+                             primaryKeyName="pk_role_id"/>
+            </column>
+            <column name="value" type="VARCHAR(255)">
+                <constraints nullable="false" unique="true" uniqueConstraintName="uk_role_value"/>
+            </column>
+            <column name="description" type="TEXT"/>
+            <column name="created_by" type="VARCHAR2(128)"/>
+            <column name="created_date" type="TIMESTAMP"/>
+            <column name="last_modified_by" type="VARCHAR2(128)"/>
+            <column name="last_modified_date" type="TIMESTAMP"/>
+            <column name="version" type="INTEGER" defaultValueNumeric="0">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+    </changeSet>
+
+
+<changeSet id="1749537708-1" author="moupriya">
+        <createTable tableName="role_permission_mapping">
+            <column name="role_id" type="BIGINT"/>
+            <column name="permission_id" type="BIGINT"/>
+        </createTable>
+        <addForeignKeyConstraint baseTableName="role_permission_mapping"
+            baseColumnNames="role_id"
+            constraintName="fk_role_permission_role"
+            referencedTableName="role"
+            referencedColumnNames="id"
+            onDelete="CASCADE"/>
+        <addForeignKeyConstraint baseTableName="role_permission_mapping"
+            baseColumnNames="permission_id"
+            constraintName="fk_role_permission_permission"
+            referencedTableName="permission"
+            referencedColumnNames="id"
+            onDelete="CASCADE"/>
+    </changeSet>
+
+    <changeSet id="1749537729-1" author="moupriya">
+        <createTable tableName="cms_user_role_mapping">
+            <column name="cms_user_id" type="BIGINT"/>
+            <column name="role_id" type="BIGINT"/>
+        </createTable>
+        <addForeignKeyConstraint baseTableName="cms_user_role_mapping"
+            baseColumnNames="cms_user_id"
+            constraintName="fk_cms_user_role_cms_user"
+            referencedTableName="cms_user"
+            referencedColumnNames="id"
+            onDelete="CASCADE"/>
+        <addForeignKeyConstraint baseTableName="cms_user_role_mapping"
+            baseColumnNames="role_id"
+            constraintName="fk_cms_user_role_role"
+            referencedTableName="role"
+            referencedColumnNames="id"
+            onDelete="CASCADE"/>
+    </changeSet>
+    
+    <changeSet id="1749539424-1" author="moupriya">
+        <createTable tableName="customer_role_mapping">
+            <column name="customer_id" type="BIGINT"/>
+            <column name="role_id" type="BIGINT"/>
+        </createTable>
+        <addForeignKeyConstraint baseTableName="customer_role_mapping"
+            baseColumnNames="customer_id"
+            constraintName="fk_customer_role_customer"
+            referencedTableName="customer"
+            referencedColumnNames="id"
+            onDelete="CASCADE"/>
+        <addForeignKeyConstraint baseTableName="customer_role_mapping"
+            baseColumnNames="role_id"
+            constraintName="fk_customer_role_role"
+            referencedTableName="role"
+            referencedColumnNames="id"
+            onDelete="CASCADE"/>
+    </changeSet>
+
+  
+    <changeSet id="1749539475-1" author="moupriya">
+        <createTable tableName="trainer_role_mapping">
+            <column name="trainer_id" type="BIGINT"/>
+            <column name="role_id" type="BIGINT"/>
+        </createTable>
+        <addForeignKeyConstraint baseTableName="trainer_role_mapping"
+            baseColumnNames="trainer_id"
+            constraintName="fk_trainer_role_trainer"
+            referencedTableName="trainer"
+            referencedColumnNames="id"
+            onDelete="CASCADE"/>
+        <addForeignKeyConstraint baseTableName="trainer_role_mapping"
+            baseColumnNames="role_id"
+            constraintName="fk_trainer_role_role"
+            referencedTableName="role"
+            referencedColumnNames="id"
+            onDelete="CASCADE"/>
+    </changeSet>
+
+    <changeSet id="1749539666-1" author="moupriya">
+        <createTable tableName="nutritionist_role_mapping">
+            <column name="nutritionist_id" type="BIGINT"/>
+            <column name="role_id" type="BIGINT"/>
+        </createTable>
+        <addForeignKeyConstraint baseTableName="nutritionist_role_mapping"
+            baseColumnNames="nutritionist_id"
+            constraintName="fk_nutritionist_role_nutritionist"
+            referencedTableName="nutritionist"
+            referencedColumnNames="id"
+            onDelete="CASCADE"/>
+        <addForeignKeyConstraint baseTableName="nutritionist_role_mapping"
+            baseColumnNames="role_id"
+            constraintName="fk_nutritionist_role_role"
+            referencedTableName="role"
+            referencedColumnNames="id"
+            onDelete="CASCADE"/>
+    </changeSet>
+
+	<changeSet id="1749813299-1" author="moupriya">
+        <createTable tableName="customer_permission_mapping">
+            <column name="customer_id" type="BIGINT"/>
+            <column name="permission_id" type="BIGINT"/>
+        </createTable>
+        <addForeignKeyConstraint baseTableName="customer_permission_mapping"
+            baseColumnNames="customer_id"
+            constraintName="fk_customer_permission_customer"
+            referencedTableName="customer"
+            referencedColumnNames="id"
+            onDelete="CASCADE"/>
+        <addForeignKeyConstraint baseTableName="customer_permission_mapping"
+            baseColumnNames="permission_id"
+            constraintName="fk_customer_permission_permission"
+            referencedTableName="permission"
+            referencedColumnNames="id"
+            onDelete="CASCADE"/>
+    </changeSet>
+
+    <changeSet id="1749972080-1" author="moupriya">
+        <createTable tableName="trainer_permission_mapping">
+            <column name="trainer_id" type="BIGINT"/>
+            <column name="permission_id" type="BIGINT"/>
+        </createTable>
+        <addForeignKeyConstraint baseTableName="trainer_permission_mapping"
+            baseColumnNames="trainer_id"
+            constraintName="fk_trainer_permission_trainer"
+            referencedTableName="trainer"
+            referencedColumnNames="id"
+            onDelete="CASCADE"/>
+        <addForeignKeyConstraint baseTableName="trainer_permission_mapping"
+            baseColumnNames="permission_id"
+            constraintName="fk_trainer_permission_permission"
+            referencedTableName="permission"
+            referencedColumnNames="id"
+            onDelete="CASCADE"/>
+    </changeSet>
+
+    <changeSet id="1749972120-1" author="moupriya">
+        <createTable tableName="cms_user_permission_mapping">
+            <column name="cms_user_id" type="BIGINT"/>
+            <column name="permission_id" type="BIGINT"/>
+        </createTable>
+        <addForeignKeyConstraint baseTableName="cms_user_permission_mapping"
+            baseColumnNames="cms_user_id"
+            constraintName="fk_cms_user_permission_user"
+            referencedTableName="cms_user"
+            referencedColumnNames="id"
+            onDelete="CASCADE"/>
+        <addForeignKeyConstraint baseTableName="cms_user_permission_mapping"
+            baseColumnNames="permission_id"
+            constraintName="fk_cms_user_permission_permission"
+            referencedTableName="permission"
+            referencedColumnNames="id"
+            onDelete="CASCADE"/>
+    </changeSet>
+
+    <changeSet id="1749972175-1" author="moupriya">
+        <createTable tableName="nutritionist_permission_mapping">
+            <column name="nutritionist_id" type="BIGINT"/>
+            <column name="permission_id" type="BIGINT"/>
+        </createTable>
+        <addForeignKeyConstraint baseTableName="nutritionist_permission_mapping"
+            baseColumnNames="nutritionist_id"
+            constraintName="fk_nutritionist_permission_nutritionist"
+            referencedTableName="nutritionist"
+            referencedColumnNames="id"
+            onDelete="CASCADE"/>
+        <addForeignKeyConstraint baseTableName="nutritionist_permission_mapping"
+            baseColumnNames="permission_id"
+            constraintName="fk_nutritionist_permission_permission"
+            referencedTableName="permission"
+            referencedColumnNames="id"
+            onDelete="CASCADE"/>
+    </changeSet>
+		
+</databaseChangeLog>
