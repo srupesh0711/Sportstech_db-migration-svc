@@ -369,5 +369,19 @@
             referencedColumnNames="id"
             onDelete="CASCADE"/>
     </changeSet>
+    
+	
+	<changeSet id="1753357638-1" author="mourpriya">
+	    <dropUniqueConstraint 
+	        tableName="access_info_change_log"
+	        constraintName="access_info_change_log_hash_key_key"/>
+	</changeSet>
+	
+	<changeSet id="1753357638-2" author="mourpriya">
+    	<dropTable tableName="access_info_log"/>
+	</changeSet>
+
+
+
 		
 </databaseChangeLog>
