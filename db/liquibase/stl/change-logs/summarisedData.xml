@@ -1853,4 +1853,10 @@
             <column name="reset_last_synced_time" type="BOOLEAN" defaultValue="true"/>
         </addColumn>
 	</changeSet>
+	
+	<changeSet id="1739188239-1" author="sanmitha">
+		<addColumn tableName="minutely_summarised_health_file_data">
+            <column name="source" type="VARCHAR2(128)" />
+        </addColumn>
+	</changeSet>
 </databaseChangeLog>
