@@ -1,5 +1,10 @@
 -- flatten_user_onboarding.sql
 -- Query to flatten user_onboarding_info data by user_id into a single row
+DROP MATERIALIZED VIEW IF EXISTS np_view_target_audience_data_materialized;
+DROP VIEW IF EXISTS np_view_target_audience_data;
+DROP VIEW IF EXISTS np_view_user_last_activity;
+DROP VIEW IF EXISTS np_view_flattened_onboarding_info;
+
 CREATE OR REPLACE VIEW np_view_flattened_onboarding_info AS (
 	WITH ranked_records AS (
 	    SELECT
@@ -97,6 +102,7 @@ GROUP BY user_id;
 -- Create the optimized user view
 CREATE OR REPLACE VIEW np_view_target_audience_data AS
 SELECT
+    ROW_NUMBER() OVER (ORDER BY u.id) AS synthetic_id,
     u.id AS user_id,
     u.name,
     foi.email,
@@ -130,6 +136,7 @@ FROM
 -- Note: You'll need to refresh this view when data changes
 CREATE MATERIALIZED VIEW IF NOT EXISTS np_view_target_audience_data_materialized AS
 SELECT
+    ROW_NUMBER() OVER (ORDER BY u.id) AS synthetic_id,
     u.id AS user_id,
     u.name,
     foi.email,
@@ -176,7 +183,7 @@ $$ LANGUAGE plpgsql;
     -- DETAIL:  Jobs must be scheduled from the database configured in cron.database_name, since the pg_cron background worker reads job descriptions from this database.
     -- HINT:  Add cron.database_name = 'sportstech' in postgresql.conf to use the current database.
     -- CONTEXT:  PL/pgSQL function inline_code_block line 4 at RAISE
-    
+
 -- Example of scheduling the refresh (requires pg_cron extension)
 -- COMMENT OUT if pg_cron is not available
 -- SELECT cron.schedule('0 */6 * * *', 'SELECT refresh_user_view()');
