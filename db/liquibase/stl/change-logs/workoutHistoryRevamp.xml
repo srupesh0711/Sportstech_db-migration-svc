@@ -1938,4 +1938,103 @@
 			referencedTableName="users" referencedColumnNames="id"
 			onDelete="CASCADE" />
 	</changeSet>
+	
+	<changeSet id="1753776186-1" author="sanmitha">
+		<createSequence dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="fitbit_aggregated_data_id_sequence"
+			startValue="1" />
+			
+		<createTable tableName="fitbit_aggregated_data">
+			<column name="id" type="BIGINT"
+				defaultValueSequenceNext="fitbit_aggregated_data_id_sequence">
+				<constraints nullable="false" primaryKey="true" primaryKeyName="pk_fitbit_aggregated_data" />
+			</column>
+			<column name="user_id" type="BIGINT" />
+			<column name="fitbit_user_id" type="VARCHAR2(64)" />
+			<column name="local_date_time" type="TIMESTAMP" />
+			<column name="start_time_in_seconds" type="BIGINT" />
+		    <column name="start_time_offset_in_seconds" type="BIGINT" />
+		    <column name="active_kilo_calories" type="INTEGER" />
+		    <column name="steps" type="INTEGER" />
+		    <column name="distance_in_meters" type="NUMERIC(12,2)" />
+		    <column name="workout_duration_in_seconds" type="BIGINT" />
+		    <column name="avg_heart_rate_in_bpm" type="NUMERIC(12,2)" />
+		    <column name="resting_heart_rate_in_bpm" type="NUMERIC(12,2)"/>
+		    <column name="active_time_in_seconds" type="BIGINT" />
+		    
+		    <column name="created_by" type="VARCHAR2(128)" />
+			<column name="created_date" type="TIMESTAMP" />
+			<column name="last_modified_by" type="VARCHAR2(128)"/>
+			<column name="last_modified_date" type="TIMESTAMP" />
+			<column name="version" type="INTEGER" />
+		</createTable>
+		
+		<addForeignKeyConstraint baseTableName="fitbit_aggregated_data"
+			baseColumnNames="user_id"
+			constraintName="fk_fitbit_aggregated_data_user_id"
+			referencedTableName="users" referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1753776186-2" author="sanmitha">
+	    <addColumn tableName="fitbit_activities_intraday_steps">
+			<column name="user_id" type="BIGINT"/>
+			<column name="fitbit_user_id" type="VARCHAR2(64)" />
+	        <column name="date" type="TIMESTAMP"/>
+	    </addColumn>
+	   	<addColumn tableName="fitbit_activities_intraday_calories">
+			<column name="user_id" type="BIGINT"/>
+			<column name="fitbit_user_id" type="VARCHAR2(64)" />
+	        <column name="date" type="TIMESTAMP"/>
+	    </addColumn>
+	    <addColumn tableName="fitbit_activities_intraday_distance">
+			<column name="user_id" type="BIGINT"/>
+			<column name="fitbit_user_id" type="VARCHAR2(64)" />
+	        <column name="date" type="TIMESTAMP"/>
+	    </addColumn>
+	    <addColumn tableName="fitbit_activities_intraday_heart">
+			<column name="user_id" type="BIGINT"/>
+			<column name="fitbit_user_id" type="VARCHAR2(64)" />
+	        <column name="date" type="TIMESTAMP"/>
+	    </addColumn>
+	    
+	    <addForeignKeyConstraint baseTableName="fitbit_activities_intraday_steps"
+			baseColumnNames="user_id"
+			constraintName="fk_fitbit_activities_intraday_steps_user_id"
+			referencedTableName="users" referencedColumnNames="id"
+			onDelete="CASCADE" />
+			
+		<addForeignKeyConstraint baseTableName="fitbit_activities_intraday_calories"
+			baseColumnNames="user_id"
+			constraintName="fk_fitbit_activities_intraday_calories_user_id"
+			referencedTableName="users" referencedColumnNames="id"
+			onDelete="CASCADE" />
+			
+		<addForeignKeyConstraint baseTableName="fitbit_activities_intraday_distance"
+			baseColumnNames="user_id"
+			constraintName="fk_fitbit_activities_intraday_distance_user_id"
+			referencedTableName="users" referencedColumnNames="id"
+			onDelete="CASCADE" />
+			
+		<addForeignKeyConstraint baseTableName="fitbit_activities_intraday_heart"
+			baseColumnNames="user_id"
+			constraintName="fk_fitbit_activities_intraday_heart_user_id"
+			referencedTableName="users" referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1753776186-3" author="sanmitha">
+	    <modifyDataType tableName="fitbit_aggregated_data" columnName="active_kilo_calories" newDataType="NUMERIC(12,2)" />
+	 </changeSet>
+	 
+	 <changeSet id="1753776186-4" author="sanmitha">
+	    <addColumn tableName="fitbit_device">
+	        <column name="token_expiry_date" type="TIMESTAMP"/>
+	    </addColumn>
+	</changeSet>
+	
+	
 </databaseChangeLog>
