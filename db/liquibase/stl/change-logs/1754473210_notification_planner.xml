@@ -43,5 +43,12 @@
 			path="../sql/notification-planner/notification_planner_2.sql"
 			relativeToChangelogFile="true" splitStatements="false"/>
 	</changeSet>
+	
+	<changeSet id="1754473210-7" author="banchan">
+		<addColumn tableName="np_target_audience">
+			<column name="created_by_name" type="VARCHAR" />
+			<column name="last_edited_by_name" type="VARCHAR" />
+		</addColumn>
+	</changeSet>
 						
 </databaseChangeLog>
