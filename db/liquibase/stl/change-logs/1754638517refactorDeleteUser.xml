@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+	xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+	xmlns:pro="http://www.liquibase.org/xml/ns/pro"
+	xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd
+						http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd
+						http://www.liquibase.org/xml/ns/pro http://www.liquibase.org/xml/ns/pro/liquibase-pro-latest.xsd">
+						
+	<changeSet id="1754568768-1" author="moupriya">
+    
+	    <dropForeignKeyConstraint
+	        baseTableName="health_app_apple_daily_data"
+	        constraintName="fk_health_app_apple_daily_data_user"/>
+	
+	    <addForeignKeyConstraint
+	        baseTableName="health_app_apple_daily_data"
+	        baseColumnNames="user_id"
+	        referencedTableName="users"
+	        referencedColumnNames="id"
+	        constraintName="fk_health_app_apple_daily_data_user"
+	        onDelete="CASCADE"/>
+	</changeSet>
+	
+	<changeSet id="1754568768-2" author="moupriya">
+	    <dropForeignKeyConstraint
+	        baseTableName="health_app_garmin_daily_data"
+	        constraintName="fk_health_app_garmin_daily_data_user"/>
+	
+	    <addForeignKeyConstraint
+	        baseTableName="health_app_garmin_daily_data"
+	        baseColumnNames="user_id"
+	        referencedTableName="users"
+	        referencedColumnNames="id"
+	        constraintName="fk_health_app_garmin_daily_data_user"
+	        onDelete="CASCADE"/>
+	</changeSet>
+	
+	<changeSet id="1754568768-3" author="moupriya">
+	    <dropForeignKeyConstraint
+	        baseTableName="health_app_apple_watch_daily_data"
+	        constraintName="fk_health_app_apple_watch_daily_data_user"/>
+	
+	    <addForeignKeyConstraint
+	        baseTableName="health_app_apple_watch_daily_data"
+	        baseColumnNames="user_id"
+	        referencedTableName="users"
+	        referencedColumnNames="id"
+	        constraintName="fk_health_app_apple_watch_daily_data_user"
+	        onDelete="CASCADE"/>
+	</changeSet>
+	
+	<changeSet id="1754568768-4" author="moupriya">
+	    <dropForeignKeyConstraint
+	        baseTableName="health_app_fitbit_daily_data"
+	        constraintName="fk_health_app_fitbit_daily_data_user"/>
+	
+	    <addForeignKeyConstraint
+        baseTableName="health_app_fitbit_daily_data"
+        baseColumnNames="user_id"
+        referencedTableName="users"
+        referencedColumnNames="id"
+        constraintName="fk_health_app_fitbit_daily_data_user"
+        onDelete="CASCADE"/>
+	</changeSet>
+	
+	<changeSet id="1754568768-5" author="moupriya">
+	    <dropForeignKeyConstraint
+	        baseTableName="health_app_others_daily_data"
+	        constraintName="fk_health_app_others_daily_data_user"/>
+	
+	    <addForeignKeyConstraint
+        baseTableName="health_app_others_daily_data"
+        baseColumnNames="user_id"
+        referencedTableName="users"
+        referencedColumnNames="id"
+        constraintName="fk_health_app_others_daily_data_user"
+        onDelete="CASCADE"/>
+	</changeSet>
+	
+</databaseChangeLog>
