@@ -1,0 +1,26 @@
+<databaseChangeLog
+	xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+	xmlns:pro="http://www.liquibase.org/xml/ns/pro"
+	xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd
+						http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd
+						http://www.liquibase.org/xml/ns/pro http://www.liquibase.org/xml/ns/pro/liquibase-pro-latest.xsd">
+				
+
+	<changeSet id="1748267846-1" author="moupriya">
+		<addColumn tableName="customer">
+			<column name="initial_news_letter" type="BOOLEAN" defaultValueBoolean="false"/>
+			<column name="subscribed_at" type="TIMESTAMP"/>
+		</addColumn>
+	</changeSet>
+	
+	<changeSet id="1748267846-2" author="moupriya">
+		<renameColumn  
+            newColumnName="news_letter_subscribed_at"  
+            oldColumnName="subscribed_at"   
+            tableName="customer"/>
+	</changeSet>	
+
+		
+</databaseChangeLog>
