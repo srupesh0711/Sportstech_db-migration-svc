@@ -1,0 +1,78 @@
+<databaseChangeLog
+	xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+	xmlns:pro="http://www.liquibase.org/xml/ns/pro"
+	xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd
+						http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd
+						http://www.liquibase.org/xml/ns/pro http://www.liquibase.org/xml/ns/pro/liquibase-pro-latest.xsd">
+						
+	
+	<changeSet id="1754473210-1" author="banchan">
+		<sqlFile
+			path="../sql/notification-planner/notification_planner_1.sql"
+			relativeToChangelogFile="true" splitStatements="false"/>
+	</changeSet>
+	
+	<changeSet id="1754473210-2" author="banchan">
+		<sqlFile
+			path="../sql/notification-planner/enums_1.sql"
+			relativeToChangelogFile="true" splitStatements="false"/>
+	</changeSet>
+	
+	<changeSet id="1754473210-3" author="banchan">
+		<sqlFile
+			path="../sql/notification-planner/enums_2.sql"
+			relativeToChangelogFile="true" splitStatements="false"/>
+	</changeSet>
+	
+	<changeSet id="1754473210-4" author="banchan">
+		<sqlFile
+			path="../sql/notification-planner/enums_3.sql"
+			relativeToChangelogFile="true" splitStatements="false"/>
+	</changeSet>
+	
+	<changeSet id="1754473210-5" author="banchan">
+		<sqlFile
+			path="../sql/notification-planner/enums_4.sql"
+			relativeToChangelogFile="true" splitStatements="false"/>
+	</changeSet>
+	
+	<changeSet id="1754473210-6" author="banchan">
+		<sqlFile
+			path="../sql/notification-planner/notification_planner_2.sql"
+			relativeToChangelogFile="true" splitStatements="false"/>
+	</changeSet>
+	
+	<changeSet id="1754473210-7" author="banchan">
+		<addColumn tableName="np_target_audience">
+			<column name="created_by_name" type="VARCHAR" />
+			<column name="last_edited_by_name" type="VARCHAR" />
+		</addColumn>
+	</changeSet>
+	
+	<changeSet id="1754473210-8" author="banchan">
+		<sqlFile
+			path="../sql/notification-planner/notification_planner_3.sql"
+			relativeToChangelogFile="true" splitStatements="false"/>
+	</changeSet>
+	
+	<changeSet id="1754473210-9" author="banchan">
+		<sqlFile
+			path="../sql/notification-planner/notification_planner_4.sql"
+			relativeToChangelogFile="true" splitStatements="false"/>
+	</changeSet>
+	
+	<changeSet id="1754473210-10" author="banchan">
+		<sqlFile
+			path="../sql/notification-planner/notification_planner_5.sql"
+			relativeToChangelogFile="true" splitStatements="false"/>
+	</changeSet>
+	
+	<changeSet id="1754473210-11" author="banchan">
+		<sqlFile
+			path="../sql/notification-planner/notification_planner_6.sql"
+			relativeToChangelogFile="true" splitStatements="false"/>
+	</changeSet>
+						
+</databaseChangeLog>
