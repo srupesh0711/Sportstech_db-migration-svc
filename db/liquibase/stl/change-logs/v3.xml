@@ -2858,4 +2858,12 @@
         columnName="ai_popup_accepted"
         defaultValueBoolean="false"/>
 	</changeSet>
+
+	<changeSet id="1725883725-1" author="saurav">
+    <addColumn tableName="subscription_coupon_batch">
+        <column name="failure_reason" type="varchar(255)">
+            <constraints nullable="true"/>
+        </column>
+    </addColumn>
+	</changeSet>
 </databaseChangeLog>

@@ -1,0 +1,778 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+        xmlns:pro="http://www.liquibase.org/xml/ns/pro"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd
+						http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd
+						http://www.liquibase.org/xml/ns/pro http://www.liquibase.org/xml/ns/pro/liquibase-pro-latest.xsd">
+
+   <changeSet id="1733383422-1" author="saurav">
+        <comment>Create oura_raw_data table for storing raw Oura data</comment>
+        
+        <createTable tableName="oura_raw_data">
+            <column name="id" type="bigint" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            
+            <column name="oura_user_id" type="varchar(255)">
+                <constraints nullable="false"/>
+            </column>
+            
+            <column name="object_id" type="varchar(255)">
+                <constraints nullable="false"/>
+            </column>
+            
+            <column name="raw_data" type="jsonb">
+                <!-- No constraints to allow null values -->
+            </column>
+            
+            <column name="data_type" type="varchar(50)">
+                <constraints nullable="false"/>
+            </column>
+            
+            <column name="event_type" type="varchar(50)">
+                <constraints nullable="false"/>
+            </column>
+            
+            <!-- Audit fields (createdDate, lastModifiedDate) are handled by AuditEntity -->
+        </createTable>
+        
+        <createIndex tableName="oura_raw_data" indexName="idx_oura_raw_data_object">
+            <column name="object_id"/>
+        </createIndex>
+        
+        <createIndex tableName="oura_raw_data" indexName="idx_oura_raw_data_type">
+            <column name="data_type"/>
+        </createIndex>
+        
+        <createIndex tableName="oura_raw_data" indexName="idx_oura_raw_data_event_type">
+            <column name="oura_user_id"/>
+        </createIndex>
+    </changeSet> 
+
+    <changeSet id="1733383422-2" author="saurav">
+    <addColumn tableName="oura_raw_data">
+        <column name="event_time_utc" type="TIMESTAMP WITH TIME ZONE" remarks="UTC timestamp of when the event occurred">
+            <constraints nullable="true"/>
+        </column>
+    </addColumn>
+    
+    <rollback>
+        <dropColumn tableName="oura_raw_data" columnName="event_time_utc"/>
+    </rollback>
+</changeSet>
+
+    <changeSet id="1733383422-3" author="saurav">
+        <createSequence sequenceName="scope_id_seq" startValue="1" incrementBy="1" minValue="1" maxValue="1000000000" dataType="BIGINT"/>
+        <createTable tableName="scope">
+            <column name="id" type="BIGINT" defaultValueSequenceNext="scope_id_seq">
+                <constraints primaryKey="true" primaryKeyName="pk_scope_id" nullable="false"/>
+            </column>
+            <column name="type" type="VARCHAR(50)">
+                <constraints nullable="false" unique="true"/>
+            </column>
+            <column name="description" type="TEXT"/>
+            <column name="created_at" type="TIMESTAMP WITH TIME ZONE" defaultValueComputed="CURRENT_TIMESTAMP">
+                <constraints nullable="false"/>
+            </column>
+            <column name="updated_at" type="TIMESTAMP WITH TIME ZONE" defaultValueComputed="CURRENT_TIMESTAMP">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+    </changeSet>
+
+    <!-- Oura Device Table -->
+    <changeSet id="1733383422-4" author="saurav">
+        <createSequence sequenceName="oura_device_id_seq" startValue="1" incrementBy="1" minValue="1" maxValue="1000000000" dataType="BIGINT"/>
+        <createTable tableName="oura_device">
+            <column name="id" type="BIGINT" defaultValueSequenceNext="oura_device_id_seq">
+                <constraints primaryKey="true" primaryKeyName="pk_oura_device_id" nullable="false"/>
+            </column>
+            <column name="user_id" type="BIGINT"/>
+            <column name="oura_id" type="VARCHAR(100)"/>
+            <column name="access_token" type="VARCHAR(512)"/>
+            <column name="refresh_token" type="VARCHAR(512)"/>
+            <column name="token_type" type="VARCHAR(50)"/>
+            <column name="expires_in_seconds" type="BIGINT"/>
+            <column name="last_token_updated_time" type="TIMESTAMP WITH TIME ZONE"/>
+            <column name="last_synced_time" type="TIMESTAMP WITH TIME ZONE"/>
+            <column name="connection_time" type="TIMESTAMP WITH TIME ZONE"/>
+            <column name="disconnection_time" type="TIMESTAMP WITH TIME ZONE"/>
+            <column name="status" type="VARCHAR(20)" defaultValue="ACTIVE">
+                <constraints nullable="false"/>
+            </column>
+            <column name="created_by" type="VARCHAR2(128)" />
+            <column name="created_date" type="TIMESTAMP" />
+            <column name="last_modified_by" type="VARCHAR2(128)"/>
+            <column name="last_modified_date" type="TIMESTAMP" />
+            <column name="version" type="INTEGER" defaultValue="0">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+    </changeSet>
+
+    <!-- Scope API Table -->
+    <changeSet id="1733383422-5" author="saurav">
+        <createSequence sequenceName="scope_api_id_seq" startValue="1" incrementBy="1" minValue="1" maxValue="1000000000" dataType="BIGINT"/>
+        <createTable tableName="scope_api">
+            <column name="id" type="BIGINT" defaultValueSequenceNext="scope_api_id_seq">
+                <constraints primaryKey="true" primaryKeyName="pk_scope_api_id" nullable="false"/>
+            </column>
+            <column name="scope_id" type="BIGINT"/>
+            <column name="data_type" type="VARCHAR(100)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="description" type="TEXT"/>
+            <column name="created_at" type="TIMESTAMP WITH TIME ZONE" defaultValueComputed="CURRENT_TIMESTAMP">
+                <constraints nullable="false"/>
+            </column>
+            <column name="updated_at" type="TIMESTAMP WITH TIME ZONE" defaultValueComputed="CURRENT_TIMESTAMP">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+    </changeSet>
+
+    <!-- User Scope Table -->
+    <changeSet id="1733383422-6" author="saurav">
+        <createSequence sequenceName="user_scope_id_seq" startValue="1" incrementBy="1" minValue="1" maxValue="1000000000" dataType="BIGINT"/>
+        <createTable tableName="user_scope">
+            <column name="id" type="BIGINT" defaultValueSequenceNext="user_scope_id_seq">
+                <constraints primaryKey="true" primaryKeyName="pk_user_scope_id" nullable="false"/>
+            </column>
+            <column name="oura_device_id" type="BIGINT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="scope_id" type="BIGINT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="is_active" type="BOOLEAN" defaultValue="true">
+                <constraints nullable="false"/>
+            </column>
+            <column name="created_at" type="TIMESTAMP WITH TIME ZONE" defaultValueComputed="CURRENT_TIMESTAMP">
+                <constraints nullable="false"/>
+            </column>
+            <column name="updated_at" type="TIMESTAMP WITH TIME ZONE" defaultValueComputed="CURRENT_TIMESTAMP">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+    </changeSet>
+
+    <!-- API Subscription Table -->
+    <changeSet id="1733383422-7" author="saurav">
+        <createSequence sequenceName="api_subscription_id_seq" startValue="1" incrementBy="1" minValue="1" maxValue="1000000000" dataType="BIGINT"/>
+        <createTable tableName="api_subscription">
+            <column name="id" type="BIGINT" defaultValueSequenceNext="api_subscription_id_seq">
+                <constraints primaryKey="true" primaryKeyName="pk_api_subscription_id" nullable="false"/>
+            </column>
+            <column name="user_scope_id" type="BIGINT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="scope_api_id" type="BIGINT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="subscription_id" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="status" type="VARCHAR(50)" defaultValue="PENDING">
+                <constraints nullable="false"/>
+            </column>
+            <column name="expiry_date" type="TIMESTAMP WITH TIME ZONE"/>
+            <column name="created_at" type="TIMESTAMP WITH TIME ZONE" defaultValueComputed="CURRENT_TIMESTAMP">
+                <constraints nullable="false"/>
+            </column>
+            <column name="updated_at" type="TIMESTAMP WITH TIME ZONE" defaultValueComputed="CURRENT_TIMESTAMP">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+    </changeSet>
+
+    <!-- Subscription Event Types Join Table -->
+    <changeSet id="1733383422-8" author="saurav">
+        <createTable tableName="subscription_event_types">
+            <column name="subscription_id" type="BIGINT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="event_type" type="VARCHAR(50)">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+    </changeSet>
+
+    <!-- Oura Webhook Notifications Table -->
+    <changeSet id="1733383422-9" author="saurav">
+        <createSequence sequenceName="webhook_notif_id_seq" startValue="1" incrementBy="1" minValue="1" maxValue="1000000000" dataType="BIGINT"/>
+        <createTable tableName="oura_webhook_notifications">
+            <column name="id" type="BIGINT" defaultValueSequenceNext="webhook_notif_id_seq">
+                <constraints primaryKey="true" primaryKeyName="pk_webhook_notif_id" nullable="false"/>
+            </column>
+            <column name="oura_device_id" type="BIGINT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="event_type" type="VARCHAR(100)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="data_type" type="VARCHAR(100)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="notification_id" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="payload" type="TEXT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="processed" type="BOOLEAN" defaultValue="false">
+                <constraints nullable="false"/>
+            </column>
+            <column name="created_at" type="TIMESTAMP WITH TIME ZONE" defaultValueComputed="CURRENT_TIMESTAMP">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+    </changeSet>
+
+
+    <!-- Add foreign key constraints -->
+    <changeSet id="1733383422-10" author="saurav">
+        <!-- Oura Device foreign keys -->
+        <addForeignKeyConstraint baseTableName="oura_device"
+                                 baseColumnNames="user_id"
+                                 constraintName="fk_oura_device_user"
+                                 referencedTableName="users"
+                                 referencedColumnNames="id"
+                                 onDelete="CASCADE"/>
+
+        <!-- Scope API foreign keys -->
+        <addForeignKeyConstraint baseTableName="scope_api"
+                                 baseColumnNames="scope_id"
+                                 constraintName="fk_scope_api_scope"
+                                 referencedTableName="scope"
+                                 referencedColumnNames="id"
+                                 onDelete="CASCADE"/>
+
+        <!-- User Scope foreign keys -->
+        <addForeignKeyConstraint baseTableName="user_scope"
+                                 baseColumnNames="oura_device_id"
+                                 constraintName="fk_user_scope_oura_device"
+                                 referencedTableName="oura_device"
+                                 referencedColumnNames="id"
+                                 onDelete="CASCADE"/>
+
+        <addForeignKeyConstraint baseTableName="user_scope"
+                                 baseColumnNames="scope_id"
+                                 constraintName="fk_user_scope_scope"
+                                 referencedTableName="scope"
+                                 referencedColumnNames="id"
+                                 onDelete="CASCADE"/>
+
+        <!-- API Subscription foreign keys -->
+        <addForeignKeyConstraint baseTableName="api_subscription"
+                                 baseColumnNames="user_scope_id"
+                                 constraintName="fk_api_subscription_user_scope"
+                                 referencedTableName="user_scope"
+                                 referencedColumnNames="id"
+                                 onDelete="CASCADE"/>
+
+        <addForeignKeyConstraint baseTableName="api_subscription"
+                                 baseColumnNames="scope_api_id"
+                                 constraintName="fk_api_subscription_scope_api"
+                                 referencedTableName="scope_api"
+                                 referencedColumnNames="id"
+                                 onDelete="CASCADE"/>
+
+        <!-- Subscription Event Types foreign keys -->
+        <addForeignKeyConstraint baseTableName="subscription_event_types"
+                                 baseColumnNames="subscription_id"
+                                 constraintName="fk_sub_event_types_subscription"
+                                 referencedTableName="api_subscription"
+                                 referencedColumnNames="id"
+                                 onDelete="CASCADE"/>
+
+        <!-- Oura Webhook Notifications foreign keys -->
+        <addForeignKeyConstraint baseTableName="oura_webhook_notifications"
+                                 baseColumnNames="oura_device_id"
+                                 constraintName="fk_webhook_notif_device"
+                                 referencedTableName="oura_device"
+                                 referencedColumnNames="id"
+                                 onDelete="CASCADE"/>
+    </changeSet>
+
+    <!-- Add indexes for better query performance -->
+    <changeSet id="1733383422-11" author="saurav">
+        <createIndex tableName="scope" indexName="idx_scope_type">
+            <column name="type"/>
+        </createIndex>
+
+        <createIndex tableName="oura_device" indexName="idx_oura_device_user">
+            <column name="user_id"/>
+        </createIndex>
+
+        <createIndex tableName="scope_api" indexName="idx_scope_api_scope">
+            <column name="scope_id"/>
+        </createIndex>
+
+        <createIndex tableName="user_scope" indexName="idx_user_scope_device">
+            <column name="oura_device_id"/>
+        </createIndex>
+
+        <createIndex tableName="user_scope" indexName="idx_user_scope_scope">
+            <column name="scope_id"/>
+        </createIndex>
+
+        <createIndex tableName="api_subscription" indexName="idx_api_subscription_user_scope">
+            <column name="user_scope_id"/>
+        </createIndex>
+
+        <createIndex tableName="api_subscription" indexName="idx_api_subscription_scope_api">
+            <column name="scope_api_id"/>
+        </createIndex>
+
+        <createIndex tableName="subscription_event_types" indexName="idx_sub_event_types_sub">
+            <column name="subscription_id"/>
+        </createIndex>
+
+        <createIndex tableName="oura_webhook_notifications" indexName="idx_webhook_notif_device">
+            <column name="oura_device_id"/>
+        </createIndex>
+
+        <createIndex tableName="oura_webhook_notifications" indexName="idx_webhook_notif_processed">
+            <column name="processed"/>
+        </createIndex>
+    </changeSet>
+
+    <changeSet id="1733383422-12" author="saurav">
+        <comment>Insert initial Oura scopes</comment>
+
+        <insert tableName="scope">
+            <column name="type" value="EMAIL"/>
+            <column name="description" value="Access to user's email address"/>
+        </insert>
+
+        <insert tableName="scope">
+            <column name="type" value="PERSONAL"/>
+            <column name="description" value="Access to personal information"/>
+        </insert>
+
+        <insert tableName="scope">
+            <column name="type" value="DAILY"/>
+            <column name="description" value="Access to daily activity, sleep, and readiness data"/>
+        </insert>
+
+        <insert tableName="scope">
+            <column name="type" value="HEARTRATE"/>
+            <column name="description" value="Access to heart rate data"/>
+        </insert>
+
+        <insert tableName="scope">
+            <column name="type" value="WORKOUT"/>
+            <column name="description" value="Access to workout data"/>
+        </insert>
+
+        <insert tableName="scope">
+            <column name="type" value="TAG"/>
+            <column name="description" value="Access to tag data"/>
+        </insert>
+
+        <insert tableName="scope">
+            <column name="type" value="SESSION"/>
+            <column name="description" value="Access to session data"/>
+        </insert>
+
+        <insert tableName="scope">
+            <column name="type" value="SPO2"/>
+            <column name="description" value="Access to SpO2 data"/>
+        </insert>
+
+        <insert tableName="scope">
+            <column name="type" value="RING_CONFIGURATION"/>
+            <column name="description" value="Access to ring configuration data"/>
+        </insert>
+
+        <insert tableName="scope">
+            <column name="type" value="STRESS"/>
+            <column name="description" value="Access to stress data"/>
+        </insert>
+
+        <insert tableName="scope">
+            <column name="type" value="HEART_HEALTH"/>
+            <column name="description" value="Access to heart health data"/>
+        </insert>
+    </changeSet>
+
+    <!-- Second changeset: Insert scope APIs (depends on scopes being created first) -->
+    <changeSet id="1733383422-13" author="saurav">
+        <comment>Insert initial Oura scope APIs</comment>
+
+        <!-- DAILY Scope -->
+        <insert tableName="scope_api">
+            <column name="scope_id" valueComputed="(SELECT id FROM scope WHERE type = 'DAILY')"/>
+            <column name="data_type" value="daily_activity"/>
+            <column name="description" value="Daily activity metrics"/>
+        </insert>
+
+        <insert tableName="scope_api">
+            <column name="scope_id" valueComputed="(SELECT id FROM scope WHERE type = 'DAILY')"/>
+            <column name="data_type" value="sleep"/>
+            <column name="description" value="Sleep data"/>
+        </insert>
+    </changeSet>
+    <changeSet id="1733383422-14" author="saurav">
+        <modifyDataType
+                tableName="api_subscription"
+                columnName="expiry_date"
+                newDataType="TIMESTAMP"/>
+    </changeSet>
+
+    <changeSet id="1733383422-15" author="saurav">
+        <!-- Add oura_user_id column -->
+        <addColumn tableName="oura_webhook_notifications">
+            <column name="oura_user_id" type="VARCHAR(255)" remarks="Oura user ID associated with the notification">
+                <constraints nullable="true"/>
+            </column>
+        </addColumn>
+
+        <dropColumn tableName="oura_webhook_notifications" columnName="payload"/>
+    </changeSet>
+
+    <changeSet id="1733383422-16" author="saurav">
+        <addColumn tableName="oura_webhook_notifications">
+            <column name="event_time" type="TIMESTAMP WITH TIME ZONE" remarks="UTC timestamp of when the event occurred">
+                <constraints nullable="true"/>
+            </column>
+        </addColumn>
+    </changeSet>
+
+    <changeSet id="1733383422-17" author="saurav">
+
+        <!-- Sequence for ID -->
+        <createSequence sequenceName="oura_sleep_raw_data_id_seq"
+                        startValue="1"
+                        incrementBy="1"
+                        minValue="1"
+                        maxValue="1000000000"
+                        dataType="BIGINT"/>
+
+        <!-- Table Creation -->
+        <createTable tableName="oura_sleep_raw_data">
+            <column name="id" type="BIGINT" defaultValueSequenceNext="oura_sleep_raw_data_id_seq">
+                <constraints primaryKey="true" primaryKeyName="pk_oura_sleep_raw_data_id" nullable="false"/>
+            </column>
+
+            <column name="user_id" type="BIGINT">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="oura_device_id" type="BIGINT">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="oura_user_id" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="object_id" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="day" type="DATE">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="average_heart_rate" type="DOUBLE PRECISION"/>
+            <column name="average_hrv" type="DOUBLE PRECISION"/>
+            <column name="bedtime_start" type="TIMESTAMP WITH TIME ZONE"/>
+            <column name="bedtime_end" type="TIMESTAMP WITH TIME ZONE"/>
+            <column name="total_sleep_duration_in_sec" type="INT"/>
+
+            <column name="created_at" type="TIMESTAMP WITH TIME ZONE" defaultValueComputed="CURRENT_TIMESTAMP">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="updated_at" type="TIMESTAMP WITH TIME ZONE" defaultValueComputed="CURRENT_TIMESTAMP">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+
+        <!-- Foreign Key Constraints -->
+        <addForeignKeyConstraint baseTableName="oura_sleep_raw_data"
+                                 baseColumnNames="user_id"
+                                 constraintName="fk_oura_sleep_raw_data_user"
+                                 referencedTableName="users"
+                                 referencedColumnNames="id"/>
+
+        <addForeignKeyConstraint baseTableName="oura_sleep_raw_data"
+                                 baseColumnNames="oura_device_id"
+                                 constraintName="fk_oura_sleep_raw_data_oura_device"
+                                 referencedTableName="oura_device"
+                                 referencedColumnNames="id"/>
+    </changeSet>
+
+    <changeSet id="1733383422-18" author="saurav">
+
+        <!-- Sequence for ID -->
+        <createSequence sequenceName="oura_activity_raw_data_id_seq"
+                        startValue="1"
+                        incrementBy="1"
+                        minValue="1"
+                        maxValue="1000000000"
+                        dataType="BIGINT"/>
+
+        <!-- Table Creation -->
+        <createTable tableName="oura_activity_raw_data">
+            <column name="id" type="BIGINT" defaultValueSequenceNext="oura_activity_raw_data_id_seq">
+                <constraints primaryKey="true" primaryKeyName="pk_oura_activity_raw_data_id" nullable="false"/>
+            </column>
+
+            <column name="object_id" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="class_5_min" type="VARCHAR(255)"/>
+
+            <column name="user_id" type="BIGINT">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="oura_user_id" type="VARCHAR(255)"/>
+
+            <column name="activity_date" type="TIMESTAMP WITH TIME ZONE">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="original_offset" type="VARCHAR(50)"/>
+            <column name="total_steps" type="INT"/>
+            <column name="active_calories" type="DOUBLE PRECISION"/>
+            <column name="equivalent_walking_distance" type="DOUBLE PRECISION"/>
+            <column name="created_at" type="TIMESTAMP WITH TIME ZONE" defaultValueComputed="CURRENT_TIMESTAMP"/>
+        </createTable>
+
+        <!-- Foreign Key Constraint -->
+        <addForeignKeyConstraint baseTableName="oura_activity_raw_data"
+                                 baseColumnNames="user_id"
+                                 constraintName="fk_oura_activity_raw_data_user"
+                                 referencedTableName="users"
+                                 referencedColumnNames="id"/>
+
+    </changeSet>
+
+    <changeSet id="1733383422-19" author="saurav">
+
+        <!-- Modify bedtime_start column to TIMESTAMP WITHOUT TIME ZONE -->
+        <modifyDataType tableName="oura_sleep_raw_data" columnName="bedtime_start" newDataType="TIMESTAMP WITHOUT TIME ZONE"/>
+
+        <!-- Modify bedtime_end column to TIMESTAMP WITHOUT TIME ZONE -->
+        <modifyDataType tableName="oura_sleep_raw_data" columnName="bedtime_end" newDataType="TIMESTAMP WITHOUT TIME ZONE"/>
+
+        <!-- Add columns for storing original offset -->
+        <addColumn tableName="oura_sleep_raw_data">
+            <column name="bedtime_start_offset" type="VARCHAR(10)"/>
+            <column name="bedtime_end_offset" type="VARCHAR(10)"/>
+        </addColumn>
+
+    </changeSet>
+
+    <changeSet id="1733383422-20" author="saurav">
+
+        <!-- Modify activity_date column to TIMESTAMP WITHOUT TIME ZONE -->
+        <modifyDataType tableName="oura_activity_raw_data" columnName="activity_date" newDataType="TIMESTAMP WITHOUT TIME ZONE"/>
+
+        <!-- Add column to store original offset -->
+        <addColumn tableName="oura_activity_raw_data">
+            <column name="activity_date_offset" type="VARCHAR(10)"/>
+        </addColumn>
+
+    </changeSet>
+
+    <changeSet id="1733383422-21" author="saurav">
+        <modifyDataType tableName="oura_activity_raw_data"
+                        columnName="class_5_min"
+                        newDataType="TEXT"/>
+    </changeSet>
+
+    <changeSet id="1733383422-22" author="saurav">
+
+        <!-- Sequence for ID -->
+        <createSequence sequenceName="oura_aggregated_data_id_seq"
+                        startValue="1"
+                        incrementBy="1"
+                        minValue="1"
+                        maxValue="1000000000"
+                        dataType="BIGINT"/>
+
+        <!-- Table Creation -->
+        <createTable tableName="oura_aggregated_data">
+            <column name="id" type="BIGINT" defaultValueSequenceNext="oura_aggregated_data_id_seq">
+                <constraints primaryKey="true" primaryKeyName="pk_oura_aggregated_data_id" nullable="false"/>
+            </column>
+
+            <column name="user_id" type="BIGINT">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="oura_user_id" type="VARCHAR(64)">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="activity_date" type="TIMESTAMP WITHOUT TIME ZONE">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="workout_duration_in_seconds" type="BIGINT"/>
+
+            <column name="active_calories" type="DOUBLE PRECISION" defaultValueNumeric="0.0"/>
+
+            <column name="equivalent_walking_distance" type="DOUBLE PRECISION" defaultValueNumeric="0.0"/>
+
+            <column name="steps" type="INT" defaultValueNumeric="0"/>
+
+            <column name="heart_rate" type="INT" defaultValueNumeric="0"/>
+
+            <column name="created_at" type="TIMESTAMP WITH TIME ZONE" defaultValueComputed="CURRENT_TIMESTAMP"/>
+        </createTable>
+
+        <!-- Foreign Key Constraint -->
+        <addForeignKeyConstraint baseTableName="oura_aggregated_data"
+                                 baseColumnNames="user_id"
+                                 constraintName="fk_oura_aggregated_data_user"
+                                 referencedTableName="users"
+                                 referencedColumnNames="id"/>
+
+    </changeSet>
+    <changeSet id="1733383422-23" author="saurav">
+        <dropForeignKeyConstraint
+                baseTableName="api_subscription"
+                constraintName="fk_api_subscription_user_scope"/>
+        <dropColumn tableName="api_subscription" columnName="user_scope_id"/>
+        <sql>DROP INDEX IF EXISTS idx_api_subscription_user_scope;</sql>
+    </changeSet>
+
+        <changeSet id="1733383422-24" author="saurav">
+
+            <!-- English -->
+            <insert tableName="system_messages">
+                <column name="code" value="OURA_RING_ALREADY_CONNECTED"/>
+                <column name="scope" value="oura"/>
+                <column name="body" value="Oura account already linked to another Sportstech account."/>
+                <column name="variable_count" valueNumeric="0"/>
+                <column name="language" value="en"/>
+            </insert>
+
+            <insert tableName="system_messages">
+                <column name="code" value="USER_ALREADY_CONNECTED"/>
+                <column name="scope" value="oura"/>
+                <column name="body" value="This User account is already connected."/>
+                <column name="variable_count" valueNumeric="0"/>
+                <column name="language" value="en"/>
+            </insert>
+
+            <insert tableName="system_messages">
+                <column name="code" value="RING_DISCONNECTED"/>
+                <column name="scope" value="oura"/>
+                <column name="body" value="Your account has been disconnected."/>
+                <column name="variable_count" valueNumeric="0"/>
+                <column name="language" value="en"/>
+            </insert>
+
+            <insert tableName="system_messages">
+                <column name="code" value="OURA_INVALID_TOKEN_REQUEST"/>
+                <column name="scope" value="oura"/>
+                <column name="body" value="Connection failed. Please try again."/>
+                <column name="variable_count" valueNumeric="0"/>
+                <column name="language" value="en"/>
+            </insert>
+
+            <!-- German -->
+            <insert tableName="system_messages">
+                <column name="code" value="OURA_RING_ALREADY_CONNECTED"/>
+                <column name="scope" value="oura"/>
+                <column name="body" value="Dein Oura-Konto ist bereits mit einem anderen Sportstech-Konto verknüpft."/>
+                <column name="variable_count" valueNumeric="0"/>
+                <column name="language" value="de"/>
+            </insert>
+
+            <insert tableName="system_messages">
+                <column name="code" value="USER_ALREADY_CONNECTED"/>
+                <column name="scope" value="oura"/>
+                <column name="body" value="Dieses Konto ist bereits verknüpft."/>
+                <column name="variable_count" valueNumeric="0"/>
+                <column name="language" value="de"/>
+            </insert>
+
+            <insert tableName="system_messages">
+                <column name="code" value="RING_DISCONNECTED"/>
+                <column name="scope" value="oura"/>
+                <column name="body" value="Dein Konto wurde getrennt."/>
+                <column name="variable_count" valueNumeric="0"/>
+                <column name="language" value="de"/>
+            </insert>
+
+            <insert tableName="system_messages">
+                <column name="code" value="OURA_INVALID_TOKEN_REQUEST"/>
+                <column name="scope" value="oura"/>
+                <column name="body" value="Verbindung fehlgeschlagen. Versuche es bitte erneut."/>
+                <column name="variable_count" valueNumeric="0"/>
+                <column name="language" value="de"/>
+            </insert>
+        </changeSet>
+
+    <changeSet id="1733383422-25" author="saurav">
+        <renameTable oldTableName="api_subscription" newTableName="oura_api_subscription"/>
+        <renameTable oldTableName="scope" newTableName="oura_scope"/>
+        <renameTable oldTableName="scope_api" newTableName="oura_scope_api"/>
+        <renameTable oldTableName="user_scope" newTableName="oura_user_scope"/>
+    </changeSet>
+    
+	<changeSet id="1733383422-26" author="achri">
+		<!-- Sequence for ID -->
+	    <createSequence sequenceName="oura_sleep_summarised_data_id_seq"
+	                    startValue="1"
+	                    incrementBy="1"
+	                    minValue="1"
+	                    maxValue="1000000000"
+	                    dataType="BIGINT"/>
+	
+	    <!-- Table Creation -->
+	    <createTable tableName="oura_sleep_summarised_data">
+	        <column name="id" type="BIGINT" defaultValueSequenceNext="oura_sleep_summarised_data_id_seq">
+	            <constraints primaryKey="true" primaryKeyName="pk_oura_sleep_summarised_data_id" nullable="false"/>
+	        </column>
+	        
+	        <column name="user_id" type="BIGINT">
+	            <constraints nullable="false"/>
+	        </column>
+	
+	        <column name="source" type="VARCHAR(64)"/>
+	        <column name="source_type" type="VARCHAR(64)"/>
+	        <column name="local_time" type="BOOLEAN"/>
+	        <column name="bed_start_time" type="TIMESTAMP WITHOUT TIME ZONE"/>
+	       	<column name="bed_end_time" type="TIMESTAMP WITHOUT TIME ZONE"/>
+	       	
+	       	<column name="sleep_duration_in_sec" type="BIGINT"/>
+	        <column name="average_hrv" type="DOUBLE PRECISION" defaultValueNumeric="0.0"/>
+	        <column name="resting_heart_rate" type="DOUBLE PRECISION" defaultValueNumeric="0.0"/>
+	        <column name="sleep_day" type="TIMESTAMP"/>
+	    </createTable>
+	
+	    <!-- Foreign Key Constraint -->
+	    <addForeignKeyConstraint baseTableName="oura_sleep_summarised_data"
+	                             baseColumnNames="user_id"
+	                             constraintName="fk_oura_sleep_summarised_data_user"
+	                             referencedTableName="users"
+	                             referencedColumnNames="id"/>
+    </changeSet>
+
+	<changeSet id="1733383422-27" author="achri">
+		<modifyDataType tableName="oura_sleep_raw_data" columnName="bedtime_start" newDataType="TIMESTAMP WITHOUT TIME ZONE"/>
+	    <modifyDataType tableName="oura_sleep_raw_data" columnName="bedtime_end" newDataType="TIMESTAMP WITHOUT TIME ZONE"/>
+	</changeSet>
+	
+	<changeSet id="1733383422-28" author="achri">
+		<addColumn tableName="oura_sleep_summarised_data">
+            <column name="created_by" type="VARCHAR2(64)" />
+			<column name="created_date" type="TIMESTAMP" />
+			<column name="last_modified_by" type="VARCHAR2(64)"/>
+			<column name="last_modified_date" type="TIMESTAMP" />
+			<column name="version" type="INTEGER" />
+        </addColumn>
+	</changeSet>
+</databaseChangeLog>
