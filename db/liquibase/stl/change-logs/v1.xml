@@ -140,6 +140,17 @@
 			tableName="language_enum" />
 	</changeSet>
 
+<changeSet id="1697093550-11" author="saurav">
+    <dropNotNullConstraint 
+        tableName="users" 
+        columnName="gender" 
+        columnDataType="varchar(50)"/>
+    <dropDefaultValue 
+        tableName="users" 
+        columnName="gender" 
+        columnDataType="varchar(50)"/>
+</changeSet>
+
 	<changeSet id="1697696419-1" author="achri">
 		<createSequence
 			dataType="BIGINT"

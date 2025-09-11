@@ -1,0 +1,55 @@
+<databaseChangeLog
+	xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+	xmlns:pro="http://www.liquibase.org/xml/ns/pro"
+	xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd
+						http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd
+						http://www.liquibase.org/xml/ns/pro http://www.liquibase.org/xml/ns/pro/liquibase-pro-latest.xsd">
+	
+	<changeSet id="1736319949-1" author="achri">
+		<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="socket_session_sequence"
+			startValue="1" />
+
+		<createTable tableName="socket_session">
+			<column name="id" type="BIGINT"
+					defaultValueSequenceNext="socket_session_sequence">
+					<constraints nullable="false" primaryKey="true"
+						primaryKeyName="pk_socket_session_id" />
+			</column>
+			<column name="user_id" type="BIGINT" />
+			<column name="persona" type="VARCHAR2(64)" />
+			<column name="session_id" type="VARCHAR2(64)"/>
+			<column name="start_date" type="TIMESTAMP" />
+			<column name="end_date" type="TIMESTAMP" />
+			<column name="user_activity_id" type="BIGINT" />
+			<column name="ip_address" type="VARCHAR2(128)" />
+		</createTable>
+
+		<addForeignKeyConstraint baseTableName="socket_session"
+			baseColumnNames="user_id"
+			constraintName="fk-socket_session_user"
+			referencedTableName="users"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+		
+		<addForeignKeyConstraint baseTableName="socket_session"
+			baseColumnNames="user_activity_id"
+			constraintName="fk-socket_session_user_activity"
+			referencedTableName="user_activity"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1736319949-2" author="achri">
+		<renameTable
+			newTableName="user_socket_session"
+			oldTableName="socket_session"
+			schemaName="public" />
+	</changeSet>
+</databaseChangeLog>
