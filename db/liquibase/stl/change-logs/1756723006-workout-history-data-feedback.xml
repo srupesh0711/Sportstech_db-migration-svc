@@ -18,11 +18,4 @@
             <column name="total_steps" type="INTEGER"/>
         </addColumn>
 	</changeSet>
-	
-	<changeSet id="1756723104-3" author="achri">
-		<sql>
-			UPDATE workout_history_data SET steps = 0;
-			UPDATE workout_summary SET total_steps = 0;
-		</sql>
-	</changeSet>
 </databaseChangeLog>
