@@ -1,0 +1,28 @@
+<databaseChangeLog
+	xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+	xmlns:pro="http://www.liquibase.org/xml/ns/pro"
+	xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd
+						http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd
+						http://www.liquibase.org/xml/ns/pro http://www.liquibase.org/xml/ns/pro/liquibase-pro-latest.xsd">
+	
+	<changeSet id="1756723104-1" author="achri">
+		 <addColumn tableName="workout_history_data">
+            <column name="steps" type="INTEGER"/>
+        </addColumn>
+	</changeSet>
+	
+	<changeSet id="1756723104-2" author="achri">
+		 <addColumn tableName="workout_summary">
+            <column name="total_steps" type="INTEGER"/>
+        </addColumn>
+	</changeSet>
+	
+	<changeSet id="1756723104-3" author="achri">
+		<sql>
+			UPDATE workout_history_data SET steps = 0;
+			UPDATE workout_summary SET total_steps = 0;
+		</sql>
+	</changeSet>
+</databaseChangeLog>
