@@ -1,0 +1,93 @@
+<databaseChangeLog
+	xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+	xmlns:pro="http://www.liquibase.org/xml/ns/pro"
+	xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd
+						http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd
+						http://www.liquibase.org/xml/ns/pro http://www.liquibase.org/xml/ns/pro/liquibase-pro-latest.xsd">
+
+	 <changeSet id="1757501063-1" author="moupriya">
+        <addColumn tableName="workout">
+            <column name="discontinued" type="BOOLEAN" defaultValueBoolean="false"/>
+        </addColumn>
+
+        <addColumn tableName="training_programme">
+            <column name="discontinued" type="BOOLEAN" defaultValueBoolean="false"/>
+        </addColumn>
+
+        <addColumn tableName="training_programme">
+            <column name="replacement_id" type="BIGINT"/>
+        </addColumn>
+    </changeSet>
+    
+    <changeSet id="1757501063-2" author="moupriya">
+	    <!-- Drop the old view -->
+	    <dropView ifExists="true" schemaName="public" viewName="workout_view" />
+	    
+	    <createView schemaName="public" viewName="workout_view">
+	        SELECT
+	    w.*,
+	    CASE 
+	        WHEN EXISTS (
+	            SELECT 1 
+	            FROM workout_auto_adjust_config waac
+	            WHERE waac.workout_id = w.id AND waac.enabled = true
+	        ) THEN true 
+	        ELSE false 
+	    END AS is_auto_adjust_enabled,
+	    string_agg(DISTINCT t.text, ', ') AS titles, 
+	    string_agg(DISTINCT CONCAT('{', sl.language, '}'), ', ') AS supported_languages, 
+	    string_agg(DISTINCT CONCAT('{', sc.id::TEXT, '}'), ', ') AS supported_subcategories, 
+	    string_agg(DISTINCT CONCAT('{', sc.equipment_category_id::TEXT, '}'), ', ') AS supported_categories, 
+	    string_agg(DISTINCT CONCAT('{', trainer.id::TEXT, '}'), ', ') AS trainer_ids, 
+	    string_agg(DISTINCT trainer.name, ', ') AS trainer_names,
+	    string_agg(DISTINCT CONCAT('{', wca.content_access_type::text, '}'), ', ') AS supported_content_access_type,
+	    string_agg(DISTINCT CONCAT('{', wat.id::TEXT, '}'), ', ') AS supported_workout_activity_types,
+	    string_agg(DISTINCT concat('{', (wat.value)::text, '}'), ', '::text) AS workout_activity_type_value
+	FROM workout w
+	LEFT JOIN workout_title_translation tt ON tt.workout_id = w.id
+	LEFT JOIN translation t ON tt.translation_id = t.id
+	LEFT JOIN workout_supported_language sl ON sl.workout_id = w.id
+	LEFT JOIN supported_workout_equipment_subcategory ssc ON ssc.workout_id = w.id
+	LEFT JOIN equipment_subcategory sc ON ssc.equipment_subcategory_id = sc.id
+	LEFT JOIN workout_trainer wt ON wt.workout_id = w.id
+	LEFT JOIN trainer ON wt.trainer_id = trainer.id
+	LEFT JOIN workout_supported_content_access_type wca ON wca.workout_id = w.id
+	LEFT JOIN supported_workout_activity_type swa ON swa.workout_id = w.id
+	LEFT JOIN workout_activity_type wat ON swa.workout_activity_type_id = wat.id
+	WHERE w.type != 'QUICKSTART' AND w.published = TRUE AND w.status = 'ACTIVE'
+	GROUP BY w.id;
+	    </createView>
+	</changeSet>
+	
+	
+
+	<changeSet id="1757501063-3" author="achri">
+		<dropView 
+	            ifExists="true"
+	            schemaName="public"
+	            viewName="training_programme_view"/>
+	            
+			<createView 
+		            schemaName="public"  
+		            viewName="training_programme_view">
+						SELECT tpd.id,
+							tp.published,
+							tp.level,
+							tp.created_by,
+							tp.created_date,
+							tp.last_modified_by,
+							tp.last_modified_date,
+							tp.version,
+							tpd.status,
+							tpd.user_id,
+							tp.language,
+							tp.id AS programme_id,
+							tp.discontinued,
+							tp.replacement_id
+						FROM user_training_programme_data tpd 
+						JOIN training_programme tp ON tpd.programme_id = tp.id;
+			</createView>  
+	</changeSet>
+</databaseChangeLog>
