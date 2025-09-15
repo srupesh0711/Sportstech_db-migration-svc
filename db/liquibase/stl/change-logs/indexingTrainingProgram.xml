@@ -34,7 +34,7 @@ CREATE INDEX IF NOT EXISTS idx_ses_tp_equipment_prog
 CREATE INDEX IF NOT EXISTS idx_tpscat_prog
   ON training_programme_supported_content_access_type (training_programme_id);
 CREATE INDEX IF NOT EXISTS idx_tpscat_content_prog
-  ON training_programme_supported_content_access_type (content_access_type_id, training_programme_id);
+  ON training_programme_supported_content_access_type (content_access_type, training_programme_id);
         </sql>
     </changeSet>
 
