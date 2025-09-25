@@ -775,4 +775,158 @@
 			<column name="version" type="INTEGER" />
         </addColumn>
 	</changeSet>
+
+    <changeSet id="1733383422-29" author="saurav">
+        <addColumn tableName="oura_device">
+            <column name="connected_platform" type="varchar(64)">
+                <constraints nullable="true"/>
+            </column>
+        </addColumn>
+    </changeSet>
+
+    <changeSet id="1733383422-30" author="saurav">
+        <update tableName="oura_device">
+            <column name="connected_platform"
+                    valueComputed="(SELECT sub.platform
+                                FROM (
+                                    SELECT DISTINCT ON (uoi.user_id) uoi.user_id, uoi.platform
+                                    FROM user_onboarding_info uoi
+                                    ORDER BY uoi.user_id, uoi.registration_date DESC
+                                ) sub
+                                WHERE sub.user_id = oura_device.user_id)"/>
+        </update>
+    </changeSet>
+
+
+    <changeSet id="1733383422-31" author="saurav">
+        <dropView
+                ifExists="true"
+                schemaName="public"
+                viewName="user_health_file_view"/>
+
+        <createView schemaName="public" viewName="user_health_file_view">
+            SELECT
+            fd.user_id as user_id,
+            fd.connection_time,
+            fd.disconnection_time,
+            fd.connected_platform AS platform,
+            fd.status,
+            'FITBIT' AS device_type
+            FROM
+            fitbit_device fd
+            UNION ALL
+            SELECT
+            aw.user_id as user_id,
+            aw.connection_time,
+            aw.disconnection_time,
+            aw.connected_platform AS platform,
+            aw.status,
+            'APPLE_WATCH' AS device_type
+            FROM
+            apple_watch aw
+            UNION ALL
+            SELECT
+            g.user_id as user_id,
+            g.connection_time,
+            g.disconnection_time,
+            g.connected_platform AS platform,
+            g.status,
+            'GARMIN' AS device_type
+            FROM
+            garmin g
+            UNION ALL
+            SELECT
+            o.user_id as user_id,
+            o.connection_time::timestamp,
+            o.disconnection_time::timestamp,
+            o.connected_platform AS platform,
+            CASE
+            WHEN o.status = 'EXPIRED' THEN 'INACTIVE'
+            WHEN o.status = 'REVOKED' THEN 'INACTIVE'
+            ELSE o.status
+            END AS status,
+            'OURA' AS device_type
+            FROM
+            oura_device o;
+        </createView>
+    </changeSet>
+
+    <changeSet id="1733383422-32" author="saurav">
+        <!-- Drop old index if not needed -->
+        <dropIndex indexName="idx_oura_device_user" tableName="oura_device"/>
+
+        <!-- Create composite index for oura_user_id + status -->
+        <createIndex indexName="idx_oura_device_oura_user_id_status"
+                     tableName="oura_device"
+                     unique="false">
+            <column name="oura_id"/>
+            <column name="status"/>
+        </createIndex>
+    </changeSet>
+
+    <changeSet id="1733383422-33" author="saurav">
+        <dropIndex tableName="oura_webhook_notifications" indexName="idx_webhook_notif_device"/>
+        <dropIndex tableName="oura_webhook_notifications" indexName="idx_webhook_notif_processed"/>
+        <createIndex tableName="oura_device" indexName="idx_oura_device_user_id_status">
+            <column name="user_id"/>
+            <column name="status"/>
+        </createIndex>
+        <createIndex indexName="idx_oura_activity_objectid_createdat_desc"
+                     tableName="oura_activity_raw_data">
+            <column name="object_id"/>
+            <column name="created_at" descending="true"/>
+        </createIndex>
+        <createIndex tableName="oura_sleep_raw_data" indexName="idx_oura_sleep_raw_data_object_id">
+            <column name="object_id"/>
+        </createIndex>
+    </changeSet>
+
+    <changeSet id="1733383422-34" author="saurav">
+        <!-- Fix FK for oura_activity_raw_data -->
+        <dropForeignKeyConstraint baseTableName="oura_activity_raw_data"
+                                  constraintName="fk_oura_activity_raw_data_user"/>
+
+        <addForeignKeyConstraint baseTableName="oura_activity_raw_data"
+                                 baseColumnNames="user_id"
+                                 constraintName="fk_oura_activity_raw_data_user"
+                                 referencedTableName="users"
+                                 referencedColumnNames="id"
+                                 onDelete="CASCADE"/>
+
+        <!-- Fix FK for oura_sleep_summarised_data -->
+        <dropForeignKeyConstraint baseTableName="oura_sleep_summarised_data"
+                                  constraintName="fk_oura_sleep_summarised_data_user"/>
+
+        <addForeignKeyConstraint baseTableName="oura_sleep_summarised_data"
+                                 baseColumnNames="user_id"
+                                 constraintName="fk_oura_sleep_summarised_data_user"
+                                 referencedTableName="users"
+                                 referencedColumnNames="id"
+                                 onDelete="CASCADE"/>
+        <dropForeignKeyConstraint baseTableName="oura_aggregated_data" constraintName="fk_oura_aggregated_data_user"/>
+
+        <addForeignKeyConstraint baseTableName="oura_aggregated_data"
+                                 baseColumnNames="user_id"
+                                 constraintName="fk_oura_aggregated_data_user"
+                                 referencedTableName="users"
+                                 referencedColumnNames="id"
+                                 onDelete="CASCADE"/>
+        <dropForeignKeyConstraint baseTableName="oura_sleep_raw_data" constraintName="fk_oura_sleep_raw_data_user"/>
+
+        <addForeignKeyConstraint baseTableName="oura_sleep_raw_data"
+                                 baseColumnNames="user_id"
+                                 constraintName="fk_oura_sleep_raw_data_user"
+                                 referencedTableName="users"
+                                 referencedColumnNames="id"
+                                 onDelete="CASCADE"/>
+        <dropForeignKeyConstraint baseTableName="oura_sleep_raw_data" constraintName="fk_oura_sleep_raw_data_oura_device"/>
+        <addForeignKeyConstraint baseTableName="oura_sleep_raw_data"
+                                 baseColumnNames="oura_device_id"
+                                 constraintName="fk_oura_sleep_raw_data_oura_device"
+                                 referencedTableName="oura_device"
+                                 referencedColumnNames="id"
+                                 onDelete="CASCADE"/>
+    </changeSet>
+
+
 </databaseChangeLog>
