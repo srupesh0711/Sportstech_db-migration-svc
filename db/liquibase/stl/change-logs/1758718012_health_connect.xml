@@ -1,0 +1,278 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+	xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+	xmlns:pro="http://www.liquibase.org/xml/ns/pro"
+	xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd
+						http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd
+						http://www.liquibase.org/xml/ns/pro http://www.liquibase.org/xml/ns/pro/liquibase-pro-latest.xsd">
+						
+<changeSet id="1758718816-1" author="sanmitha">
+   <createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="health_connect_android_daily_data_sequence"
+			startValue="1" />
+    <createTable tableName="health_connect_android_daily_data">
+        <column name="id" type="BIGINT" defaultValueSequenceNext="health_connect_android_daily_data_sequence">
+            <constraints primaryKey="true" nullable="false" />
+        </column>
+        <column name="user_id" type="BIGINT"/>
+        <column name="date" type="TIMESTAMP"/>
+        <column name="local_date_time" type="TIMESTAMP"/>
+        <column name="source" type="VARCHAR2(128)"/>
+        <column name="source_type" type="VARCHAR2(128)"/>
+        <column name="activity_name" type="VARCHAR2(128)"/>
+        <column name="heart_rate_variability" type="NUMERIC(12,2)"/>
+        <column name="heart_rate" type="NUMERIC(12,2)"/>
+        <column name="resting_heart_rate" type="NUMERIC(12,2)"/>
+        <column name="steps" type="BIGINT"/>
+        <column name="distance" type="NUMERIC(12,2)"/>
+        <column name="calories" type="NUMERIC(12,2)"/>
+        <column name="start_interval" type="VARCHAR2(128)"/>
+        <column name="end_interval" type="VARCHAR2(128)"/>
+    
+        <column name="created_by" type="VARCHAR2(128)" />
+		<column name="created_date" type="TIMESTAMP" />
+		<column name="last_modified_by" type="VARCHAR2(128)"/>
+		<column name="last_modified_date" type="TIMESTAMP" />
+		<column name="version" type="INTEGER" defaultValue="0">
+			<constraints nullable="false"/>
+		</column>
+    </createTable>
+    
+    <addForeignKeyConstraint 
+        baseTableName="health_connect_android_daily_data" 
+        baseColumnNames="user_id" 
+        referencedTableName="users" 
+        referencedColumnNames="id" 
+        constraintName="fk_health_connect_android_daily_data_user" />
+</changeSet>
+
+<changeSet id="1758718816-2" author="sanmitha">
+   <createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="health_connect_garmin_daily_data_sequence"
+			startValue="1" />
+    <createTable tableName="health_connect_garmin_daily_data">
+        <column name="id" type="BIGINT" defaultValueSequenceNext="health_connect_garmin_daily_data_sequence">
+            <constraints primaryKey="true" nullable="false" />
+        </column>
+        <column name="user_id" type="BIGINT"/>
+        <column name="date" type="TIMESTAMP"/>
+        <column name="local_date_time" type="TIMESTAMP"/>
+        <column name="source" type="VARCHAR2(128)"/>
+        <column name="source_type" type="VARCHAR2(128)"/>
+        <column name="activity_name" type="VARCHAR2(128)"/>
+        <column name="heart_rate_variability" type="NUMERIC(12,2)"/>
+        <column name="heart_rate" type="NUMERIC(12,2)"/>
+        <column name="resting_heart_rate" type="NUMERIC(12,2)"/>
+        <column name="steps" type="BIGINT"/>
+        <column name="distance" type="NUMERIC(12,2)"/>
+        <column name="calories" type="NUMERIC(12,2)"/>
+        <column name="start_interval" type="VARCHAR2(128)"/>
+        <column name="end_interval" type="VARCHAR2(128)"/>
+    
+        <column name="created_by" type="VARCHAR2(128)" />
+		<column name="created_date" type="TIMESTAMP" />
+		<column name="last_modified_by" type="VARCHAR2(128)"/>
+		<column name="last_modified_date" type="TIMESTAMP" />
+		<column name="version" type="INTEGER" defaultValue="0">
+			<constraints nullable="false"/>
+		</column>
+    </createTable>
+    
+    <addForeignKeyConstraint 
+        baseTableName="health_connect_garmin_daily_data" 
+        baseColumnNames="user_id" 
+        referencedTableName="users" 
+        referencedColumnNames="id" 
+        constraintName="fk_health_connect_garmin_daily_data_user" />
+</changeSet>
+
+<changeSet id="1758718816-3" author="sanmitha">
+   <createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="health_connect_apple_watch_daily_data_sequence"
+			startValue="1" />
+    <createTable tableName="health_connect_apple_watch_daily_data">
+        <column name="id" type="BIGINT" defaultValueSequenceNext="health_connect_apple_watch_daily_data_sequence">
+            <constraints primaryKey="true" nullable="false" />
+        </column>
+        <column name="user_id" type="BIGINT"/>
+        <column name="date" type="TIMESTAMP"/>
+        <column name="local_date_time" type="TIMESTAMP"/>
+        <column name="source" type="VARCHAR2(128)"/>
+        <column name="source_type" type="VARCHAR2(128)"/>
+        <column name="activity_name" type="VARCHAR2(128)"/>
+        <column name="heart_rate_variability" type="NUMERIC(12,2)"/>
+        <column name="heart_rate" type="NUMERIC(12,2)"/>
+        <column name="resting_heart_rate" type="NUMERIC(12,2)"/>
+        <column name="steps" type="BIGINT"/>
+        <column name="distance" type="NUMERIC(12,2)"/>
+        <column name="calories" type="NUMERIC(12,2)"/>
+        <column name="start_interval" type="VARCHAR2(128)"/>
+        <column name="end_interval" type="VARCHAR2(128)"/>
+    
+        <column name="created_by" type="VARCHAR2(128)" />
+		<column name="created_date" type="TIMESTAMP" />
+		<column name="last_modified_by" type="VARCHAR2(128)"/>
+		<column name="last_modified_date" type="TIMESTAMP" />
+		<column name="version" type="INTEGER" defaultValue="0">
+			<constraints nullable="false"/>
+		</column>
+    </createTable>
+    
+    <addForeignKeyConstraint 
+        baseTableName="health_connect_apple_watch_daily_data" 
+        baseColumnNames="user_id" 
+        referencedTableName="users" 
+        referencedColumnNames="id" 
+        constraintName="fk_health_connect_apple_watch_daily_data_user" />
+</changeSet>
+
+<changeSet id="1758718816-4" author="sanmitha">
+   <createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="health_connect_fitbit_daily_data_sequence"
+			startValue="1" />
+    <createTable tableName="health_connect_fitbit_daily_data">
+        <column name="id" type="BIGINT" defaultValueSequenceNext="health_connect_fitbit_daily_data_sequence">
+            <constraints primaryKey="true" nullable="false" />
+        </column>
+        <column name="user_id" type="BIGINT"/>
+        <column name="date" type="TIMESTAMP"/>
+        <column name="local_date_time" type="TIMESTAMP"/>
+        <column name="source" type="VARCHAR2(128)"/>
+        <column name="source_type" type="VARCHAR2(128)"/>
+        <column name="activity_name" type="VARCHAR2(128)"/>
+        <column name="heart_rate_variability" type="NUMERIC(12,2)"/>
+        <column name="heart_rate" type="NUMERIC(12,2)"/>
+        <column name="resting_heart_rate" type="NUMERIC(12,2)"/>
+        <column name="steps" type="BIGINT"/>
+        <column name="distance" type="NUMERIC(12,2)"/>
+        <column name="calories" type="NUMERIC(12,2)"/>
+        <column name="start_interval" type="VARCHAR2(128)"/>
+        <column name="end_interval" type="VARCHAR2(128)"/>
+    
+        <column name="created_by" type="VARCHAR2(128)" />
+		<column name="created_date" type="TIMESTAMP" />
+		<column name="last_modified_by" type="VARCHAR2(128)"/>
+		<column name="last_modified_date" type="TIMESTAMP" />
+		<column name="version" type="INTEGER" defaultValue="0">
+			<constraints nullable="false"/>
+		</column>
+    </createTable>
+    
+    <addForeignKeyConstraint 
+        baseTableName="health_connect_fitbit_daily_data" 
+        baseColumnNames="user_id" 
+        referencedTableName="users" 
+        referencedColumnNames="id" 
+        constraintName="fk_health_connect_fitbit_daily_data_user" />
+</changeSet>
+
+<changeSet id="1758718816-5" author="sanmitha">
+   <createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="health_connect_others_daily_data_sequence"
+			startValue="1" />
+    <createTable tableName="health_connect_others_daily_data">
+        <column name="id" type="BIGINT" defaultValueSequenceNext="health_connect_others_daily_data_sequence">
+            <constraints primaryKey="true" nullable="false" />
+        </column>
+        <column name="user_id" type="BIGINT"/>
+        <column name="date" type="TIMESTAMP"/>
+        <column name="local_date_time" type="TIMESTAMP"/>
+        <column name="source" type="VARCHAR2(128)"/>
+        <column name="source_type" type="VARCHAR2(128)"/>
+        <column name="activity_name" type="VARCHAR2(128)"/>
+        <column name="heart_rate_variability" type="NUMERIC(12,2)"/>
+        <column name="heart_rate" type="NUMERIC(12,2)"/>
+        <column name="resting_heart_rate" type="NUMERIC(12,2)"/>
+        <column name="steps" type="BIGINT"/>
+        <column name="distance" type="NUMERIC(12,2)"/>
+        <column name="calories" type="NUMERIC(12,2)"/>
+        <column name="start_interval" type="VARCHAR2(128)"/>
+        <column name="end_interval" type="VARCHAR2(128)"/>
+    
+        <column name="created_by" type="VARCHAR2(128)" />
+		<column name="created_date" type="TIMESTAMP" />
+		<column name="last_modified_by" type="VARCHAR2(128)"/>
+		<column name="last_modified_date" type="TIMESTAMP" />
+		<column name="version" type="INTEGER" defaultValue="0">
+			<constraints nullable="false"/>
+		</column>
+    </createTable>
+    
+    <addForeignKeyConstraint 
+        baseTableName="health_connect_others_daily_data" 
+        baseColumnNames="user_id" 
+        referencedTableName="users" 
+        referencedColumnNames="id" 
+        constraintName="fk_health_connect_others_daily_data_user" 
+        onDelete="CASCADE" />
+      </changeSet>  
+        
+  <changeSet id="1758718816-6" author="sanmitha">
+   <createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="health_connect_oura_daily_data_sequence"
+			startValue="1" />
+    <createTable tableName="health_connect_oura_daily_data">
+        <column name="id" type="BIGINT" defaultValueSequenceNext="health_connect_oura_daily_data_sequence">
+            <constraints primaryKey="true" nullable="false" />
+        </column>
+        <column name="user_id" type="BIGINT"/>
+        <column name="date" type="TIMESTAMP"/>
+        <column name="local_date_time" type="TIMESTAMP"/>
+        <column name="source" type="VARCHAR2(128)"/>
+        <column name="source_type" type="VARCHAR2(128)"/>
+        <column name="activity_name" type="VARCHAR2(128)"/>
+        <column name="heart_rate_variability" type="NUMERIC(12,2)"/>
+        <column name="heart_rate" type="NUMERIC(12,2)"/>
+        <column name="resting_heart_rate" type="NUMERIC(12,2)"/>
+        <column name="steps" type="BIGINT"/>
+        <column name="distance" type="NUMERIC(12,2)"/>
+        <column name="calories" type="NUMERIC(12,2)"/>
+        <column name="start_interval" type="VARCHAR2(128)"/>
+        <column name="end_interval" type="VARCHAR2(128)"/>
+    
+        <column name="created_by" type="VARCHAR2(128)" />
+		<column name="created_date" type="TIMESTAMP" />
+		<column name="last_modified_by" type="VARCHAR2(128)"/>
+		<column name="last_modified_date" type="TIMESTAMP" />
+		<column name="version" type="INTEGER" defaultValue="0">
+			<constraints nullable="false"/>
+		</column>
+    </createTable>
+    
+    <addForeignKeyConstraint 
+        baseTableName="health_connect_oura_daily_data" 
+        baseColumnNames="user_id" 
+        referencedTableName="users" 
+        referencedColumnNames="id" 
+        constraintName="fk_health_connect_oura_daily_data_user" 
+        onDelete="CASCADE" />
+</changeSet>
+
+
+</databaseChangeLog>
