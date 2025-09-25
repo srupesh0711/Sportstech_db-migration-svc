@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+	xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+	xmlns:pro="http://www.liquibase.org/xml/ns/pro"
+	xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd
+						http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd
+						http://www.liquibase.org/xml/ns/pro http://www.liquibase.org/xml/ns/pro/liquibase-pro-latest.xsd">
+
+
+	<changeSet id="1756989471-1" author="moupriya">
+		<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="health_connect_id_seq"
+			startValue="1" />
+			
+		<createTable tableName="health_connect">
+			<column name="id" type="BIGINT"
+				defaultValueSequenceNext="health_connect_id_seq">
+				<constraints nullable="false" primaryKey="true"
+					primaryKeyName="pk_health_connect_id_seq" />
+			</column>
+			<column name="created_by" type="VARCHAR2(128)" />
+			<column name="created_date" type="TIMESTAMP" />
+			<column name="last_modified_by" type="VARCHAR2(128)"/>
+			<column name="last_modified_date" type="TIMESTAMP" />
+			<column name="version" type="INTEGER" defaultValue="0">
+				<constraints nullable="false"/>
+			</column>
+			<column name="user_id" type="BIGINT" >
+				<constraints nullable="false"/>
+			</column>
+			
+			<column name="last_synced_time" type="TIMESTAMP" />
+			<column name="connection_time" type="TIMESTAMP" />
+			<column name="disconnection_time" type="TIMESTAMP" />
+			<column name="health_connect" type="BOOLEAN" />	
+			<column name="status" type="VARCHAR2(64)" />
+		</createTable>
+
+		<addForeignKeyConstraint baseTableName="health_connect"
+			baseColumnNames="user_id"
+			constraintName="fk_health_connect_user_id"
+			referencedTableName="users"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1756989471-2" author="moupriya">
+        <addColumn tableName="health_connect">
+            <column name="last_sync_out_time" type="TIMESTAMP"/>
+            <column name="last_sync_in_time" type="TIMESTAMP"/>
+        </addColumn>
+    </changeSet>
+    
+    <changeSet id="1756989471-3" author="moupriya">
+        <dropColumn tableName="health_connect" columnName="last_synced_time"/>
+    </changeSet>
+
+    <changeSet id="1756989471-4" author="moupriya">
+        <addColumn tableName="apple_health_app">
+            <column name="last_sync_in_time" type="TIMESTAMP"/>
+        </addColumn>
+    </changeSet>
+
+	<changeSet id="1756989471-5" author="moupriya">
+		<addColumn tableName="customer_page_info">
+			<column name="health_connect_page" type="BOOLEAN" defaultValueBoolean="false"/>
+		</addColumn>
+	</changeSet>
+</databaseChangeLog>
