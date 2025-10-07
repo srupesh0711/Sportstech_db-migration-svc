@@ -1,0 +1,322 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+        xmlns:pro="http://www.liquibase.org/xml/ns/pro"
+        xsi:schemaLocation="
+            http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd
+            http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd
+            http://www.liquibase.org/xml/ns/pro http://www.liquibase.org/xml/ns/pro/liquibase-pro-latest.xsd">
+
+    <changeSet id="1758801579-1" author="moupriya">
+        <createTable tableName="ai_coach_session">
+            <column name="id" type="BIGINT" autoIncrement="true">
+                <constraints primaryKey="true"
+                             primaryKeyName="pk_ai_coach_session_id"
+                             nullable="false"/>
+            </column>
+            <column name="user_id" type="BIGINT"/>
+            <column name="session_name" type="VARCHAR(250)"/>
+            <column name="status" type="VARCHAR(32)"/>
+            <column name="first_message_id" type="BIGINT"/>
+            <column name="created_by" type="VARCHAR(128)"/>
+            <column name="created_date" type="TIMESTAMP"/>
+            <column name="last_modified_by" type="VARCHAR(128)"/>
+            <column name="last_modified_date" type="TIMESTAMP"/>
+            <column name="version" type="INTEGER"/>
+        </createTable>
+
+        <addForeignKeyConstraint
+            baseTableName="ai_coach_session"
+            baseColumnNames="user_id"
+            constraintName="fk_ai_coach_session_user_id"
+            referencedTableName="users"
+            referencedColumnNames="id"
+            onDelete="CASCADE"/>
+    </changeSet>
+
+    <changeSet id="1758801579-2" author="moupriya">
+        <createTable tableName="ai_coach_message">
+            <column name="id" type="BIGINT" autoIncrement="true">
+                <constraints primaryKey="true"
+                             primaryKeyName="pk_ai_coach_message_id"
+                             nullable="false"/>
+            </column>
+            <column name="session_id" type="BIGINT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="role" type="VARCHAR(50)"/>
+            <column name="content" type="TEXT"/>
+            <column name="flagged" type="BOOLEAN" defaultValueBoolean="false"/>
+            <column name="created_by" type="VARCHAR(128)"/>
+            <column name="created_date" type="TIMESTAMP"/>
+            <column name="last_modified_by" type="VARCHAR(128)"/>
+            <column name="last_modified_date" type="TIMESTAMP"/>
+            <column name="version" type="INTEGER"/>
+        </createTable>
+
+        <addForeignKeyConstraint
+            baseTableName="ai_coach_message"
+            baseColumnNames="session_id"
+            constraintName="fk_ai_coach_message_session_id"
+            referencedTableName="ai_coach_session"
+            referencedColumnNames="id"
+            onDelete="CASCADE"/>
+    </changeSet>
+
+    <changeSet id="1758801579-3" author="moupriya">
+        <createTable tableName="ai_coach_feedback">
+            <column name="id" type="BIGINT" autoIncrement="true">
+                <constraints primaryKey="true"
+                             primaryKeyName="pk_ai_coach_feedback_id"
+                             nullable="false"/>
+            </column>
+            <column name="session_id" type="BIGINT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="user_id" type="BIGINT"/>
+            <column name="rating" type="INTEGER"/>
+            <column name="comment" type="TEXT"/>
+            <column name="flagged" type="BOOLEAN" defaultValueBoolean="false"/>
+            <column name="created_by" type="VARCHAR(128)"/>
+            <column name="created_date" type="TIMESTAMP"/>
+            <column name="last_modified_by" type="VARCHAR(128)"/>
+            <column name="last_modified_date" type="TIMESTAMP"/>
+            <column name="version" type="INTEGER"/>
+        </createTable>
+
+        <addForeignKeyConstraint
+            baseTableName="ai_coach_feedback"
+            baseColumnNames="session_id"
+            constraintName="fk_ai_coach_feedback_session_id"
+            referencedTableName="ai_coach_session"
+            referencedColumnNames="id"
+            onDelete="CASCADE"/>
+
+        <addForeignKeyConstraint
+            baseTableName="ai_coach_feedback"
+            baseColumnNames="user_id"
+            constraintName="fk_ai_coach_feedback_user_id"
+            referencedTableName="users"
+            referencedColumnNames="id"
+            onDelete="CASCADE"/>
+    </changeSet>
+
+    <changeSet id="1758801579-4" author="moupriya">
+        <addForeignKeyConstraint
+            baseTableName="ai_coach_session"
+            baseColumnNames="first_message_id"
+            constraintName="fk_ai_coach_session_first_message_id"
+            referencedTableName="ai_coach_message"
+            referencedColumnNames="id"
+            onDelete="CASCADE"/>
+    </changeSet>
+
+    <changeSet id="1758801579-5" author="moupriya">
+        <addColumn tableName="ai_coach_message">
+            <column name="type" type="VARCHAR(50)"/>
+        </addColumn>
+    </changeSet>
+
+    <changeSet id="1758801579-6" author="moupriya">
+        <createView viewName="ai_coach_message_view">
+            SELECT
+                m.id AS message_id,
+                s.user_id,
+                m.session_id,
+                m.role,
+                m.type,
+                m.content,
+                m.flagged,
+                m.created_date
+            FROM ai_coach_message m
+            JOIN ai_coach_session s ON m.session_id = s.id;
+        </createView>
+    </changeSet>
+
+    <changeSet id="1758801579-7" author="moupriya">
+        <addColumn tableName="ai_coach_session">
+            <column name="session_id"
+                    type="uuid"
+                    defaultValueComputed="uuid_generate_v4()">
+                <constraints nullable="false" unique="true"/>
+            </column>
+        </addColumn>
+    </changeSet>
+
+    <changeSet id="1758801579-8" author="moupriya">
+        <dropView ifExists="true"
+                  schemaName="public"
+                  viewName="ai_coach_message_view"/>
+        <createView viewName="ai_coach_message_view">
+            SELECT
+                m.id AS message_id,
+                s.user_id,
+                s.id AS session_id,
+                m.role,
+                m.type,
+                m.content,
+                m.flagged,
+                m.created_date
+            FROM ai_coach_message m
+            JOIN ai_coach_session s ON m.session_id = s.id
+            WHERE m.id IS NOT NULL;
+        </createView>
+    </changeSet>
+
+    <changeSet id="1758801579-9" author="moupriya">
+        <renameColumn
+            tableName="ai_coach_session"
+            oldColumnName="first_message_id"
+            newColumnName="content"
+            columnDataType="BIGINT"/>
+    </changeSet>
+
+    <changeSet id="1758801579-10" author="moupriya">
+        <dropColumn tableName="ai_coach_feedback"
+                    columnName="flagged"/>
+    </changeSet>
+
+    <changeSet id="1758801579-11" author="moupriya">
+        <dropView ifExists="true"
+                  schemaName="public"
+                  viewName="ai_coach_message_view"/>
+        <createView viewName="ai_coach_message_view">
+            SELECT
+                m.id AS message_id,
+                s.user_id,
+                s.id AS session_id,
+                m.role,
+                m.type,
+                m.content,
+                m.created_date
+            FROM ai_coach_message m
+            JOIN ai_coach_session s ON m.session_id = s.id
+            WHERE m.id IS NOT NULL;
+        </createView>
+    </changeSet>
+
+    <changeSet id="1758801579-12" author="moupriya">
+        <dropColumn tableName="ai_coach_message"
+                    columnName="flagged"/>
+    </changeSet>
+
+    <changeSet id="1758801579-13" author="asutosh">
+        <renameColumn
+            tableName="ai_coach_session"
+            oldColumnName="session_id"
+            newColumnName="session_uuid"
+            columnDataType="uuid"/>
+    </changeSet>
+
+    <changeSet id="1758801579-14" author="asutosh">
+        <renameTable 
+            oldTableName="ai_coach_message"
+            newTableName="ai_coach_session_message"/>
+    </changeSet>
+    
+    <changeSet id="1758801579-15" author="asutosh">
+        <dropView ifExists="true"
+                  schemaName="public"
+                  viewName="ai_coach_message_view"/>
+        <createView viewName="ai_coach_session_message_view">
+            SELECT
+                m.id AS message_id,
+                s.user_id,
+                s.id AS session_id,
+                s.session_uuid,
+                m.role,
+                m.type,
+                m.content,
+                m.created_date
+            FROM ai_coach_session_message m
+            JOIN ai_coach_session s ON m.session_id = s.id
+            WHERE m.id IS NOT NULL;
+        </createView>
+    </changeSet>
+    
+    <changeSet id="1758801579-16" author="asutosh">
+        <addColumn tableName="ai_coach_session_message">
+            <column name="recommendations" type="jsonb">
+                <constraints nullable="true"/>
+            </column>
+        </addColumn>
+    </changeSet>
+
+    <changeSet id="1758801579-17" author="asutosh">
+        <dropView ifExists="true"
+              schemaName="public"
+              viewName="ai_coach_session_message_view"/>
+        <createView viewName="ai_coach_session_message_view">
+            SELECT
+                m.id AS message_id,
+                s.user_id,
+                s.id AS session_id,
+                s.session_uuid,
+                m.role,
+                m.type,
+                m.content,
+                m.recommendations,
+                m.created_date
+            FROM ai_coach_session_message m
+            JOIN ai_coach_session s ON m.session_id = s.id
+            WHERE m.id IS NOT NULL;
+        </createView>
+    </changeSet>
+
+    <changeSet id="1758801579-18" author="asutosh">
+    
+        <dropForeignKeyConstraint
+	        baseTableName="ai_coach_session"
+	        constraintName="fk_ai_coach_session_first_message_id"/>
+	        
+	    <renameColumn
+            tableName="ai_coach_session"
+            oldColumnName="content"
+            newColumnName="first_content"
+            columnDataType="BIGINT"/>
+		        
+		<addForeignKeyConstraint
+            baseTableName="ai_coach_session"
+            baseColumnNames="first_content"
+            constraintName="fk_ai_coach_session_first_content_id"
+            referencedTableName="ai_coach_session_message"
+            referencedColumnNames="id"
+            onDelete="CASCADE"/>  
+            
+        <addColumn tableName="ai_coach_session">
+            <column name="last_content" type="BIGINT"/>
+        </addColumn>
+
+        <addForeignKeyConstraint
+            baseTableName="ai_coach_session"
+            baseColumnNames="last_content"
+            constraintName="fk_ai_coach_session_last_message_id"
+            referencedTableName="ai_coach_session_message"
+            referencedColumnNames="id"
+            onDelete="CASCADE"/>  
+    </changeSet>
+    
+    <changeSet id="1758801579-19" author="asutosh">
+        <dropView ifExists="true"
+              schemaName="public"
+              viewName="ai_coach_session_message_view"/>
+        <createView viewName="ai_coach_session_message_view">
+            SELECT
+                m.id AS message_id,
+                s.user_id,
+                s.id AS session_id,
+                s.session_uuid,
+                m.role,
+                m.type,
+                m.content,
+                m.recommendations,
+                m.created_date
+            FROM ai_coach_session_message m
+            JOIN ai_coach_session s ON m.session_id = s.id
+            WHERE m.id IS NOT NULL;
+        </createView>
+    </changeSet>
+
+</databaseChangeLog>
