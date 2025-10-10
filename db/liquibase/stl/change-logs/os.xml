@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+	xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+	xmlns:pro="http://www.liquibase.org/xml/ns/pro"
+	xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd
+						http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd
+						http://www.liquibase.org/xml/ns/pro http://www.liquibase.org/xml/ns/pro/liquibase-pro-latest.xsd">
+
+                        <changeSet id="1758960681-1" author="abhishek">
+                        <sqlFile path="../sql/os/os.sql"
+                        relativeToChangelogFile="true" splitStatements="false"/>
+                        </changeSet>
+						<changeSet id="1758960681-2" author="abhishek">
+                        <sqlFile path="../sql/os/sea-translations.sql"
+                        relativeToChangelogFile="true" splitStatements="false"/>
+                        </changeSet>
+						<changeSet id="1758960681-3" author="abhishek">
+                        <sqlFile path="../sql/os/feedmanager.sql"
+                        relativeToChangelogFile="true" splitStatements="false"/>
+                        </changeSet>
+						<changeSet id="1758960681-4" author="abhishek">
+                        <sqlFile path="../sql/os/V1__add_encoding_to_feed_config.sql"
+                        relativeToChangelogFile="true" splitStatements="false"/>
+                        </changeSet>
+                        <changeSet id="1758960681-5" author="abhishek">
+                        <sqlFile path="../sql/os/coupon_schema.sql"
+                        relativeToChangelogFile="true" splitStatements="false"/>
+                        </changeSet>
+                        <changeSet id="1758960681-6" author="abhishek">
+                        <preConditions onFail="MARK_RAN">
+                            <and>
+                                <tableExists tableName="translation"/>
+                                <tableExists tableName="users"/>
+                                <tableExists tableName="os_sku"/>
+                                <tableExists tableName="os_category"/>
+                            </and>
+                        </preConditions>
+                        <sqlFile path="../sql/os/coupon_external_constraints.sql"
+                        relativeToChangelogFile="true" splitStatements="false"/>
+                        </changeSet>
+                        <changeSet id="1758960681-7" author="abhishek">
+                        <preConditions onFail="MARK_RAN">
+                            <and>
+                                <tableExists tableName="translation"/>
+                                <tableExists tableName="users"/>
+                                <tableExists tableName="os_sku"/>
+                                <tableExists tableName="os_category"/>
+                            </and>
+                        </preConditions>
+                        <sqlFile path="../sql/os/codege.sql"
+                        relativeToChangelogFile="true" splitStatements="false"/>
+                        </changeSet>
+                        <changeSet id="1758960681-8" author="abhishek">
+                        <preConditions onFail="MARK_RAN">
+                            <or>
+                                <not>
+                                    <columnExists columnName="created_by" tableName="os_cb_rule"/>
+                                </not>
+                                <not>
+                                    <columnExists columnName="created_date" tableName="os_cb_rule"/>
+                                </not>
+                                <not>
+                                    <columnExists columnName="last_modified_by" tableName="os_cb_rule"/>
+                                </not>
+                                <not>
+                                    <columnExists columnName="last_modified_date" tableName="os_cb_rule"/>
+                                </not>
+                                <not>
+                                    <columnExists columnName="version" tableName="os_cb_rule"/>
+                                </not>
+                            </or>
+                        </preConditions>
+                        <sqlFile path="../sql/os/coupon_table_fix.sql" relativeToChangelogFile="true"/>
+                        </changeSet>
+                        <changeSet id="1758960681-9" author="abhishek">
+                        <preConditions onFail="MARK_RAN">
+                            <and>
+                                <tableExists tableName="os_order"/>
+                            </and>
+                        </preConditions>
+                        <sqlFile path="../sql/os/webhook_tables.sql"
+                        relativeToChangelogFile="true" splitStatements="false"/>
+                        </changeSet>
+                        <changeSet id="175896068100-10" author="abhishek">
+                        <sqlFile path="../sql/os/online_shop_persona.sql"
+                        relativeToChangelogFile="true" splitStatements="false"/>
+                        </changeSet>
+                        <changeSet id="175896068100-11" author="abhishek">
+                        <sqlFile path="../sql/os/fix_persona.sql"
+                        relativeToChangelogFile="true" splitStatements="false"/>
+                        </changeSet>
+                        <changeSet id="175896068100-12" author="abhishek">
+                        <sqlFile path="../sql/os/coupon_changes.sql"
+                        relativeToChangelogFile="true" splitStatements="false"/>
+                        </changeSet>
+                        <changeSet id="175896068100-13" author="abhishek">
+                        <sqlFile path="../sql/os/os_user.sql"
+                        relativeToChangelogFile="true" splitStatements="false"/>
+                        </changeSet>
+                        <changeSet id="175896068100-14" author="abhishek">
+                        <sqlFile path="../sql/os/sequence.sql"
+                        relativeToChangelogFile="true" splitStatements="false"/>
+                        </changeSet>
+
+</databaseChangeLog>
