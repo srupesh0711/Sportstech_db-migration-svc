@@ -1,0 +1,169 @@
+<databaseChangeLog
+	xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+	xmlns:pro="http://www.liquibase.org/xml/ns/pro"
+	xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd
+						http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd
+						http://www.liquibase.org/xml/ns/pro http://www.liquibase.org/xml/ns/pro/liquibase-pro-latest.xsd">
+						
+	<changeSet author="abhishekshaw" id="1757916348-1">
+		<sqlFile
+			path="../sql/online-shop/online-shop.sql"
+			relativeToChangelogFile="true" splitStatements="false"/>
+	</changeSet>
+		<changeSet author="abhishekshaw" id="1757916348-1-1">
+		<sqlFile
+			path="../sql/online-shop/addCountryToTln.sql"
+			relativeToChangelogFile="true" splitStatements="false"/>
+	</changeSet>
+
+	<changeSet author="abhishekshaw" id="1757916348-2">
+		<sqlFile
+			path="../sql/online-shop/online-shop_variationty_enum.sql"
+			relativeToChangelogFile="true" splitStatements="false"/>
+	</changeSet>
+
+	<changeSet author="abhishekshaw" id="1757916348-3">
+		<sqlFile
+			path="../sql/online-shop/online-shop-mods.sql"
+			relativeToChangelogFile="true" splitStatements="false"/>
+	</changeSet>
+
+	<changeSet author="abhishekshaw" id="1757916348-4">
+		<sqlFile
+			path="../sql/online-shop/bestsellerid.sql"
+			relativeToChangelogFile="true" splitStatements="false"/>
+	</changeSet>
+
+	<changeSet author="abhishekshaw" id="1757916348-5">
+		<sqlFile
+			path="../sql/online-shop/enable-info.sql"
+			relativeToChangelogFile="true" splitStatements="false"/>
+	</changeSet>
+
+	<changeSet author="abhishekshaw" id="1757916348-6">
+		<sqlFile
+			path="../sql/online-shop/cat-image.sql"
+			relativeToChangelogFile="true" splitStatements="false"/>
+	</changeSet>
+
+	<changeSet author="abhishekshaw" id="1757916348-7">
+		<sqlFile
+			path="../sql/online-shop/sub-cat.sql"
+			relativeToChangelogFile="true" splitStatements="false"/>
+	</changeSet>
+
+	<changeSet author="abhishekshaw" id="1757916348-8">
+		<sqlFile
+			path="../sql/online-shop/sub_cat_enable_info.sql"
+			relativeToChangelogFile="true" splitStatements="false"/>
+	</changeSet>
+
+	<changeSet author="abhishekshaw" id="1757916348-9">
+		<sqlFile
+			path="../sql/online-shop/listing.sql"
+			relativeToChangelogFile="true" splitStatements="false"/>
+	</changeSet>
+
+	<changeSet author="abhishekshaw" id="1757916348-10">
+		<sqlFile
+			path="../sql/online-shop/listing-content.sql"
+			relativeToChangelogFile="true" splitStatements="false"/>
+	</changeSet>
+
+	<changeSet author="abhishekshaw" id="1757916348-11">
+		<sqlFile
+			path="../sql/online-shop/content-manual.sql"
+			relativeToChangelogFile="true" splitStatements="false"/>
+	</changeSet>
+
+	<changeSet author="abhishekshaw" id="1757916348-12">
+		<sqlFile
+			path="../sql/online-shop/listing-enabe-info.sql"
+			relativeToChangelogFile="true" splitStatements="false"/>
+	</changeSet>
+
+	<changeSet author="abhishekshaw" id="1757916348-13">
+		<sqlFile
+			path="../sql/online-shop/image.sql"
+			relativeToChangelogFile="true" splitStatements="false"/>
+	</changeSet>
+
+	<changeSet author="abhishekshaw" id="1757916348-14">
+		<sqlFile
+			path="../sql/online-shop/sku.sql"
+			relativeToChangelogFile="true" splitStatements="false"/>
+	</changeSet>
+
+	<changeSet author="abhishekshaw" id="1757916348-15">
+		<sqlFile
+			path="../sql/online-shop/sku-enable-info.sql"
+			relativeToChangelogFile="true" splitStatements="false"/>
+	</changeSet>
+
+	<changeSet author="abhishekshaw" id="1757916348-16">
+		<sqlFile
+			path="../sql/online-shop/sku-price.sql"
+			relativeToChangelogFile="true" splitStatements="false"/>
+	</changeSet>
+
+	<changeSet author="abhishekshaw" id="1757916348-17">
+		<sqlFile
+			path="../sql/online-shop/sku-shipping.sql"
+			relativeToChangelogFile="true" splitStatements="false"/>
+	</changeSet>
+
+	<changeSet author="abhishekshaw" id="1757916348-18">
+		<sqlFile
+			path="../sql/online-shop/filters.sql"
+			relativeToChangelogFile="true" splitStatements="false"/>
+	</changeSet>
+	<changeSet author="abhishekshaw" id="1757916348-19">
+		<sqlFile
+			path="../sql/online-shop/sub_cat_image.sql"
+			relativeToChangelogFile="true" splitStatements="false"/>
+	</changeSet>
+	<changeSet author="abhishekshaw" id="1757916348-20">
+		<sqlFile
+			path="../sql/online-shop/add-sku-field.sql"
+			relativeToChangelogFile="true" splitStatements="false"/>
+	</changeSet>
+	<changeSet author="abhishekshaw" id="1757916348-21">
+		<sqlFile
+			path="../sql/online-shop/sku-image.sql"
+			relativeToChangelogFile="true" splitStatements="false"/>
+	</changeSet>
+	<changeSet author="abhishekshaw" id="1757916348-22">
+		<sqlFile
+			path="../sql/online-shop/order.sql"
+			relativeToChangelogFile="true" splitStatements="false"/>
+	</changeSet>
+	<changeSet author="abhishekshaw" id="1757916348-23">
+		<sqlFile
+			path="../sql/online-shop/guest-order.sql"
+			relativeToChangelogFile="true" splitStatements="false"/>
+	</changeSet>
+	<changeSet author="abhishekshaw" id="1757916348-24">
+		<sqlFile
+			path="../sql/online-shop/missing-seq.sql"
+			relativeToChangelogFile="true" splitStatements="false"/>
+	</changeSet>
+	<changeSet author="abhishekshaw" id="1757916348-25">
+		<sqlFile
+			path="../sql/online-shop/unzer-fields.sql"
+			relativeToChangelogFile="true" splitStatements="false"/>
+	</changeSet>
+	<changeSet author="abhishekshaw" id="1757916348-26">
+		<sqlFile
+			path="../sql/online-shop/unzer-payment-seq.sql"
+			relativeToChangelogFile="true" splitStatements="false"/>
+	</changeSet>
+	<changeSet author="abhishekshaw" id="1757916348-27">
+		<sqlFile
+			path="../sql/online-shop/newsletter.sql"
+			relativeToChangelogFile="true" splitStatements="false"/>
+	</changeSet>
+		
+
+</databaseChangeLog>
