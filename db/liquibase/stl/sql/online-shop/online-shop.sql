@@ -670,31 +670,6 @@ CREATE TABLE "public"."os_sku_price" (
     PRIMARY KEY ("id")
 );
 
-
-
--- Sequences
-CREATE SEQUENCE IF NOT EXISTS os_sku_property_id_seq1;
-
--- Table Definition
-CREATE TABLE "public"."os_sku_property" (
-    "id" int8 NOT NULL DEFAULT nextval('os_sku_property_id_seq1'::regclass),
-    "sku_id" int8,
-    "property_type_id" int8 NOT NULL,
-    "country" varchar NOT NULL,
-    "numeric_value" numeric,
-    "text_value" varchar,
-    "boolean_value" bool,
-    "is_enabled" bool NOT NULL DEFAULT true,
-    "display_order" int4 DEFAULT 0,
-    "created_date" timestamp DEFAULT now(),
-    "last_modified_date" timestamp DEFAULT now(),
-    "created_by" varchar DEFAULT 'system'::character varying,
-    "last_modified_by" varchar DEFAULT 'system'::character varying,
-    "version" int8 NOT NULL DEFAULT 0,
-    PRIMARY KEY ("id")
-);
-
-
 -- Sequences
 CREATE SEQUENCE IF NOT EXISTS os_sku_property_value_tln_id_seq1;
 
