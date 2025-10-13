@@ -6534,4 +6534,18 @@ Dein SPORTSTECH Live Team' WHERE template_key = '06502006-df7f-4bee-850b-430c2ba
 	       SELECT fd.user_id, fd.id, fd.name, fd.profile_pic, cp.easy_points, cp.medium_points, cp.hard_points, cp.leaderboard_total, cp.easy_level, cp.medium_level, cp.hard_Level FROM friend_data fd JOIN users u ON u.id = fd.id JOIN user_persona up ON u.user_persona_id = up.id JOIN customer cp ON up.customer = cp.id;  
         </createView>  
 	</changeSet>
+	
+	<changeSet id="1760364149-1" author="achri">
+		<sql>
+			UPDATE language SET index = 4 WHERE value = 'fr';
+			
+			INSERT INTO public.language (value, display_name, description, index)
+			VALUES (
+			    'at',
+			    'Austria',
+			    'Austria',
+			    COALESCE((SELECT MAX(index) + 1 FROM language), 0)
+			);
+		</sql>
+	</changeSet>
 </databaseChangeLog>
