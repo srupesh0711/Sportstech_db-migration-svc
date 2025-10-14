@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+        xmlns:pro="http://www.liquibase.org/xml/ns/pro"
+        xsi:schemaLocation="
+            http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd
+            http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd
+            http://www.liquibase.org/xml/ns/pro http://www.liquibase.org/xml/ns/pro/liquibase-pro-latest.xsd">
+
+    <changeSet id="1759916786-1" author="asutosh">
+        <addColumn tableName="user_preference">
+            <column name="aicoach_disclaimer_accepted" type="BOOLEAN"/>
+        </addColumn>
+
+        <sql>
+            UPDATE user_preference 
+            SET aicoach_disclaimer_accepted = FALSE;
+        </sql>
+    </changeSet>
+
+    <changeSet id="1759916786-2" author="asutosh">
+        <addDefaultValue
+                tableName="user_preference"
+                columnName="aicoach_disclaimer_accepted"
+                defaultValueBoolean="false"/>
+    </changeSet>
+
+</databaseChangeLog>
