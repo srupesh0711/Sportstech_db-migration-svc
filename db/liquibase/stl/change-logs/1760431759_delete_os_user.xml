@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+        xmlns:pro="http://www.liquibase.org/xml/ns/pro"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd
+						http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd
+						http://www.liquibase.org/xml/ns/pro http://www.liquibase.org/xml/ns/pro/liquibase-pro-latest.xsd">
+
+    <changeSet id="1760431759-1" author="saurav">
+
+        <addForeignKeyConstraint
+                baseTableName="os_order"
+                baseColumnNames="user_id"
+                referencedTableName="os_user"
+                referencedColumnNames="id"
+                constraintName="fk_os_order_user_id"
+                onDelete="SET NULL"/>
+    </changeSet>
+
+    <changeSet id="1760431759-2" author="saurav">
+        <dropForeignKeyConstraint
+                baseTableName="user_persona"
+                constraintName="fk_online_shop_persona"/>
+        <addForeignKeyConstraint
+                baseTableName="user_persona"
+                baseColumnNames="online_shop_id"
+                referencedTableName="online_shop_persona"
+                referencedColumnNames="id"
+                constraintName="fk_online_shop_persona"
+                onDelete="CASCADE"/>
+    </changeSet>
+
+    <changeSet id="1760431759-3" author="saurav">
+        <addForeignKeyConstraint
+                baseTableName="os_user_address"
+                baseColumnNames="user_id"
+                referencedTableName="os_user"
+                referencedColumnNames="id"
+                constraintName="fk_os_user_address_id"
+                onDelete="CASCADE"/>
+    </changeSet>
+
+    <changeSet id="1760431759-4" author="saurav">
+        <addForeignKeyConstraint
+                baseTableName="os_user_address"
+                baseColumnNames="address_id"
+                referencedTableName="os_address"
+                referencedColumnNames="id"
+                constraintName="fk_user_address"
+                onDelete="CASCADE"/>
+
+        <rollback>
+            <dropForeignKeyConstraint
+                    baseTableName="os_user_address"
+                    constraintName="fk_user_address"/>
+        </rollback>
+    </changeSet>
+
+    <changeSet id="1760431759-5" author="saurav">
+        <createProcedure>
+            CREATE OR REPLACE FUNCTION
+            delete_unused_os_address_after_user_delete() RETURNS TRIGGER AS $$
+            BEGIN
+            DELETE FROM os_address a
+            WHERE a.id IN (SELECT ua.address_id FROM os_user_address ua WHERE
+            ua.user_id = OLD.id)
+            AND a.id NOT IN (SELECT billing_address_id FROM os_order WHERE
+            billing_address_id IS NOT NULL
+            UNION
+            SELECT shipping_address_id FROM os_order WHERE shipping_address_id
+            IS NOT NULL);
+            RETURN OLD;
+            END;
+            $$ LANGUAGE plpgsql;
+        </createProcedure>
+
+        <sql>
+            DROP TRIGGER IF EXISTS
+            trg_delete_unused_os_address_after_user_delete ON os_user;
+            CREATE TRIGGER trg_delete_unused_os_address_after_user_delete
+            AFTER DELETE ON os_user
+            FOR EACH ROW
+            EXECUTE FUNCTION delete_unused_os_address_after_user_delete();
+        </sql>
+
+        <rollback>
+            DROP TRIGGER IF EXISTS
+            trg_delete_unused_os_address_after_user_delete ON os_user;
+            DROP FUNCTION IF EXISTS
+            delete_unused_os_address_after_user_delete();
+        </rollback>
+    </changeSet>
+
+    <changeSet id="1760431759-6" author="saurav">
+        <addForeignKeyConstraint
+                baseTableName="os_user"
+                baseColumnNames="sportstech_registration_id"
+                referencedTableName="users"
+                referencedColumnNames="id"
+                constraintName="fk_online_shop_user"
+                onDelete="CASCADE"/>
+    </changeSet>
+
+    <changeSet id="1760431759-7" author="saurav">
+        <addForeignKeyConstraint
+                baseTableName="os_cart_items"
+                baseColumnNames="cart_id"
+                referencedTableName="os_cart"
+                referencedColumnNames="id"
+                constraintName="fk_os_cart_items_os_cart"
+                onDelete="CASCADE"/>
+    </changeSet>
+
+</databaseChangeLog>
