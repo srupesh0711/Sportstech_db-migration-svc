@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+	xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+	xmlns:pro="http://www.liquibase.org/xml/ns/pro"
+	xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd
+						http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd
+						http://www.liquibase.org/xml/ns/pro http://www.liquibase.org/xml/ns/pro/liquibase-pro-latest.xsd">
+
+                        <changeSet id="1760422873-1" author="abhishek">
+                        <sqlFile path="../sql/online-shop/propertykeys.sql" relativeToChangelogFile="true" splitStatements="false"/>
+                        </changeSet>
+						<changeSet id="1760422873-2" author="abhishek">
+                        <sqlFile path="../sql/online-shop/new-filter-fix.sql" relativeToChangelogFile="true" splitStatements="false"/>
+                        </changeSet>                        
+						<changeSet id="1760422873-3" author="abhishek">
+                        <sqlFile path="../sql/online-shop/password-field.sql" relativeToChangelogFile="true" splitStatements="false"/>
+                        </changeSet>                        
+
+                        </databaseChangeLog>
+
