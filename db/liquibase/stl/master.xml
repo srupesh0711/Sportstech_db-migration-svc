@@ -111,5 +111,8 @@
 
     <include file="change-logs/1769397123_aiCoachDisclaimer.xml"
              relativeToChangelogFile="true"/>
+             
+    <include file="change-logs/1789233507_newSubscriptionDailyReport.xml"
+             relativeToChangelogFile="true"/>
 
 </databaseChangeLog>
