@@ -23,7 +23,7 @@
 
     </changeSet>
     
-    <changeSet id="1725452873-2" author="banchan">
+   <changeSet id="1725452873-2" author="banchan">
 		<createView 
 	            schemaName="public"  
 	            viewName="workout_history_analytics_view">
