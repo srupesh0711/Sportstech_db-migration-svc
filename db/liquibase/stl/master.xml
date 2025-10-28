@@ -1,14 +1,115 @@
-<?xml version="1.0" encoding="UTF-8"?>  
+<?xml version="1.0" encoding="UTF-8"?>
 <databaseChangeLog
-    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
-    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-    xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
-    xmlns:pro="http://www.liquibase.org/xml/ns/pro"
-    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+        xmlns:pro="http://www.liquibase.org/xml/ns/pro"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
         http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd
         http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd
         http://www.liquibase.org/xml/ns/pro http://www.liquibase.org/xml/ns/pro/liquibase-pro-latest.xsd">
-   
-    <includeAll path="change-logs/" relativeToChangelogFile="true"/>
-  
+    <include file="change-logs/v1.xml" relativeToChangelogFile="true"/>
+    <include file="change-logs/v2.xml" relativeToChangelogFile="true"/>
+    <include file="change-logs/v3.xml" relativeToChangelogFile="true"/>
+    <include file="change-logs/enums.xml" relativeToChangelogFile="true"/>
+    <include file="change-logs/systemMessages.xml"
+             relativeToChangelogFile="true"/>
+    <include file="change-logs/summarisedData.xml"
+             relativeToChangelogFile="true"/>
+    <include file="change-logs/indexing.xml" relativeToChangelogFile="true"/>
+    <include file="change-logs/calorie-burn-calculator.xml"
+             relativeToChangelogFile="true"/>
+    <include file="change-logs/workoutHistoryRevamp.xml"
+             relativeToChangelogFile="true"/>
+    <include file="change-logs/subscription-applicable-country-code.xml"
+             relativeToChangelogFile="true"/>
+    <include file="change-logs/revenue-dashboard.xml"
+             relativeToChangelogFile="true"/>
+    <include file="change-logs/1743515514_signUpFlowRevamp.xml"
+             relativeToChangelogFile="true"/>
+    <include file="change-logs/1725453724workoutDashboard.xml"
+             relativeToChangelogFile="true"/>
+    <include file="change-logs/1730883616trainingProgram.xml"
+             relativeToChangelogFile="true"/>
+    <include file="change-logs/1733383422ouraIntegration.xml"
+             relativeToChangelogFile="true"/>
+    <include file="change-logs/1733815413workoutpoint.xml"
+             relativeToChangelogFile="true"/>
+    <include file="change-logs/1736308972feed.xml"
+             relativeToChangelogFile="true"/>
+    <include file="change-logs/1738754230_subscription_phase2-milestone1.xml"
+             relativeToChangelogFile="true"/>
+    <include file="change-logs/1739522245trainingProgram.xml"
+             relativeToChangelogFile="true"/>
+    <include file="change-logs/1740035931workoutHistoryData.xml"
+             relativeToChangelogFile="true"/>
+    <include file="change-logs/1740224721onboarding.xml"
+             relativeToChangelogFile="true"/>
+    <include file="change-logs/1742819968workoutActivitytag.xml"
+             relativeToChangelogFile="true"/>
+    <include file="change-logs/1744029620rolesManagement.xml"
+             relativeToChangelogFile="true"/>
+    <include file="change-logs/1744721144updateFKConstraints.xml"
+             relativeToChangelogFile="true"/>
+    <include file="change-logs/1747829703_privacyPolicy.xml"
+             relativeToChangelogFile="true"/>
+    <include file="change-logs/1748267723doubleOptIn.xml"
+             relativeToChangelogFile="true"/>
+    <include file="change-logs/1748943423_subPhase2Mile2.xml"
+             relativeToChangelogFile="true"/>
+    <include file="change-logs/1749197560_workoutControlFlags.xml"
+             relativeToChangelogFile="true"/>
+    <include file="change-logs/1750670946_signUpFlowRevamp2.xml"
+             relativeToChangelogFile="true"/>
+    <include file="change-logs/1751951573onboardingpageinfo.xml"
+             relativeToChangelogFile="true"/>
+    <include
+            file="change-logs/1752130233uniqueDisplayPriorityEquipmentCategory.xml"
+            relativeToChangelogFile="true"/>
+    <include file="change-logs/1752820823internalReviewSystem.xml"
+             relativeToChangelogFile="true"/>
+    <include file="change-logs/1754473210_notification_planner.xml"
+             relativeToChangelogFile="true"/>
+    <include file="change-logs/1754638517refactorDeleteUser.xml"
+             relativeToChangelogFile="true"/>
+    <include file="change-logs/1755069357-user-socket-session.xml"
+             relativeToChangelogFile="true"/>
+    <include file="change-logs/1756723006-workout-history-data-feedback.xml"
+             relativeToChangelogFile="true"/>
+    <include file="change-logs/1756742216addUniqueConstraintUserGoal.xml"
+             relativeToChangelogFile="true"/>
+    <include file="change-logs/1756898591-app-build-type.xml"
+             relativeToChangelogFile="true"/>
+    <include file="change-logs/1756988883healthConnect.xml"
+             relativeToChangelogFile="true"/>
+    <include file="change-logs/1757500875_timTrainningProgrammeDataUpdate.xml"
+             relativeToChangelogFile="true"/>
+    <include file="change-logs/1758185381_workoutPrimaryEquipment.xml"
+             relativeToChangelogFile="true"/>
+    <include file="change-logs/1758718012_health_connect.xml"
+             relativeToChangelogFile="true"/>
+    <include file="change-logs/1758799512aicoachsession.xml"
+             relativeToChangelogFile="true"/>
+    <include file="change-logs/1759989022_aiTrainingProgramAndWorkout.xml"
+             relativeToChangelogFile="true"/>
+    <include file="change-logs/1760122887_login_refact_online_shop_fix.xml"
+             relativeToChangelogFile="true"/>
+    <include file="change-logs/1760122952_login_refact_online_shop.xml"
+             relativeToChangelogFile="true"/>
+    <include file="change-logs/1760122979_online_shop.xml"
+             relativeToChangelogFile="true"/>
+    <include file="change-logs/1760123000_os.xml"
+             relativeToChangelogFile="true"/>
+    <include file="change-logs/1760422873_onlineShop_fix.xml"
+             relativeToChangelogFile="true"/>
+
+    <include file="change-logs/1760431759_delete_os_user.xml"
+             relativeToChangelogFile="true"/>
+
+    <include file="change-logs/1760619833_online-shop-non-null.xml"
+             relativeToChangelogFile="true"/>
+
+    <include file="change-logs/1769397123_aiCoachDisclaimer.xml"
+             relativeToChangelogFile="true"/>
+
 </databaseChangeLog>
