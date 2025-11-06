@@ -15,5 +15,30 @@
 			<column name="workout_per_week" type="VARCHAR(50)"/>
 		</addColumn>
 	</changeSet>
+	
+	<changeSet id="1762339569-1" author="asutosh">
+		<addColumn tableName="training_programme">
+			<column name="trainer_id" type="BIGINT"/>
+			<column name="autoconfig_filter" type="VARCHAR(50)"/>
+			<column name="workout_type_filter" type="VARCHAR(50)"/>
+		</addColumn>
+	</changeSet>
+	
+	<changeSet id="1762421300-1" author="asutosh">
+        <createTable tableName="training_programme_user_filter">
+            <column name="id" type="BIGINT" autoIncrement="true">
+                <constraints primaryKey="true"
+                             primaryKeyName="pk_training_programme_user_filter_id"
+                             nullable="false"/>
+            </column>
+            <column name="training_programme_id" type="BIGINT"/>
+            <column name="fitness_goal" type="VARCHAR(100)"/>
+            <column name="workout_per_week" type="VARCHAR(100)"/>
+            <column name="trainer_id" type="BIGINT"/>
+            <column name="autoconfig_filter" type="VARCHAR(100)"/>
+            <column name="workout_type_filter" type="VARCHAR(100)"/>
+        </createTable>
+
+    </changeSet>
 
 </databaseChangeLog>
