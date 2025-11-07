@@ -114,5 +114,8 @@
              
     <include file="change-logs/1789233507_newSubscriptionDailyReport.xml"
              relativeToChangelogFile="true"/>
+    
+    <include file="change-logs/1790044816web3NewsLetter.xml"
+         relativeToChangelogFile="true"/>
 
 </databaseChangeLog>
