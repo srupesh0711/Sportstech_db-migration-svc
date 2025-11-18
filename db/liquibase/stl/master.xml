@@ -121,4 +121,6 @@
     <include file="change-logs/1801358142_update_subscription_coupon.xml"
          relativeToChangelogFile="true"/>     
 
+    <includeAll path="change-logs-ordered/" relativeToChangelogFile="true"/>
+
 </databaseChangeLog>
