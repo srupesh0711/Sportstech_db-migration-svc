@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+	xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+	xmlns:pro="http://www.liquibase.org/xml/ns/pro"
+	xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd
+						http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd
+						http://www.liquibase.org/xml/ns/pro http://www.liquibase.org/xml/ns/pro/liquibase-pro-latest.xsd">
+
+
+	<changeSet id="1762501237-1" author="rudra">
+
+		<createTable tableName="faq_applicable_client">
+			<column name="faq_id" type="BIGINT">
+				<constraints nullable="false" />
+			</column>
+			<column name="client" type="VARCHAR2(128)">
+				<constraints nullable="false" />
+			</column>
+		</createTable>
+
+
+		<addForeignKeyConstraint
+			baseTableName="faq_applicable_client"
+			baseColumnNames="faq_id"
+			constraintName="fk_faq_applicable_client_faq"
+			referencedTableName="faq"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+
+
+		<addForeignKeyConstraint
+			baseTableName="faq_applicable_client"
+			baseColumnNames="client"
+			constraintName="fk_faq_applicable_client_client_enum"
+			referencedTableName="client_enum"
+			referencedColumnNames="value"
+			onDelete="CASCADE" />
+	</changeSet>
+
+
+</databaseChangeLog>

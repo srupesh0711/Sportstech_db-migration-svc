@@ -1,0 +1,603 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+	xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+	xmlns:pro="http://www.liquibase.org/xml/ns/pro"
+	xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd
+						http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd
+						http://www.liquibase.org/xml/ns/pro http://www.liquibase.org/xml/ns/pro/liquibase-pro-latest.xsd">
+
+	<changeSet id="1762353975-1" author="achri">
+		 <createSequence 
+            sequenceName="gym_workout_id_seq"
+            startValue="1"
+            incrementBy="1"
+            minValue="1"
+            maxValue="1000000000"
+            dataType="BIGINT"/>
+            
+	    <createTable tableName="gym_workout">
+	         <column name="id" type="BIGINT" defaultValueSequenceNext="gym_workout_id_seq">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="pk_gym_workout"/>
+            </column>
+            
+	        <column name="workout_id" type="BIGINT"/>
+	        <column name="movement_pattern" type="VARCHAR(64)"/>
+	        <column name="training_category" type="VARCHAR(64)"/>
+	        <column name="target_region" type="VARCHAR(64)"/>
+	        <column name="muscle_group" type="VARCHAR(64)"/>
+	    </createTable>
+	    
+	    <addForeignKeyConstraint
+			baseTableName="gym_workout"
+			baseColumnNames="workout_id"
+			constraintName="fk_gym_workout_workout"
+			referencedTableName="workout"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+			
+		<addForeignKeyConstraint
+			baseTableName="gym_workout"
+			baseColumnNames="movement_pattern"
+			constraintName="fk_gym_workout_movement_pattern"
+			referencedTableName="movement_pattern"
+			referencedColumnNames="value"
+			onDelete="SET NULL" />
+		
+		<addForeignKeyConstraint
+			baseTableName="gym_workout"
+			baseColumnNames="training_category"
+			constraintName="fk_gym_workout_training_category"
+			referencedTableName="training_category"
+			referencedColumnNames="value"
+			onDelete="SET NULL" />
+			
+		<addForeignKeyConstraint
+			baseTableName="gym_workout"
+			baseColumnNames="target_region"
+			constraintName="fk_gym_workout_target_region"
+			referencedTableName="target_region"
+			referencedColumnNames="value"
+			onDelete="SET NULL" />
+			
+		<addForeignKeyConstraint
+			baseTableName="gym_workout"
+			baseColumnNames="muscle_group"
+			constraintName="fk_gym_workout_muscle_group"
+			referencedTableName="muscle_group"
+			referencedColumnNames="value"
+			onDelete="SET NULL" />
+	
+	</changeSet>
+	
+	<changeSet id="1762353975-2" author="achri">
+		<createTable tableName="gym_workout_accessories">
+			<column name="workout_id" type="BIGINT"/>
+			<column name="workout_accessories_id" type="BIGINT"/>
+		</createTable>
+		
+		<addForeignKeyConstraint
+			baseTableName="gym_workout_accessories"
+			baseColumnNames="workout_id"
+			constraintName="fk_gym_workout_accessories_workout"
+			referencedTableName="workout"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+			
+		<addForeignKeyConstraint
+			baseTableName="gym_workout_accessories"
+			baseColumnNames="workout_accessories_id"
+			constraintName="fk_gym_workout_accessories_workout_accessories"
+			referencedTableName="workout_accessories"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1762353975-3" author="achri">
+		<createTable tableName="workout_applicable_client">
+			<column name="workout_id" type="BIGINT"/>
+			<column name="client" type="VARCHAR2(64)"/>
+		</createTable>
+		
+		<addForeignKeyConstraint
+			baseTableName="workout_applicable_client"
+			baseColumnNames="workout_id"
+			constraintName="fk_workout_applicable_client_workout"
+			referencedTableName="workout"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+			
+		<addForeignKeyConstraint
+			baseTableName="workout_applicable_client"
+			baseColumnNames="client"
+			constraintName="fk_workout_applicable_client_client"
+			referencedTableName="client_enum"
+			referencedColumnNames="value"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1762353975-4" author="achri">
+		 <createSequence 
+            sequenceName="gym_workout_training_focus_id_seq"
+            startValue="1"
+            incrementBy="1"
+            minValue="1"
+            maxValue="1000000000"
+            dataType="BIGINT"/>
+            
+	    <createTable tableName="gym_workout_training_focus">
+	         <column name="id" type="BIGINT" defaultValueSequenceNext="gym_workout_training_focus_id_seq">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="pk_gym_workout_training_focus"/>
+            </column>
+            
+	         <column name="value" type="VARCHAR2(64)"/>
+            <column name="index" type="BIGINT"/>
+            <column name="gym_workout_id" type="BIGINT"/>
+	    </createTable>
+	    
+	     <addUniqueConstraint
+         	columnNames="value"
+            constraintName="uni_con_gym_workout_training_focus_val"
+            tableName="gym_workout_training_focus"/>
+	    
+	    <addForeignKeyConstraint
+			baseTableName="gym_workout_training_focus"
+			baseColumnNames="gym_workout_id"
+			constraintName="fk_gym_workout_training_focus_gym_workout"
+			referencedTableName="gym_workout"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet> 
+	
+	<changeSet id="1762353975-5" author="achri">
+		<createTable tableName="gym_workout_training_focus_description_translation">
+			<column name="gym_workout_training_focus_id" type="BIGINT"/>
+			<column name="translation_id" type="BIGINT"/>
+		</createTable>
+		
+		<addForeignKeyConstraint
+			baseTableName="gym_workout_training_focus_description_translation"
+			baseColumnNames="gym_workout_training_focus_id"
+			constraintName="fk_gwtfdt_gym_workout_training_focus"
+			referencedTableName="gym_workout_training_focus"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+			
+		<addForeignKeyConstraint
+			baseTableName="gym_workout_training_focus_description_translation"
+			baseColumnNames="translation_id"
+			constraintName="fk_gwtfdt_translation"
+			referencedTableName="translation"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	
+	<changeSet id="1762353975-6" author="achri">
+		<dropColumn tableName="gym_workout_training_focus" columnName="value"/>
+	</changeSet>
+	
+	<changeSet id="1762353975-7" author="achri">
+		<dropView ifExists="true" schemaName="public" viewName="workout_view" />
+	    <createView schemaName="public" viewName="workout_view">
+	        SELECT
+			    w.*,
+			    CASE 
+			        WHEN EXISTS (
+			            SELECT 1 
+			            FROM workout_auto_adjust_config waac
+			            WHERE waac.workout_id = w.id AND waac.enabled = true
+			        ) THEN true 
+			        ELSE false 
+			    END AS is_auto_adjust_enabled,
+			    string_agg(DISTINCT t.text, ', ') AS titles, 
+			    string_agg(DISTINCT CONCAT('{', sl.language, '}'), ', ') AS supported_languages, 
+			    string_agg(DISTINCT CONCAT('{', sc.id::TEXT, '}'), ', ') AS supported_subcategories, 
+			    string_agg(DISTINCT CONCAT('{', sc.equipment_category_id::TEXT, '}'), ', ') AS supported_categories, 
+			    string_agg(DISTINCT CONCAT('{', trainer.id::TEXT, '}'), ', ') AS trainer_ids, 
+			    string_agg(DISTINCT trainer.name, ', ') AS trainer_names,
+			    string_agg(DISTINCT CONCAT('{', wca.content_access_type::text, '}'), ', ') AS supported_content_access_type,
+			    string_agg(DISTINCT CONCAT('{', wat.id::TEXT, '}'), ', ') AS supported_workout_activity_types,
+			    string_agg(DISTINCT concat('{', (wat.value)::text, '}'), ', '::text) AS workout_activity_type_value,
+			    string_agg(DISTINCT concat('{', (wac.client)::text, '}'), ', '::text) AS applicable_clients
+			FROM workout w
+			LEFT JOIN workout_title_translation tt ON tt.workout_id = w.id
+			LEFT JOIN translation t ON tt.translation_id = t.id
+			LEFT JOIN workout_supported_language sl ON sl.workout_id = w.id
+			LEFT JOIN supported_workout_equipment_subcategory ssc ON ssc.workout_id = w.id
+			LEFT JOIN equipment_subcategory sc ON ssc.equipment_subcategory_id = sc.id
+			LEFT JOIN workout_trainer wt ON wt.workout_id = w.id
+			LEFT JOIN trainer ON wt.trainer_id = trainer.id
+			LEFT JOIN workout_supported_content_access_type wca ON wca.workout_id = w.id
+			LEFT JOIN supported_workout_activity_type swa ON swa.workout_id = w.id
+			LEFT JOIN workout_activity_type wat ON swa.workout_activity_type_id = wat.id
+			LEFT JOIN workout_applicable_client wac ON  wac.workout_id = w.id
+			WHERE w.type != 'QUICKSTART' AND w.published = TRUE AND w.status = 'ACTIVE'
+			GROUP BY w.id;
+	    </createView>
+	</changeSet>
+
+
+
+    <changeSet id="1762353975-5" author="moupriya">
+        <dropForeignKeyConstraint
+                baseTableName="gym_workout_accessories"
+                constraintName="fk_gym_workout_accessories_workout" />
+
+        <addForeignKeyConstraint
+                baseTableName="gym_workout_accessories"
+                baseColumnNames="workout_id"
+                constraintName="fk_gym_workout_accessories_gym_workout"
+                referencedTableName="gym_workout"
+                referencedColumnNames="id"
+                onDelete="CASCADE" />
+    </changeSet>
+    
+    <changeSet id="1762353975-8" author="achri">
+    	<dropColumn tableName="gym_workout_accessories" columnName="workout_id"/>
+    	
+    	 <addColumn tableName="gym_workout_accessories">
+            <column name="gym_workout_id" type="BIGINT"/>
+        </addColumn>
+        
+        <addForeignKeyConstraint
+                baseTableName="gym_workout_accessories"
+                baseColumnNames="gym_workout_id"
+                constraintName="fk_gym_workout_accessories_gym_workout"
+                referencedTableName="gym_workout"
+                referencedColumnNames="id"
+                onDelete="CASCADE" />
+    </changeSet>
+    
+    <changeSet id="1762353975-9" author="achri">
+		<dropView ifExists="true" schemaName="public" viewName="workout_view" />
+	    <createView schemaName="public" viewName="workout_view">
+	        SELECT
+			    w.*,
+			    CASE 
+			        WHEN EXISTS (
+			            SELECT 1 
+			            FROM workout_auto_adjust_config waac
+			            WHERE waac.workout_id = w.id AND waac.enabled = true
+			        ) THEN true 
+			        ELSE false 
+			    END AS is_auto_adjust_enabled,
+			    string_agg(DISTINCT t.text, ', ') AS titles, 
+			    string_agg(DISTINCT CONCAT('{', sl.language, '}'), ', ') AS supported_languages, 
+			    string_agg(DISTINCT CONCAT('{', sc.id::TEXT, '}'), ', ') AS supported_subcategories, 
+			    string_agg(DISTINCT CONCAT('{', sc.equipment_category_id::TEXT, '}'), ', ') AS supported_categories, 
+			    string_agg(DISTINCT CONCAT('{', trainer.id::TEXT, '}'), ', ') AS trainer_ids, 
+			    string_agg(DISTINCT trainer.name, ', ') AS trainer_names,
+			    string_agg(DISTINCT CONCAT('{', wca.content_access_type::text, '}'), ', ') AS supported_content_access_type,
+			    string_agg(DISTINCT CONCAT('{', wat.id::TEXT, '}'), ', ') AS supported_workout_activity_types,
+			    string_agg(DISTINCT concat('{', (wat.value)::text, '}'), ', '::text) AS workout_activity_type_value,
+			    CASE WHEN EXISTS (SELECT 1 FROM gym_workout WHERE w.id = workout_id) THEN TRUE ELSE FALSE END AS sgym_pro,
+			    string_agg(DISTINCT concat('{', (wac.client)::text, '}'), ', '::text) AS applicable_clients,
+			    gw.movement_pattern AS movement_pattern,
+			    gw.training_category AS training_category,
+			    gw.target_region AS target_region,
+			    gw.muscle_group AS muscle_group,
+			    string_agg(DISTINCT concat('{', (wa.value)::text, '}'), ', '::text) AS workout_accessories
+			FROM workout w
+			LEFT JOIN workout_title_translation tt ON tt.workout_id = w.id
+			LEFT JOIN translation t ON tt.translation_id = t.id
+			LEFT JOIN workout_supported_language sl ON sl.workout_id = w.id
+			LEFT JOIN supported_workout_equipment_subcategory ssc ON ssc.workout_id = w.id
+			LEFT JOIN equipment_subcategory sc ON ssc.equipment_subcategory_id = sc.id
+			LEFT JOIN workout_trainer wt ON wt.workout_id = w.id
+			LEFT JOIN trainer ON wt.trainer_id = trainer.id
+			LEFT JOIN workout_supported_content_access_type wca ON wca.workout_id = w.id
+			LEFT JOIN supported_workout_activity_type swa ON swa.workout_id = w.id
+			LEFT JOIN workout_activity_type wat ON swa.workout_activity_type_id = wat.id
+			LEFT JOIN workout_applicable_client wac ON  wac.workout_id = w.id
+			LEFT JOIN gym_workout gw ON gw.workout_id = w.id
+			LEFT JOIN gym_workout_accessories gwa ON gwa.gym_workout_id = gw.id
+			LEFT JOIN workout_accessories wa ON wa.id = gwa.workout_accessories_id 
+			WHERE w.type != 'QUICKSTART' AND w.published = TRUE AND w.status = 'ACTIVE'
+			GROUP BY w.id, gw.movement_pattern, gw.training_category, gw.target_region, gw.muscle_group;
+	    </createView>
+	</changeSet>
+	
+	 <changeSet id="1762353975-10" author="achri">
+	 	<dropView  
+            ifExists="true"
+            schemaName="public"
+            viewName="workout_list_view"/>
+	    <createView 
+	            schemaName="public"  
+	            viewName="workout_list_view">
+				 SELECT w.id,
+				    w.created_by,
+				    w.created_date,
+				    w.last_modified_by,
+				    w.last_modified_date,
+				    w.version,
+				    w.duration,
+				    w.type,
+				    w.video_url,
+				    w.difficulty,
+				    w.equipment_type,
+				    w.published,
+				    w.start_date,
+				    w.status,
+				    w.count,
+				    w.content_access_level,
+				    string_agg(DISTINCT t.text, ', '::text) AS titles,
+				    string_agg(DISTINCT concat('{', sl.language, '}'), ', '::text) AS supported_languages,
+				    string_agg(DISTINCT concat('{', sc.id::text, '}'), ', '::text) AS supported_subcategories,
+				    string_agg(DISTINCT concat('{', sc.equipment_category_id::text, '}'), ', '::text) AS supported_categories,
+				    string_agg(DISTINCT concat('{', trainer.id::text, '}'), ', '::text) AS trainer_ids,
+				    string_agg(DISTINCT trainer.name::text, ', '::text) AS trainer_names,
+				    string_agg(DISTINCT concat('{', wca.content_access_type::text, '}'), ', '::text) AS supported_content_access_type,
+				    string_agg(DISTINCT CONCAT('{', wat.id::TEXT, '}'), ', ') AS supported_workout_activity_types,
+				     CASE WHEN EXISTS (SELECT 1 FROM gym_workout WHERE w.id = workout_id) THEN TRUE ELSE FALSE END AS sgym_pro,
+			    string_agg(DISTINCT concat('{', (wac.client)::text, '}'), ', '::text) AS applicable_clients,
+			    gw.movement_pattern AS movement_pattern,
+			    gw.training_category AS training_category,
+			    gw.target_region AS target_region,
+			    gw.muscle_group AS muscle_group,
+			    string_agg(DISTINCT concat('{', (wa.value)::text, '}'), ', '::text) AS workout_accessories
+				   FROM workout w
+				    LEFT JOIN workout_title_translation tt ON tt.workout_id = w.id
+				    LEFT JOIN translation t ON tt.translation_id = t.id
+				    LEFT JOIN workout_supported_language sl ON sl.workout_id = w.id
+				    LEFT JOIN supported_workout_equipment_subcategory ssc ON ssc.workout_id = w.id
+				    LEFT JOIN equipment_subcategory sc ON ssc.equipment_subcategory_id = sc.id
+				    LEFT JOIN workout_trainer wt ON wt.workout_id = w.id
+				    LEFT JOIN trainer ON wt.trainer_id = trainer.id
+				    LEFT JOIN workout_supported_content_access_type wca ON wca.workout_id = w.id
+				    LEFT JOIN supported_workout_activity_type swa ON swa.workout_id = w.id
+                    LEFT JOIN workout_activity_type wat ON swa.workout_activity_type_id = wat.id
+                    LEFT JOIN workout_applicable_client wac ON  wac.workout_id = w.id
+					LEFT JOIN gym_workout gw ON gw.workout_id = w.id
+					LEFT JOIN gym_workout_accessories gwa ON gwa.gym_workout_id = gw.id
+					LEFT JOIN workout_accessories wa ON wa.id = gwa.workout_accessories_id 
+				  GROUP BY w.id, gw.movement_pattern, gw.training_category, gw.target_region, gw.muscle_group;
+		</createView>
+	 </changeSet>
+	 
+	 <changeSet id="1762353975-11" author="sanmitha">
+		 <dropView ifExists="true" schemaName="public" viewName="workout_view" />
+	    <createView schemaName="public" viewName="workout_view">
+	        SELECT
+			    w.*,
+			    CASE 
+			        WHEN EXISTS (
+			            SELECT 1 
+			            FROM workout_auto_adjust_config waac
+			            WHERE waac.workout_id = w.id AND waac.enabled = true
+			        ) THEN true 
+			        ELSE false 
+			    END AS is_auto_adjust_enabled,
+			    string_agg(DISTINCT t.text, ', ') AS titles, 
+			    string_agg(DISTINCT CONCAT('{', sl.language, '}'), ', ') AS supported_languages, 
+			    string_agg(DISTINCT CONCAT('{', sc.id::TEXT, '}'), ', ') AS supported_subcategories, 
+			    string_agg(DISTINCT CONCAT('{', sc.equipment_category_id::TEXT, '}'), ', ') AS supported_categories, 
+			    string_agg(DISTINCT CONCAT('{', trainer.id::TEXT, '}'), ', ') AS trainer_ids, 
+			    string_agg(DISTINCT trainer.name, ', ') AS trainer_names,
+			    string_agg(DISTINCT CONCAT('{', wca.content_access_type::text, '}'), ', ') AS supported_content_access_type,
+			    string_agg(DISTINCT CONCAT('{', wat.id::TEXT, '}'), ', ') AS supported_workout_activity_types,
+			    string_agg(DISTINCT concat('{', (wat.value)::text, '}'), ', '::text) AS workout_activity_type_value,
+			    CASE WHEN EXISTS (SELECT 1 FROM gym_workout WHERE w.id = workout_id) THEN TRUE ELSE FALSE END AS sgym_pro,
+			    string_agg(DISTINCT concat('{', (wac.client)::text, '}'), ', '::text) AS applicable_clients,
+			    gw.training_category AS training_category,
+			    gw.target_region AS target_region,
+			    gw.muscle_group AS muscle_group,
+			    string_agg(DISTINCT concat('{', (wa.value)::text, '}'), ', '::text) AS workout_accessories
+			FROM workout w
+			LEFT JOIN workout_title_translation tt ON tt.workout_id = w.id
+			LEFT JOIN translation t ON tt.translation_id = t.id
+			LEFT JOIN workout_supported_language sl ON sl.workout_id = w.id
+			LEFT JOIN supported_workout_equipment_subcategory ssc ON ssc.workout_id = w.id
+			LEFT JOIN equipment_subcategory sc ON ssc.equipment_subcategory_id = sc.id
+			LEFT JOIN workout_trainer wt ON wt.workout_id = w.id
+			LEFT JOIN trainer ON wt.trainer_id = trainer.id
+			LEFT JOIN workout_supported_content_access_type wca ON wca.workout_id = w.id
+			LEFT JOIN supported_workout_activity_type swa ON swa.workout_id = w.id
+			LEFT JOIN workout_activity_type wat ON swa.workout_activity_type_id = wat.id
+			LEFT JOIN workout_applicable_client wac ON  wac.workout_id = w.id
+			LEFT JOIN gym_workout gw ON gw.workout_id = w.id
+			LEFT JOIN gym_workout_accessories gwa ON gwa.gym_workout_id = gw.id
+			LEFT JOIN workout_accessories wa ON wa.id = gwa.workout_accessories_id 
+			WHERE w.type != 'QUICKSTART' AND w.published = TRUE AND w.status = 'ACTIVE'
+			GROUP BY w.id, gw.training_category, gw.target_region, gw.muscle_group;
+	    </createView>
+		 
+		 <dropView  
+            ifExists="true"
+            schemaName="public"
+            viewName="workout_list_view"/>
+	    <createView 
+	            schemaName="public"  
+	            viewName="workout_list_view">
+				 SELECT w.id,
+				    w.created_by,
+				    w.created_date,
+				    w.last_modified_by,
+				    w.last_modified_date,
+				    w.version,
+				    w.duration,
+				    w.type,
+				    w.video_url,
+				    w.difficulty,
+				    w.equipment_type,
+				    w.published,
+				    w.start_date,
+				    w.status,
+				    w.count,
+				    w.content_access_level,
+				    string_agg(DISTINCT t.text, ', '::text) AS titles,
+				    string_agg(DISTINCT concat('{', sl.language, '}'), ', '::text) AS supported_languages,
+				    string_agg(DISTINCT concat('{', sc.id::text, '}'), ', '::text) AS supported_subcategories,
+				    string_agg(DISTINCT concat('{', sc.equipment_category_id::text, '}'), ', '::text) AS supported_categories,
+				    string_agg(DISTINCT concat('{', trainer.id::text, '}'), ', '::text) AS trainer_ids,
+				    string_agg(DISTINCT trainer.name::text, ', '::text) AS trainer_names,
+				    string_agg(DISTINCT concat('{', wca.content_access_type::text, '}'), ', '::text) AS supported_content_access_type,
+				    string_agg(DISTINCT CONCAT('{', wat.id::TEXT, '}'), ', ') AS supported_workout_activity_types,
+				     CASE WHEN EXISTS (SELECT 1 FROM gym_workout WHERE w.id = workout_id) THEN TRUE ELSE FALSE END AS sgym_pro,
+			    string_agg(DISTINCT concat('{', (wac.client)::text, '}'), ', '::text) AS applicable_clients,
+			    gw.training_category AS training_category,
+			    gw.target_region AS target_region,
+			    gw.muscle_group AS muscle_group,
+			    string_agg(DISTINCT concat('{', (wa.value)::text, '}'), ', '::text) AS workout_accessories
+				   FROM workout w
+				    LEFT JOIN workout_title_translation tt ON tt.workout_id = w.id
+				    LEFT JOIN translation t ON tt.translation_id = t.id
+				    LEFT JOIN workout_supported_language sl ON sl.workout_id = w.id
+				    LEFT JOIN supported_workout_equipment_subcategory ssc ON ssc.workout_id = w.id
+				    LEFT JOIN equipment_subcategory sc ON ssc.equipment_subcategory_id = sc.id
+				    LEFT JOIN workout_trainer wt ON wt.workout_id = w.id
+				    LEFT JOIN trainer ON wt.trainer_id = trainer.id
+				    LEFT JOIN workout_supported_content_access_type wca ON wca.workout_id = w.id
+				    LEFT JOIN supported_workout_activity_type swa ON swa.workout_id = w.id
+                    LEFT JOIN workout_activity_type wat ON swa.workout_activity_type_id = wat.id
+                    LEFT JOIN workout_applicable_client wac ON  wac.workout_id = w.id
+					LEFT JOIN gym_workout gw ON gw.workout_id = w.id
+					LEFT JOIN gym_workout_accessories gwa ON gwa.gym_workout_id = gw.id
+					LEFT JOIN workout_accessories wa ON wa.id = gwa.workout_accessories_id 
+				  GROUP BY w.id, gw.training_category, gw.target_region, gw.muscle_group;
+		</createView>
+		 
+		 
+		<dropForeignKeyConstraint baseTableName="gym_workout" constraintName="fk_gym_workout_movement_pattern"/>
+	 	  
+	 	  <modifyDataType
+                columnName="movement_pattern"
+                newDataType="BIGINT"
+                schemaName="public"
+                tableName="gym_workout"/>
+                
+	 	<addForeignKeyConstraint
+			baseTableName="gym_workout"
+			baseColumnNames="movement_pattern"
+			constraintName="fk_gym_workout_movement_pattern_id"
+			referencedTableName="movement_pattern"
+			referencedColumnNames="id"
+			onDelete="SET NULL" />
+	</changeSet>
+	
+	<changeSet id="1762353975-11" author="achri">
+		 <dropView ifExists="true" schemaName="public" viewName="workout_view" />
+	    <createView schemaName="public" viewName="workout_view">
+	        SELECT
+			    w.*,
+			    CASE 
+			        WHEN EXISTS (
+			            SELECT 1 
+			            FROM workout_auto_adjust_config waac
+			            WHERE waac.workout_id = w.id AND waac.enabled = true
+			        ) THEN true 
+			        ELSE false 
+			    END AS is_auto_adjust_enabled,
+			    string_agg(DISTINCT t.text, ', ') AS titles, 
+			    string_agg(DISTINCT CONCAT('{', sl.language, '}'), ', ') AS supported_languages, 
+			    string_agg(DISTINCT CONCAT('{', sc.id::TEXT, '}'), ', ') AS supported_subcategories, 
+			    string_agg(DISTINCT CONCAT('{', sc.equipment_category_id::TEXT, '}'), ', ') AS supported_categories, 
+			    string_agg(DISTINCT CONCAT('{', trainer.id::TEXT, '}'), ', ') AS trainer_ids, 
+			    string_agg(DISTINCT trainer.name, ', ') AS trainer_names,
+			    string_agg(DISTINCT CONCAT('{', wca.content_access_type::text, '}'), ', ') AS supported_content_access_type,
+			    string_agg(DISTINCT CONCAT('{', wat.id::TEXT, '}'), ', ') AS supported_workout_activity_types,
+			    string_agg(DISTINCT concat('{', (wat.value)::text, '}'), ', '::text) AS workout_activity_type_value,
+			    CASE WHEN EXISTS (SELECT 1 FROM gym_workout WHERE w.id = workout_id) THEN TRUE ELSE FALSE END AS sgym_pro,
+			    string_agg(DISTINCT concat('{', (wac.client)::text, '}'), ', '::text) AS applicable_clients,
+			    gw.movement_pattern AS movement_pattern,
+			    gw.training_category AS training_category,
+			    gw.target_region AS target_region,
+			    gw.muscle_group AS muscle_group,
+			    string_agg(DISTINCT concat('{', (wa.value)::text, '}'), ', '::text) AS workout_accessories,
+			    gw.id AS gym_workout_id
+			FROM workout w
+			LEFT JOIN workout_title_translation tt ON tt.workout_id = w.id
+			LEFT JOIN translation t ON tt.translation_id = t.id
+			LEFT JOIN workout_supported_language sl ON sl.workout_id = w.id
+			LEFT JOIN supported_workout_equipment_subcategory ssc ON ssc.workout_id = w.id
+			LEFT JOIN equipment_subcategory sc ON ssc.equipment_subcategory_id = sc.id
+			LEFT JOIN workout_trainer wt ON wt.workout_id = w.id
+			LEFT JOIN trainer ON wt.trainer_id = trainer.id
+			LEFT JOIN workout_supported_content_access_type wca ON wca.workout_id = w.id
+			LEFT JOIN supported_workout_activity_type swa ON swa.workout_id = w.id
+			LEFT JOIN workout_activity_type wat ON swa.workout_activity_type_id = wat.id
+			LEFT JOIN workout_applicable_client wac ON  wac.workout_id = w.id
+			LEFT JOIN gym_workout gw ON gw.workout_id = w.id
+			LEFT JOIN gym_workout_accessories gwa ON gwa.gym_workout_id = gw.id
+			LEFT JOIN workout_accessories wa ON wa.id = gwa.workout_accessories_id 
+			WHERE w.type != 'QUICKSTART' AND w.published = TRUE AND w.status = 'ACTIVE'
+			GROUP BY w.id, gw.movement_pattern, gw.training_category, gw.target_region, gw.muscle_group, gw.id;
+	    </createView>
+	</changeSet>
+	
+	<changeSet id="1762353975-12" author="achri">
+		 <dropView ifExists="true" schemaName="public" viewName="workout_view" />
+	    <createView schemaName="public" viewName="workout_view">
+	        SELECT
+			    w.*,
+			    CASE 
+			        WHEN EXISTS (
+			            SELECT 1 
+			            FROM workout_auto_adjust_config waac
+			            WHERE waac.workout_id = w.id AND waac.enabled = true
+			        ) THEN true 
+			        ELSE false 
+			    END AS is_auto_adjust_enabled,
+			    string_agg(DISTINCT t.text, ', ') AS titles, 
+			    string_agg(DISTINCT CONCAT('{', sl.language, '}'), ', ') AS supported_languages, 
+			    string_agg(DISTINCT CONCAT('{', sc.id::TEXT, '}'), ', ') AS supported_subcategories, 
+			    string_agg(DISTINCT CONCAT('{', sc.equipment_category_id::TEXT, '}'), ', ') AS supported_categories, 
+			    string_agg(DISTINCT CONCAT('{', trainer.id::TEXT, '}'), ', ') AS trainer_ids, 
+			    string_agg(DISTINCT trainer.name, ', ') AS trainer_names,
+			    string_agg(DISTINCT CONCAT('{', wca.content_access_type::text, '}'), ', ') AS supported_content_access_type,
+			    string_agg(DISTINCT CONCAT('{', wat.id::TEXT, '}'), ', ') AS supported_workout_activity_types,
+			    string_agg(DISTINCT concat('{', (wat.value)::text, '}'), ', '::text) AS workout_activity_type_value,
+			    CASE WHEN EXISTS (SELECT 1 FROM gym_workout WHERE w.id = workout_id) THEN TRUE ELSE FALSE END AS sgym_pro,
+			    string_agg(DISTINCT concat('{', (wac.client)::text, '}'), ', '::text) AS applicable_clients,
+			    gw.training_category AS training_category,
+			    gw.target_region AS target_region,
+			    gw.muscle_group AS muscle_group,
+			    string_agg(DISTINCT concat('{', (wa.value)::text, '}'), ', '::text) AS workout_accessories,
+			    gw.id AS gym_workout_id
+			FROM workout w
+			LEFT JOIN workout_title_translation tt ON tt.workout_id = w.id
+			LEFT JOIN translation t ON tt.translation_id = t.id
+			LEFT JOIN workout_supported_language sl ON sl.workout_id = w.id
+			LEFT JOIN supported_workout_equipment_subcategory ssc ON ssc.workout_id = w.id
+			LEFT JOIN equipment_subcategory sc ON ssc.equipment_subcategory_id = sc.id
+			LEFT JOIN workout_trainer wt ON wt.workout_id = w.id
+			LEFT JOIN trainer ON wt.trainer_id = trainer.id
+			LEFT JOIN workout_supported_content_access_type wca ON wca.workout_id = w.id
+			LEFT JOIN supported_workout_activity_type swa ON swa.workout_id = w.id
+			LEFT JOIN workout_activity_type wat ON swa.workout_activity_type_id = wat.id
+			LEFT JOIN workout_applicable_client wac ON  wac.workout_id = w.id
+			LEFT JOIN gym_workout gw ON gw.workout_id = w.id
+			LEFT JOIN gym_workout_accessories gwa ON gwa.gym_workout_id = gw.id
+			LEFT JOIN workout_accessories wa ON wa.id = gwa.workout_accessories_id 
+			WHERE w.type != 'QUICKSTART' AND w.published = TRUE AND w.status = 'ACTIVE'
+			GROUP BY w.id, gw.training_category, gw.target_region, gw.muscle_group, gw.id;
+	    </createView>
+	</changeSet>
+	
+	<changeSet id="1762353975-13" author="achri">
+		<sqlFile
+			path="../sql/arm-dominant.sql"
+			relativeToChangelogFile="true" splitStatements="false" />
+			
+		<sqlFile
+			path="../sql/gym-experience-level.sql"
+			relativeToChangelogFile="true" splitStatements="false" />
+			
+		<sqlFile
+			path="../sql/gym-fitness-goal.sql"
+			relativeToChangelogFile="true" splitStatements="false" />
+			
+		<sqlFile
+			path="../sql/gym-muscle-split.sql"
+			relativeToChangelogFile="true" splitStatements="false" />
+			
+		<sqlFile
+			path="../sql/gym-target-region.sql"
+			relativeToChangelogFile="true" splitStatements="false" />
+			
+		<sqlFile
+			path="../sql/workout-time.sql"
+			relativeToChangelogFile="true" splitStatements="false" />
+	</changeSet>
+</databaseChangeLog>

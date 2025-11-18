@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+        xmlns:pro="http://www.liquibase.org/xml/ns/pro"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd
+						http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd
+						http://www.liquibase.org/xml/ns/pro http://www.liquibase.org/xml/ns/pro/liquibase-pro-latest.xsd">
+
+
+    <changeSet id="1762336846-1" author="Deepak-G">
+        <addColumn tableName="customer_preference">
+            <column name="gym_fitness_goal" type="VARCHAR2(128)">
+                <constraints nullable="true"/>
+            </column>
+            <column name="gym_experience_level" type="VARCHAR2(128)">
+                <constraints nullable="true"/>
+            </column>
+            <column name="workout_time" type="VARCHAR2(128)">
+                <constraints nullable="true"/>
+            </column>
+            <column name="gym_target_region" type="VARCHAR2(128)">
+                <constraints nullable="true"/>
+            </column>
+            <column name="gym_muscle_split" type="VARCHAR2(128)">
+                <constraints nullable="true"/>
+            </column>
+        </addColumn>
+    </changeSet>
+
+
+    <changeSet id="1762336846-2" author="Deepak-G">
+        <addForeignKeyConstraint
+                baseTableName="customer_preference"
+                baseColumnNames="gym_fitness_goal"
+                constraintName="fk_customer_preference_gym_fitness_goal"
+                referencedTableName="gym_fitness_goal"
+                referencedColumnNames="value"
+                onDelete="SET NULL"/>
+    </changeSet>
+
+    <changeSet id="1762336846-3" author="Deepak-G">
+        <addForeignKeyConstraint
+                baseTableName="customer_preference"
+                baseColumnNames="gym_experience_level"
+                constraintName="fk_customer_preference_gym_experience_level"
+                referencedTableName="gym_experience_level"
+                referencedColumnNames="value"
+                onDelete="SET NULL"/>
+    </changeSet>
+
+    <changeSet id="1762336846-4" author="Deepak-G">
+        <addForeignKeyConstraint
+                baseTableName="customer_preference"
+                baseColumnNames="workout_time"
+                constraintName="fk_customer_preference_workout_time"
+                referencedTableName="workout_time"
+                referencedColumnNames="value"
+                onDelete="SET NULL"/>
+    </changeSet>
+
+    <changeSet id="1762336846-5" author="Deepak-G">
+        <addForeignKeyConstraint
+                baseTableName="customer_preference"
+                baseColumnNames="gym_target_region"
+                constraintName="fk_customer_preference_gym_target_region"
+                referencedTableName="gym_target_region"
+                referencedColumnNames="value"
+                onDelete="SET NULL"/>
+    </changeSet>
+
+    <changeSet id="1762336846-6" author="Deepak-G">
+        <addForeignKeyConstraint
+                baseTableName="customer_preference"
+                baseColumnNames="gym_muscle_split"
+                constraintName="fk_customer_preference_gym_muscle_split"
+                referencedTableName="gym_muscle_split"
+                referencedColumnNames="value"
+                onDelete="SET NULL"/>
+    </changeSet>
+
+    <changeSet id="1762336846-7" author="moupriya">
+        <addColumn tableName="user_medical_condition">
+            <column name="customer_preference_id" type="BIGINT">
+                <constraints nullable="true"/>
+            </column>
+        </addColumn>
+        <addForeignKeyConstraint
+                baseTableName="user_medical_condition"
+                baseColumnNames="customer_preference_id"
+                constraintName="fk_user_medical_condition_customer_preference"
+                referencedTableName="customer_preference"
+                referencedColumnNames="id"
+                onDelete="CASCADE"/>
+    </changeSet>
+    <changeSet id="1762336846-8" author="moupriya">
+        <createSequence
+                dataType="BIGINT"
+                incrementBy="1"
+                maxValue="1000000000"
+                minValue="1"
+                sequenceName="arm_dominant_sequence"
+                startValue="1" />
+
+        <createTable tableName="arm_dominant">
+            <column name="id" type="BIGINT"
+                    defaultValueSequenceNext="arm_dominant_sequence">
+                <constraints primaryKey="true"
+                             primaryKeyName="pk_arm_dominant" nullable="false" />
+            </column>
+            <column name="value" type="VARCHAR2(128)">
+                <constraints nullable="false" />
+            </column>
+            <column name="index" type="BIGINT">
+                <constraints nullable="false" />
+            </column>
+            <column name="active" type="BOOLEAN">
+                <constraints nullable="false" />
+            </column>
+        </createTable>
+
+        <addUniqueConstraint
+                columnNames="value"
+                constraintName="unique_arm_dominant_value"
+                tableName="arm_dominant" />
+    </changeSet>
+
+    <changeSet id="1762336846-9" author="moupriya">
+        <createTable tableName="arm_dominant_display_name_translation">
+            <column name="arm_dominant_id" type="BIGINT" />
+            <column name="translation_id" type="BIGINT" />
+        </createTable>
+
+        <createTable tableName="arm_dominant_description_translation">
+            <column name="arm_dominant_id" type="BIGINT" />
+            <column name="translation_id" type="BIGINT" />
+        </createTable>
+
+        <addForeignKeyConstraint
+                baseTableName="arm_dominant_display_name_translation"
+                baseColumnNames="arm_dominant_id"
+                constraintName="fk_arm_dominant_display_name_translation"
+                referencedTableName="arm_dominant"
+                referencedColumnNames="id"
+                onDelete="CASCADE" />
+
+        <addForeignKeyConstraint
+                baseTableName="arm_dominant_display_name_translation"
+                baseColumnNames="translation_id"
+                constraintName="fk_translation_arm_dominant_display_name_translation"
+                referencedTableName="translation"
+                referencedColumnNames="id"
+                onDelete="CASCADE" />
+
+        <addForeignKeyConstraint
+                baseTableName="arm_dominant_description_translation"
+                baseColumnNames="arm_dominant_id"
+                constraintName="fk_arm_dominant_description_translation"
+                referencedTableName="arm_dominant"
+                referencedColumnNames="id"
+                onDelete="CASCADE" />
+
+        <addForeignKeyConstraint
+                baseTableName="arm_dominant_description_translation"
+                baseColumnNames="translation_id"
+                constraintName="fk_translation_arm_dominant_description_translation"
+                referencedTableName="translation"
+                referencedColumnNames="id"
+                onDelete="CASCADE" />
+
+    </changeSet>
+
+    <changeSet id="1762336846-10" author="moupriya">
+        <addColumn tableName="customer_preference">
+            <column name="arm_dominant" type="VARCHAR2(128)">
+                <constraints nullable="true"/>
+            </column>
+        </addColumn>
+
+        <addForeignKeyConstraint
+                baseTableName="customer_preference"
+                baseColumnNames="arm_dominant"
+                constraintName="fk_customer_preference_arm_dominant"
+                referencedTableName="arm_dominant"
+                referencedColumnNames="value"
+                onDelete="SET NULL"/>
+    </changeSet>
+
+
+</databaseChangeLog>

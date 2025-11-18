@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+	xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+	xmlns:pro="http://www.liquibase.org/xml/ns/pro"
+	xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd
+						http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd
+						http://www.liquibase.org/xml/ns/pro http://www.liquibase.org/xml/ns/pro/liquibase-pro-latest.xsd">
+
+	<!-- Changeset for adding GYM and GYM_QUICKSTART workout types -->
+	<changeSet id="1763010984-1" author="G-Deepak">
+		<sql>
+			INSERT INTO workout_type (value, display_name, description, index)
+			VALUES
+			('GYM', 'Gym', 'Gym workouts', 4),
+			('GYM_QUICKSTART', 'Gym Quickstart', 'Quick gym workouts', 5);
+		</sql>
+	</changeSet>
+
+</databaseChangeLog>

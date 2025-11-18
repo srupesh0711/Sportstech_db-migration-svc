@@ -1,0 +1,320 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+	xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+	xmlns:pro="http://www.liquibase.org/xml/ns/pro"
+	xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd
+						http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd
+						http://www.liquibase.org/xml/ns/pro http://www.liquibase.org/xml/ns/pro/liquibase-pro-latest.xsd">
+
+
+	<!-- Changeset for creating movement_pattern table -->
+	<changeSet id="1762343737-1" author="rudra">
+		<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="movement_pattern_sequence"
+			startValue="1" />
+
+		<createTable tableName="movement_pattern">
+			<column name="id" type="BIGINT"
+				defaultValueSequenceNext="movement_pattern_sequence">
+				<constraints primaryKey="true"
+					primaryKeyName="pk_movement_pattern" nullable="false" />
+			</column>
+			<column name="value" type="VARCHAR2(128)">
+				<constraints nullable="false" />
+			</column>
+			<column name="index" type="INTEGER">
+				<constraints nullable="false" />
+			</column>
+			<column name="active" type="BOOLEAN">
+				<constraints nullable="false" />
+			</column>
+		</createTable>
+
+		<addUniqueConstraint columnNames="value"
+			constraintName="unique_movement_pattern_value"
+			tableName="movement_pattern" />
+	</changeSet>
+
+	<!-- Create translation tables for movement_pattern -->
+	<changeSet id="1762343737-2" author="rudra">
+		<createTable tableName="movement_pattern_display_name_translation">
+			<column name="movement_pattern_id" type="BIGINT" />
+			<column name="translation_id" type="BIGINT" />
+		</createTable>
+
+		<createTable tableName="movement_pattern_description_translation">
+			<column name="movement_pattern_id" type="BIGINT" />
+			<column name="translation_id" type="BIGINT" />
+		</createTable>
+
+		<addForeignKeyConstraint
+			baseTableName="movement_pattern_display_name_translation"
+			baseColumnNames="movement_pattern_id"
+			constraintName="fk_movement_pattern_display_name_translation"
+			referencedTableName="movement_pattern"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+
+		<addForeignKeyConstraint
+			baseTableName="movement_pattern_display_name_translation"
+			baseColumnNames="translation_id"
+			constraintName="fk_translation_movement_pattern_display_name_translation"
+			referencedTableName="translation"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+
+		<addForeignKeyConstraint
+			baseTableName="movement_pattern_description_translation"
+			baseColumnNames="movement_pattern_id"
+			constraintName="fk_movement_pattern_description_translation"
+			referencedTableName="movement_pattern"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+
+		<addForeignKeyConstraint
+			baseTableName="movement_pattern_description_translation"
+			baseColumnNames="translation_id"
+			constraintName="fk_translation_movement_pattern_description_translation"
+			referencedTableName="translation"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+
+	<!-- Changeset for creating training_category table -->
+	<changeSet id="1762343737-3" author="rudra">
+		<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="training_category_sequence"
+			startValue="1" />
+
+		<createTable tableName="training_category">
+			<column name="id" type="BIGINT"
+				defaultValueSequenceNext="training_category_sequence">
+				<constraints primaryKey="true"
+					primaryKeyName="pk_training_category" nullable="false" />
+			</column>
+			<column name="value" type="VARCHAR2(128)">
+				<constraints nullable="false" />
+			</column>
+			<column name="index" type="INTEGER">
+				<constraints nullable="false" />
+			</column>
+			<column name="active" type="BOOLEAN">
+				<constraints nullable="false" />
+			</column>
+		</createTable>
+
+		<addUniqueConstraint columnNames="value"
+			constraintName="unique_training_category_value"
+			tableName="training_category" />
+	</changeSet>
+
+	<!-- Create translation tables for training_category -->
+	<changeSet id="1762343737-4" author="rudra">
+		<createTable tableName="training_category_display_name_translation">
+			<column name="training_category_id" type="BIGINT" />
+			<column name="translation_id" type="BIGINT" />
+		</createTable>
+
+		<createTable tableName="training_category_description_translation">
+			<column name="training_category_id" type="BIGINT" />
+			<column name="translation_id" type="BIGINT" />
+		</createTable>
+
+		<addForeignKeyConstraint
+			baseTableName="training_category_display_name_translation"
+			baseColumnNames="training_category_id"
+			constraintName="fk_training_category_display_name_translation"
+			referencedTableName="training_category"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+
+		<addForeignKeyConstraint
+			baseTableName="training_category_display_name_translation"
+			baseColumnNames="translation_id"
+			constraintName="fk_translation_training_category_display_name_translation"
+			referencedTableName="translation"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+
+		<addForeignKeyConstraint
+			baseTableName="training_category_description_translation"
+			baseColumnNames="training_category_id"
+			constraintName="fk_training_category_description_translation"
+			referencedTableName="training_category"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+
+		<addForeignKeyConstraint
+			baseTableName="training_category_description_translation"
+			baseColumnNames="translation_id"
+			constraintName="fk_translation_training_category_description_translation"
+			referencedTableName="translation"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+
+	<!-- Changeset for creating target_region table -->
+	<changeSet id="1762343737-5" author="rudra">
+		<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="target_region_sequence"
+			startValue="1" />
+
+		<createTable tableName="target_region">
+			<column name="id" type="BIGINT"
+				defaultValueSequenceNext="target_region_sequence">
+				<constraints primaryKey="true"
+					primaryKeyName="pk_target_region" nullable="false" />
+			</column>
+			<column name="value" type="VARCHAR2(128)">
+				<constraints nullable="false" />
+			</column>
+			<column name="index" type="INTEGER">
+				<constraints nullable="false" />
+			</column>
+			<column name="active" type="BOOLEAN">
+				<constraints nullable="false" />
+			</column>
+		</createTable>
+
+		<addUniqueConstraint columnNames="value"
+			constraintName="unique_target_region_value"
+			tableName="target_region" />
+	</changeSet>
+
+	<!-- Create translation tables for target_region -->
+	<changeSet id="1762343737-6" author="rudra">
+		<createTable tableName="target_region_display_name_translation">
+			<column name="target_region_id" type="BIGINT" />
+			<column name="translation_id" type="BIGINT" />
+		</createTable>
+
+		<createTable tableName="target_region_description_translation">
+			<column name="target_region_id" type="BIGINT" />
+			<column name="translation_id" type="BIGINT" />
+		</createTable>
+
+		<addForeignKeyConstraint
+			baseTableName="target_region_display_name_translation"
+			baseColumnNames="target_region_id"
+			constraintName="fk_target_region_display_name_translation"
+			referencedTableName="target_region"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+
+		<addForeignKeyConstraint
+			baseTableName="target_region_display_name_translation"
+			baseColumnNames="translation_id"
+			constraintName="fk_translation_target_region_display_name_translation"
+			referencedTableName="translation"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+
+		<addForeignKeyConstraint
+			baseTableName="target_region_description_translation"
+			baseColumnNames="target_region_id"
+			constraintName="fk_target_region_description_translation"
+			referencedTableName="target_region"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+
+		<addForeignKeyConstraint
+			baseTableName="target_region_description_translation"
+			baseColumnNames="translation_id"
+			constraintName="fk_translation_target_region_description_translation"
+			referencedTableName="translation"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+
+	<!-- Changeset for creating muscle_group table -->
+	<changeSet id="1762343737-7" author="rudra">
+		<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="muscle_group_sequence"
+			startValue="1" />
+
+		<createTable tableName="muscle_group">
+			<column name="id" type="BIGINT"
+				defaultValueSequenceNext="muscle_group_sequence">
+				<constraints primaryKey="true"
+					primaryKeyName="pk_muscle_group" nullable="false" />
+			</column>
+			<column name="value" type="VARCHAR2(128)">
+				<constraints nullable="false" />
+			</column>
+			<column name="index" type="INTEGER">
+				<constraints nullable="false" />
+			</column>
+			<column name="active" type="BOOLEAN">
+				<constraints nullable="false" />
+			</column>
+		</createTable>
+
+		<addUniqueConstraint columnNames="value"
+			constraintName="unique_muscle_group_value"
+			tableName="muscle_group" />
+	</changeSet>
+
+	<!-- Create translation tables for muscle_group -->
+	<changeSet id="1762343737-8" author="rudra">
+		<createTable tableName="muscle_group_display_name_translation">
+			<column name="muscle_group_id" type="BIGINT" />
+			<column name="translation_id" type="BIGINT" />
+		</createTable>
+
+		<createTable tableName="muscle_group_description_translation">
+			<column name="muscle_group_id" type="BIGINT" />
+			<column name="translation_id" type="BIGINT" />
+		</createTable>
+
+		<addForeignKeyConstraint
+			baseTableName="muscle_group_display_name_translation"
+			baseColumnNames="muscle_group_id"
+			constraintName="fk_muscle_group_display_name_translation"
+			referencedTableName="muscle_group"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+
+		<addForeignKeyConstraint
+			baseTableName="muscle_group_display_name_translation"
+			baseColumnNames="translation_id"
+			constraintName="fk_translation_muscle_group_display_name_translation"
+			referencedTableName="translation"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+
+		<addForeignKeyConstraint
+			baseTableName="muscle_group_description_translation"
+			baseColumnNames="muscle_group_id"
+			constraintName="fk_muscle_group_description_translation"
+			referencedTableName="muscle_group"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+
+		<addForeignKeyConstraint
+			baseTableName="muscle_group_description_translation"
+			baseColumnNames="translation_id"
+			constraintName="fk_translation_muscle_group_description_translation"
+			referencedTableName="translation"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+
+</databaseChangeLog>
