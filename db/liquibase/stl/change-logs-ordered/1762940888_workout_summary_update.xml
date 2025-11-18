@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+
+    <changeSet id="1798304129-1" author="saurav">
+        <addColumn tableName="workout_summary">
+            <column name="total_reps" type="INT4">
+                <constraints nullable="true"/>
+            </column>
+            <column name="max_weight" type="NUMERIC(12,2)">
+                <constraints nullable="true"/>
+            </column>
+            <column name="avg_power_consumption" type="NUMERIC(12,2)">
+                <constraints nullable="true"/>
+            </column>
+        </addColumn>
+    </changeSet>
+
+    <changeSet id="1798304129-2" author="saurav">
+        <addColumn tableName="workout_summary">
+            <column name="peak_power" type="NUMERIC(12,2)">
+                <constraints nullable="true"/>
+            </column>
+        </addColumn>
+    </changeSet>
+
+</databaseChangeLog>

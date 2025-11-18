@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+	xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+	xmlns:pro="http://www.liquibase.org/xml/ns/pro"
+	xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd
+						http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd
+						http://www.liquibase.org/xml/ns/pro http://www.liquibase.org/xml/ns/pro/liquibase-pro-latest.xsd">
+
+	<changeSet id="1762424295-1" author="Deepak-G">
+		
+		<addColumn tableName="workout_history_data">
+			<column name="reps" type="INTEGER"/>
+		</addColumn>
+
+		<addColumn tableName="workout_history_data">
+			<column name="weight" type="NUMERIC(12,2)"/>
+		</addColumn>
+
+		<addColumn tableName="workout_history_data">
+			<column name="power" type="NUMERIC(12,2)"/>
+		</addColumn>
+
+		<addColumn tableName="workout_history_data">
+			<column name="muscle_group" type="VARCHAR2(64)"/>
+		</addColumn>
+
+		<addForeignKeyConstraint
+			baseTableName="workout_history_data"
+			baseColumnNames="muscle_group"
+			constraintName="fk_workout_history_data_muscle_group"
+			referencedTableName="muscle_group"
+			referencedColumnNames="value"
+			onDelete="SET NULL"
+			onUpdate="CASCADE"/>
+	</changeSet>
+
+</databaseChangeLog>

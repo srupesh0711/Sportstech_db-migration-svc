@@ -1,0 +1,447 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+	xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+	xmlns:pro="http://www.liquibase.org/xml/ns/pro"
+	xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd
+						http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd
+						http://www.liquibase.org/xml/ns/pro http://www.liquibase.org/xml/ns/pro/liquibase-pro-latest.xsd">
+
+
+	<!-- Changeset for creating gym_target_region table -->
+	<changeSet id="1762259448-1" author="rudra">
+
+		<!-- Create sequence for gym_target_region_id -->
+		<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="gym_target_region_sequence"
+			startValue="1" />
+
+		<createTable tableName="gym_target_region">
+			<column name="id" type="BIGINT"
+				defaultValueSequenceNext="gym_target_region_sequence">
+				<constraints primaryKey="true"
+					primaryKeyName="pk_gym_target_region" nullable="false" />
+			</column>
+			<column name="value" type="VARCHAR(255)">
+				<constraints nullable="false" />
+			</column>
+			<column name="index" type="INTEGER">
+				<constraints nullable="false" />
+			</column>
+			<column name="active" type="BOOLEAN">
+				<constraints nullable="false" />
+			</column>
+		</createTable>
+
+
+		<!-- Add unique constraint on 'value' field -->
+		<addUniqueConstraint columnNames="value"
+			constraintName="unique_gym_target_region_value"
+			tableName="gym_target_region" />
+	</changeSet>
+
+
+	<!-- Changeset for creating gym_muscle_split table -->
+	<changeSet id="1762259472-2" author="rudra">
+
+
+		<!-- Create sequence for gym_muscle_split_id -->
+		<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="gym_muscle_split_sequence"
+			startValue="1" />
+
+		<createTable tableName="gym_muscle_split">
+			<column name="id" type="BIGINT"
+				defaultValueSequenceNext="gym_muscle_split_sequence">
+				<constraints primaryKey="true"
+					primaryKeyName="pk_gym_muscle_split" nullable="false" />
+			</column>
+			<column name="value" type="VARCHAR(255)">
+				<constraints nullable="false" />
+			</column>
+			<column name="index" type="INTEGER">
+				<constraints nullable="false" />
+			</column>
+			<column name="active" type="BOOLEAN">
+				<constraints nullable="false" />
+			</column>
+		</createTable>
+
+
+		<!-- Add unique constraint on 'value' field -->
+		<addUniqueConstraint columnNames="value"
+			constraintName="unique_gym_muscle_split_value"
+			tableName="gym_muscle_split" />
+	</changeSet>
+
+
+	<changeSet id="1762271036" author="rudra">
+		<!-- Create table for GymTargetRegion display name translation -->
+		<createTable tableName="gym_target_region_display_name_translation">
+			<column name="gym_target_region_id" type="BIGINT" />
+			<column name="translation_id" type="BIGINT" />
+		</createTable>
+
+		<!-- Foreign key for gym_target_region_id -->
+		<addForeignKeyConstraint
+			baseTableName="gym_target_region_display_name_translation"
+			baseColumnNames="gym_target_region_id"
+			constraintName="fk_gym_target_region_display_name_translation"
+			referencedTableName="gym_target_region"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+
+		<!-- Foreign key for translation_id -->
+		<addForeignKeyConstraint
+			baseTableName="gym_target_region_display_name_translation"
+			baseColumnNames="translation_id"
+			constraintName="fk_translation_gym_target_region_display_name_translation"
+			referencedTableName="translation"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+
+	<changeSet id="1762271036-1" author="rudra">
+		<!-- Create table for GymTargetRegion description translation -->
+		<createTable tableName="gym_target_region_description_translation">
+			<column name="gym_target_region_id" type="BIGINT" />
+			<column name="translation_id" type="BIGINT" />
+		</createTable>
+
+		<!-- Foreign key for gym_target_region_id -->
+		<addForeignKeyConstraint
+			baseTableName="gym_target_region_description_translation"
+			baseColumnNames="gym_target_region_id"
+			constraintName="fk_gym_target_region_description_translation"
+			referencedTableName="gym_target_region"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+
+		<!-- Foreign key for translation_id -->
+		<addForeignKeyConstraint
+			baseTableName="gym_target_region_description_translation"
+			baseColumnNames="translation_id"
+			constraintName="fk_translation_gym_target_region_description_translation"
+			referencedTableName="translation"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+
+	<changeSet id="1762271036-2" author="rudra">
+		<!-- Create table for GymMuscleSplit display name translation -->
+		<createTable tableName="gym_muscle_split_display_name_translation">
+			<column name="gym_muscle_split_id" type="BIGINT" />
+			<column name="translation_id" type="BIGINT" />
+		</createTable>
+
+		<!-- Foreign key for gym_muscle_split_id -->
+		<addForeignKeyConstraint
+			baseTableName="gym_muscle_split_display_name_translation"
+			baseColumnNames="gym_muscle_split_id"
+			constraintName="fk_gym_muscle_split_display_name_translation"
+			referencedTableName="gym_muscle_split"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+
+		<!-- Foreign key for translation_id -->
+		<addForeignKeyConstraint
+			baseTableName="gym_muscle_split_display_name_translation"
+			baseColumnNames="translation_id"
+			constraintName="fk_translation_gym_muscle_split_display_name_translation"
+			referencedTableName="translation"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+
+	<changeSet id="1762271036-3" author="rudra">
+		<!-- Create table for GymMuscleSplit description translation -->
+		<createTable tableName="gym_muscle_split_description_translation">
+			<column name="gym_muscle_split_id" type="BIGINT" />
+			<column name="translation_id" type="BIGINT" />
+		</createTable>
+
+		<!-- Foreign key for gym_muscle_split_id -->
+		<addForeignKeyConstraint
+			baseTableName="gym_muscle_split_description_translation"
+			baseColumnNames="gym_muscle_split_id"
+			constraintName="fk_gym_muscle_split_description_translation"
+			referencedTableName="gym_muscle_split"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+
+		<!-- Foreign key for translation_id -->
+		<addForeignKeyConstraint
+			baseTableName="gym_muscle_split_description_translation"
+			baseColumnNames="translation_id"
+			constraintName="fk_translation_gym_muscle_split_description_translation"
+			referencedTableName="translation"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+	<!-- Changeset for creating gym_fitness_goal table -->
+	<changeSet id="1762332961-1" author="rudra">
+
+
+		<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="gym_fitness_goal_sequence"
+			startValue="1" />
+
+		<createTable tableName="gym_fitness_goal">
+			<column name="id" type="BIGINT"
+				defaultValueSequenceNext="gym_fitness_goal_sequence">
+				<constraints primaryKey="true"
+					primaryKeyName="pk_gym_fitness_goal" nullable="false" />
+			</column>
+			<column name="value" type="VARCHAR2(128)">
+				<constraints nullable="false" />
+			</column>
+			<column name="index" type="INTEGER">
+				<constraints nullable="false" />
+			</column>
+			<column name="active" type="BOOLEAN">
+				<constraints nullable="false" />
+			</column>
+		</createTable>
+
+
+		<addUniqueConstraint columnNames="value"
+			constraintName="unique_gym_fitness_goal_value"
+			tableName="gym_fitness_goal" />
+	</changeSet>
+
+
+	<changeSet id="1762332961-2" author="rudra">
+		<createTable tableName="gym_fitness_goal_display_name_translation">
+			<column name="gym_fitness_goal_id" type="BIGINT" />
+			<column name="translation_id" type="BIGINT" />
+		</createTable>
+
+		<createTable tableName="gym_fitness_goal_description_translation">
+			<column name="gym_fitness_goal_id" type="BIGINT" />
+			<column name="translation_id" type="BIGINT" />
+		</createTable>
+
+
+		<addForeignKeyConstraint
+			baseTableName="gym_fitness_goal_display_name_translation"
+			baseColumnNames="gym_fitness_goal_id"
+			constraintName="fk_gym_fitness_goal_display_name_translation"
+			referencedTableName="gym_fitness_goal"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+
+
+		<addForeignKeyConstraint
+			baseTableName="gym_fitness_goal_display_name_translation"
+			baseColumnNames="translation_id"
+			constraintName="fk_translation_gym_fitness_goal_display_name_translation"
+			referencedTableName="translation"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+
+
+		<addForeignKeyConstraint
+			baseTableName="gym_fitness_goal_description_translation"
+			baseColumnNames="gym_fitness_goal_id"
+			constraintName="fk_gym_fitness_goal_description_translation"
+			referencedTableName="gym_fitness_goal"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+
+
+		<addForeignKeyConstraint
+			baseTableName="gym_fitness_goal_description_translation"
+			baseColumnNames="translation_id"
+			constraintName="fk_translation_gym_fitness_goal_description_translation"
+			referencedTableName="translation"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+
+
+	<!-- Changeset for creating gym_experience_level table -->
+	<changeSet id="1762332961-3" author="rudra">
+
+
+		<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="gym_experience_level_sequence"
+			startValue="1" />
+
+		<createTable tableName="gym_experience_level">
+			<column name="id" type="BIGINT"
+				defaultValueSequenceNext="gym_experience_level_sequence">
+				<constraints primaryKey="true"
+					primaryKeyName="pk_gym_experience_level" nullable="false" />
+			</column>
+			<column name="value" type="VARCHAR2(128)">
+				<constraints nullable="false" />
+			</column>
+			<column name="index" type="INTEGER">
+				<constraints nullable="false" />
+			</column>
+			<column name="active" type="BOOLEAN">
+				<constraints nullable="false" />
+			</column>
+		</createTable>
+
+
+		<addUniqueConstraint columnNames="value"
+			constraintName="unique_gym_experience_level_value"
+			tableName="gym_experience_level" />
+	</changeSet>
+
+
+	<!-- Create translation tables for gym_experience_level -->
+	<changeSet id="1762332961-4" author="rudra">
+		<createTable tableName="gym_experience_level_display_name_translation">
+			<column name="gym_experience_level_id" type="BIGINT" />
+			<column name="translation_id" type="BIGINT" />
+		</createTable>
+
+		<createTable tableName="gym_experience_level_description_translation">
+			<column name="gym_experience_level_id" type="BIGINT" />
+			<column name="translation_id" type="BIGINT" />
+		</createTable>
+
+
+		<addForeignKeyConstraint
+			baseTableName="gym_experience_level_display_name_translation"
+			baseColumnNames="gym_experience_level_id"
+			constraintName="fk_gym_experience_level_display_name_translation"
+			referencedTableName="gym_experience_level"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+
+
+		<addForeignKeyConstraint
+			baseTableName="gym_experience_level_display_name_translation"
+			baseColumnNames="translation_id"
+			constraintName="fk_translation_gym_experience_level_display_name_translation"
+			referencedTableName="translation"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+
+
+		<addForeignKeyConstraint
+			baseTableName="gym_experience_level_description_translation"
+			baseColumnNames="gym_experience_level_id"
+			constraintName="fk_gym_experience_level_description_translation"
+			referencedTableName="gym_experience_level"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+
+
+		<addForeignKeyConstraint
+			baseTableName="gym_experience_level_description_translation"
+			baseColumnNames="translation_id"
+			constraintName="fk_translation_gym_experience_level_description_translation"
+			referencedTableName="translation"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+
+
+	<!-- Changeset for creating workout_time table -->
+	<changeSet id="1762332961-5" author="rudra">
+
+
+		<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="workout_time_sequence"
+			startValue="1" />
+
+		<createTable tableName="workout_time">
+			<column name="id" type="BIGINT"
+				defaultValueSequenceNext="workout_time_sequence">
+				<constraints primaryKey="true"
+					primaryKeyName="pk_workout_time" nullable="false" />
+			</column>
+			<column name="value" type="VARCHAR2(128)">
+				<constraints nullable="false" />
+			</column>
+			<column name="index" type="INTEGER">
+				<constraints nullable="false" />
+			</column>
+			<column name="active" type="BOOLEAN">
+				<constraints nullable="false" />
+			</column>
+		</createTable>
+
+
+		<addUniqueConstraint columnNames="value"
+			constraintName="unique_workout_time_value"
+			tableName="workout_time" />
+	</changeSet>
+
+
+	<!-- Create translation tables for workout_time -->
+	<changeSet id="1762332961-6" author="rudra">
+		<createTable tableName="workout_time_display_name_translation">
+			<column name="workout_time_id" type="BIGINT" />
+			<column name="translation_id" type="BIGINT" />
+		</createTable>
+
+		<createTable tableName="workout_time_description_translation">
+			<column name="workout_time_id" type="BIGINT" />
+			<column name="translation_id" type="BIGINT" />
+		</createTable>
+
+
+		<addForeignKeyConstraint
+			baseTableName="workout_time_display_name_translation"
+			baseColumnNames="workout_time_id"
+			constraintName="fk_workout_time_display_name_translation"
+			referencedTableName="workout_time"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+
+
+		<addForeignKeyConstraint
+			baseTableName="workout_time_display_name_translation"
+			baseColumnNames="translation_id"
+			constraintName="fk_translation_workout_time_display_name_translation"
+			referencedTableName="translation"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+
+
+		<addForeignKeyConstraint
+			baseTableName="workout_time_description_translation"
+			baseColumnNames="workout_time_id"
+			constraintName="fk_workout_time_description_translation"
+			referencedTableName="workout_time"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+
+
+		<addForeignKeyConstraint
+			baseTableName="workout_time_description_translation"
+			baseColumnNames="translation_id"
+			constraintName="fk_translation_workout_time_description_translation"
+			referencedTableName="translation"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+
+
+</databaseChangeLog>					
