@@ -1,0 +1,27 @@
+<databaseChangeLog
+	xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+	xmlns:pro="http://www.liquibase.org/xml/ns/pro"
+	xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd
+						http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd
+						http://www.liquibase.org/xml/ns/pro http://www.liquibase.org/xml/ns/pro/liquibase-pro-latest.xsd">
+						
+	<changeSet author="abhishekshaw" id="1762852707-1">
+		<sqlFile
+			path="../sql/os/country_migration.sql"
+			relativeToChangelogFile="true" splitStatements="false"/>
+	</changeSet>
+	<changeSet author="abhishekshaw" id="1762852707-2">
+		<sqlFile
+			path="../sql/os/database_indexes_optimization.sql"
+			relativeToChangelogFile="true" splitStatements="false"/>
+	</changeSet>
+	<changeSet author="abhishekshaw" id="1762852707-3">
+		<sqlFile
+			path="../sql/os/migration_ui_component_support.sql"
+			relativeToChangelogFile="true" splitStatements="false"/>
+	</changeSet>
+
+
+    </databaseChangeLog>
