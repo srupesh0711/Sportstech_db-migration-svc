@@ -69,4 +69,10 @@
 		    oldColumnName="ip_address"
 		    tableName="web3_news_letter"/>
     </changeSet>
+    
+    <changeSet id="1763448368-1" author="achri">
+	   <sqlFile
+			path="../sql/web3-newsletter-verification-email-de.sql"
+			relativeToChangelogFile="true" splitStatements="false" />
+   </changeSet>
 </databaseChangeLog>
