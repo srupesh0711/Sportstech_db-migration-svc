@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+	xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+	xmlns:pro="http://www.liquibase.org/xml/ns/pro"
+	xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd
+						http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd
+						http://www.liquibase.org/xml/ns/pro http://www.liquibase.org/xml/ns/pro/liquibase-pro-latest.xsd">
+						
+	<changeSet id="1763575199-1" author="sanmitha">
+		<sql>
+			CREATE INDEX idx_users_account_id ON users (account_id);
+			CREATE INDEX idx_users_user_persona_id ON users (user_persona_id);
+			CREATE INDEX idx_account_parent_id ON account (parent_id);
+			CREATE INDEX idx_customer_pref_id ON customer (customer_preference_id);
+			CREATE INDEX idx_medical_customer_pref_id ON user_medical_condition (customer_preference_id); 
+			CREATE INDEX idx_medical_user_id ON user_medical_condition (user_id);
+			CREATE INDEX idx_pref_custom_device ON user_preference (selected_custom_device_id);
+			CREATE INDEX idx_pref_equip_subcat ON user_preference (selected_equipment_subcategory_id);
+			CREATE INDEX idx_custom_device_cat_id ON custom_device (equipment_category_id);
+		</sql>
+	</changeSet>
+
+
+</databaseChangeLog>
