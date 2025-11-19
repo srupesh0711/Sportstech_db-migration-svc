@@ -21,6 +21,14 @@
 			CREATE INDEX idx_custom_device_cat_id ON custom_device (equipment_category_id);
 		</sql>
 	</changeSet>
-
+	
+	<changeSet id="1763575199-2" author="sanmitha">
+	<sql>
+		CREATE INDEX idx_functional_date_time ON minutely_summarised_health_file_data (user_id, DATE_TRUNC('hour', local_date_time));
+		CREATE INDEX idx_week_day ON training_programme_schedule_day (week_id, day);
+		CREATE INDEX idx_w1_equipment_sub ON workout_history (equipment_subcategory_id);
+		CREATE INDEX idx_w1_rating ON workout_history (workout_rating_id);
+	</sql>
+	</changeSet>
 
 </databaseChangeLog>
