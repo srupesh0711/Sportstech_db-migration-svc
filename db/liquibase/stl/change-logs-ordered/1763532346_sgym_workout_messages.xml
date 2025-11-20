@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd
+                  ">
+    <changeSet id="1763532462-1" author="moupriya">
+        <insert tableName="system_messages">
+            <column name="code" value="WORKOUT_MAX_WEIGHT_RECORD"/>
+            <column name="scope" value="workout"/>
+            <column name="body" value="Awesome!🎉You've hit a new max capacity record"/>
+            <column name="language" value="en"/>
+        </insert>
+        <insert tableName="system_messages">
+            <column name="code" value="WORKOUT_MAX_WEIGHT_RECORD"/>
+            <column name="scope" value="workout"/>
+            <column name="body" value="Super!🎉 Ihr habt einen neuen Kapazitätsrekord erreicht!"/>
+            <column name="language" value="de"/>
+        </insert>
+        <insert tableName="system_messages">
+            <column name="code" value="WORKOUT_MAX_WEIGHT_RECORD"/>
+            <column name="scope" value="workout"/>
+            <column name="body" value="Génial ! 🎉Vous avez atteint un nouveau record de capacité maximale !"/>
+            <column name="language" value="fr"/>
+        </insert>
+        <insert tableName="system_messages">
+            <column name="code" value="WORKOUT_LESS_THAN_MAX_WEIGHT_RECORD"/>
+            <column name="scope" value="workout"/>
+            <column name="body" value="Didn't top your best this round, but next session's yours!"/>
+            <column name="language" value="en"/>
+        </insert>
+        <insert tableName="system_messages">
+            <column name="code" value="WORKOUT_LESS_THAN_MAX_WEIGHT_RECORD"/>
+            <column name="scope" value="workout"/>
+            <column name="body" value="In dieser Runde hast du deine Bestleistung nicht übertroffen, aber die nächste Session gehört dir!"/>
+            <column name="language" value="de"/>
+        </insert>
+        <insert tableName="system_messages">
+            <column name="code" value="WORKOUT_LESS_THAN_MAX_WEIGHT_RECORD"/>
+            <column name="scope" value="workout"/>
+            <column name="body" value="Tu n'as pas fait mieux cette fois-ci, mais la prochaine session est à toi !"/>
+            <column name="language" value="fr"/>
+        </insert>
+    </changeSet>
+
+    <changeSet id="1763532462-2" author="moupriya">
+        <!-- Create Sequence-->
+        <createSequence dataType="BIGINT"
+                        incrementBy="1"
+                        maxValue="1000000000"
+                        minValue="1"
+                        sequenceName="customer_max_weight_record_id_seq"
+                        startValue="1"/>
+
+        <!-- Create Table-->
+        <createTable tableName="customer_max_weight_record">
+            <column name="id" type="BIGINT"
+                    defaultValueSequenceNext="customer_max_weight_record_id_seq">
+                <constraints nullable="false" primaryKey="true"
+                             primaryKeyName="pk_customer_max_weight_record_id"/>
+            </column>
+            <!-- Entity Audit -->
+            <column name="created_by" type="VARCHAR2(128)"/>
+            <column name="created_date" type="TIMESTAMP"/>
+            <column name="last_modified_by" type="VARCHAR2(128)"/>
+            <column name="last_modified_date" type="TIMESTAMP"/>
+            <column name="version" type="INTEGER"/>
+            <!-- Entity Properties -->
+            <column name="workout_history_id" type="BIGINT"/>
+            <column name="user_id" type="BIGINT"/>
+            <column name="max_weight" type="NUMERIC(12,2)"/>
+        </createTable>
+
+        <!-- Foreign Key to Table workout_history-->
+        <addForeignKeyConstraint baseTableName="customer_max_weight_record"
+                                 baseColumnNames="workout_history_id"
+                                 constraintName="fk-customer_max_weight_record-workout_history"
+                                 referencedTableName="workout_history"
+                                 referencedColumnNames="id"
+                                 onDelete="CASCADE"/>
+        <!-- Foreign Key to Table workout_history-->
+        <addForeignKeyConstraint baseTableName="customer_max_weight_record"
+                                 baseColumnNames="user_id"
+                                 constraintName="fk-customer_max_weight_record-user_id"
+                                 referencedTableName="users"
+                                 referencedColumnNames="id"
+                                 onDelete="CASCADE"/>
+    </changeSet>
+
+</databaseChangeLog>
