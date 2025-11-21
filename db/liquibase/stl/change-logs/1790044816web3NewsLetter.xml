@@ -81,4 +81,10 @@
 			path="../sql/web3-verification-email-and-system-message-update.sql"
 			relativeToChangelogFile="true" splitStatements="false" />
    </changeSet>
+   
+    <changeSet id="1763714093-2" author="achri">
+	   <sqlFile
+			path="../sql/web3-email-update-1.sql"
+			relativeToChangelogFile="true" splitStatements="false" />
+   </changeSet>
 </databaseChangeLog>
