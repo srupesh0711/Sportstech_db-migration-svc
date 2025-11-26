@@ -7,5 +7,61 @@
 	xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd
 						http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd
 						http://www.liquibase.org/xml/ns/pro http://www.liquibase.org/xml/ns/pro/liquibase-pro-latest.xsd">
+						
+						
+						
+	<changeSet id="1764147754-1" author="bhaktilata">
+        <createSequence
+                dataType="BIGINT"
+                incrementBy="1"
+                maxValue="1000000000"
+                minValue="1"
+                sequenceName="create_move_workout_config_sequence"
+                startValue="1"/>
+    </changeSet>
+
+    <changeSet id="1764147754-2" author="bhaktilata">
+        <createTable tableName="move_workout_config">
+            <column name="id" type="BIGINT"
+                    defaultValueSequenceNext="create_move_workout_config_sequence">
+                <constraints nullable="false" primaryKey="true"
+                             primaryKeyName="pk_move_workout_config_id"/>
+            </column>
+            
+            <column name="main_workout_duration_min" type="BIGINT"/>
+            <column name="warm_up_duration_min" type="BIGINT"/>
+            <column name="cool_down_duration_min" type="BIGINT"/>
+            <column name="total_duration_min" type="BIGINT"/>
+        </createTable>
+    </changeSet>
+    
+    <changeSet id="1764147754-3" author="bhaktilata">
+
+        <addColumn tableName="workout_history">
+            <column name="move_workout_config_id" type="BIGINT"/>
+        </addColumn>
+
+        <addForeignKeyConstraint baseTableName="workout_history"
+            baseColumnNames="move_workout_config_id"
+            constraintName="fk_workout_history_move_workout_config"
+            referencedTableName="move_workout_config"
+            referencedColumnNames="id"
+            onDelete="CASCADE" />
+    </changeSet>
+    
+    <changeSet id="1764147754-4" author="bhaktilata">
+
+        <addColumn tableName="training_programme_schedule_time_slot">
+            <column name="move_workout_config_id" type="BIGINT"/>
+        </addColumn>
+
+        <addForeignKeyConstraint baseTableName="training_programme_schedule_time_slot"
+            baseColumnNames="move_workout_config_id"
+            constraintName="fk_training_programme_schedule_time_slot_move_workout_config"
+            referencedTableName="move_workout_config"
+            referencedColumnNames="id"
+            onDelete="CASCADE" />
+    </changeSet>
+
 
 </databaseChangeLog>
