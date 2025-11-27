@@ -63,5 +63,49 @@
             onDelete="CASCADE" />
     </changeSet>
 
+    <changeSet id="1764137729-1" author="deekshitha">
+		
+        <createSequence 
+            sequenceName="create_move_customer_disclaimer_seq"
+            startValue="1"
+            incrementBy="1"
+            minValue="1"
+            maxValue="1000000000"
+            dataType="BIGINT"/>
+            
+            <createTable tableName="move_customer_disclaimer">
+	            <column name="id" type="BIGINT"
+	                    defaultValueSequenceNext="create_move_customer_disclaimer_seq">
+	                <constraints nullable="false" primaryKey="true"
+	                             primaryKeyName="pk_move_customer_disclaimer_id"/>
+	            </column>
+	            <column name="customer_id" type="BIGINT">
+	            <constraints nullable="false" />
+	            </column>
+	            <column name="agreed" type="BOOLEAN" defaultValueBoolean="false">
+	            <constraints nullable="false"/>
+	            </column>
+           </createTable>
+         
+         <addForeignKeyConstraint
+            baseTableName="move_customer_disclaimer"
+            baseColumnNames="customer_id"
+            constraintName="fk_move_customer_disclaimer_customer"
+            referencedTableName="customer"
+            referencedColumnNames="id"
+            onDelete="CASCADE"/>
+        </changeSet>
+        
+        
+        <changeSet id="1764137729-2" author="deekshitha">
+		   <addColumn tableName="move_customer_disclaimer">
+		        <column name="created_by" type="VARCHAR2(128)"/>
+		        <column name="created_date" type="TIMESTAMP"/>
+		        <column name="last_modified_by" type="VARCHAR2(128)"/>
+		        <column name="last_modified_date" type="TIMESTAMP"/>
+		        <column name="version" type="INTEGER" defaultValue="0"/>
+		    </addColumn>
+
+		</changeSet>
 
 </databaseChangeLog>
