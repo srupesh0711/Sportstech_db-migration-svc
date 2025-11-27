@@ -87,4 +87,16 @@
 			path="../sql/web3-email-update-1.sql"
 			relativeToChangelogFile="true" splitStatements="false" />
    </changeSet>
+   
+    <changeSet id="1763714093-3" author="achri">
+	   <sqlFile
+			path="../sql/web3-email-update-icon.sql"
+			relativeToChangelogFile="true" splitStatements="false" />
+   </changeSet>
+   
+    <changeSet id="1763714093-4" author="achri">
+        <addColumn tableName="web3_news_letter">
+            <column name="ip_address" type="VARCHAR2(128)"/>
+        </addColumn>
+    </changeSet>
 </databaseChangeLog>
