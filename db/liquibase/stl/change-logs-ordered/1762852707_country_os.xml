@@ -22,6 +22,16 @@
 			path="../sql/os/migration_ui_component_support.sql"
 			relativeToChangelogFile="true" splitStatements="false"/>
 	</changeSet>
+	<changeSet author="abhishekshaw" id="1762852707-5">
+		<sqlFile
+			path="../sql/os/awin_changes.sql"
+			relativeToChangelogFile="true" splitStatements="false"/>
+	</changeSet>
+	<changeSet author="abhishekshaw" id="1762852707-6">
+		<sqlFile
+			path="../sql/os/add_invoice_id_to_payment_sessions.sql"
+			relativeToChangelogFile="true" splitStatements="false"/>
+	</changeSet>
 
 
     </databaseChangeLog>
