@@ -19,4 +19,10 @@
         <sqlFile path="../sql/online-shop/salesChannel.sql" relativeToChangelogFile="true" splitStatements="false"/>
     </changeSet>  
 
+	<changeSet id="1764816404-3" author="banchan">
+		<sql>
+			UPDATE client_enum SET index = 16 WHERE value = 'ONLINE_SHOP_AT';
+		</sql>
+    </changeSet>  
+
 </databaseChangeLog>
