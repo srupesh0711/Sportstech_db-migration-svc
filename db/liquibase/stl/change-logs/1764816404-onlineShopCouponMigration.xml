@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+        xmlns:pro="http://www.liquibase.org/xml/ns/pro"
+        xsi:schemaLocation="
+            http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd
+            http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd
+            http://www.liquibase.org/xml/ns/pro http://www.liquibase.org/xml/ns/pro/liquibase-pro-latest.xsd">
+ 
+	<changeSet id="1764816404-1" author="banchan">
+		<addColumn tableName="os_discount_coupon_batch">
+			<column name="legacy_id" type="VARCHAR"/>
+		</addColumn>
+	</changeSet> 
+
+	<changeSet id="1764816404-2" author="banchan">
+        <sqlFile path="../sql/online-shop/salesChannel.sql" relativeToChangelogFile="true" splitStatements="false"/>
+    </changeSet>  
+
+</databaseChangeLog>
