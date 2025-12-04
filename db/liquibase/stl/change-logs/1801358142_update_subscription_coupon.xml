@@ -14,5 +14,14 @@
             <column name="category" type="VARCHAR(50)"/>
         </addColumn>
     </changeSet>
+    
+    <changeSet author="asutosh" id="1764833064-1">
+		<sql>
+			INSERT INTO system_messages (code,scope,body,language)
+			VALUES
+			('COUPON_CODE_DEACTIVATED','subscription_coupon','Coupon code is deactivated','en'),
+			('COUPON_CODE_DEACTIVATED','subscription_coupon','Der Gutscheincode ist deaktiviert.','de');
+		</sql>
+	</changeSet>
 
 </databaseChangeLog>
