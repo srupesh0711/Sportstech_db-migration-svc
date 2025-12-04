@@ -122,7 +122,10 @@
          relativeToChangelogFile="true"/>     
 
      <include file="change-logs/1762260927_sGymProOnboardingPageInfo.xml" 
-          relativeToChangelogFile="true"/>     
+          relativeToChangelogFile="true"/>      
+
+     <include file="change-logs/1764816404-onlineShopCouponMigration.xml" 
+          relativeToChangelogFile="true"/>
 
     <includeAll path="change-logs-ordered/" relativeToChangelogFile="true"/>
 
