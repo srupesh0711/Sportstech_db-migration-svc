@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+        xmlns:pro="http://www.liquibase.org/xml/ns/pro"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd
+						http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd
+						http://www.liquibase.org/xml/ns/pro http://www.liquibase.org/xml/ns/pro/liquibase-pro-latest.xsd">
+
+    <changeSet id="1733646000-1" author="deepakg">
+        <sql>
+            -- Set empty strings to NULL
+            UPDATE user_onboarding_info
+            SET platform = NULL
+            WHERE platform = '' OR TRIM(platform) = '';
+        </sql>
+    </changeSet>
+
+    <changeSet id="1733646000-2" author="deepakg">
+        <sql>
+            UPDATE user_onboarding_info
+            SET platform = UPPER(platform)
+            WHERE platform IS NOT NULL
+            AND platform != UPPER(platform);
+        </sql>
+    </changeSet>
+
+    <changeSet id="1733646000-3" author="deepakg">
+        <sqlFile
+                path="../sql/client_enum_platform_values.sql"
+                relativeToChangelogFile="true"
+                splitStatements="false"/>
+    </changeSet>
+
+    <changeSet id="1733646000-4" author="deepakg">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <uniqueConstraintExists tableName="client_enum" columnNames="value"/>
+            </not>
+        </preConditions>
+        <addUniqueConstraint
+                tableName="client_enum"
+                columnNames="value"
+                constraintName="unique_client_enum_value"/>
+    </changeSet>
+
+    <changeSet id="1733646000-5" author="deepakg">
+        <addForeignKeyConstraint
+                baseTableName="user_onboarding_info"
+                baseColumnNames="platform"
+                constraintName="fk_user_onboarding_info_platform"
+                referencedTableName="client_enum"
+                referencedColumnNames="value"
+                onDelete="SET NULL" />
+    </changeSet>
+
+</databaseChangeLog>
