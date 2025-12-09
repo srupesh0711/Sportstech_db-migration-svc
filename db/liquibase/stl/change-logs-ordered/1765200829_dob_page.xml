@@ -14,5 +14,28 @@
         </addColumn>
     </changeSet>
 
+    <changeSet id="1765207327-1" author="moupriya">
+        <addColumn tableName="customer">
+            <column name="customer_page_info_id" type="BIGINT">
+                <constraints nullable="true"/>
+            </column>
+        </addColumn>
+        <addForeignKeyConstraint
+                baseTableName="customer"
+                baseColumnNames="customer_page_info_id"
+                constraintName="fk_customer_customer_page_info"
+                referencedTableName="customer_page_info"
+                referencedColumnNames="id"
+                onDelete="SET NULL"/>
+    </changeSet>
+    <changeSet id="1765207327-2" author="moupriya">
+        <dropNotNullConstraint
+                tableName="customer_page_info"
+                columnName="user_id"
+                columnDataType="BIGINT"/>
+    </changeSet>
+
+
+
 
 </databaseChangeLog>
