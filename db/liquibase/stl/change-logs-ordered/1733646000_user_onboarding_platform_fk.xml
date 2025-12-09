@@ -32,6 +32,12 @@
                 relativeToChangelogFile="true"
                 splitStatements="false"/>
     </changeSet>
+    <changeSet id="1765275473-1" author="moupriya">
+        <sqlFile
+                path="../sql/client_enum_aqualite.sql"
+                relativeToChangelogFile="true"
+                splitStatements="false"/>
+    </changeSet>
 
     <changeSet id="1733646000-4" author="deepakg">
         <preConditions onFail="MARK_RAN">
