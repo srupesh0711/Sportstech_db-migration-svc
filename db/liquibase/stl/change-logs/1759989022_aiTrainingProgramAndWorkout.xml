@@ -40,5 +40,32 @@
         </createTable>
 
     </changeSet>
+    
+    <changeSet id="1765360764-1" author="asutosh">
+        <dropView ifExists="true"
+                  schemaName="public"
+                  viewName="training_programme_view"/>
+        <createView viewName="training_programme_view">
+            SELECT
+                tpd.id,
+                tp.published,
+                tp.level,
+                tp.created_by,
+                tp.created_date,
+                tp.last_modified_by,
+                tp.last_modified_date,
+                tp.version,
+                tpd.status,
+                tpd.user_id,
+                tp.language,
+                tp.id AS programme_id,
+                tp.discontinued,
+                tp.replacement_id,
+                tp.type
+            FROM user_training_programme_data tpd
+            JOIN training_programme tp 
+                ON tpd.programme_id = tp.id;
+        </createView>
+    </changeSet>
 
 </databaseChangeLog>

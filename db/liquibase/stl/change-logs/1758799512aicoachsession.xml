@@ -318,5 +318,100 @@
             WHERE m.id IS NOT NULL;
         </createView>
     </changeSet>
+    
+     <changeSet id="1764751217-1" author="asutosh">         
+        <addColumn tableName="ai_coach_session_message">
+            <column name="language" type="VARCHAR(30)"/>
+            <column name="reaction" type="VARCHAR(50)"/>
+        </addColumn>
+
+    </changeSet>
+    
+    <changeSet id="1765280276-2" author="asutosh">
+        <createTable tableName="ai_coach_session_message_reaction">
+            <column name="id" type="BIGINT" autoIncrement="true">
+                <constraints primaryKey="true"
+                             primaryKeyName="pk_ai_coach_message_reaction_id"
+                             nullable="false"/>
+            </column>
+            <column name="message_id" type="BIGINT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="reaction" type="VARCHAR(50)"/>
+            <column name="created_by" type="VARCHAR(128)"/>
+            <column name="created_date" type="TIMESTAMP"/>
+            <column name="last_modified_by" type="VARCHAR(128)"/>
+            <column name="last_modified_date" type="TIMESTAMP"/>
+            <column name="version" type="INTEGER"/>
+        </createTable>
+
+        <addForeignKeyConstraint
+            baseTableName="ai_coach_session_message_reaction"
+            baseColumnNames="message_id"
+            constraintName="fk_ai_coach_session_message_id"
+            referencedTableName="ai_coach_session_message"
+            referencedColumnNames="id"
+            onDelete="CASCADE"/>
+    </changeSet>
+    
+    <changeSet id="1765280276-3" author="asutosh">
+    	<dropTable tableName="ai_coach_session_message_reaction"/>
+	</changeSet>
+	
+	<changeSet id="1765280276-4" author="asutosh">
+        <createTable tableName="ai_coach_session_message_reaction">
+            <column name="id" type="BIGINT" autoIncrement="true">
+                <constraints primaryKey="true"
+                             primaryKeyName="pk_ai_coach_session_message_reaction_id"
+                             nullable="false"/>
+            </column>
+            <column name="message_id" type="BIGINT"/>
+            <column name="reaction" type="VARCHAR(50)"/>
+            <column name="status" type="VARCHAR(32)"/>
+            <column name="created_by" type="VARCHAR(128)"/>
+            <column name="created_date" type="TIMESTAMP"/>
+            <column name="last_modified_by" type="VARCHAR(128)"/>
+            <column name="last_modified_date" type="TIMESTAMP"/>
+            <column name="version" type="INTEGER"/>
+        </createTable>
+
+        <addForeignKeyConstraint
+            baseTableName="ai_coach_session_message_reaction"
+            baseColumnNames="message_id"
+            constraintName="fk_ai_coach_session_message_id"
+            referencedTableName="ai_coach_session_message"
+            referencedColumnNames="id"
+            onDelete="CASCADE"/>
+    </changeSet>
+    
+    <changeSet id="1765280276-5" author="asutosh">
+        <dropColumn tableName="ai_coach_session_message"
+                    columnName="reaction"/>
+    </changeSet>
+    
+    <changeSet id="1765280276-6" author="asutosh">
+        <dropView ifExists="true"
+                  schemaName="public"
+                  viewName="ai_coach_session_message_view"/>
+        <createView viewName="ai_coach_session_message_view">
+            SELECT
+                m.id AS message_id,
+                s.user_id,
+                s.id AS session_id,
+                s.session_uuid,
+                m.role,
+                m.type,
+                m.content,
+                m.recommendations,
+                m.created_date,
+                smr.reaction
+            FROM ai_coach_session_message m
+            JOIN ai_coach_session s 
+                ON m.session_id = s.id
+            LEFT JOIN ai_coach_session_message_reaction smr
+                ON m.id = smr.message_id AND smr.status = 'ACTIVE'
+            WHERE m.id IS NOT NULL;
+        </createView>
+    </changeSet>
 
 </databaseChangeLog>
