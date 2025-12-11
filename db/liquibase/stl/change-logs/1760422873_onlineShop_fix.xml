@@ -16,7 +16,24 @@
                         </changeSet>                        
 						<changeSet id="1760422873-3" author="abhishek">
                         <sqlFile path="../sql/online-shop/password-field.sql" relativeToChangelogFile="true" splitStatements="false"/>
-                        </changeSet>                        
+                        </changeSet>   
+                                               
+						<changeSet id="1760422873-4" author="banchan">
+                        <sqlFile path="../sql/online-shop/index.sql" relativeToChangelogFile="true" splitStatements="false"/>
+                        </changeSet>  
+                                               
+						<changeSet id="1760422873-5" author="banchan">
+							<sql>
+								CREATE UNIQUE INDEX IF NOT EXISTS unique_sku_plenty_variation_id ON os_sku (plenty_variation_id);
+
+								ALTER TABLE os_cart_items
+								ADD CONSTRAINT fk_cart_item_sku
+								FOREIGN KEY (plenty_variation_id)
+								REFERENCES os_sku (plenty_variation_id) -- This column must be PK or UNIQUE in os_sku
+								ON UPDATE CASCADE
+								ON DELETE SET NULL;
+							</sql>
+                        </changeSet>               
 
                         </databaseChangeLog>
 
