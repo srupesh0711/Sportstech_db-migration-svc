@@ -125,6 +125,9 @@
           relativeToChangelogFile="true"/>      
 
      <include file="change-logs/1764816404-onlineShopCouponMigration.xml" 
+          relativeToChangelogFile="true"/>   
+
+     <include file="change-logs/1765535024-cms-views.xml" 
           relativeToChangelogFile="true"/>
 
     <includeAll path="change-logs-ordered/" relativeToChangelogFile="true"/>
