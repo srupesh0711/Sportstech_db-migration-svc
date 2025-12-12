@@ -32,6 +32,16 @@
 			path="../sql/os/add_invoice_id_to_payment_sessions.sql"
 			relativeToChangelogFile="true" splitStatements="false"/>
 	</changeSet>
+	<changeSet author="abhishekshaw" id="1762852707-7">
+		<sqlFile
+			path="../sql/os/featureFlag.sql"
+			relativeToChangelogFile="true" splitStatements="false"/>
+	</changeSet>
+	<changeSet author="abhishekshaw" id="1762852707-8">
+		<sql>
+			ALTER TABLE os_feature_flag DROP CONSTRAINT os_feature_flag_flag_key_key;
+		</sql>
+	</changeSet>
 
 
     </databaseChangeLog>
