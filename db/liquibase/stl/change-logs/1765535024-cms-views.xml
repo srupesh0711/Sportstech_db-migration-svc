@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+        xmlns:pro="http://www.liquibase.org/xml/ns/pro"
+        xsi:schemaLocation="
+            http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd
+            http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd
+            http://www.liquibase.org/xml/ns/pro http://www.liquibase.org/xml/ns/pro/liquibase-pro-latest.xsd">
+ 
+	<changeSet id="1765535024-1" author="banchan">
+		<addColumn tableName="cms_user">
+			<column name="view_stl" type="BOOLEAN"/>
+			<column name="view_online_shop" type="BOOLEAN"/>
+		</addColumn>
+	</changeSet>
+
+	<changeSet id="1765535024-2" author="banchan">
+	    <addDefaultValue
+	        tableName="cms_user"
+	        columnName="view_stl"
+	        defaultValueBoolean="false" />
+	    <addDefaultValue
+	        tableName="cms_user"
+	        columnName="view_online_shop"
+	        defaultValueBoolean="false" />
+	</changeSet>
+	
+	<changeSet id="1765535024-3" author="banchan">
+		<sql>
+			UPDATE cms_user SET view_stl = false, view_online_shop = false;
+		</sql>
+	</changeSet>
+
+</databaseChangeLog>
