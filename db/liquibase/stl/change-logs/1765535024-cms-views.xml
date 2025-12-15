@@ -32,5 +32,11 @@
 			UPDATE cms_user SET view_stl = false, view_online_shop = false;
 		</sql>
 	</changeSet>
+ 
+	<changeSet id="1765535024-4" author="banchan">
+		<addColumn tableName="cms_user">
+			<column name="view_stn" type="BOOLEAN" defaultValueBoolean="false"/>
+		</addColumn>
+	</changeSet>
 
 </databaseChangeLog>
