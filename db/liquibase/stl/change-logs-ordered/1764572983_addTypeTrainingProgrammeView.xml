@@ -1,0 +1,99 @@
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+        xmlns:pro="http://www.liquibase.org/xml/ns/pro"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd
+						http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd
+						http://www.liquibase.org/xml/ns/pro http://www.liquibase.org/xml/ns/pro/liquibase-pro-latest.xsd">
+
+    <changeSet id="1764573240-1" author="moupriya">
+        <dropView
+                ifExists="true"
+                schemaName="public"
+                viewName="training_programme_view"/>
+
+        <createView
+                schemaName="public"
+                viewName="training_programme_view">
+            SELECT tpd.id,
+            tp.published,
+            tp.level,
+            tp.created_by,
+            tp.created_date,
+            tp.last_modified_by,
+            tp.last_modified_date,
+            tp.version,
+            tpd.status,
+            tpd.user_id,
+            tp.language,
+            tp.id AS programme_id,
+            tp.discontinued,
+            tp.replacement_id,
+            tp.type
+            FROM user_training_programme_data tpd
+            JOIN training_programme tp ON tpd.programme_id = tp.id;
+        </createView>
+    </changeSet>
+    
+     <changeSet id="1764869825-1" author="sanmitha">
+        <dropView
+                ifExists="true"
+                schemaName="public"
+                viewName="training_programme_time_slot_view"/>
+
+         <createView
+                schemaName="public"
+                viewName="training_programme_time_slot_view">
+            SELECT tptsd.id,
+            tpts.day_id,
+            tpts.activity_type,
+            tpts.workout_id,
+            tpts.move_workout_config_id,
+            tpts.activity_order,
+            tpts.created_by,
+            tpts.created_date,
+            tpts.last_modified_by,
+            tpts.last_modified_date,
+            tpts.version,
+            tptsd.status,
+            tptsd.user_training_prog_day_id,
+            tptsd.workout_history_id,
+            tptsd.time_slot_id
+            FROM user_training_programme_schedule_time_slot_data tptsd
+            JOIN training_programme_schedule_time_slot tpts ON
+            tptsd.time_slot_id = tpts.id;
+        </createView>
+    </changeSet>
+    
+     <changeSet id="1764869825-2" author="sanmitha">
+        <dropView
+                ifExists="true"
+                schemaName="public"
+                viewName="training_programme_view"/>
+
+         <createView
+                schemaName="public"
+                viewName="training_programme_view">
+			      SELECT tpd.id,
+			    tp.published,
+			    tp.level,
+			    tp.created_by,
+			    tp.created_date,
+			    tp.last_modified_by,
+			    tp.last_modified_date,
+			    tp.version,
+			    tpd.status,
+			    tpd.user_id,
+			    tp.language,
+			    tp.id AS programme_id,
+			    tp.discontinued,
+			    tp.replacement_id,
+			    tp.type,
+			    tpd.is_week_feedback_pending,
+			    tpd.pending_feedback_workout_id
+			   FROM user_training_programme_data tpd
+			     JOIN training_programme tp ON tpd.programme_id = tp.id;
+        </createView>
+    </changeSet>
+</databaseChangeLog>

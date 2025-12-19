@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="UTF-8"?>
+	<databaseChangeLog
+	    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+	    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	    xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+	    xmlns:pro="http://www.liquibase.org/xml/ns/pro"
+	    xsi:schemaLocation="
+	        http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd
+	        http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd
+	        http://www.liquibase.org/xml/ns/pro http://www.liquibase.org/xml/ns/pro/liquibase-pro-latest.xsd">
+	
+	<changeSet id="1764848772-1" author="deekshitha">
+	    <addUniqueConstraint
+		        columnNames="value"
+		        constraintName="unique-training_programme_type-value"
+		        tableName="training_programme_type"/>
+	</changeSet>
+	
+    <changeSet id="1764848772-2" author="deekshitha" runInTransaction="true">
+	   <sql splitStatements="false"><![CDATA[
+	DO $$
+	DECLARE
+    v_type_id   training_programme_type.id%TYPE;
+    v_tr_id     translation.id%TYPE;
+	BEGIN
+
+    -- AI-COACH
+    IF NOT EXISTS (SELECT 1 FROM training_programme_type WHERE value = 'AI-COACH') THEN
+        INSERT INTO training_programme_type(value, index)
+        VALUES ('AI-COACH', 1)
+        RETURNING id INTO v_type_id;
+
+        INSERT INTO translation(language, text)
+        VALUES ('en', 'AI Coach based programme')
+        RETURNING id INTO v_tr_id;
+
+        INSERT INTO training_programme_type_description_translation(training_programme_type_id, translation_id)
+        VALUES (v_type_id, v_tr_id);
+    END IF;
+
+    -- AI-RECOMMENDED
+    IF NOT EXISTS (SELECT 1 FROM training_programme_type WHERE value = 'AI-RECOMMENDED') THEN
+        INSERT INTO training_programme_type(value, index)
+        VALUES ('AI-RECOMMENDED', 2)
+        RETURNING id INTO v_type_id;
+
+        INSERT INTO translation(language, text)
+        VALUES ('en', 'Based On User Onboarding')
+        RETURNING id INTO v_tr_id;
+
+        INSERT INTO training_programme_type_description_translation(training_programme_type_id, translation_id)
+        VALUES (v_type_id, v_tr_id);
+    END IF;
+
+    -- NORMAL
+    IF NOT EXISTS (SELECT 1 FROM training_programme_type WHERE value = 'NORMAL') THEN
+        INSERT INTO training_programme_type(value, index)
+        VALUES ('NORMAL', 3)
+        RETURNING id INTO v_type_id;
+
+        INSERT INTO translation(language, text)
+        VALUES ('en', 'STL Training Programme')
+        RETURNING id INTO v_tr_id;
+
+        INSERT INTO training_programme_type_description_translation(training_programme_type_id, translation_id)
+        VALUES (v_type_id, v_tr_id);
+    END IF;
+
+    -- MOVE_RECOMMENDED
+    IF NOT EXISTS (SELECT 1 FROM training_programme_type WHERE value = 'MOVE_RECOMMENDED') THEN
+        INSERT INTO training_programme_type(value, index)
+        VALUES ('MOVE_RECOMMENDED', 4)
+        RETURNING id INTO v_type_id;
+
+        INSERT INTO translation(language, text)
+        VALUES ('en', 'Move Recommended Plan')
+        RETURNING id INTO v_tr_id;
+
+        INSERT INTO training_programme_type_description_translation(training_programme_type_id, translation_id)
+        VALUES (v_type_id, v_tr_id);
+    END IF;
+
+    -- MOVE_NORMAL
+    IF NOT EXISTS (SELECT 1 FROM training_programme_type WHERE value = 'MOVE_NORMAL') THEN
+        INSERT INTO training_programme_type(value, index)
+        VALUES ('MOVE_NORMAL', 5)
+        RETURNING id INTO v_type_id;
+
+        INSERT INTO translation(language, text)
+        VALUES ('en', 'Move Non-Recommended Plan')
+        RETURNING id INTO v_tr_id;
+
+        INSERT INTO training_programme_type_description_translation(training_programme_type_id, translation_id)
+        VALUES (v_type_id, v_tr_id);
+    END IF;
+
+END;
+$$;
+    ]]></sql>
+    
+    </changeSet>
+    
+    <changeSet id="1764848772-3" author="deekshitha">
+        <addForeignKeyConstraint
+            baseTableName="training_programme"
+            baseColumnNames="type"
+            constraintName="fk_training_programme_type"
+            referencedTableName="training_programme_type"
+            referencedColumnNames="value"
+            onDelete="CASCADE"/>
+    </changeSet>
+
+    <changeSet id="1765200150-1" author="moupriya">
+        <sqlFile
+                path="../sql/smove/move-quit-feedback.sql"
+                relativeToChangelogFile="true" splitStatements="false" />
+    </changeSet>
+
+    <changeSet id="1765200150-2" author="moupriya">
+        <sql>
+            INSERT INTO workout_type ("value", "display_name", "description", "index") VALUES
+            ('MOVE_QUICKSTART', 'MOVE Quickstart', 'Quick move workouts', 5);
+        </sql>
+    </changeSet>
+
+    <changeSet id="1765200150-3" author="moupriya">
+        <sql>
+            INSERT INTO communication_template ("message_template", "communication_type", "description", "status", "language", "created_by", "created_date", "last_modified_by", "last_modified_date", "version", "subject", "template_key", "html") VALUES
+            ('Walk verpasst? Kein Problem – steig wieder ein und erreiche dein Ziel 💪', 'PUSH_NOTIFICATION', 'when user missed move session in 24 hours', 'VERIFIED', 'de', NULL, NOW(), NULL, NOW(), 0, 'Work day! 🧖', '99eec034-957f-4d2c-86bc-cc70d91ee4d7', 'f');
+            INSERT INTO communication_template ("message_template", "communication_type", "description", "status", "language", "created_by", "created_date", "last_modified_by", "last_modified_date", "version", "subject", "template_key", "html") VALUES
+            ('You missed your scheduled walk. Jump back in and continue your week 💪', 'PUSH_NOTIFICATION', 'when user missed move session in 24 hours', 'VERIFIED', 'en', NULL, NOW(), NULL, NOW(), 0, 'Work day! 🧖', 'a837e2cc-8507-40ed-934b-532ccc934750', 'f');
+        </sql>
+    </changeSet>
+
+    <changeSet id="1765200150-4" author="moupriya">
+        <sql>
+            INSERT INTO training_programme_schedule_status (value, display_name, description, index)
+            VALUES ('CANCELLED', 'Cancelled', 'Used cancelled programme', 3);
+        </sql>
+    </changeSet>
+
+    <changeSet id="1765200150-5" author="moupriya">
+        <sql>
+            INSERT INTO communication_template ("message_template", "communication_type", "description", "status", "language", "created_by", "created_date", "last_modified_by", "last_modified_date", "version", "subject", "template_key", "html") VALUES
+            ('Marche oubliée ? Pas de souci - reprends là où tu t’es arrêté(e) et atteins ton objectif 💪', 'PUSH_NOTIFICATION', 'when user missed move session in 24 hours', 'VERIFIED', 'fr', NULL, NOW(), NULL, NOW(), 0, 'Work day! 🧖', '7c4e9f2a-1b5d-4c3e-8a9f-6b2d4e7c9a1f', 'f');
+        </sql>
+    </changeSet>
+
+</databaseChangeLog>
+
+

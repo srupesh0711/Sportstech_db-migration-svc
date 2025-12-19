@@ -108,4 +108,66 @@
 
 		</changeSet>
 
+        <changeSet id="1764265280-1" author="moupriya">
+            <createSequence
+                    dataType="BIGINT"
+                    incrementBy="1"
+                    maxValue="1000000000"
+                    minValue="1"
+                    sequenceName="training_programme_type_sequence"
+                    startValue="1" />
+            <createTable tableName="training_programme_type">
+                <column name="id" type="BIGINT"
+                        defaultValueSequenceNext="training_programme_type_sequence">
+                    <constraints nullable="false" primaryKey="true"
+                                 primaryKeyName="pk_training_programme_type_id" />
+                </column>
+                <column name="value" type="VARCHAR2(64)" />
+                <column name="index" type="INTEGER" />
+            </createTable>
+        </changeSet>
+
+        <changeSet id="1764265280-2" author="moupriya">
+            <createTable tableName="training_programme_type_display_name_translation">
+                <column name="training_programme_type_id" type="BIGINT" />
+                <column name="translation_id" type="BIGINT" />
+            </createTable>
+
+            <addForeignKeyConstraint baseTableName="training_programme_type_display_name_translation"
+                                     baseColumnNames="training_programme_type_id"
+                                     constraintName="fk_training_programme_type_display_name_translation"
+                                     referencedTableName="training_programme_type"
+                                     referencedColumnNames="id"
+                                     onDelete="CASCADE" />
+
+            <addForeignKeyConstraint baseTableName="training_programme_type_display_name_translation"
+                                     baseColumnNames="translation_id"
+                                     constraintName="fk_translation_training_programme_type_display_name"
+                                     referencedTableName="translation"
+                                     referencedColumnNames="id"
+                                     onDelete="CASCADE" />
+        </changeSet>
+
+        <changeSet id="1764265280-3" author="moupriya">
+            <createTable tableName="training_programme_type_description_translation">
+                <column name="training_programme_type_id" type="BIGINT" />
+                <column name="translation_id" type="BIGINT" />
+            </createTable>
+
+            <addForeignKeyConstraint baseTableName="training_programme_type_description_translation"
+                                     baseColumnNames="training_programme_type_id"
+                                     constraintName="fk_training_programme_type_description_translation"
+                                     referencedTableName="training_programme_type"
+                                     referencedColumnNames="id"
+                                     onDelete="CASCADE" />
+
+            <addForeignKeyConstraint baseTableName="training_programme_type_description_translation"
+                                     baseColumnNames="translation_id"
+                                     constraintName="fk_translation_training_programme_type_description"
+                                     referencedTableName="translation"
+                                     referencedColumnNames="id"
+                                     onDelete="CASCADE" />
+        </changeSet>
+
+
 </databaseChangeLog>
