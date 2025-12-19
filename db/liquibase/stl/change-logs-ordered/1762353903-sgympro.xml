@@ -600,4 +600,64 @@
 			path="../sql/workout-time.sql"
 			relativeToChangelogFile="true" splitStatements="false" />
 	</changeSet>
+    <changeSet id="1765294338-1" author="rudra">
+        <addColumn tableName="workout_history_data">
+            <column name="sync_enabled" type="BOOLEAN"/>
+        </addColumn>
+
+
+        <addColumn tableName="workout_history_data">
+            <column name="left_pull_out_weight" type="NUMERIC(12,2)"/>
+        </addColumn>
+
+        <addColumn tableName="workout_history_data">
+            <column name="right_pull_out_weight" type="NUMERIC(12,2)"/>
+        </addColumn>
+
+
+        <addColumn tableName="workout_history_data">
+            <column name="left_retract_weight" type="NUMERIC(12,2)"/>
+        </addColumn>
+
+        <addColumn tableName="workout_history_data">
+            <column name="right_retract_weight" type="NUMERIC(12,2)"/>
+        </addColumn>
+
+
+        <addColumn tableName="workout_history_data">
+            <column name="left_pull_out_weight_ratio" type="NUMERIC(12,2)"/>
+        </addColumn>
+
+        <addColumn tableName="workout_history_data">
+            <column name="right_pull_out_weight_ratio" type="NUMERIC(12,2)"/>
+        </addColumn>
+
+
+        <addColumn tableName="workout_history_data">
+            <column name="left_weight" type="NUMERIC(12,2)"/>
+        </addColumn>
+
+        <addColumn tableName="workout_history_data">
+            <column name="right_weight" type="NUMERIC(12,2)"/>
+        </addColumn>
+
+
+        <addColumn tableName="workout_history_data">
+            <column name="quickstart_mode" type="VARCHAR2(64)"/>
+        </addColumn>
+
+
+        <addColumn tableName="workout_history_data">
+            <column name="level" type="INTEGER"/>
+        </addColumn>
+
+    </changeSet>
+	<changeSet id="1765294338-2" author="rudra">
+		<renameColumn
+				tableName="workout_history_data"
+				oldColumnName="quickstart_mode"
+				newColumnName="mode"
+				columnDataType="VARCHAR2(64)"/>
+	</changeSet>
+
 </databaseChangeLog>
