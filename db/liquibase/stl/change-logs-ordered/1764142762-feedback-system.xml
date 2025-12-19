@@ -1,0 +1,200 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+	xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+	xmlns:pro="http://www.liquibase.org/xml/ns/pro"
+	xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd
+						http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd
+						http://www.liquibase.org/xml/ns/pro http://www.liquibase.org/xml/ns/pro/liquibase-pro-latest.xsd">
+
+    <changeSet id="1764142762-1" author="rupesh-reddy">
+        <createTable tableName="move_quit_workout_feedback">
+            <column name="id" type="BIGINT" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="value" type="VARCHAR(255)">
+                <constraints nullable="false" unique="true"/>
+            </column>
+
+            <column name="index" type="BIGINT">
+                <constraints nullable="true"/>
+            </column>
+        </createTable>
+    </changeSet>
+
+    <changeSet id="1764142762-2" author="rupesh-reddy">
+        <createTable tableName="move_quit_workout_feedback_name_translation">
+            <column name="move_quit_workout_feedback_id" type="BIGINT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="translation_id" type="BIGINT">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+        <addForeignKeyConstraint baseTableName="move_quit_workout_feedback_name_translation"
+                                 baseColumnNames="move_quit_workout_feedback_id"
+                                 referencedTableName="move_quit_workout_feedback"
+                                 referencedColumnNames="id"
+                                 constraintName="fk_quit_feedback_to_feedback"
+                                 onDelete="CASCADE"/>
+        <addForeignKeyConstraint baseTableName="move_quit_workout_feedback_name_translation"
+                                 baseColumnNames="translation_id"
+                                 referencedTableName="translation"
+                                 referencedColumnNames="id"
+                                 constraintName="fk_quit_feedback_translation_id"
+                                 onDelete="CASCADE"/>
+    </changeSet>
+
+    <changeSet id="1764142762-3" author="rupesh-reddy">
+        <createTable tableName="move_complete_workout_feedback">
+            <column name="id" type="BIGINT" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="value" type="VARCHAR(128)">
+                <constraints nullable="false" unique="true"/>
+            </column>
+            <column name="score" type="INTEGER">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="index" type="BIGINT">
+                <constraints nullable="true"/>
+            </column>
+        </createTable>
+    </changeSet>
+
+    <changeSet id="1764142762-4" author="rupesh-reddy">
+        <createTable tableName="move_complete_workout_feedback_name_translation">
+            <column name="move_complete_workout_feedback_id" type="BIGINT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="translation_id" type="BIGINT">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+        <addForeignKeyConstraint baseTableName="move_complete_workout_feedback_name_translation"
+                                 baseColumnNames="move_complete_workout_feedback_id"
+                                 referencedTableName="move_complete_workout_feedback"
+                                 referencedColumnNames="id"
+                                 constraintName="fk_complete_feedback_to_feedback"
+                                 onDelete="CASCADE"/>
+        <addForeignKeyConstraint baseTableName="move_complete_workout_feedback_name_translation"
+                                 baseColumnNames="translation_id"
+                                 referencedTableName="translation"
+                                 referencedColumnNames="id"
+                                 constraintName="fk_complete_feedback_translation_id"
+                                 onDelete="CASCADE"/>
+    </changeSet>
+
+    <changeSet id="1764142762-5" author="rupesh-reddy">
+        <addColumn tableName="workout_history">
+            <column name="move_quit_feedback" type="VARCHAR(128)">
+                <constraints nullable="true"/>
+            </column>
+            <column name="move_complete_feedback" type="VARCHAR(128)">
+                <constraints nullable="true"/>
+            </column>
+        </addColumn>
+
+        <addForeignKeyConstraint baseTableName="workout_history"
+                                 baseColumnNames="move_quit_feedback"
+                                 referencedTableName="move_quit_workout_feedback"
+                                 referencedColumnNames="value"
+                                 constraintName="fk_wh_quit_feedback"
+                                 onDelete="SET NULL"/>
+
+        <addForeignKeyConstraint baseTableName="workout_history"
+                                 baseColumnNames="move_complete_feedback"
+                                 referencedTableName="move_complete_workout_feedback"
+                                 referencedColumnNames="value"
+                                 constraintName="fk_wh_complete_feedback"
+                                 onDelete="SET NULL"/>
+    </changeSet>
+
+    <changeSet id="1764142762-7" author="rupesh-reddy">
+        <addColumn tableName="user_training_programme_data">
+            <column name="is_week_feedback_pending" type="boolean" defaultValueBoolean="false">
+                <constraints nullable="false"/>
+            </column>
+            <column name="pending_feedback_workout_id" type="BIGINT"/>
+        </addColumn>
+    </changeSet>
+
+    <changeSet id="1764946487-8" author="rupesh-reddy">
+        <preConditions onFail="MARK_RAN">
+            <columnExists tableName="workout_history" columnName="move_complete_feedback"/>
+        </preConditions>
+
+        <renameColumn tableName="workout_history"
+                      oldColumnName="move_complete_feedback"
+                      newColumnName="move_completion_feedback"
+                      columnDataType="VARCHAR(128)"/>
+    </changeSet>
+
+    <changeSet id="1764945827-1" author="moupriya">
+        <addColumn tableName="workout_history">
+            <column name="quit_feedback_reason" type="VARCHAR(255)">
+                <constraints nullable="true"/>
+            </column>
+        </addColumn>
+    </changeSet>
+
+    <changeSet id="1765197768-9" author="rupesh-reddy">
+        <sqlFile path="../sql/smove/move-completion-feedback.sql"
+                 splitStatements="false"
+                 relativeToChangelogFile="true"/>
+    </changeSet>
+    
+    <changeSet id="1765441139-1" author="sanmitha">
+        <sql>
+            INSERT INTO training_programme_activity_type
+            (value,display_name,description,index)
+            VALUES
+            ('REST','Rest','Rest activity type', 2);
+        </sql>
+    </changeSet>
+    
+    <changeSet id="1765441139-2" author="sanmitha">
+      	<addColumn tableName="user_training_programme_schedule_week_data">
+        	<column name="recommended_session" type="INTEGER" defaultValue="0"/>
+        	<column name="recommended_duration" type="INTEGER" defaultValue="0"/>
+        	<column name="recommendation_accepted" type="BOOLEAN" defaultValueBoolean="true"/>
+    	</addColumn>
+    	
+      	<addColumn tableName="user_training_programme_schedule_time_slot_data">
+        	<column name="workout_feedback_score" type="INTEGER" defaultValue="0"/>
+    	</addColumn>
+    </changeSet>
+    
+    <changeSet id="1765441139-3" author="sanmitha">
+      	<addColumn tableName="training_programme_schedule_week">
+        	<column name="recommended_session" type="INTEGER" defaultValue="0"/>
+        	<column name="recommended_duration" type="INTEGER" defaultValue="0"/>
+    	</addColumn>
+    	
+  		<dropColumn tableName="user_training_programme_schedule_week_data" columnName="recommended_session"/>
+		<dropColumn tableName="user_training_programme_schedule_week_data" columnName="recommended_duration"/>
+    </changeSet>
+    
+    
+    <changeSet id="1765441139-4" author="sanmitha">
+      	<addColumn tableName="user_training_programme_data">
+        	<column name="total_workouts" type="INTEGER" defaultValue="0"/>
+        	<column name="avg_score" type="NUMERIC(12,2)" />
+    	</addColumn>
+    </changeSet>
+    
+    <changeSet id="1765441139-5" author="sanmitha">
+      	<addColumn tableName="workout_history">
+        	<column name="user_training_programme_data_id" type="BIGINT" />
+    	</addColumn>
+    	
+	     <addForeignKeyConstraint baseTableName="workout_history"
+	                         baseColumnNames="user_training_programme_data_id"
+	                         referencedTableName="user_training_programme_data"
+	                         referencedColumnNames="id"
+	                         constraintName="fk_wh_user_training_programme_data_id"
+	                         onDelete="SET NULL"/>
+    </changeSet>
+</databaseChangeLog>
