@@ -42,6 +42,18 @@
 			ALTER TABLE os_feature_flag DROP CONSTRAINT os_feature_flag_flag_key_key;
 		</sql>
 	</changeSet>
-
+	<changeSet author="abhishekshaw" id="1762852707-9">
+		<sql>
+			ALTER TABLE os_sku_price
+			ADD COLUMN IF NOT EXISTS best_price DOUBLE PRECISION;
+		</sql>
+	</changeSet>
+	<changeSet author="abhishekshaw" id="1762852707-10-1">
+    <sql>
+        ALTER TABLE os_sku_price
+        ALTER COLUMN best_price TYPE NUMERIC(12,2)
+        USING best_price::NUMERIC(12,2);
+    </sql>
+	</changeSet>
 
     </databaseChangeLog>
