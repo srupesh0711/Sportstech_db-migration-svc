@@ -38,5 +38,12 @@
 			<column name="view_stn" type="BOOLEAN" defaultValueBoolean="false"/>
 		</addColumn>
 	</changeSet>
+ 
+	<changeSet id="1765535024-5" author="banchan">
+		<addColumn tableName="user_socket_session">
+			<column name="client" type="VARCHAR"/>
+			<column name="browser_session" type="VARCHAR"/>
+		</addColumn>
+	</changeSet>
 
 </databaseChangeLog>
