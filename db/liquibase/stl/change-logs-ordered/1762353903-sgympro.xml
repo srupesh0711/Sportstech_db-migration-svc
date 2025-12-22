@@ -660,13 +660,4 @@
 				columnDataType="VARCHAR2(64)"/>
 	</changeSet>
 	
-	<changeSet id="1765294338-3" author="sanmitha">
-		<dropColumn tableName="workout_history_data" columnName="sync_enabled"/>
-		
-		
-        <addColumn tableName="workout_history_data">
-            <column name="sync_enabled" type="BOOLEAN"  defaultValueBoolean="false"/>
-        </addColumn>
-	</changeSet>
-
 </databaseChangeLog>
