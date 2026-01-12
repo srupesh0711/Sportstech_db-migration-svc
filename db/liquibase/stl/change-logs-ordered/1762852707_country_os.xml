@@ -55,5 +55,51 @@
         USING best_price::NUMERIC(12,2);
     </sql>
 	</changeSet>
+	<changeSet author="abhishekshaw" id="1762852707-11-1">
+	<sql>
+		ALTER TABLE os_order_item ADD COLUMN shipping_option_id BIGINT;
+	</sql>
+	</changeSet>
+	<changeSet author="abhishekshaw" id="1762852707-11-2">
+	<sql>
+		CREATE TABLE os_category_alternate (
+    	id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    	category_id BIGINT REFERENCES os_category(id),
+    	locale VARCHAR(20),
+    	country VARCHAR(20),
+    	localized_slug VARCHAR(255)
+		);
 
+		CREATE TABLE os_sub_category_alternate (
+    	id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    	sub_category_id BIGINT REFERENCES os_sub_category(id),
+    	locale VARCHAR(20),
+    	country VARCHAR(20),
+    	localized_slug VARCHAR(255)
+		);
+
+		CREATE TABLE os_sku_alternate (
+    	id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    	sku_id BIGINT REFERENCES os_sku(id),
+    	locale VARCHAR(20),
+    	country VARCHAR(20),
+    	localized_slug VARCHAR(255)
+		);
+	</sql>
+	</changeSet>
+	<changeSet author="abhishekshaw" id="1762852707-12">
+		<sql>
+			ALTER TABLE os_sku_alternate ADD COLUMN is_default BOOLEAN DEFAULT FALSE;
+
+			ALTER TABLE os_category_alternate ADD COLUMN is_default BOOLEAN DEFAULT FALSE;
+
+			ALTER TABLE os_sub_category_alternate ADD COLUMN is_default BOOLEAN DEFAULT FALSE;
+
+			CREATE INDEX idx_sku_alternate_is_default ON os_sku_alternate(sku_id, is_default) WHERE is_default = true;
+			CREATE INDEX idx_category_alternate_is_default ON os_category_alternate(category_id, is_default) WHERE is_default = true;
+			CREATE INDEX idx_sub_category_alternate_is_default ON os_sub_category_alternate(sub_category_id, is_default) WHERE is_default = true;
+		</sql>
+	</changeSet>
+	
+	
     </databaseChangeLog>
