@@ -100,6 +100,14 @@
 			CREATE INDEX idx_sub_category_alternate_is_default ON os_sub_category_alternate(sub_category_id, is_default) WHERE is_default = true;
 		</sql>
 	</changeSet>
+
+	<changeSet author="abhishekshaw" id="1762852707-14">
+		<addColumn tableName="os_sku">
+        	<column name="review_sku" type="VARCHAR(255)">
+            	<constraints nullable="true"/>
+        	</column>
+    	</addColumn>
+	</changeSet>
 	
 	
     </databaseChangeLog>
