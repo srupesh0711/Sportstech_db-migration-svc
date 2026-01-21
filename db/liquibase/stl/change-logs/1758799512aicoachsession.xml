@@ -413,5 +413,13 @@
             WHERE m.id IS NOT NULL;
         </createView>
     </changeSet>
+    
+    <changeSet id="1768977810-1" author="asutosh">
+        <addColumn tableName="ai_coach_session_message">
+            <column name="is_cleared" type="BOOLEAN" defaultValueBoolean="false">
+                <constraints nullable="false"/>
+            </column>
+        </addColumn>
+    </changeSet>
 
 </databaseChangeLog>
