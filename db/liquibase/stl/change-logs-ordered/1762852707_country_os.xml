@@ -108,6 +108,11 @@
         	</column>
     	</addColumn>
 	</changeSet>
+	<changeSet author="abhishekshaw" id="1762852707-15">
+		<sqlFile
+			path="../sql/os/os_shippin.sql"
+			relativeToChangelogFile="true" splitStatements="false"/>
+	</changeSet>
 	
 	
     </databaseChangeLog>
