@@ -113,6 +113,15 @@
 			path="../sql/os/os_shippin.sql"
 			relativeToChangelogFile="true" splitStatements="false"/>
 	</changeSet>
+
+	<changeSet author="abhishekshaw" id="1762852707-16">
+		<sql>
+		ALTER TABLE os_shipping_type RENAME COLUMN updated_by TO last_modified_by;
+		ALTER TABLE os_shipping_type RENAME COLUMN updated_date TO last_modified_date;
+		ALTER TABLE os_shipping_type ADD COLUMN IF NOT EXISTS version BIGINT DEFAULT 0;
+			
+		</sql>
+	</changeSet>
 	
 	
     </databaseChangeLog>
