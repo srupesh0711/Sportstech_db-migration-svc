@@ -421,5 +421,31 @@
             </column>
         </addColumn>
     </changeSet>
+    
+    <changeSet id="1768977810-2" author="asutosh">
+        <dropView ifExists="true"
+                  schemaName="public"
+                  viewName="ai_coach_session_message_view"/>
+        <createView viewName="ai_coach_session_message_view">
+            SELECT
+                m.id AS message_id,
+                s.user_id,
+                s.id AS session_id,
+                s.session_uuid,
+                m.role,
+                m.type,
+                m.content,
+                m.recommendations,
+                m.created_date,
+                smr.reaction
+            FROM ai_coach_session_message m
+            JOIN ai_coach_session s 
+                ON m.session_id = s.id
+            LEFT JOIN ai_coach_session_message_reaction smr
+                ON m.id = smr.message_id AND smr.status = 'ACTIVE'
+            WHERE m.id IS NOT NULL 
+                AND m.is_cleared = false;
+        </createView>
+    </changeSet>
 
 </databaseChangeLog>
