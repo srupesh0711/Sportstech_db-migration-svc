@@ -122,6 +122,10 @@
 			
 		</sql>
 	</changeSet>
-	
-	
+	<changeSet author="abhishekshaw" id="1762852707-17">
+	<sql>
+		ALTER TABLE os_order ADD COLUMN payment_failure_reason VARCHAR(500);
+		ALTER TABLE os_order ADD COLUMN payment_error_code VARCHAR(500);
+	</sql>
+	</changeSet>
     </databaseChangeLog>
