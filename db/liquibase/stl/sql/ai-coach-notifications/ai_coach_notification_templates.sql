@@ -1,7 +1,3 @@
---liquibase formatted sql
---changeset rupesh:ai-coach-notification-templates
-
--- Insert AI Coach "Never Used" notification templates
 INSERT INTO communication_template (
     template_key,
     language,
