@@ -114,6 +114,8 @@
 
     <include file="change-logs/1770055692_ai_coach_notifications.xml"
              relativeToChangelogFile="true"/>
+    <include file="sql/ai-coach-notifications/ai_coach_program_not_started.sql"
+             relativeToChangelogFile="true"/>
              
     <include file="change-logs/1789233507_newSubscriptionDailyReport.xml"
              relativeToChangelogFile="true"/>
