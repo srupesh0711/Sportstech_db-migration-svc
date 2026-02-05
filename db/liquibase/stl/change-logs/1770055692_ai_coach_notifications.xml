@@ -15,5 +15,11 @@
                 relativeToChangelogFile="true" splitStatements="false"/>
     </changeSet>
 
+    <changeSet id="1770055692-2" author="rupesh">
+        <sqlFile
+                path="../sql/ai-coach-notifications/ai_coach_inactive_notification_templates.sql"
+                relativeToChangelogFile="true" splitStatements="false"/>
+    </changeSet>
+
 
 </databaseChangeLog>
