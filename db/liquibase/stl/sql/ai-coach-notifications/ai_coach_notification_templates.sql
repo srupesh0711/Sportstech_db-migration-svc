@@ -52,6 +52,45 @@ INSERT INTO communication_template (
     NOW(),
     NOW(),
     0
+),
+(
+    'ad4a66bc-1973-4125-8c68-892579726178'::uuid,
+    'en',
+    'Start Your Training!',
+    'You have a new training program waiting for you. Start now to reach your goals!',
+    'AI Coach Program Not Started Notification',
+    'PUSH_NOTIFICATION',
+    'ACTIVE',
+    false,
+    NOW(),
+    NOW(),
+    0
+),
+(
+    'a60b44c4-b3c4-461d-833c-3474f9481151'::uuid,
+    'de',
+    'Starte dein Training!',
+    'Du hast einen neuen Trainingsplan. Starte jetzt und erreiche deine Ziele!',
+    'AI Coach Program Not Started Notification',
+    'PUSH_NOTIFICATION',
+    'ACTIVE',
+    false,
+    NOW(),
+    NOW(),
+    0
+),
+(
+    '71264cf9-3d85-45f3-be10-7233e781c11f'::uuid,
+    'fr',
+    'Commencez votre entraînement !',
+    'Vous avez un nouveau programme d''entraînement. Commencez maintenant pour atteindre vos objectifs !',
+    'AI Coach Program Not Started Notification',
+    'PUSH_NOTIFICATION',
+    'ACTIVE',
+    false,
+    NOW(),
+    NOW(),
+    0
 )
     ON CONFLICT (template_key) 
     DO UPDATE SET
