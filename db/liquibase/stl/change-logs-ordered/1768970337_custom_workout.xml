@@ -257,23 +257,10 @@
 
     <changeSet id="1770121433-1" author="rudra">
         <addColumn tableName="workout_history_data">
-            <column name="data_corrected" type="BOOLEAN" defaultValueBoolean="true">
+            <column name="data_corrected" type="BOOLEAN" defaultValueBoolean="false">
                 <constraints nullable="false"/>
             </column>
         </addColumn>
-    </changeSet>
-
-    <changeSet id="1770121433-2" author="rudra">
-
-        <addDefaultValue
-                tableName="workout_history_data"
-                columnName="data_corrected"
-                defaultValueBoolean="false"/>
-
-
-        <update tableName="workout_history_data">
-            <column name="data_corrected" valueBoolean="false"/>
-        </update>
     </changeSet>
 
 </databaseChangeLog>
