@@ -128,4 +128,10 @@
 		ALTER TABLE os_order ADD COLUMN payment_error_code VARCHAR(500);
 	</sql>
 	</changeSet>
+	<changeSet author="abhishekshaw" id="1762852707-18">
+	<sqlFile
+		path="../sql/os/os_vat_config.sql"
+		relativeToChangelogFile="true" splitStatements="false"/>
+	</changeSet>
+
     </databaseChangeLog>
