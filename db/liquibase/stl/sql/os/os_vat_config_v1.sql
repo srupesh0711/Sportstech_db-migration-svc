@@ -1,6 +1,14 @@
 CREATE SEQUENCE IF NOT EXISTS os_vat_config_id_seq 
-    START WITH (SELECT COALESCE(MAX(id), 0) + 1 FROM os_vat_config)
+    START WITH 1
     OWNED BY os_vat_config.id;
+
+DO $$
+DECLARE
+    max_id BIGINT;
+BEGIN
+    SELECT COALESCE(MAX(id), 0) + 1 INTO max_id FROM os_vat_config;
+    EXECUTE format('ALTER SEQUENCE os_vat_config_id_seq RESTART WITH %s', max_id);
+END $$;
 
 ALTER TABLE os_vat_config 
     ALTER COLUMN id DROP DEFAULT,
