@@ -143,5 +143,11 @@
 		path="../sql/os/os_vat_config_v1.sql"
 		relativeToChangelogFile="true" splitStatements="false"/>
 	</changeSet>
+		<changeSet author="abhishekshaw" id="1762852707-21">
+	<sql>
+	ALTER TABLE os_vat_config 
+    ADD COLUMN IF NOT EXISTS version BIGINT NOT NULL DEFAULT 0;
+	</sql>
+	</changeSet>
 
     </databaseChangeLog>
