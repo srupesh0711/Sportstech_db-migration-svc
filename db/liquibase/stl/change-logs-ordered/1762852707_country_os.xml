@@ -149,5 +149,11 @@
     ADD COLUMN IF NOT EXISTS version BIGINT NOT NULL DEFAULT 0;
 	</sql>
 	</changeSet>
+	<changeSet author="abhishekshaw" id="1762852707-22">
+	<sql>
+	ALTER TABLE os_redirect_rule 
+    ADD COLUMN IF NOT EXISTS version BIGINT NOT NULL DEFAULT 0;
+	</sql>
+	</changeSet>
 
     </databaseChangeLog>
