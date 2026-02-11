@@ -133,5 +133,15 @@
 		path="../sql/os/os_vat_config.sql"
 		relativeToChangelogFile="true" splitStatements="false"/>
 	</changeSet>
+	<changeSet author="abhishekshaw" id="1762852707-19">
+	<sqlFile
+		path="../sql/os/os_redirect_rule.sql"
+		relativeToChangelogFile="true" splitStatements="false"/>
+	</changeSet>
+	<changeSet author="abhishekshaw" id="1762852707-20">
+	<sqlFile
+		path="../sql/os/os_vat_config_v1.sql"
+		relativeToChangelogFile="true" splitStatements="false"/>
+	</changeSet>
 
     </databaseChangeLog>

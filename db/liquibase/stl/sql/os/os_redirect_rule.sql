@@ -1,7 +1,7 @@
 
 
 CREATE TABLE IF NOT EXISTS os_redirect_rule (
-    id              BIGSERIAL       PRIMARY KEY,
+    id              BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     country_code    VARCHAR(10)     NOT NULL,
     from_path       VARCHAR(500)    NOT NULL,
     to_path         VARCHAR(500)    NOT NULL,
