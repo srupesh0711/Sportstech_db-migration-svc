@@ -155,5 +155,15 @@
     ADD COLUMN IF NOT EXISTS version BIGINT NOT NULL DEFAULT 0;
 	</sql>
 	</changeSet>
-
+	<changeSet author="abhishekshaw" id="1762852707-23">
+	<sql>
+	CREATE TABLE IF NOT EXISTS shedlock (
+    name       VARCHAR(64)  NOT NULL,
+    lock_until TIMESTAMP    NOT NULL,
+    locked_at  TIMESTAMP    NOT NULL,
+    locked_by  VARCHAR(255) NOT NULL,
+    PRIMARY KEY (name)
+    );
+	</sql>
+	</changeSet>
     </databaseChangeLog>
