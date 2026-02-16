@@ -166,4 +166,9 @@
     );
 	</sql>
 	</changeSet>
+	<changeSet author="abhishekshaw" id="1762852707-24">
+	<sqlFile
+		path="../sql/os/os_gallery_tables.sql"
+		relativeToChangelogFile="true" splitStatements="false"/>
+	</changeSet>
     </databaseChangeLog>
