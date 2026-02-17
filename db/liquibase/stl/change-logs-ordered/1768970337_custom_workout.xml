@@ -1,0 +1,266 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+        xmlns:pro="http://www.liquibase.org/xml/ns/pro"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+    http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd
+    http://www.liquibase.org/xml/ns/dbchangelog-ext
+    http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd
+    http://www.liquibase.org/xml/ns/pro
+    http://www.liquibase.org/xml/ns/pro/liquibase-pro-latest.xsd">
+
+    <changeSet id="1768971163-1" author="rudra">
+        <createSequence
+                dataType="BIGINT"
+                incrementBy="1"
+                maxValue="1000000000"
+                minValue="1"
+                sequenceName="custom_workout_sequence"
+                startValue="1"/>
+    </changeSet>
+
+    <changeSet id="1768971163-2" author="rudra">
+        <createTable tableName="custom_workout">
+            <column name="id" type="BIGINT" defaultValueSequenceNext="custom_workout_sequence">
+                <constraints primaryKey="true"
+                             nullable="false"
+                             primaryKeyName="pk_custom_workout_id"/>
+            </column>
+            <column name="customer_id" type="BIGINT">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="name" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="icon_value" type="VARCHAR(255)">
+            <constraints nullable="false"/>
+            </column>
+
+            <column name="status" type="VARCHAR(50)" defaultValue="ACTIVE">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="total_workouts" type="INTEGER">
+                    <constraints nullable="false"/>
+            </column>
+            <column name="created_by" type="VARCHAR2(128)"/>
+            <column name="created_date" type="TIMESTAMP"/>
+            <column name="last_modified_by" type="VARCHAR2(128)"/>
+            <column name="last_modified_date" type="TIMESTAMP"/>
+            <column name="version" type="INTEGER"/>
+        </createTable>
+    </changeSet>
+
+    <changeSet id="1768971163-3" author="rudra">
+        <createSequence
+                dataType="BIGINT"
+                incrementBy="1"
+                maxValue="1000000000"
+                minValue="1"
+                sequenceName="custom_workout_mapping_sequence"
+                startValue="1"/>
+    </changeSet>
+
+    <changeSet id="1768971163-4" author="rudra">
+        <createTable tableName="custom_workout_mapping">
+            <column name="id" type="BIGINT" defaultValueSequenceNext="custom_workout_mapping_sequence">
+                <constraints primaryKey="true"
+                             nullable="false"
+                             primaryKeyName="pk_custom_workout_mapping_id"/>
+            </column>
+
+            <column name="custom_workout_id" type="BIGINT">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="workout_id" type="BIGINT">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="set_type" type="VARCHAR(50)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="created_by" type="VARCHAR2(128)"/>
+            <column name="created_date" type="TIMESTAMP"/>
+            <column name="last_modified_by" type="VARCHAR2(128)"/>
+            <column name="last_modified_date" type="TIMESTAMP"/>
+            <column name="version" type="INTEGER"/>
+        </createTable>
+    </changeSet>
+
+    <changeSet id="1768971163-5" author="rudra">
+        <addForeignKeyConstraint
+                baseTableName="custom_workout_mapping"
+                baseColumnNames="custom_workout_id"
+                referencedTableName="custom_workout"
+                referencedColumnNames="id"
+                constraintName="fk_cwm_custom_workout"
+                onDelete="CASCADE"/>
+
+        <addForeignKeyConstraint
+                baseTableName="custom_workout_mapping"
+                baseColumnNames="workout_id"
+                referencedTableName="workout"
+                referencedColumnNames="id"
+                constraintName="fk_cwm_workout"
+                onDelete="CASCADE"/>
+        <addForeignKeyConstraint
+                baseTableName="custom_workout"
+                baseColumnNames="customer_id"
+                referencedTableName="customer"
+                referencedColumnNames="id"
+                constraintName="fk_custom_workout_customer"
+                onDelete="CASCADE"/>
+    </changeSet>
+
+    <changeSet id="1768971163-6" author="rudra">
+        <createSequence
+                dataType="BIGINT"
+                incrementBy="1"
+                maxValue="1000000000"
+                minValue="1"
+                sequenceName="workout_set_sequence"
+                startValue="1"/>
+    </changeSet>
+
+    <changeSet id="1768971163-7" author="rudra">
+        <createTable tableName="workout_set">
+            <column name="id" type="BIGINT" defaultValueSequenceNext="workout_set_sequence">>
+                <constraints primaryKey="true"
+                             nullable="false"
+                             primaryKeyName="pk_workout_set_id"/>
+            </column>
+
+            <column name="custom_workout_mapping_id" type="BIGINT">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="order" type="INTEGER">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="count" type="BOOLEAN">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="time" type="BOOLEAN">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="value" type="INTEGER">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="weight" type="NUMERIC(12,2)">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="rest_time" type="INTEGER">
+                <constraints nullable="false"/>
+            </column>
+            <column name="created_by" type="VARCHAR2(128)"/>
+            <column name="created_date" type="TIMESTAMP"/>
+            <column name="last_modified_by" type="VARCHAR2(128)"/>
+            <column name="last_modified_date" type="TIMESTAMP"/>
+            <column name="version" type="INTEGER"/>
+        </createTable>
+    </changeSet>
+
+    <changeSet id="1768971163-8" author="rudra">
+        <addForeignKeyConstraint
+                baseTableName="workout_set"
+                baseColumnNames="custom_workout_mapping_id"
+                referencedTableName="custom_workout_mapping"
+                referencedColumnNames="id"
+                constraintName="fk_workout_set_custom_workout"
+                onDelete="CASCADE"/>
+    </changeSet>
+    <changeSet id="1768971163-9" author="rudra">
+        <dropColumn tableName="workout_set" columnName="count"/>
+        <dropColumn tableName="workout_set" columnName="time"/>
+    </changeSet>
+
+    <changeSet id="1768971163-10" author="rudra">
+        <addColumn tableName="workout_set">
+            <column name="type" type="VARCHAR(20)">
+                <constraints nullable="false"/>
+            </column>
+        </addColumn>
+    </changeSet>
+
+    <changeSet id="1768972985-1" author="rupesh">
+        <addColumn tableName="workout_history">
+            <column name="custom_workout_id" type="BIGINT"/>
+        </addColumn>
+    </changeSet>
+
+    <changeSet id="1768972985-2" author="rupesh">
+        <addColumn tableName="workout_history_data">
+            <column name="workout_id" type="BIGINT"/>
+        </addColumn>
+    </changeSet>
+
+    <changeSet id="1768972985-3" author="rupesh">
+        <addForeignKeyConstraint
+                baseTableName="workout_history"
+                baseColumnNames="custom_workout_id"
+                referencedTableName="custom_workout"
+                referencedColumnNames="id"
+                constraintName="fk_wh_custom_workout"
+                onDelete="CASCADE"/>
+
+        <addForeignKeyConstraint
+                baseTableName="workout_history_data"
+                baseColumnNames="workout_id"
+                referencedTableName="workout"
+                referencedColumnNames="id"
+                constraintName="fk_whd_workout"
+                onDelete="CASCADE"/>
+    </changeSet>
+
+    <changeSet id="1768971163-11" author="rudra">
+        <renameColumn
+                tableName="workout_set"
+                oldColumnName="order"
+                newColumnName="set_order"
+                columnDataType="INTEGER"/>
+    </changeSet>
+
+    <changeSet id="1769059196-1" author="rupesh">
+
+        <addColumn tableName="gym_workout">
+            <column name="is_weight_applicable"
+                    type="BOOLEAN"
+                    defaultValueBoolean="true">
+                <constraints nullable="false"/>
+            </column>
+        </addColumn>
+
+    </changeSet>
+
+    <changeSet id="1768971163-12" author="rudra">
+        <dropNotNullConstraint
+                tableName="custom_workout_mapping"
+                columnName="set_type"
+                columnDataType="VARCHAR(50)"/>
+    </changeSet>
+    <changeSet id="1768971163-13" author="rudra">
+        <dropNotNullConstraint
+                tableName="workout_rating"
+                columnName="workout_id"
+                columnDataType="BIGINT"/>
+    </changeSet>
+
+    <changeSet id="1770121433-1" author="rudra">
+        <addColumn tableName="workout_history_data">
+            <column name="data_corrected" type="BOOLEAN" defaultValueBoolean="false">
+                <constraints nullable="false"/>
+            </column>
+        </addColumn>
+    </changeSet>
+
+</databaseChangeLog>
