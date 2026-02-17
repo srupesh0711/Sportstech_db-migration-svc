@@ -146,6 +146,86 @@ $$;
         </sql>
     </changeSet>
 
+    <changeSet id="1765200150-6" author="deepak-g">
+        <sql>
+            INSERT INTO communication_template ("message_template", "communication_type", "description", "status", "language", "created_by", "created_date", "last_modified_by", "last_modified_date", "version", "subject", "template_key", "html") VALUES
+            ('Start your first walk today and unlock next day', 'PUSH_NOTIFICATION', 'Day-0 Nudge (Never Started)', 'VERIFIED', 'en', NULL, NOW(), NULL, NOW(), 0, 'Your STM plan is ready. ', 'd5d525f2-f844-4916-b216-80bb6d87e0e7', 'f');
+            INSERT INTO communication_template ("message_template", "communication_type", "description", "status", "language", "created_by", "created_date", "last_modified_by", "last_modified_date", "version", "subject", "template_key", "html") VALUES
+            ('Starte heute und schalte deine Woche frei.', 'PUSH_NOTIFICATION', 'Day-0 Nudge (Never Started)', 'VERIFIED', 'de', NULL, NOW(), NULL, NOW(), 0, 'Dein STM-Plan ist bereit.', '06d6a9a7-5375-4217-9f50-a24acfabae90', 'f');
+        </sql>
+    </changeSet>
+
+    <changeSet id="1765200150-7" author="moupriya">
+        <sql>
+            INSERT INTO communication_template ("message_template", "communication_type", "description", "status", "language", "created_by", "created_date", "last_modified_by", "last_modified_date", "version", "subject", "template_key", "html") VALUES
+            ('lass uns heute noch eine STM-Session machen.', 'PUSH_NOTIFICATION', 'when user missed move session in 24 hours', 'VERIFIED', 'de', NULL, NOW(), NULL, NOW(), 0, 'Wie immer um diese Zeit', '9f3c2c7e-4e6d-4b8f-9c2a-8d1f0c3a6b52', 'f');
+            INSERT INTO communication_template ("message_template", "communication_type", "description", "status", "language", "created_by", "created_date", "last_modified_by", "last_modified_date", "version", "subject", "template_key", "html") VALUES
+            ('Let’s get today’s STM session done.', 'PUSH_NOTIFICATION', 'usual time remainder', 'VERIFIED', 'en', NULL, NOW(), NULL, NOW(), 0, 'It’s your usual walk time.', 'c7b1e8a4-2d9f-4c6a-b5e3-1a0f9d8c4e21', 'f');
+        </sql>
+    </changeSet>
+
+    <changeSet id="1765200150-8" author="deepak-g">
+        <sql>
+            INSERT INTO communication_template ("message_template", "communication_type", "description", "status", "language", "created_by", "created_date", "last_modified_by", "last_modified_date", "version", "subject", "template_key", "html")
+            VALUES ('We''ll slightly ease your plan.', 'PUSH_NOTIFICATION', 'Progress Scaling - Regress', 'VERIFIED', 'en', NULL, NOW(), NULL, NOW(), 0, 'Looks like it was a tough week', 'e4d1c2b3-a4f5-4d6e-b7c8-9d0e1f2a3b4c', 'f');
+
+            INSERT INTO communication_template ("message_template", "communication_type", "description", "status", "language", "created_by", "created_date", "last_modified_by", "last_modified_date", "version", "subject", "template_key", "html")
+            VALUES ('War eine intensive Woche? Kein Stress – dein Plan wird leicht angepasst.', 'PUSH_NOTIFICATION', 'Progress Scaling - Regress', 'VERIFIED', 'de', NULL, NOW(), NULL, NOW(), 0, 'War eine intensive Woche?', 'f5e2d3c4-b5a6-4c7d-8e9f-0a1b2c3d4e5f', 'f');
+
+            -- Progress Scaling - MILD REGRESS (WRS: 0.7 to 1.6)
+            INSERT INTO communication_template ("message_template", "communication_type", "description", "status", "language", "created_by", "created_date", "last_modified_by", "last_modified_date", "version", "subject", "template_key", "html")
+            VALUES ('We''ll reduce intensity slightly to help recovery.', 'PUSH_NOTIFICATION', 'Progress Scaling - Mild Regress', 'VERIFIED', 'en', NULL, NOW(), NULL, NOW(), 0, 'Reduced Load', 'a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d', 'f');
+
+            INSERT INTO communication_template ("message_template", "communication_type", "description", "status", "language", "created_by", "created_date", "last_modified_by", "last_modified_date", "version", "subject", "template_key", "html")
+            VALUES ('Wir reduzieren die Intensität leicht, um deine Regeneration zu unterstützen.', 'PUSH_NOTIFICATION', 'Progress Scaling - Mild Regress', 'VERIFIED', 'de', NULL, NOW(), NULL, NOW(), 0, 'Reduzierte Belastung', 'b2c3d4e5-f6a7-4b8c-9d0e-1f2a3b4c5d6e', 'f');
+
+            -- Progress Scaling - MAINTAIN (WRS: 1.6 to 2.5)
+            INSERT INTO communication_template ("message_template", "communication_type", "description", "status", "language", "created_by", "created_date", "last_modified_by", "last_modified_date", "version", "subject", "template_key", "html")
+            VALUES ('Let''s stay consistent for one more week.', 'PUSH_NOTIFICATION', 'Progress Scaling - Maintain', 'VERIFIED', 'en', NULL, NOW(), NULL, NOW(), 0, 'Solid effort!', 'c3d4e5f6-a7b8-4c9d-0e1f-2a3b4c5d6e7f', 'f');
+
+            INSERT INTO communication_template ("message_template", "communication_type", "description", "status", "language", "created_by", "created_date", "last_modified_by", "last_modified_date", "version", "subject", "template_key", "html")
+            VALUES ('Bleib noch eine Woche konsequent dran.', 'PUSH_NOTIFICATION', 'Progress Scaling - Maintain', 'VERIFIED', 'de', NULL, NOW(), NULL, NOW(), 0, 'Starke Leistung!', 'd4e5f6a7-b8c9-4d0e-1f2a-3b4c5d6e7f8a', 'f');
+
+            -- Progress Scaling - MILD PROGRESS (WRS: 2.5 to 3.4)
+            INSERT INTO communication_template ("message_template", "communication_type", "description", "status", "language", "created_by", "created_date", "last_modified_by", "last_modified_date", "version", "subject", "template_key", "html")
+            VALUES ('building up steadily!', 'PUSH_NOTIFICATION', 'Progress Scaling - Mild Progress', 'VERIFIED', 'en', NULL, NOW(), NULL, NOW(), 0, 'Nice work', 'e5f6a7b8-c9d0-4e1f-2a3b-4c5d6e7f8a9b', 'f');
+
+            INSERT INTO communication_template ("message_template", "communication_type", "description", "status", "language", "created_by", "created_date", "last_modified_by", "last_modified_date", "version", "subject", "template_key", "html")
+            VALUES ('du steigerst dich konstant!', 'PUSH_NOTIFICATION', 'Progress Scaling - Mild Progress', 'VERIFIED', 'de', NULL, NOW(), NULL, NOW(), 0, 'Good job', 'f6a7b8c9-d0e1-4f2a-3b4c-5d6e7f8a9b0c', 'f');
+
+            -- Progress Scaling - PROGRESS (WRS: 3.4 to 4.4) - Beginner/Intermediate
+            INSERT INTO communication_template ("message_template", "communication_type", "description", "status", "language", "created_by", "created_date", "last_modified_by", "last_modified_date", "version", "subject", "template_key", "html")
+            VALUES ('let''s level up next week!', 'PUSH_NOTIFICATION', 'Progress Scaling - Progress (Standard)', 'VERIFIED', 'en', NULL, NOW(), NULL, NOW(), 0, 'You''re doing great', '0a1b2c3d-4e5f-4a6b-7c8d-9e0f1a2b3c4d', 'f');
+
+            INSERT INTO communication_template ("message_template", "communication_type", "description", "status", "language", "created_by", "created_date", "last_modified_by", "last_modified_date", "version", "subject", "template_key", "html")
+            VALUES ('nächstes Level kommt!', 'PUSH_NOTIFICATION', 'Progress Scaling - Progress (Standard)', 'VERIFIED', 'de', NULL, NOW(), NULL, NOW(), 0, 'Du lieferst ab', '1b2c3d4e-5f6a-4b7c-8d9e-0f1a2b3c4d5e', 'f');
+
+            INSERT INTO communication_template ("message_template", "communication_type", "description", "status", "language", "created_by", "created_date", "last_modified_by", "last_modified_date", "version", "subject", "template_key", "html")
+            VALUES ('Let''s take it to the next level!', 'PUSH_NOTIFICATION', 'Progress Scaling - Progress (Advanced)', 'VERIFIED', 'en', NULL, NOW(), NULL, NOW(), 0, 'Excellent work!', '2c3d4e5f-6a7b-4c8d-9e0f-1a2b3c4d5e6f', 'f');
+
+            INSERT INTO communication_template ("message_template", "communication_type", "description", "status", "language", "created_by", "created_date", "last_modified_by", "last_modified_date", "version", "subject", "template_key", "html")
+            VALUES ('Zeit fürs nächste Level!', 'PUSH_NOTIFICATION', 'Progress Scaling - Progress (Advanced)', 'VERIFIED', 'de', NULL, NOW(), NULL, NOW(), 0, 'Stark abgeliefert', '3d4e5f6a-7b8c-4d9e-0f1a-2b3c4d5e6f7a', 'f');
+        </sql>
+    </changeSet>
+
+    <changeSet id="1765200150-9" author="deepak-g">
+        <sql>
+            INSERT INTO communication_template ("message_template", "communication_type", "description", "status", "language", "created_by", "created_date", "last_modified_by", "last_modified_date", "version", "subject", "template_key", "html")
+            VALUES ('One more session to unlock your next STM week!', 'PUSH_NOTIFICATION', 'Almost There Reminder - Week 70% Complete', 'VERIFIED', 'en', NULL, NOW(), NULL, NOW(), 0, 'One Step Away!', 'c7e8b9a2-5f3d-411a-b6e4-d2f8c9e1a3b5', 'f');
+
+            INSERT INTO communication_template ("message_template", "communication_type", "description", "status", "language", "created_by", "created_date", "last_modified_by", "last_modified_date", "version", "subject", "template_key", "html")
+            VALUES ('nur noch eine Session trennt dich von der nächsten Woche.', 'PUSH_NOTIFICATION', 'Almost There Reminder - Week 70% Complete', 'VERIFIED', 'de', NULL, NOW(), NULL, NOW(), 0, 'Fast geschafft!', '4a2d8f1e-9b3c-4e7a-8f5d-2c6b1a9f3e7d', 'f');
+        </sql>
+    </changeSet>
+
+    <changeSet id="1765200150-10" author="moupriya">
+        <sql>
+            INSERT INTO communication_template ("message_template", "communication_type", "description", "status", "language", "created_by", "created_date", "last_modified_by", "last_modified_date", "version", "subject", "template_key", "html")
+            VALUES ('One walk today brings you closer to unlocking next week.', 'PUSH_NOTIFICATION', '48-Hour Inactivity Reminder', 'VERIFIED', 'en', NULL, NOW(), NULL, NOW(), 0, 'Let’s get back on track.', '918e700c-adce-4d96-987c-47bd1a0e66c5', 'f');
+
+            INSERT INTO communication_template ("message_template", "communication_type", "description", "status", "language", "created_by", "created_date", "last_modified_by", "last_modified_date", "version", "subject", "template_key", "html")
+            VALUES ('Ein Schritt entfernt!Ein Walk heute und du bist der nächsten Woche ein Stück näher!', 'PUSH_NOTIFICATION', '48-Hour Inactivity Reminder', 'VERIFIED', 'de', NULL, NOW(), NULL, NOW(), 0, 'Lass uns wieder durchstarten.', 'db062ae3-f01c-4b76-bc8f-bdbaf5cb737d', 'f');
+        </sql>
+    </changeSet>
+
 </databaseChangeLog>
-
-
