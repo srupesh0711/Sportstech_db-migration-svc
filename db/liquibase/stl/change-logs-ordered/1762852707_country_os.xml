@@ -128,4 +128,47 @@
 		ALTER TABLE os_order ADD COLUMN payment_error_code VARCHAR(500);
 	</sql>
 	</changeSet>
+	<changeSet author="abhishekshaw" id="1762852707-18">
+	<sqlFile
+		path="../sql/os/os_vat_config.sql"
+		relativeToChangelogFile="true" splitStatements="false"/>
+	</changeSet>
+	<changeSet author="abhishekshaw" id="1762852707-19">
+	<sqlFile
+		path="../sql/os/os_redirect_rule.sql"
+		relativeToChangelogFile="true" splitStatements="false"/>
+	</changeSet>
+	<changeSet author="abhishekshaw" id="1762852707-20">
+	<sqlFile
+		path="../sql/os/os_vat_config_v1.sql"
+		relativeToChangelogFile="true" splitStatements="false"/>
+	</changeSet>
+		<changeSet author="abhishekshaw" id="1762852707-21">
+	<sql>
+	ALTER TABLE os_vat_config 
+    ADD COLUMN IF NOT EXISTS version BIGINT NOT NULL DEFAULT 0;
+	</sql>
+	</changeSet>
+	<changeSet author="abhishekshaw" id="1762852707-22">
+	<sql>
+	ALTER TABLE os_redirect_rule 
+    ADD COLUMN IF NOT EXISTS version BIGINT NOT NULL DEFAULT 0;
+	</sql>
+	</changeSet>
+	<changeSet author="abhishekshaw" id="1762852707-23">
+	<sql>
+	CREATE TABLE IF NOT EXISTS shedlock (
+    name       VARCHAR(64)  NOT NULL,
+    lock_until TIMESTAMP    NOT NULL,
+    locked_at  TIMESTAMP    NOT NULL,
+    locked_by  VARCHAR(255) NOT NULL,
+    PRIMARY KEY (name)
+    );
+	</sql>
+	</changeSet>
+	<changeSet author="abhishekshaw" id="1762852707-24">
+	<sqlFile
+		path="../sql/os/os_gallery_tables.sql"
+		relativeToChangelogFile="true" splitStatements="false"/>
+	</changeSet>
     </databaseChangeLog>
