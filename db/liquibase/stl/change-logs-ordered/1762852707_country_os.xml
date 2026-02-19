@@ -181,5 +181,6 @@
 	<sql>
 	ALTER TABLE os_sku_image ADD COLUMN IF NOT EXISTS country VARCHAR(10);
 	CREATE INDEX IF NOT EXISTS idx_os_sku_image_country ON os_sku_image(sku_id, country);
+	</sql>
 	</changeSet>
     </databaseChangeLog>
