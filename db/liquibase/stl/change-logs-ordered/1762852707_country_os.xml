@@ -177,4 +177,9 @@
 	ALTER COLUMN sku_id DROP NOT NULL;
 	</sql>
 	</changeSet>
+	<changeSet author="abhishekshaw" id="1762852707-26">
+	<sql>
+	ALTER TABLE os_sku_image ADD COLUMN IF NOT EXISTS country VARCHAR(10);
+	CREATE INDEX IF NOT EXISTS idx_os_sku_image_country ON os_sku_image(sku_id, country);
+	</changeSet>
     </databaseChangeLog>
