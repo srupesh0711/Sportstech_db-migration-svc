@@ -7,7 +7,7 @@
 
     <changeSet id="1773742893-1" author="bhaktilatadash">
         <addColumn tableName="workout">
-            <column name="is_guided" type="BOOLEAN" />
+            <column name="is_guided" type="BOOLEAN"  defaultValue="false"/>
         </addColumn>
     </changeSet>
 
