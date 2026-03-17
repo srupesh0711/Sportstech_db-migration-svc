@@ -5,13 +5,13 @@
         xsi:schemaLocation="
             http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
 
-    <changeSet id="1709698567-1" author="bhaktilatadash">
+    <changeSet id="1773742893-1" author="bhaktilatadash">
         <addColumn tableName="workout">
             <column name="is_guided" type="BOOLEAN" />
         </addColumn>
     </changeSet>
 
-    <changeSet id="1709698567-2" author="bhaktilatadash">
+    <changeSet id="1773742893-2" author="bhaktilatadash">
 
         <dropView ifExists="true" schemaName="public" viewName="workout_view"/>
 
@@ -77,7 +77,7 @@
         </createView>
     </changeSet>
 
-    <changeSet id="1709698567-3" author="bhaktilatadash">
+    <changeSet id="1773742893-3" author="bhaktilatadash">
 
         <dropView ifExists="true" schemaName="public" viewName="workout_list_view"/>
 
