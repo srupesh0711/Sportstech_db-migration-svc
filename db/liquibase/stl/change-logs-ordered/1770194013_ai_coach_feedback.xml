@@ -1,0 +1,209 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+        xmlns:pro="http://www.liquibase.org/xml/ns/pro"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd
+						http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd
+						http://www.liquibase.org/xml/ns/pro http://www.liquibase.org/xml/ns/pro/liquibase-pro-latest.xsd">
+
+
+    <changeSet id="1770194294-1" author="rudra">
+
+        <createSequence dataType="BIGINT"
+                        incrementBy="1"
+                        maxValue="1000000000"
+                        minValue="1"
+                        sequenceName="ai_coach_message_feedback_id_seq"
+                        startValue="1"/>
+
+
+        <createTable tableName="ai_coach_message_feedback">
+            <column name="id" type="BIGINT"
+                    defaultValueSequenceNext="ai_coach_message_feedback_id_seq">
+                <constraints nullable="false"
+                             primaryKey="true"
+                             primaryKeyName="pk_ai_coach_message_feedback_id"/>
+            </column>
+
+
+            <column name="created_by" type="VARCHAR2(128)"/>
+            <column name="created_date" type="TIMESTAMP"/>
+            <column name="last_modified_by" type="VARCHAR2(128)"/>
+            <column name="last_modified_date" type="TIMESTAMP"/>
+            <column name="version" type="INTEGER"/>
+
+            <column name="reviewer_user_id" type="BIGINT"/>
+            <column name="reaction" type="VARCHAR2(50)"/>
+            <column name="corrected_response" type="TEXT"/>
+            <column name="category" type="VARCHAR2(100)"/>
+            <column name="comment" type="TEXT"/>
+
+            <column name="message_id" type="BIGINT">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="session_id" type="BIGINT">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+
+
+        <addForeignKeyConstraint baseTableName="ai_coach_message_feedback"
+                                 baseColumnNames="message_id"
+                                 constraintName="fk_acmf_message"
+                                 referencedTableName="ai_coach_session_message"
+                                 referencedColumnNames="id"
+                                 onDelete="CASCADE"/>
+
+
+        <addForeignKeyConstraint baseTableName="ai_coach_message_feedback"
+                                 baseColumnNames="session_id"
+                                 constraintName="fk_acmf_session"
+                                 referencedTableName="ai_coach_session"
+                                 referencedColumnNames="id"
+                                 onDelete="CASCADE"/>
+
+    </changeSet>
+
+    <changeSet id="1770194294-2" author="rudra">
+        <dropView
+                ifExists="true"
+                schemaName="public"
+                viewName="ai_coach_session_feedback_view"/>
+
+        <createView
+                schemaName="public"
+                viewName="ai_coach_session_feedback_view">
+            SELECT
+                m.id AS message_id,
+                s.user_id,
+                s.id AS session_id,
+                s.session_uuid,
+                f.reviewer_user_id AS reviewers_user_id,
+                m.role,
+                f.reaction,
+                m.content
+            FROM ai_coach_session_message m
+                     JOIN ai_coach_session s
+                          ON m.session_id = s.id
+                     LEFT JOIN ai_coach_message_feedback f
+                               ON m.id = f.message_id
+                                   AND s.id = f.session_id
+            WHERE m.id IS NOT NULL;
+        </createView>
+    </changeSet>
+
+
+    <changeSet id="1770194294-3" author="rudra">
+
+        <createSequence dataType="BIGINT"
+                        incrementBy="1"
+                        maxValue="1000000000"
+                        minValue="1"
+                        sequenceName="ai_coach_analytics_id_seq"
+                        startValue="1"/>
+
+        <createTable tableName="ai_coach_analytics">
+            <column name="id" type="BIGINT" defaultValueSequenceNext="ai_coach_analytics_id_seq">
+                <constraints nullable="false"
+                             primaryKey="true"
+                             primaryKeyName="pk_ai_coach_analytics_id"/>
+            </column>
+
+            <column name="user_id" type="BIGINT"/>
+
+            <column name="accuracy" type="INTEGER"/>
+            <column name="safety" type="INTEGER"/>
+            <column name="tone" type="INTEGER"/>
+            <column name="relevance" type="INTEGER"/>
+            <column name="clarity" type="INTEGER"/>
+
+            <column name="thumbs_up" type="INTEGER"/>
+            <column name="thumbs_down" type="INTEGER"/>
+
+            <column name="user_message_count" type="INTEGER"/>
+            <column name="system_message_count" type="INTEGER"/>
+
+        </createTable>
+
+        <addForeignKeyConstraint
+                baseTableName="ai_coach_analytics"
+                baseColumnNames="user_id"
+                constraintName="fk_ai_coach_analytics_user_id"
+                referencedTableName="users"
+                referencedColumnNames="id"
+                onDelete="CASCADE"/>
+
+    </changeSet>
+
+
+    <changeSet id="1770194294-4" author="rudra">
+        <renameTable
+                oldTableName="ai_coach_analytics"
+                newTableName="ai_coach_feedback_analytics"/>
+    </changeSet>
+
+    <changeSet id="1770194294-5" author="rudra">
+        <addColumn tableName="ai_coach_feedback_analytics">
+            <column name="retraining_count" type="INTEGER" defaultValueNumeric="0" />
+        </addColumn>
+    </changeSet>
+
+    <changeSet id="1770194294-6" author="rudra">
+        <renameColumn
+                tableName="ai_coach_message_feedback"
+                oldColumnName="comment"
+                newColumnName="feedback_comment"
+                columnDataType="TEXT"/>
+
+        <addColumn tableName="ai_coach_message_feedback">
+            <column name="retraining_comment" type="TEXT" />
+            <column name="status" type="VARCHAR2(128)" />
+        </addColumn>
+    </changeSet>
+
+    <changeSet id="1770194294-7" author="rudra">
+        <addDefaultValue
+                tableName="ai_coach_message_feedback"
+                columnName="status"
+                columnDataType="VARCHAR2(128)"
+                defaultValue="SUBMITTED"/>
+    </changeSet>
+
+    <changeSet id="1770194294-8" author="rudra">
+        <sql>
+            INSERT INTO ai_coach_feedback_analytics (
+                user_id,
+                accuracy,
+                safety,
+                tone,
+                relevance,
+                clarity,
+                thumbs_up,
+                thumbs_down,
+                user_message_count,
+                system_message_count,
+                retraining_count
+            )
+            SELECT
+                s.user_id,
+                0, 0, 0, 0, 0, 0, 0,
+                SUM(CASE WHEN m.role = 'USER' THEN 1 ELSE 0 END),
+                SUM(CASE WHEN m.role = 'SYSTEM' THEN 1 ELSE 0 END),
+                0
+            FROM ai_coach_session s
+                     JOIN ai_coach_session_message m
+                          ON m.session_id = s.id
+            GROUP BY s.user_id;
+        </sql>
+    </changeSet>
+
+    <changeSet id="1770194294-9" author="rudra">
+        <sql>
+            ALTER VIEW public.ai_coach_session_feedback_view
+            RENAME COLUMN reviewers_user_id TO reviewer_user_id;
+        </sql>
+    </changeSet>
+</databaseChangeLog>
