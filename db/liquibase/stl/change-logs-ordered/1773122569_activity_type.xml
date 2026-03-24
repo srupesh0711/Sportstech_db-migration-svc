@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="
+            http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <changeSet id="1773123055-1" author="rudra">
+        <addColumn tableName="workout_history_data">
+            <column name="activity_type" type="VARCHAR2(50)"/>
+        </addColumn>
+    </changeSet>
+
+    <changeSet id="1773123055-2" author="rudra">
+
+        <createSequence dataType="BIGINT"
+                        incrementBy="1"
+                        maxValue="1000000000"
+                        minValue="1"
+                        sequenceName="workout_summary_activity_type_id_seq"
+                        startValue="1"/>
+
+        <createTable tableName="workout_summary_activity_type">
+
+            <column name="id" type="BIGINT"
+                    defaultValueSequenceNext="workout_summary_activity_type_id_seq">
+                <constraints nullable="false"
+                             primaryKey="true"
+                             primaryKeyName="pk_workout_summary_activity_type_id"/>
+            </column>
+            <column name="summary_id" type="BIGINT"/>
+            <column name="activity_type" type="VARCHAR2(50)"/>
+        </createTable>
+
+        <addForeignKeyConstraint baseTableName="workout_summary_activity_type"
+                                 baseColumnNames="summary_id"
+                                 constraintName="fk-workout_summary-activity_type"
+                                 referencedTableName="workout_summary"
+                                 referencedColumnNames="id"
+                                 onDelete="CASCADE"/>
+
+    </changeSet>
+
+    <changeSet id="1773123055-3" author="rudra">
+        <addForeignKeyConstraint
+                baseTableName="workout_history_data"
+                baseColumnNames="activity_type"
+                referencedTableName="workout_activity_type"
+                referencedColumnNames="value"
+                constraintName="fk_workout_history_activity_type"/>
+    </changeSet>
+
+</databaseChangeLog>
