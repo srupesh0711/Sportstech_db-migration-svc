@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="
+            http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+
+    <changeSet id="1774259303-1" author="rudra">
+        <dropForeignKeyConstraint baseTableName="gym_workout" constraintName="fk_gym_workout_training_category"/>
+        <dropForeignKeyConstraint baseTableName="gym_workout" constraintName="fk_gym_workout_target_region"/>
+        <dropForeignKeyConstraint baseTableName="gym_workout" constraintName="fk_gym_workout_muscle_group"/>
+
+        <addForeignKeyConstraint
+                baseTableName="gym_workout"
+                baseColumnNames="training_category"
+                constraintName="fk_gym_workout_training_category"
+                referencedTableName="training_category"
+                referencedColumnNames="value"
+                onDelete="SET NULL"
+                onUpdate="CASCADE"/>
+
+        <addForeignKeyConstraint
+                baseTableName="gym_workout"
+                baseColumnNames="target_region"
+                constraintName="fk_gym_workout_target_region"
+                referencedTableName="target_region"
+                referencedColumnNames="value"
+                onDelete="SET NULL"
+                onUpdate="CASCADE"/>
+
+        <addForeignKeyConstraint
+                baseTableName="gym_workout"
+                baseColumnNames="muscle_group"
+                constraintName="fk_gym_workout_muscle_group"
+                referencedTableName="muscle_group"
+                referencedColumnNames="value"
+                onDelete="SET NULL"
+                onUpdate="CASCADE"/>
+
+    </changeSet>
+</databaseChangeLog>
