@@ -15,5 +15,11 @@
                 <column name="level" type="INTEGER" defaultValueNumeric="0"/>
             </addColumn>
         </changeSet>
+        
+        <changeSet id="1773987131-2" author="sanmitha">
+            <addColumn tableName="workout_history_data">
+                <column name="is_logged_reps" type="BOOLEAN" defaultValueNumeric="false"/>
+            </addColumn>
+        </changeSet>
 
 </databaseChangeLog>
