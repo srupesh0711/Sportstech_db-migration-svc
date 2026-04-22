@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+		xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+		xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+		xsi:schemaLocation="
+			http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+	<!-- Step 1: Create mapping tables for Release Notes and Important Notes translations -->
+	<changeSet id="1774947948-1" author="rupesh-reddy">
+
+		<!-- Mapping table: app_build_info <-> translation (for Release Notes) -->
+		<createTable tableName="app_build_info_release_note_translation">
+			<column name="build_info_id" type="BIGINT">
+				<constraints nullable="false" />
+			</column>
+			<column name="translation_id" type="BIGINT">
+				<constraints nullable="false" />
+			</column>
+		</createTable>
+
+		<!-- Mapping table: app_build_info <-> translation (for Important Notes) -->
+		<createTable tableName="app_build_info_imp_note_translation">
+			<column name="build_info_id" type="BIGINT">
+				<constraints nullable="false" />
+			</column>
+			<column name="translation_id" type="BIGINT">
+				<constraints nullable="false" />
+			</column>
+		</createTable>
+
+		<!-- FK: app_build_info_release_note_translation -> app_build_info -->
+		<addForeignKeyConstraint
+			baseTableName="app_build_info_release_note_translation"
+			baseColumnNames="build_info_id"
+			constraintName="fk_app_build_info_release_note_translation_build_info"
+			referencedTableName="app_build_info"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+
+		<!-- FK: app_build_info_release_note_translation -> translation -->
+		<addForeignKeyConstraint
+			baseTableName="app_build_info_release_note_translation"
+			baseColumnNames="translation_id"
+			constraintName="fk_app_build_info_release_note_translation_translation"
+			referencedTableName="translation"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+
+		<!-- FK: app_build_info_imp_note_translation -> app_build_info -->
+		<addForeignKeyConstraint
+			baseTableName="app_build_info_imp_note_translation"
+			baseColumnNames="build_info_id"
+			constraintName="fk_app_build_info_imp_note_translation_build_info"
+			referencedTableName="app_build_info"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+
+		<!-- FK: app_build_info_imp_note_translation -> translation -->
+		<addForeignKeyConstraint
+			baseTableName="app_build_info_imp_note_translation"
+			baseColumnNames="translation_id"
+			constraintName="fk_app_build_info_imp_note_translation_translation"
+			referencedTableName="translation"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+
+	</changeSet>
+
+	<!-- Step 2: Migrate existing English release notes into the translation table -->
+	<changeSet id="1774947948-2" author="rupesh-reddy">
+		<sql splitStatements="false">
+			DO $$
+			DECLARE
+				rec RECORD;
+				new_translation_id BIGINT;
+			BEGIN
+				-- Migrate existing English Release Notes
+				FOR rec IN SELECT build_info_id, note FROM app_build_release_notes LOOP
+					INSERT INTO translation (language, text, version)
+					VALUES ('en', rec.note, 0)
+					RETURNING id INTO new_translation_id;
+
+					INSERT INTO app_build_info_release_note_translation (build_info_id, translation_id)
+					VALUES (rec.build_info_id, new_translation_id);
+				END LOOP;
+
+				-- Migrate existing English Important Notes
+				FOR rec IN SELECT build_info_id, note FROM app_build_imp_notes LOOP
+					INSERT INTO translation (language, text, version)
+					VALUES ('en', rec.note, 0)
+					RETURNING id INTO new_translation_id;
+
+					INSERT INTO app_build_info_imp_note_translation (build_info_id, translation_id)
+					VALUES (rec.build_info_id, new_translation_id);
+				END LOOP;
+			END $$;
+		</sql>
+	</changeSet>
+
+	<!-- Step 3: Drop legacy English-only tables (data is safe in translation table now) -->
+	<changeSet id="1774947948-3" author="rupesh-reddy">
+		<dropTable tableName="app_build_release_notes" cascadeConstraints="true" />
+		<dropTable tableName="app_build_imp_notes" cascadeConstraints="true" />
+	</changeSet>
+
+</databaseChangeLog>
