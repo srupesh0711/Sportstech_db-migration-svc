@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+        xmlns:pro="http://www.liquibase.org/xml/ns/pro"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd
+						http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd
+						http://www.liquibase.org/xml/ns/pro http://www.liquibase.org/xml/ns/pro/liquibase-pro-latest.xsd">
+			
+			
+    <changeSet id="1776933059-1" author="sanmitha">
+        <createSequence
+                dataType="BIGINT"
+                incrementBy="1"
+                maxValue="1000000000"
+                minValue="1"
+                sequenceName="user_delete_request_sequence"
+                startValue="1"/>
+    </changeSet>
+
+    <changeSet id="1776933059-2" author="sanmitha">
+        <createTable tableName="user_delete_request">
+            <column name="id" type="BIGINT" defaultValueSequenceNext="user_delete_request_sequence">
+                <constraints primaryKey="true"
+                             nullable="false"
+                             primaryKeyName="pk_user_delete_request_id"/>
+            </column>
+            <column name="status" type="VARCHAR(64)">
+            </column>
+
+            <column name="identifier_hash" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+
+	        <column name="request_id" type="UUID" defaultValueComputed="uuid_generate_v4()">
+			    <constraints nullable="false"/>
+			</column>
+
+            <column name="comments" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="created_by" type="VARCHAR2(128)"/>
+            <column name="created_date" type="TIMESTAMP"/>
+            <column name="last_modified_by" type="VARCHAR2(128)"/>
+            <column name="last_modified_date" type="TIMESTAMP"/>
+            <column name="version" type="INTEGER"/>
+        </createTable>
+    </changeSet>
+    
+   <changeSet id="1776933059-3" author="sanmitha">
+        <addColumn tableName="user_delete_request">
+            <column name="had_active_subscription" type="BOOLEAN" defaultValueNumeric="false"/>
+        </addColumn>
+    </changeSet>
+			
+</databaseChangeLog>
