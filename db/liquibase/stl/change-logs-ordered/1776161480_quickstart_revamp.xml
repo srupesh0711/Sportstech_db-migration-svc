@@ -1,0 +1,784 @@
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+        xmlns:pro="http://www.liquibase.org/xml/ns/pro"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd
+                            http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd
+                            http://www.liquibase.org/xml/ns/pro http://www.liquibase.org/xml/ns/pro/liquibase-pro-latest.xsd">
+
+<changeSet id="1776161480-1" author="deekshitha">
+    <addColumn tableName="workout_history">
+        <column name="connected_category" type="VARCHAR(64)"/>
+    </addColumn>
+
+    <addForeignKeyConstraint
+        baseTableName="workout_history"
+        baseColumnNames="connected_category"
+        referencedTableName="equipment_category"
+        referencedColumnNames="equipment_category_const"
+        constraintName="fk_workout_history_connected_category"
+        onDelete="SET NULL"
+        onUpdate="CASCADE"/>
+</changeSet>
+
+    <changeSet id="1776234583-1" author="kshivam">
+        <createSequence dataType="BIGINT" incrementBy="1" maxValue="1000000000" minValue="1" sequenceName="quickstart_fitness_goal_sequence" startValue="1" />
+        <createTable tableName="quickstart_fitness_goal">
+            <column name="id" type="BIGINT" defaultValueSequenceNext="quickstart_fitness_goal_sequence">
+                <constraints primaryKey="true" primaryKeyName="pk_quickstart_fitness_goal" nullable="false" />
+            </column>
+            <column name="value" type="VARCHAR2(128)">
+                <constraints nullable="false" />
+            </column>
+            <column name="display_order" type="INTEGER">
+                <constraints nullable="false" />
+            </column>
+        </createTable>
+        <addUniqueConstraint columnNames="value" constraintName="unique_quickstart_fitness_goal_value" tableName="quickstart_fitness_goal" />
+    </changeSet>
+
+    <changeSet id="1776234583-2" author="kshivam">
+        <createTable tableName="quickstart_fitness_goal_display_name_translation">
+            <column name="quickstart_fitness_goal_id" type="BIGINT" />
+            <column name="translation_id" type="BIGINT" />
+        </createTable>
+        <createTable tableName="quickstart_fitness_goal_description_translation">
+            <column name="quickstart_fitness_goal_id" type="BIGINT" />
+            <column name="translation_id" type="BIGINT" />
+        </createTable>
+
+        <addForeignKeyConstraint baseTableName="quickstart_fitness_goal_display_name_translation" baseColumnNames="quickstart_fitness_goal_id" constraintName="fk_qs_goal_display_name_goal" referencedTableName="quickstart_fitness_goal" referencedColumnNames="id" onDelete="CASCADE" />
+        <addForeignKeyConstraint baseTableName="quickstart_fitness_goal_description_translation" baseColumnNames="quickstart_fitness_goal_id" constraintName="fk_qs_goal_description_goal" referencedTableName="quickstart_fitness_goal" referencedColumnNames="id" onDelete="CASCADE" />
+        <addForeignKeyConstraint baseTableName="quickstart_fitness_goal_display_name_translation" baseColumnNames="translation_id" constraintName="fk_qs_goal_display_name_trans" referencedTableName="translation" referencedColumnNames="id" onDelete="CASCADE" />
+        <addForeignKeyConstraint baseTableName="quickstart_fitness_goal_description_translation" baseColumnNames="translation_id" constraintName="fk_qs_goal_description_trans" referencedTableName="translation" referencedColumnNames="id" onDelete="CASCADE" />
+    </changeSet>
+
+    <changeSet id="1776234583-3" author="kshivam">
+        <createSequence dataType="BIGINT" incrementBy="1" maxValue="1000000000" minValue="1" sequenceName="quickstart_fitness_goal_image_seq" startValue="1" />
+        <createTable tableName="quickstart_fitness_goal_image">
+            <column name="id" type="BIGINT" defaultValueSequenceNext="quickstart_fitness_goal_image_seq">
+                <constraints primaryKey="true" primaryKeyName="pk_quickstart_fitness_goal_image" nullable="false" />
+            </column>
+            <column name="type" type="VARCHAR2(64)" />
+            <column name="quickstart_fitness_goal_id" type="BIGINT" />
+            <column name="file_id" type="BIGINT" />
+        </createTable>
+        <addForeignKeyConstraint baseTableName="quickstart_fitness_goal_image" baseColumnNames="quickstart_fitness_goal_id" constraintName="fk_qs_goal_image_goal_link" referencedTableName="quickstart_fitness_goal" referencedColumnNames="id" onDelete="SET NULL" onUpdate="CASCADE" />
+    </changeSet>
+
+    <changeSet id="1776351591-1" author="kshivam">
+
+        <createSequence dataType="BIGINT" incrementBy="1" maxValue="1000000000" minValue="1" sequenceName="quickstart_mode_sequence" startValue="1" />
+        <createTable tableName="quickstart_mode">
+            <column name="id" type="BIGINT" defaultValueSequenceNext="quickstart_mode_sequence">
+                <constraints primaryKey="true" primaryKeyName="pk_quickstart_mode" nullable="false" />
+            </column>
+            <column name="value" type="VARCHAR2(128)">
+                <constraints nullable="false" />
+            </column>
+            <column name="display_order" type="INTEGER">
+                <constraints nullable="false" />
+            </column>
+            <column name="has_target" type="BOOLEAN" defaultValueBoolean="false">
+                <constraints nullable="false" />
+            </column>
+        </createTable>
+        <addUniqueConstraint columnNames="value" constraintName="unique_quickstart_mode_value" tableName="quickstart_mode" />
+    </changeSet>
+
+    <changeSet id="1776351591-2" author="kshivam">
+
+        <createTable tableName="quickstart_mode_default_translation">
+            <column name="quickstart_mode_id" type="BIGINT" />
+            <column name="translation_id" type="BIGINT" />
+        </createTable>
+        <createTable tableName="quickstart_mode_achieved_translation">
+            <column name="quickstart_mode_id" type="BIGINT" />
+            <column name="translation_id" type="BIGINT" />
+        </createTable>
+        <createTable tableName="quickstart_mode_not_achieved_translation">
+            <column name="quickstart_mode_id" type="BIGINT" />
+            <column name="translation_id" type="BIGINT" />
+        </createTable>
+
+        <addForeignKeyConstraint baseTableName="quickstart_mode_default_translation" baseColumnNames="quickstart_mode_id" constraintName="fk_qs_mode_def_trans_mode" referencedTableName="quickstart_mode" referencedColumnNames="id" onDelete="CASCADE" />
+        <addForeignKeyConstraint baseTableName="quickstart_mode_default_translation" baseColumnNames="translation_id" constraintName="fk_qs_mode_def_trans_id" referencedTableName="translation" referencedColumnNames="id" onDelete="CASCADE" />
+        <addForeignKeyConstraint baseTableName="quickstart_mode_achieved_translation" baseColumnNames="quickstart_mode_id" constraintName="fk_qs_mode_ach_trans_mode" referencedTableName="quickstart_mode" referencedColumnNames="id" onDelete="CASCADE" />
+        <addForeignKeyConstraint baseTableName="quickstart_mode_achieved_translation" baseColumnNames="translation_id" constraintName="fk_qs_mode_ach_trans_id" referencedTableName="translation" referencedColumnNames="id" onDelete="CASCADE" />
+        <addForeignKeyConstraint baseTableName="quickstart_mode_not_achieved_translation" baseColumnNames="quickstart_mode_id" constraintName="fk_qs_mode_not_ach_trans_mode" referencedTableName="quickstart_mode" referencedColumnNames="id" onDelete="CASCADE" />
+        <addForeignKeyConstraint baseTableName="quickstart_mode_not_achieved_translation" baseColumnNames="translation_id" constraintName="fk_qs_mode_not_ach_trans_id" referencedTableName="translation" referencedColumnNames="id" onDelete="CASCADE" />
+    </changeSet>
+
+
+    <changeSet id="1776161716-1" author="rudra">
+
+        <addColumn tableName="workout_activity_type">
+            <column name="file_id" type="BIGINT"/>
+        </addColumn>
+
+        <addForeignKeyConstraint
+                baseTableName="workout_activity_type"
+                baseColumnNames="file_id"
+                referencedTableName="file"
+                referencedColumnNames="id"
+                constraintName="workout_activity_file_id"/>
+        <addForeignKeyConstraint
+                baseTableName="workout_summary_activity_type"
+                baseColumnNames="activity_type"
+                referencedTableName="workout_activity_type"
+                referencedColumnNames="value"
+                constraintName="fk_workout_summary_activity_type"/>
+    </changeSet>
+
+    <changeSet id="1776161716-2" author="rudra">
+
+        <renameTable
+                oldTableName="move_complete_workout_feedback"
+                newTableName="completion_feedback"/>
+        <renameTable
+                oldTableName="move_complete_workout_feedback_name_translation"
+                newTableName="completion_workout_feedback_name_translation"/>
+        <renameColumn
+                tableName="completion_workout_feedback_name_translation"
+                oldColumnName="move_complete_workout_feedback_id"
+                newColumnName="completion_workout_feedback_id"
+                columnDataType="int8"/>
+        <renameColumn
+                tableName="workout_history"
+                oldColumnName="move_completion_feedback"
+                newColumnName="completion_feedback"
+                columnDataType="int8"/>
+
+
+    </changeSet>
+
+    <changeSet id="1776161716-3" author="rudra">
+
+        <createSequence
+                sequenceName="workout_activity_type_image_sequence"
+                startValue="1"
+                incrementBy="1"
+                minValue="1"
+                maxValue="1000000000"
+                dataType="BIGINT"/>
+
+        <createTable tableName="workout_activity_type_image">
+            <column name="id" type="BIGINT"
+                    defaultValueSequenceNext="workout_activity_type_image_sequence">
+                <constraints nullable="false"
+                             primaryKey="true"
+                             primaryKeyName="pk_workout_activity_type_image_id"/>
+            </column>
+            <column name="type" type="VARCHAR2(40)"/>
+            <column name="workout_activity_type_id" type="BIGINT"/>
+            <column name="gender" type="VARCHAR(40)"/>
+            <column name="file_id" type="BIGINT"/>
+        </createTable>
+
+        <addForeignKeyConstraint
+                baseTableName="workout_activity_type_image"
+                baseColumnNames="workout_activity_type_id"
+                referencedTableName="workout_activity_type"
+                referencedColumnNames="id"
+                constraintName="fk_activity_type_image_activity"
+                onDelete="CASCADE"/>
+
+        <addForeignKeyConstraint
+                baseTableName="workout_activity_type_image"
+                baseColumnNames="file_id"
+                referencedTableName="file"
+                referencedColumnNames="id"
+                constraintName="fk_activity_type_image_file"
+                onDelete="CASCADE"/>
+
+
+    </changeSet>
+
+    <changeSet id="1776161716-4" author="rudra">
+
+        <preConditions onFail="MARK_RAN">
+            <foreignKeyConstraintExists
+                    foreignKeyName="workout_activity_file_id"
+                    foreignKeyTableName="workout_activity_type"/>
+        </preConditions>
+
+        <dropForeignKeyConstraint
+                baseTableName="workout_activity_type"
+                constraintName="workout_activity_file_id"/>
+
+    </changeSet>
+    <changeSet id="1776161716-5" author="rudra">
+
+        <preConditions onFail="MARK_RAN">
+            <columnExists tableName="workout_activity_type" columnName="file_id"/>
+        </preConditions>
+
+        <dropColumn
+                tableName="workout_activity_type"
+                columnName="file_id"/>
+
+    </changeSet>
+
+    <changeSet id="1776161716-7" author="rudra">
+
+        <preConditions onFail="MARK_RAN">
+            <foreignKeyConstraintExists
+                    foreignKeyName="fk_activity_type_image_activity"
+                    foreignKeyTableName="workout_activity_type_image"/>
+        </preConditions>
+
+        <dropForeignKeyConstraint
+                baseTableName="workout_activity_type_image"
+                constraintName="fk_activity_type_image_activity"/>
+
+    </changeSet>
+
+    <changeSet id="1776161716-6" author="rudra">
+        <renameTable
+                oldTableName="workout_activity_type_image"
+                newTableName="workout_category_type_image"/>
+
+        <renameColumn
+                tableName="workout_category_type_image"
+                oldColumnName="workout_activity_type_id"
+                newColumnName="equipment_category_id"
+                columnDataType="BIGINT"/>
+
+        <addForeignKeyConstraint
+                baseTableName="workout_category_type_image"
+                baseColumnNames="equipment_category_id"
+                referencedTableName="equipment_category"
+                referencedColumnNames="id"
+                constraintName="fk_category_type_image_equipment_category"
+                onDelete="CASCADE"/>
+    </changeSet>
+
+
+    <changeSet id="1776161716-8" author="rudra">
+
+        <createSequence
+                sequenceName="equipment_device_mapping_sequence"
+                startValue="1"
+                incrementBy="1"
+                minValue="1"
+                maxValue="1000000000"
+                dataType="BIGINT"/>
+
+        <createTable tableName="equipment_device_mapping">
+            <column name="id" type="BIGINT"
+                    defaultValueSequenceNext="equipment_device_mapping_sequence">
+                <constraints nullable="false"
+                             primaryKey="true"
+                             primaryKeyName="pk_equipment_device_mapping_id"/>
+            </column>
+            <column name="device_prefix" type="VARCHAR(128)">
+                <constraints nullable="false" unique="true"
+                             uniqueConstraintName="uq_equipment_device_mapping_prefix"/>
+            </column>
+            <column name="equipment_category_id" type="BIGINT">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+
+        <addForeignKeyConstraint
+                baseTableName="equipment_device_mapping"
+                baseColumnNames="equipment_category_id"
+                referencedTableName="equipment_category"
+                referencedColumnNames="id"
+                constraintName="fk_equipment_device_mapping_category"
+                onDelete="CASCADE"
+                onUpdate="CASCADE"/>
+
+        <sql>INSERT INTO equipment_device_mapping (device_prefix, equipment_category_id)
+            SELECT 'EW-ST-', id FROM equipment_category WHERE equipment_category_const = 'ROWING_MACHINE';</sql>
+        <sql>INSERT INTO equipment_device_mapping (device_prefix, equipment_category_id)
+            SELECT 'FIT-RW-', id FROM equipment_category WHERE equipment_category_const = 'ROWING_MACHINE';</sql>
+
+        <sql>INSERT INTO equipment_device_mapping (device_prefix, equipment_category_id)
+            SELECT 'EW-BK-', id FROM equipment_category WHERE equipment_category_const = 'SPEEDBIKE';</sql>
+        <sql>INSERT INTO equipment_device_mapping (device_prefix, equipment_category_id)
+            SELECT 'FIT-BK-', id FROM equipment_category WHERE equipment_category_const = 'SPEEDBIKE';</sql>
+
+        <sql>INSERT INTO equipment_device_mapping (device_prefix, equipment_category_id)
+            SELECT 'FIT-TM-', id FROM equipment_category WHERE equipment_category_const = 'TREADMILL';</sql>
+        <sql>INSERT INTO equipment_device_mapping (device_prefix, equipment_category_id)
+            SELECT 'F37s-', id FROM equipment_category WHERE equipment_category_const = 'TREADMILL';</sql>
+        <sql>INSERT INTO equipment_device_mapping (device_prefix, equipment_category_id)
+            SELECT 'FIT-##-', id FROM equipment_category WHERE equipment_category_const = 'TREADMILL';</sql>
+        <sql>INSERT INTO equipment_device_mapping (device_prefix, equipment_category_id)
+            SELECT 'sProRun-', id FROM equipment_category WHERE equipment_category_const = 'TREADMILL';</sql>
+        <sql>INSERT INTO equipment_device_mapping (device_prefix, equipment_category_id)
+            SELECT 'sTread Fold Pro-', id FROM equipment_category WHERE equipment_category_const = 'TREADMILL';</sql>
+        <sql>INSERT INTO equipment_device_mapping (device_prefix, equipment_category_id)
+            SELECT 'FS-', id FROM equipment_category WHERE equipment_category_const = 'TREADMILL';</sql>
+        <sql>INSERT INTO equipment_device_mapping (device_prefix, equipment_category_id)
+            SELECT 'F10-', id FROM equipment_category WHERE equipment_category_const = 'TREADMILL';</sql>
+
+        <sql>INSERT INTO equipment_device_mapping (device_prefix, equipment_category_id)
+            SELECT 'sPad1000-', id FROM equipment_category WHERE equipment_category_const = 'WALKING_PAD';</sql>
+        <sql>INSERT INTO equipment_device_mapping (device_prefix, equipment_category_id)
+            SELECT 'sPad500-', id FROM equipment_category WHERE equipment_category_const = 'WALKING_PAD';</sql>
+        <sql>INSERT INTO equipment_device_mapping (device_prefix, equipment_category_id)
+            SELECT 'sWalk Plus-', id FROM equipment_category WHERE equipment_category_const = 'WALKING_PAD';</sql>
+        <sql>INSERT INTO equipment_device_mapping (device_prefix, equipment_category_id)
+            SELECT 'sWalk Lite Plus-', id FROM equipment_category WHERE equipment_category_const = 'WALKING_PAD';</sql>
+        <sql>INSERT INTO equipment_device_mapping (device_prefix, equipment_category_id)
+            SELECT 'sWalk Lite-', id FROM equipment_category WHERE equipment_category_const = 'WALKING_PAD';</sql>
+        <sql>INSERT INTO equipment_device_mapping (device_prefix, equipment_category_id)
+            SELECT 'sWalk Fold-', id FROM equipment_category WHERE equipment_category_const = 'WALKING_PAD';</sql>
+        <sql>INSERT INTO equipment_device_mapping (device_prefix, equipment_category_id)
+            SELECT 'WalkMate-', id FROM equipment_category WHERE equipment_category_const = 'WALKING_PAD';</sql>
+        <sql>INSERT INTO equipment_device_mapping (device_prefix, equipment_category_id)
+            SELECT 'FIT-', id FROM equipment_category WHERE equipment_category_const = 'WALKING_PAD';</sql>
+
+        <sql>INSERT INTO equipment_device_mapping (device_prefix, equipment_category_id)
+            SELECT 'EW-EP-', id FROM equipment_category WHERE equipment_category_const = 'CROSSTRAINER';</sql>
+        <sql>INSERT INTO equipment_device_mapping (device_prefix, equipment_category_id)
+            SELECT 'CX625-', id FROM equipment_category WHERE equipment_category_const = 'CROSSTRAINER';</sql>
+
+        <sql>INSERT INTO equipment_device_mapping (device_prefix, equipment_category_id)
+            SELECT 'VP275-', id FROM equipment_category WHERE equipment_category_const = 'VIBRATION_PLATE';</sql>
+        <sql>INSERT INTO equipment_device_mapping (device_prefix, equipment_category_id)
+            SELECT 'sVibe-', id FROM equipment_category WHERE equipment_category_const = 'VIBRATION_PLATE';</sql>
+
+    </changeSet>
+
+    <changeSet id="1776161716-9" author="rudra">
+
+        <addColumn tableName="workout_history">
+            <column name="quickstart_mode" type="VARCHAR(50)"/>
+            <column name="quickstart_target_type" type="VARCHAR(50)"/>
+            <column name="quickstart_target_value" type="DOUBLE"/>
+        </addColumn>
+        <addUniqueConstraint
+                tableName="quickstart_mode"
+                columnNames="value"
+                constraintName="uq_quickstart_mode_value"/>
+        <addForeignKeyConstraint
+                baseTableName="workout_history"
+                baseColumnNames="quickstart_mode"
+                constraintName="fk_workout_history_quickstart_mode"
+                referencedTableName="quickstart_mode"
+                referencedColumnNames="value"
+                onDelete="SET NULL"/>
+
+    </changeSet>
+
+    <changeSet id="1776161716-10" author="rudra">
+        <addColumn tableName="workout_history">
+            <column name="incline_supported" type="BOOLEAN" defaultValueBoolean="false">
+                <constraints nullable="false"/>
+            </column>
+        </addColumn>
+        <addColumn tableName="workout_history">
+            <column name="quickstart_goal" type="VARCHAR(100)">
+                <constraints nullable="true"/>
+            </column>
+        </addColumn>
+        <addForeignKeyConstraint
+                baseTableName="workout_history"
+                baseColumnNames="quickstart_goal"
+                referencedTableName="quickstart_fitness_goal"
+                referencedColumnNames="value"
+                constraintName="fk_workout_history_quickstart_goal_value"/>
+
+    </changeSet>
+
+    <changeSet id="1776161716-11" author="rudra">
+        <dropForeignKeyConstraint
+                baseTableName="workout_history"
+                constraintName="fk_workout_history_quickstart_goal_value"/>
+        <dropForeignKeyConstraint
+                baseTableName="workout_history"
+                constraintName="fk_workout_history_quickstart_mode"/>
+    </changeSet>
+    <changeSet id="1776161716-12" author="rudra">
+        <addForeignKeyConstraint
+                baseTableName="workout_history"
+                baseColumnNames="quickstart_goal"
+                referencedTableName="quickstart_fitness_goal"
+                referencedColumnNames="value"
+                constraintName="fk_workout_history_quickstart_goal_value"
+                onDelete="SET NULL"
+                onUpdate="CASCADE"/>
+        <addForeignKeyConstraint
+                baseTableName="workout_history"
+                baseColumnNames="quickstart_mode"
+                constraintName="fk_workout_history_quickstart_mode"
+                referencedTableName="quickstart_mode"
+                referencedColumnNames="value"
+                onDelete="SET NULL"
+                onUpdate="CASCADE"/>
+    </changeSet>
+
+    <changeSet id="1776161716-13" author="rudra">
+        <insert tableName="quickstart_mode">
+            <column name="value" value="QUICK"/>
+            <column name="display_order" valueNumeric="1"/>
+            <column name="has_target" valueBoolean="false"/>
+        </insert>
+        <insert tableName="quickstart_mode">
+            <column name="value" value="TARGET"/>
+            <column name="display_order" valueNumeric="2"/>
+            <column name="has_target" valueBoolean="true"/>
+        </insert>
+        <insert tableName="quickstart_mode">
+            <column name="value" value="GOAL"/>
+            <column name="display_order" valueNumeric="3"/>
+            <column name="has_target" valueBoolean="true"/>
+        </insert>
+    </changeSet>
+
+    <changeSet id="1776161716-14" author="rudra">
+        <sql splitStatements="false">
+            DO $$
+            DECLARE
+                v_mode_id BIGINT;
+                v_tr_id   BIGINT;
+            BEGIN
+
+                SELECT id INTO v_mode_id FROM quickstart_mode WHERE value = 'QUICK';
+                -- default translations
+                INSERT INTO translation(language, text) VALUES ('en', 'Leveling Up ⚡') RETURNING id INTO v_tr_id;
+                INSERT INTO quickstart_mode_default_translation(quickstart_mode_id, translation_id) VALUES (v_mode_id, v_tr_id);
+                INSERT INTO translation(language, text) VALUES ('de', 'Level steigt ⚡') RETURNING id INTO v_tr_id;
+                INSERT INTO quickstart_mode_default_translation(quickstart_mode_id, translation_id) VALUES (v_mode_id, v_tr_id);
+                INSERT INTO translation(language, text) VALUES ('fr', 'Montée en niveau') RETURNING id INTO v_tr_id;
+                INSERT INTO quickstart_mode_default_translation(quickstart_mode_id, translation_id) VALUES (v_mode_id, v_tr_id);
+
+                SELECT id INTO v_mode_id FROM quickstart_mode WHERE value = 'TARGET';
+                -- achieved translations
+                INSERT INTO translation(language, text) VALUES ('en', 'Target Achieved 🎯') RETURNING id INTO v_tr_id;
+                INSERT INTO quickstart_mode_achieved_translation(quickstart_mode_id, translation_id) VALUES (v_mode_id, v_tr_id);
+                INSERT INTO translation(language, text) VALUES ('de', 'Ziel erreicht 🎯') RETURNING id INTO v_tr_id;
+                INSERT INTO quickstart_mode_achieved_translation(quickstart_mode_id, translation_id) VALUES (v_mode_id, v_tr_id);
+                INSERT INTO translation(language, text) VALUES ('fr', 'Objectif atteint') RETURNING id INTO v_tr_id;
+                INSERT INTO quickstart_mode_achieved_translation(quickstart_mode_id, translation_id) VALUES (v_mode_id, v_tr_id);
+
+                -- not achieved translations
+                INSERT INTO translation(language, text) VALUES ('en', 'Progress in Motion 💪') RETURNING id INTO v_tr_id;
+                INSERT INTO quickstart_mode_not_achieved_translation(quickstart_mode_id, translation_id) VALUES (v_mode_id, v_tr_id);
+                INSERT INTO translation(language, text) VALUES ('de', 'Fortschritte in Bewegung 💪') RETURNING id INTO v_tr_id;
+                INSERT INTO quickstart_mode_not_achieved_translation(quickstart_mode_id, translation_id) VALUES (v_mode_id, v_tr_id);
+                INSERT INTO translation(language, text) VALUES ('fr', 'Progression en cours') RETURNING id INTO v_tr_id;
+                INSERT INTO quickstart_mode_not_achieved_translation(quickstart_mode_id, translation_id) VALUES (v_mode_id, v_tr_id);
+
+                SELECT id INTO v_mode_id FROM quickstart_mode WHERE value = 'GOAL';
+                -- achieved translations
+                INSERT INTO translation(language, text) VALUES ('en', 'Goal Crushed 🔥') RETURNING id INTO v_tr_id;
+                INSERT INTO quickstart_mode_achieved_translation(quickstart_mode_id, translation_id) VALUES (v_mode_id, v_tr_id);
+                INSERT INTO translation(language, text) VALUES ('de', 'Ziel übertroffen 🔥') RETURNING id INTO v_tr_id;
+                INSERT INTO quickstart_mode_achieved_translation(quickstart_mode_id, translation_id) VALUES (v_mode_id, v_tr_id);
+                INSERT INTO translation(language, text) VALUES ('fr', 'Objectif pulvérisé') RETURNING id INTO v_tr_id;
+                INSERT INTO quickstart_mode_achieved_translation(quickstart_mode_id, translation_id) VALUES (v_mode_id, v_tr_id);
+
+                -- not achieved translations
+                INSERT INTO translation(language, text) VALUES ('en', 'Sweat. Strength. Progress. 💪') RETURNING id INTO v_tr_id;
+                INSERT INTO quickstart_mode_not_achieved_translation(quickstart_mode_id, translation_id) VALUES (v_mode_id, v_tr_id);
+                INSERT INTO translation(language, text) VALUES ('de', 'Schweiß. Kraft. Fortschritt. 💪') RETURNING id INTO v_tr_id;
+                INSERT INTO quickstart_mode_not_achieved_translation(quickstart_mode_id, translation_id) VALUES (v_mode_id, v_tr_id);
+                INSERT INTO translation(language, text) VALUES ('fr', 'Transpiration. Force. Progrès. 💪') RETURNING id INTO v_tr_id;
+                INSERT INTO quickstart_mode_not_achieved_translation(quickstart_mode_id, translation_id) VALUES (v_mode_id, v_tr_id);
+
+            END $$;
+        </sql>
+    </changeSet>
+
+    <changeSet id="1776161716-16" author="rudra">
+        <dropNotNullConstraint
+                tableName="workout_history"
+                columnName="incline_supported"
+                columnDataType="BOOLEAN"/>
+    </changeSet>
+    <changeSet id="1776161716-17" author="rudra">
+
+        <sql>
+            INSERT INTO file (id, created_date, last_modified_date, version, name, format, url, secured)
+            VALUES
+            (nextval('file_id_seq'), now(), now(), 0, 'WalkingPad-Female', 'jpg', 'https://d1m4wo00y9ipwm.cloudfront.net/test/video/178544e5-56d5-40d1-896e-a8fad8c07be4_WalkingPad-Female.jpg', false),
+            (nextval('file_id_seq'), now(), now(), 0, 'WalkingPad-Male', 'jpg', 'https://d1m4wo00y9ipwm.cloudfront.net/test/video/2d6d8e9c-2eb2-4d02-804d-ea542c92cbeb_WalkingPad-Male.jpg', false),
+
+            (nextval('file_id_seq'), now(), now(), 0, 'VibrationPlate-Male', 'jpg', 'https://d1m4wo00y9ipwm.cloudfront.net/test/video/8806dca8-b593-4501-afe2-606b363d2630_VibrationPlate-Male.jpg', false),
+            (nextval('file_id_seq'), now(), now(), 0, 'VibrationPlate-Female', 'jpg', 'https://d1m4wo00y9ipwm.cloudfront.net/test/video/793db278-2e04-4be5-836e-b3063b1f8d9d_VibrationPlate-Female.jpg', false),
+
+            (nextval('file_id_seq'), now(), now(), 0, 'RowingMachine-Male', 'jpg', 'https://d1m4wo00y9ipwm.cloudfront.net/test/video/e27019d6-c655-4a05-b854-23a729dc05bf_RowingMachine-Male.jpg', false),
+            (nextval('file_id_seq'), now(), now(), 0, 'RowingMachine-Female', 'jpg', 'https://d1m4wo00y9ipwm.cloudfront.net/test/video/3957fb2b-e0e5-4367-91cf-83ef7f6b9cb2_RowingMachine-Female.jpg', false),
+
+            (nextval('file_id_seq'), now(), now(), 0, 'Cycling-Female', 'jpg', 'https://d1m4wo00y9ipwm.cloudfront.net/test/video/06b136fe-9a16-4a28-bd97-c407e5a2c389_Cycling-Female.jpg', false),
+            (nextval('file_id_seq'), now(), now(), 0, 'Cycling-Male', 'jpg', 'https://d1m4wo00y9ipwm.cloudfront.net/test/video/959a635a-f94b-4f3b-825d-e59ad8f9093f_Cycling-Male.jpg', false),
+
+            (nextval('file_id_seq'), now(), now(), 0, 'Treadmill-Female', 'png', 'https://d1m4wo00y9ipwm.cloudfront.net/test/video/708ff03d-98b2-4055-abaf-e69e4b7df8cd_Treadmill-Female.png', false),
+            (nextval('file_id_seq'), now(), now(), 0, 'Treadmill-Male', 'png', 'https://d1m4wo00y9ipwm.cloudfront.net/test/video/6f34ea91-bb18-4eb6-8c50-dfbc1dbf3dba_Treadmill-Male.png', false);
+        </sql>
+
+        <sql>
+
+            INSERT INTO workout_category_type_image (type, equipment_category_id, gender, file_id)
+            SELECT
+            'WALKING_PAD', ec.id, 'FEMALE', f.id
+            FROM equipment_category ec, file f
+            WHERE ec.equipment_category_const = 'WALKING_PAD'
+            AND f.url LIKE '%WalkingPad-Female%';
+
+            INSERT INTO workout_category_type_image (type, equipment_category_id, gender, file_id)
+            SELECT
+            'WALKING_PAD', ec.id, 'MALE', f.id
+            FROM equipment_category ec, file f
+            WHERE ec.equipment_category_const = 'WALKING_PAD'
+            AND f.url LIKE '%WalkingPad-Male%';
+
+            INSERT INTO workout_category_type_image (type, equipment_category_id, gender, file_id)
+            SELECT
+            'VIBRATION_PLATE', ec.id, 'MALE', f.id
+            FROM equipment_category ec, file f
+            WHERE ec.equipment_category_const = 'VIBRATION_PLATE'
+            AND f.url LIKE '%VibrationPlate-Male%';
+
+            INSERT INTO workout_category_type_image (type, equipment_category_id, gender, file_id)
+            SELECT
+            'VIBRATION_PLATE', ec.id, 'FEMALE', f.id
+            FROM equipment_category ec, file f
+            WHERE ec.equipment_category_const = 'VIBRATION_PLATE'
+            AND f.url LIKE '%VibrationPlate-Female%';
+
+            INSERT INTO workout_category_type_image (type, equipment_category_id, gender, file_id)
+            SELECT
+            'ROWING_MACHINE', ec.id, 'MALE', f.id
+            FROM equipment_category ec, file f
+            WHERE ec.equipment_category_const = 'ROWING_MACHINE'
+            AND f.url LIKE '%RowingMachine-Male%';
+
+            INSERT INTO workout_category_type_image (type, equipment_category_id, gender, file_id)
+            SELECT
+            'ROWING_MACHINE', ec.id, 'FEMALE', f.id
+            FROM equipment_category ec, file f
+            WHERE ec.equipment_category_const = 'ROWING_MACHINE'
+            AND f.url LIKE '%RowingMachine-Female%';
+
+            INSERT INTO workout_category_type_image (type, equipment_category_id, gender, file_id)
+            SELECT
+            'CROSSTRAINER', ec.id, 'FEMALE', f.id
+            FROM equipment_category ec, file f
+            WHERE ec.equipment_category_const = 'CROSSTRAINER'
+            AND f.url LIKE '%Cycling-Female%';
+
+            INSERT INTO workout_category_type_image (type, equipment_category_id, gender, file_id)
+            SELECT
+            'CROSSTRAINER', ec.id, 'MALE', f.id
+            FROM equipment_category ec, file f
+            WHERE ec.equipment_category_const = 'CROSSTRAINER'
+            AND f.url LIKE '%Cycling-Male%';
+
+            INSERT INTO workout_category_type_image (type, equipment_category_id, gender, file_id)
+            SELECT
+            'TREADMILL', ec.id, 'FEMALE', f.id
+            FROM equipment_category ec, file f
+            WHERE ec.equipment_category_const = 'TREADMILL'
+            AND f.url LIKE '%Treadmill-Female%';
+
+            INSERT INTO workout_category_type_image (type, equipment_category_id, gender, file_id)
+            SELECT
+            'TREADMILL', ec.id, 'MALE', f.id
+            FROM equipment_category ec, file f
+            WHERE ec.equipment_category_const = 'TREADMILL'
+            AND f.url LIKE '%Treadmill-Male%';
+
+        </sql>
+
+    </changeSet>
+
+
+    <changeSet id="1776161716-18" author="rudra">
+        <addColumn tableName="quickstart_fitness_goal">
+            <column name="goal_multiplier" type="NUMERIC(5,2)"/>
+            <column name="duration"        type="INTEGER"/>
+            <column name="activity_type"   type="VARCHAR(50)"/>
+        </addColumn>
+
+        <addForeignKeyConstraint
+                constraintName="fk_fitness_equipment_category"
+                baseTableName="quickstart_fitness_goal"
+                baseColumnNames="activity_type"
+                referencedTableName="workout_activity_type"
+                referencedColumnNames="value"
+                onDelete="CASCADE"/>
+    </changeSet>
+
+    <changeSet id="1776161716-19" author="rudra">
+        <sql>UPDATE quickstart_fitness_goal SET goal_multiplier = 0.70, duration = 20, activity_type = 'WALKING' WHERE value = 'ACTIVE_BREAK';</sql>
+        <sql>UPDATE quickstart_fitness_goal SET goal_multiplier = 0.90, duration = 25, activity_type = 'WALKING' WHERE value = 'STRESS_BUSTER';</sql>
+        <sql>UPDATE quickstart_fitness_goal SET goal_multiplier = 1.10, duration = 30, activity_type = 'WALKING' WHERE value = 'DAILY_MOVE';</sql>
+        <sql>UPDATE quickstart_fitness_goal SET goal_multiplier = 1.20, duration = 25, activity_type = 'RUNNING' WHERE value = 'BURN_AND_GO';</sql>
+        <sql>UPDATE quickstart_fitness_goal SET goal_multiplier = 1.25, duration = 35, activity_type = 'RUNNING' WHERE value = 'QUICK_SWEAT';</sql>
+    </changeSet>
+    <changeSet id="1776161716-20" author="rudra">
+        <createSequence sequenceName="equipment_category_activity_mapping_sequence"
+                        dataType="BIGINT" startValue="1" incrementBy="1" maxValue="1000000000"/>
+
+        <createTable tableName="equipment_category_activity_mapping">
+            <column name="id" type="BIGINT"
+                    defaultValueSequenceNext="equipment_category_activity_mapping_sequence">
+                <constraints nullable="false" primaryKey="true"
+                             primaryKeyName="pk_equipment_category_activity_mapping_id"/>
+            </column>
+            <column name="equipment_category_id" type="BIGINT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="activity_type" type="VARCHAR(50)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="created_by"          type="VARCHAR(128)"/>
+            <column name="created_date"        type="TIMESTAMP"/>
+            <column name="last_modified_by"    type="VARCHAR(128)"/>
+            <column name="last_modified_date"  type="TIMESTAMP"/>
+            <column name="version" type="INTEGER" defaultValue="0">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+
+        <addForeignKeyConstraint
+                constraintName="fk_ecam_equipment_category"
+                baseTableName="equipment_category_activity_mapping"
+                baseColumnNames="equipment_category_id"
+                referencedTableName="equipment_category"
+                referencedColumnNames="id"
+                onDelete="CASCADE"/>
+
+        <addForeignKeyConstraint
+                constraintName="fk_ecam_activity_type"
+                baseTableName="equipment_category_activity_mapping"
+                baseColumnNames="activity_type"
+                referencedTableName="workout_activity_type"
+                referencedColumnNames="value"
+                onDelete="CASCADE"/>
+    </changeSet>
+
+    <changeSet id="1776161716-21" author="rudra">
+        <sql>
+            INSERT INTO equipment_category_activity_mapping (equipment_category_id, activity_type, created_by, created_date, version)
+            SELECT ec.id, 'WALKING', 'system', NOW(), 0 FROM equipment_category ec WHERE ec.equipment_category_const = 'TREADMILL';
+
+            INSERT INTO equipment_category_activity_mapping (equipment_category_id, activity_type, created_by, created_date, version)
+            SELECT ec.id, 'RUNNING', 'system', NOW(), 0 FROM equipment_category ec WHERE ec.equipment_category_const = 'TREADMILL';
+
+            INSERT INTO equipment_category_activity_mapping (equipment_category_id, activity_type, created_by, created_date, version)
+            SELECT ec.id, 'WALKING', 'system', NOW(), 0 FROM equipment_category ec WHERE ec.equipment_category_const = 'WALKING_PAD';
+
+            INSERT INTO equipment_category_activity_mapping (equipment_category_id, activity_type, created_by, created_date, version)
+            SELECT ec.id, 'RUNNING', 'system', NOW(), 0 FROM equipment_category ec WHERE ec.equipment_category_const = 'WALKING_PAD';
+
+            INSERT INTO equipment_category_activity_mapping (equipment_category_id, activity_type, created_by, created_date, version)
+            SELECT ec.id, 'CYCLING', 'system', NOW(), 0 FROM equipment_category ec WHERE ec.equipment_category_const = 'CROSSTRAINER';
+
+            INSERT INTO equipment_category_activity_mapping (equipment_category_id, activity_type, created_by, created_date, version)
+            SELECT ec.id, 'ROWING', 'system', NOW(), 0 FROM equipment_category ec WHERE ec.equipment_category_const = 'ROWING_MACHINE';
+
+            INSERT INTO equipment_category_activity_mapping (equipment_category_id, activity_type, created_by, created_date, version)
+            SELECT ec.id, 'VIBRATION', 'system', NOW(), 0 FROM equipment_category ec WHERE ec.equipment_category_const = 'VIBRATION_PLATE';
+        </sql>
+    </changeSet>
+    
+    
+	<changeSet id="1777359650-1" author="sanmitha">
+		<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="workout_category_baseline_value_sequence"
+			startValue="1" />
+
+		<createTable tableName="workout_category_baseline_value">
+			<column name="id" type="BIGINT"
+				defaultValueSequenceNext="workout_category_baseline_value_sequence">
+				<constraints primaryKey="true"
+					primaryKeyName="pk_workout_category_baseline_value" nullable="false" />
+			</column>
+			<column name="category" type="VARCHAR(64)">
+				<constraints nullable="false" />
+			</column>
+			<column name="metric" type="VARCHAR(64)">
+				<constraints nullable="false" />
+			</column>
+			<column name="baseline_value" type="NUMERIC(12,2)">
+				<constraints nullable="false" />
+			</column>
+	       <column name="incline_supported" type="BOOLEAN" defaultValueBoolean="false">
+                <constraints nullable="false" />
+            </column>
+            <column name="created_by"          type="VARCHAR(128)"/>
+            <column name="created_date"        type="TIMESTAMP"/>
+            <column name="last_modified_by"    type="VARCHAR(128)"/>
+            <column name="last_modified_date"  type="TIMESTAMP"/>
+            <column name="version" type="INTEGER" defaultValue="0">
+                <constraints nullable="false"/>
+            </column>
+		</createTable>
+
+	     <addForeignKeyConstraint
+            constraintName="fk_workout_category_baseline_value_category"
+            baseTableName="workout_category_baseline_value"
+            baseColumnNames="category"
+            referencedTableName="equipment_category"
+            referencedColumnNames="equipment_category_const"
+          	onDelete="SET NULL"
+       		onUpdate="CASCADE"/>
+	</changeSet>
+	
+	
+	<changeSet id="1777359650-2" author="sanmitha">
+    <sql>
+        INSERT INTO workout_category_baseline_value (id, category, metric, baseline_value, incline_supported, created_by, created_date, last_modified_by, last_modified_date, version)
+        VALUES
+        -- Treadmill / Walking Pad (with incline support)
+        (nextval('workout_category_baseline_value_sequence'), 'TREADMILL', 'SPEED', 5.5, true, 'system', now(), 'system', now(), 0),
+        (nextval('workout_category_baseline_value_sequence'), 'TREADMILL', 'INCLINE', 2, true, 'system', now(), 'system', now(), 0),
+
+        (nextval('workout_category_baseline_value_sequence'), 'WALKING_PAD', 'SPEED', 5.5, true, 'system', now(), 'system', now(), 0),
+        (nextval('workout_category_baseline_value_sequence'), 'WALKING_PAD', 'INCLINE', 2, true, 'system', now(), 'system', now(), 0),
+
+        -- Treadmill / Walking Pad (without incline)
+        (nextval('workout_category_baseline_value_sequence'), 'TREADMILL', 'SPEED', 2, false, 'system', now(), 'system', now(), 0),
+        (nextval('workout_category_baseline_value_sequence'), 'WALKING_PAD', 'SPEED', 2, false, 'system', now(), 'system', now(), 0),
+
+        -- Vibration Plate
+        (nextval('workout_category_baseline_value_sequence'), 'VIBRATION_PLATE', 'VIBRATION', 5, false, 'system', now(), 'system', now(), 0),
+        (nextval('workout_category_baseline_value_sequence'), 'VIBRATION_PLATE', 'OSCILLATION', 5, false, 'system', now(), 'system', now(), 0),
+
+        -- Speed Bike
+        (nextval('workout_category_baseline_value_sequence'), 'SPEEDBIKE', 'RESISTANCE', 4, false, 'system', now(), 'system', now(), 0),
+
+        -- Cross Trainer
+        (nextval('workout_category_baseline_value_sequence'), 'CROSSTRAINER', 'RESISTANCE', 4, false, 'system', now(), 'system', now(), 0),
+
+        -- Rowing Machine
+        (nextval('workout_category_baseline_value_sequence'), 'ROWING_MACHINE', 'RESISTANCE', 4, false, 'system', now(), 'system', now(), 0);
+    </sql>
+
+    <rollback>
+        DELETE FROM workout_category_baseline_value
+        WHERE category IN ('TREADMILL', 'WALKING_PAD', 'VIBRATION_PLATE', 'SPEEDBIKE', 'CROSSTRAINER', 'ROWING_MACHINE');
+    </rollback>
+</changeSet>
+
+    <changeSet id="1776161716-22" author="rudra">
+    <sql>
+        INSERT INTO workout_category_type_image (type, equipment_category_id, gender, file_id)
+        SELECT
+        'SPEEDBIKE', ec.id, 'FEMALE', f.id
+        FROM equipment_category ec, file f
+        WHERE ec.equipment_category_const = 'SPEEDBIKE'
+        AND f.url LIKE '%Cycling-Female%';
+
+        INSERT INTO workout_category_type_image (type, equipment_category_id, gender, file_id)
+        SELECT
+        'SPEEDBIKE', ec.id, 'MALE', f.id
+        FROM equipment_category ec, file f
+        WHERE ec.equipment_category_const = 'SPEEDBIKE'
+        AND f.url LIKE '%Cycling-Male%';
+    </sql>
+    </changeSet>
+
+
+</databaseChangeLog>
