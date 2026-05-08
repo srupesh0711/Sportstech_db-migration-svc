@@ -780,5 +780,12 @@
     </sql>
     </changeSet>
 
+    <changeSet id="1776161716-23" author="rudra">
+    <sql>
+        INSERT INTO equipment_category_activity_mapping (equipment_category_id, activity_type, created_by, created_date, version)
+        SELECT ec.id, 'CYCLING', 'system', NOW(), 0 FROM equipment_category ec WHERE ec.equipment_category_const = 'SPEEDBIKE';
+
+    </sql>
+    </changeSet>
 
 </databaseChangeLog>
