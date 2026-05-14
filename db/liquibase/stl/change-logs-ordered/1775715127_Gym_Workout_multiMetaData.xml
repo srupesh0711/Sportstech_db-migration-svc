@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+	xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+	xmlns:pro="http://www.liquibase.org/xml/ns/pro"
+	xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd
+					http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd
+					http://www.liquibase.org/xml/ns/pro http://www.liquibase.org/xml/ns/pro/liquibase-pro-latest.xsd">
+
+	<changeSet id="1775715127-1" author="deekshitha">
+		<createTable tableName="gym_workout_movement_patterns">
+			<column name="gym_workout_id" type="BIGINT">
+				<constraints nullable="false" />
+			</column>
+			<column name="movement_pattern_id" type="BIGINT">
+				<constraints nullable="false" />
+			</column>
+		</createTable>
+
+		<addPrimaryKey
+			tableName="gym_workout_movement_patterns"
+			columnNames="gym_workout_id, movement_pattern_id"
+			constraintName="pk_gym_workout_movement_patterns" />
+
+		<addForeignKeyConstraint
+			baseTableName="gym_workout_movement_patterns"
+			baseColumnNames="gym_workout_id"
+			constraintName="fk_gwmp_gym_workout"
+			referencedTableName="gym_workout"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+
+		<addForeignKeyConstraint
+			baseTableName="gym_workout_movement_patterns"
+			baseColumnNames="movement_pattern_id"
+			constraintName="fk_gwmp_movement_pattern"
+			referencedTableName="movement_pattern"
+			referencedColumnNames="id" />
+	</changeSet>
+
+	<changeSet id="1775715127-2" author="deekshitha">
+		<createTable tableName="gym_workout_target_regions">
+			<column name="gym_workout_id" type="BIGINT">
+				<constraints nullable="false" />
+			</column>
+			<column name="target_region" type="VARCHAR(64)">
+				<constraints nullable="false" />
+			</column>
+		</createTable>
+
+		<addPrimaryKey
+			tableName="gym_workout_target_regions"
+			columnNames="gym_workout_id, target_region"
+			constraintName="pk_gym_workout_target_regions" />
+
+		<addForeignKeyConstraint
+			baseTableName="gym_workout_target_regions"
+			baseColumnNames="gym_workout_id"
+			constraintName="fk_gwtr_gym_workout"
+			referencedTableName="gym_workout"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+
+	<changeSet id="1775715127-3" author="deekshitha">
+		<createTable tableName="gym_workout_training_categories">
+			<column name="gym_workout_id" type="BIGINT">
+				<constraints nullable="false" />
+			</column>
+			<column name="training_category" type="VARCHAR(64)">
+				<constraints nullable="false" />
+			</column>
+		</createTable>
+
+		<addPrimaryKey
+			tableName="gym_workout_training_categories"
+			columnNames="gym_workout_id, training_category"
+			constraintName="pk_gym_workout_training_categories" />
+
+		<addForeignKeyConstraint
+			baseTableName="gym_workout_training_categories"
+			baseColumnNames="gym_workout_id"
+			constraintName="fk_gwtc_gym_workout"
+			referencedTableName="gym_workout"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+	</changeSet>
+
+	<changeSet id="1775715127-4" author="deekshitha">
+		<validCheckSum>ANY</validCheckSum>
+
+		<createSequence
+			dataType="BIGINT"
+			incrementBy="1"
+			maxValue="1000000000"
+			minValue="1"
+			sequenceName="gym_workout_muscle_groups_sequence"
+			startValue="1" />
+
+		<createTable tableName="gym_workout_muscle_groups">
+			<column name="id" type="BIGINT" defaultValueSequenceNext="gym_workout_muscle_groups_sequence">
+				<constraints primaryKey="true" primaryKeyName="pk_gym_workout_muscle_groups" nullable="false" />
+			</column>
+			<column name="gym_workout_id" type="BIGINT">
+				<constraints nullable="false" />
+			</column>
+			<column name="muscle_group" type="VARCHAR(64)">
+				<constraints nullable="false" />
+			</column>
+			<column name="sub_muscle_name" type="VARCHAR(128)">
+				<constraints nullable="true" />
+			</column>
+			<column name="is_primary" type="BOOLEAN" defaultValueBoolean="false">
+				<constraints nullable="false" />
+			</column>
+		</createTable>
+
+		<addForeignKeyConstraint
+			baseTableName="gym_workout_muscle_groups"
+			baseColumnNames="gym_workout_id"
+			constraintName="fk_gwmg_gym_workout"
+			referencedTableName="gym_workout"
+			referencedColumnNames="id"
+			onDelete="CASCADE" />
+			
+   	</changeSet>
+
+	
+
+	<changeSet id="1775715127-5" author="deekshitha">
+		<sql>
+			INSERT INTO gym_workout_movement_patterns (gym_workout_id, movement_pattern_id)
+			SELECT id, movement_pattern
+			FROM gym_workout
+			WHERE movement_pattern IS NOT NULL;
+		</sql>
+
+		<sql>
+			INSERT INTO gym_workout_target_regions (gym_workout_id, target_region)
+			SELECT id, target_region
+			FROM gym_workout
+			WHERE target_region IS NOT NULL AND target_region != '';
+		</sql>
+
+		<sql>
+			INSERT INTO gym_workout_training_categories (gym_workout_id, training_category)
+			SELECT id, training_category
+			FROM gym_workout
+			WHERE training_category IS NOT NULL AND training_category != '';
+		</sql>
+
+		<sql>
+			INSERT INTO gym_workout_muscle_groups (gym_workout_id, muscle_group, is_primary)
+			SELECT id, muscle_group, TRUE
+			FROM gym_workout
+			WHERE muscle_group IS NOT NULL AND muscle_group != '';
+		</sql>
+	</changeSet>
+
+	
+
+</databaseChangeLog>
